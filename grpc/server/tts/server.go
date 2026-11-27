@@ -4,10 +4,12 @@ package tts
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/tts"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/speech/tts"
@@ -22,22 +24,22 @@ type VoiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *VoiceServer) NewVoice(_ context.Context, req *pb.NewVoiceRequest) (*pb.NewVoiceResponse, error) {
+func (s *VoiceServer) NewVoice(ctx context.Context, req *pb.NewVoiceRequest) (*pb.NewVoiceResponse, error) {
 	obj, err := jnipkg.NewVoice(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewVoiceResponse{Result: handle}, nil
 }
 
-func (s *VoiceServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *VoiceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *VoiceServer) DescribeContents(_ context.Context, req *pb.DescribeConten
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *VoiceServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *VoiceServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.Equa
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) GetFeatures(_ context.Context, req *pb.GetFeaturesRequest) (*pb.GetFeaturesResponse, error) {
+func (s *VoiceServer) GetFeatures(ctx context.Context, req *pb.GetFeaturesRequest) (*pb.GetFeaturesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *VoiceServer) GetFeatures(_ context.Context, req *pb.GetFeaturesRequest)
 
 	result, err := mgr.GetFeatures()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFeaturesResponse{Result: handle}, nil
 }
 
-func (s *VoiceServer) GetLatency(_ context.Context, req *pb.GetLatencyRequest) (*pb.GetLatencyResponse, error) {
+func (s *VoiceServer) GetLatency(ctx context.Context, req *pb.GetLatencyRequest) (*pb.GetLatencyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *VoiceServer) GetLatency(_ context.Context, req *pb.GetLatencyRequest) (
 
 	result, err := mgr.GetLatency()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLatencyResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) GetLocale(_ context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
+func (s *VoiceServer) GetLocale(ctx context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,21 +113,21 @@ func (s *VoiceServer) GetLocale(_ context.Context, req *pb.GetLocaleRequest) (*p
 
 	result, err := mgr.GetLocale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLocaleResponse{Result: handle}, nil
 }
 
-func (s *VoiceServer) GetName(_ context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
+func (s *VoiceServer) GetName(ctx context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *VoiceServer) GetName(_ context.Context, req *pb.GetNameRequest) (*pb.Ge
 
 	result, err := mgr.GetName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNameResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) GetQuality(_ context.Context, req *pb.GetQualityRequest) (*pb.GetQualityResponse, error) {
+func (s *VoiceServer) GetQuality(ctx context.Context, req *pb.GetQualityRequest) (*pb.GetQualityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -148,12 +150,12 @@ func (s *VoiceServer) GetQuality(_ context.Context, req *pb.GetQualityRequest) (
 
 	result, err := mgr.GetQuality()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetQualityResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *VoiceServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -162,12 +164,12 @@ func (s *VoiceServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) IsNetworkConnectionRequired(_ context.Context, req *pb.IsNetworkConnectionRequiredRequest) (*pb.IsNetworkConnectionRequiredResponse, error) {
+func (s *VoiceServer) IsNetworkConnectionRequired(ctx context.Context, req *pb.IsNetworkConnectionRequiredRequest) (*pb.IsNetworkConnectionRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -176,12 +178,12 @@ func (s *VoiceServer) IsNetworkConnectionRequired(_ context.Context, req *pb.IsN
 
 	result, err := mgr.IsNetworkConnectionRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNetworkConnectionRequiredResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *VoiceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -190,12 +192,12 @@ func (s *VoiceServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *VoiceServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *VoiceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,7 +205,7 @@ func (s *VoiceServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequ
 	mgr := &jnipkg.Voice{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -215,22 +217,22 @@ type SynthesisRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SynthesisRequestServer) NewSynthesisRequest(_ context.Context, req *pb.NewSynthesisRequestRequest) (*pb.NewSynthesisRequestResponse, error) {
+func (s *SynthesisRequestServer) NewSynthesisRequest(ctx context.Context, req *pb.NewSynthesisRequestRequest) (*pb.NewSynthesisRequestResponse, error) {
 	obj, err := jnipkg.NewSynthesisRequest(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSynthesisRequestResponse{Result: handle}, nil
 }
 
-func (s *SynthesisRequestServer) GetCallerUid(_ context.Context, req *pb.GetCallerUidRequest) (*pb.GetCallerUidResponse, error) {
+func (s *SynthesisRequestServer) GetCallerUid(ctx context.Context, req *pb.GetCallerUidRequest) (*pb.GetCallerUidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -239,12 +241,12 @@ func (s *SynthesisRequestServer) GetCallerUid(_ context.Context, req *pb.GetCall
 
 	result, err := mgr.GetCallerUid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCallerUidResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetCharSequenceText(_ context.Context, req *pb.GetCharSequenceTextRequest) (*pb.GetCharSequenceTextResponse, error) {
+func (s *SynthesisRequestServer) GetCharSequenceText(ctx context.Context, req *pb.GetCharSequenceTextRequest) (*pb.GetCharSequenceTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -253,21 +255,21 @@ func (s *SynthesisRequestServer) GetCharSequenceText(_ context.Context, req *pb.
 
 	result, err := mgr.GetCharSequenceText()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCharSequenceTextResponse{Result: handle}, nil
 }
 
-func (s *SynthesisRequestServer) GetCountry(_ context.Context, req *pb.GetCountryRequest) (*pb.GetCountryResponse, error) {
+func (s *SynthesisRequestServer) GetCountry(ctx context.Context, req *pb.GetCountryRequest) (*pb.GetCountryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -276,12 +278,12 @@ func (s *SynthesisRequestServer) GetCountry(_ context.Context, req *pb.GetCountr
 
 	result, err := mgr.GetCountry()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountryResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetLanguage(_ context.Context, req *pb.GetLanguageRequest) (*pb.GetLanguageResponse, error) {
+func (s *SynthesisRequestServer) GetLanguage(ctx context.Context, req *pb.GetLanguageRequest) (*pb.GetLanguageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -290,12 +292,12 @@ func (s *SynthesisRequestServer) GetLanguage(_ context.Context, req *pb.GetLangu
 
 	result, err := mgr.GetLanguage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLanguageResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetParams(_ context.Context, req *pb.GetParamsRequest) (*pb.GetParamsResponse, error) {
+func (s *SynthesisRequestServer) GetParams(ctx context.Context, req *pb.GetParamsRequest) (*pb.GetParamsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -304,21 +306,21 @@ func (s *SynthesisRequestServer) GetParams(_ context.Context, req *pb.GetParamsR
 
 	result, err := mgr.GetParams()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetParamsResponse{Result: handle}, nil
 }
 
-func (s *SynthesisRequestServer) GetPitch(_ context.Context, req *pb.GetPitchRequest) (*pb.GetPitchResponse, error) {
+func (s *SynthesisRequestServer) GetPitch(ctx context.Context, req *pb.GetPitchRequest) (*pb.GetPitchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -327,12 +329,12 @@ func (s *SynthesisRequestServer) GetPitch(_ context.Context, req *pb.GetPitchReq
 
 	result, err := mgr.GetPitch()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPitchResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetSpeechRate(_ context.Context, req *pb.GetSpeechRateRequest) (*pb.GetSpeechRateResponse, error) {
+func (s *SynthesisRequestServer) GetSpeechRate(ctx context.Context, req *pb.GetSpeechRateRequest) (*pb.GetSpeechRateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -341,12 +343,12 @@ func (s *SynthesisRequestServer) GetSpeechRate(_ context.Context, req *pb.GetSpe
 
 	result, err := mgr.GetSpeechRate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSpeechRateResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetText(_ context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
+func (s *SynthesisRequestServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -355,12 +357,12 @@ func (s *SynthesisRequestServer) GetText(_ context.Context, req *pb.GetTextReque
 
 	result, err := mgr.GetText()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTextResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetVariant(_ context.Context, req *pb.GetVariantRequest) (*pb.GetVariantResponse, error) {
+func (s *SynthesisRequestServer) GetVariant(ctx context.Context, req *pb.GetVariantRequest) (*pb.GetVariantResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -369,12 +371,12 @@ func (s *SynthesisRequestServer) GetVariant(_ context.Context, req *pb.GetVarian
 
 	result, err := mgr.GetVariant()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVariantResponse{Result: result}, nil
 }
 
-func (s *SynthesisRequestServer) GetVoiceName(_ context.Context, req *pb.GetVoiceNameRequest) (*pb.GetVoiceNameResponse, error) {
+func (s *SynthesisRequestServer) GetVoiceName(ctx context.Context, req *pb.GetVoiceNameRequest) (*pb.GetVoiceNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -383,7 +385,7 @@ func (s *SynthesisRequestServer) GetVoiceName(_ context.Context, req *pb.GetVoic
 
 	result, err := mgr.GetVoiceName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVoiceNameResponse{Result: result}, nil
 }

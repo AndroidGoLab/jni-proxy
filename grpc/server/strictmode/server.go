@@ -4,10 +4,12 @@ package strictmode
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/strictmode"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/strictmode"
@@ -22,22 +24,22 @@ type UnsafeIntentLaunchViolationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *UnsafeIntentLaunchViolationServer) NewUnsafeIntentLaunchViolation(_ context.Context, req *pb.NewUnsafeIntentLaunchViolationRequest) (*pb.NewUnsafeIntentLaunchViolationResponse, error) {
+func (s *UnsafeIntentLaunchViolationServer) NewUnsafeIntentLaunchViolation(ctx context.Context, req *pb.NewUnsafeIntentLaunchViolationRequest) (*pb.NewUnsafeIntentLaunchViolationResponse, error) {
 	obj, err := jnipkg.NewUnsafeIntentLaunchViolation(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewUnsafeIntentLaunchViolationResponse{Result: handle}, nil
 }
 
-func (s *UnsafeIntentLaunchViolationServer) GetIntent(_ context.Context, req *pb.GetIntentRequest) (*pb.GetIntentResponse, error) {
+func (s *UnsafeIntentLaunchViolationServer) GetIntent(ctx context.Context, req *pb.GetIntentRequest) (*pb.GetIntentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,15 +48,15 @@ func (s *UnsafeIntentLaunchViolationServer) GetIntent(_ context.Context, req *pb
 
 	result, err := mgr.GetIntent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIntentResponse{Result: handle}, nil

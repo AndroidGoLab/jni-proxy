@@ -4,10 +4,12 @@ package location
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/location"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/location"
@@ -22,22 +24,22 @@ type AddressServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AddressServer) NewAddress(_ context.Context, req *pb.NewAddressRequest) (*pb.NewAddressResponse, error) {
+func (s *AddressServer) NewAddress(ctx context.Context, req *pb.NewAddressRequest) (*pb.NewAddressResponse, error) {
 	obj, err := jnipkg.NewAddress(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAddressResponse{Result: handle}, nil
 }
 
-func (s *AddressServer) ClearLatitude(_ context.Context, req *pb.ClearLatitudeRequest) (*pb.ClearLatitudeResponse, error) {
+func (s *AddressServer) ClearLatitude(ctx context.Context, req *pb.ClearLatitudeRequest) (*pb.ClearLatitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *AddressServer) ClearLatitude(_ context.Context, req *pb.ClearLatitudeRe
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearLatitude(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearLatitudeResponse{}, nil
 }
 
-func (s *AddressServer) ClearLongitude(_ context.Context, req *pb.ClearLongitudeRequest) (*pb.ClearLongitudeResponse, error) {
+func (s *AddressServer) ClearLongitude(ctx context.Context, req *pb.ClearLongitudeRequest) (*pb.ClearLongitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *AddressServer) ClearLongitude(_ context.Context, req *pb.ClearLongitude
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearLongitude(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearLongitudeResponse{}, nil
 }
 
-func (s *AddressServer) DescribeContents(_ context.Context, req *pb.AddressDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AddressServer) DescribeContents(ctx context.Context, req *pb.AddressDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -72,12 +74,12 @@ func (s *AddressServer) DescribeContents(_ context.Context, req *pb.AddressDescr
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetAddressLine(_ context.Context, req *pb.GetAddressLineRequest) (*pb.GetAddressLineResponse, error) {
+func (s *AddressServer) GetAddressLine(ctx context.Context, req *pb.GetAddressLineRequest) (*pb.GetAddressLineResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -86,12 +88,12 @@ func (s *AddressServer) GetAddressLine(_ context.Context, req *pb.GetAddressLine
 
 	result, err := mgr.GetAddressLine(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAddressLineResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetAdminArea(_ context.Context, req *pb.GetAdminAreaRequest) (*pb.GetAdminAreaResponse, error) {
+func (s *AddressServer) GetAdminArea(ctx context.Context, req *pb.GetAdminAreaRequest) (*pb.GetAdminAreaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -100,12 +102,12 @@ func (s *AddressServer) GetAdminArea(_ context.Context, req *pb.GetAdminAreaRequ
 
 	result, err := mgr.GetAdminArea()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAdminAreaResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetCountryCode(_ context.Context, req *pb.GetCountryCodeRequest) (*pb.GetCountryCodeResponse, error) {
+func (s *AddressServer) GetCountryCode(ctx context.Context, req *pb.GetCountryCodeRequest) (*pb.GetCountryCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -114,12 +116,12 @@ func (s *AddressServer) GetCountryCode(_ context.Context, req *pb.GetCountryCode
 
 	result, err := mgr.GetCountryCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountryCodeResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetCountryName(_ context.Context, req *pb.GetCountryNameRequest) (*pb.GetCountryNameResponse, error) {
+func (s *AddressServer) GetCountryName(ctx context.Context, req *pb.GetCountryNameRequest) (*pb.GetCountryNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -128,12 +130,12 @@ func (s *AddressServer) GetCountryName(_ context.Context, req *pb.GetCountryName
 
 	result, err := mgr.GetCountryName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountryNameResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
+func (s *AddressServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -142,21 +144,21 @@ func (s *AddressServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) (
 
 	result, err := mgr.GetExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtrasResponse{Result: handle}, nil
 }
 
-func (s *AddressServer) GetFeatureName(_ context.Context, req *pb.GetFeatureNameRequest) (*pb.GetFeatureNameResponse, error) {
+func (s *AddressServer) GetFeatureName(ctx context.Context, req *pb.GetFeatureNameRequest) (*pb.GetFeatureNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -165,12 +167,12 @@ func (s *AddressServer) GetFeatureName(_ context.Context, req *pb.GetFeatureName
 
 	result, err := mgr.GetFeatureName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFeatureNameResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetLatitude(_ context.Context, req *pb.GetLatitudeRequest) (*pb.GetLatitudeResponse, error) {
+func (s *AddressServer) GetLatitude(ctx context.Context, req *pb.GetLatitudeRequest) (*pb.GetLatitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -179,12 +181,12 @@ func (s *AddressServer) GetLatitude(_ context.Context, req *pb.GetLatitudeReques
 
 	result, err := mgr.GetLatitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLatitudeResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetLocale(_ context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
+func (s *AddressServer) GetLocale(ctx context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -193,21 +195,21 @@ func (s *AddressServer) GetLocale(_ context.Context, req *pb.GetLocaleRequest) (
 
 	result, err := mgr.GetLocale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLocaleResponse{Result: handle}, nil
 }
 
-func (s *AddressServer) GetLocality(_ context.Context, req *pb.GetLocalityRequest) (*pb.GetLocalityResponse, error) {
+func (s *AddressServer) GetLocality(ctx context.Context, req *pb.GetLocalityRequest) (*pb.GetLocalityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -216,12 +218,12 @@ func (s *AddressServer) GetLocality(_ context.Context, req *pb.GetLocalityReques
 
 	result, err := mgr.GetLocality()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLocalityResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetLongitude(_ context.Context, req *pb.GetLongitudeRequest) (*pb.GetLongitudeResponse, error) {
+func (s *AddressServer) GetLongitude(ctx context.Context, req *pb.GetLongitudeRequest) (*pb.GetLongitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -230,12 +232,12 @@ func (s *AddressServer) GetLongitude(_ context.Context, req *pb.GetLongitudeRequ
 
 	result, err := mgr.GetLongitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLongitudeResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetMaxAddressLineIndex(_ context.Context, req *pb.GetMaxAddressLineIndexRequest) (*pb.GetMaxAddressLineIndexResponse, error) {
+func (s *AddressServer) GetMaxAddressLineIndex(ctx context.Context, req *pb.GetMaxAddressLineIndexRequest) (*pb.GetMaxAddressLineIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -244,12 +246,12 @@ func (s *AddressServer) GetMaxAddressLineIndex(_ context.Context, req *pb.GetMax
 
 	result, err := mgr.GetMaxAddressLineIndex()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxAddressLineIndexResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetPhone(_ context.Context, req *pb.GetPhoneRequest) (*pb.GetPhoneResponse, error) {
+func (s *AddressServer) GetPhone(ctx context.Context, req *pb.GetPhoneRequest) (*pb.GetPhoneResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -258,12 +260,12 @@ func (s *AddressServer) GetPhone(_ context.Context, req *pb.GetPhoneRequest) (*p
 
 	result, err := mgr.GetPhone()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPhoneResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetPostalCode(_ context.Context, req *pb.GetPostalCodeRequest) (*pb.GetPostalCodeResponse, error) {
+func (s *AddressServer) GetPostalCode(ctx context.Context, req *pb.GetPostalCodeRequest) (*pb.GetPostalCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -272,12 +274,12 @@ func (s *AddressServer) GetPostalCode(_ context.Context, req *pb.GetPostalCodeRe
 
 	result, err := mgr.GetPostalCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPostalCodeResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetPremises(_ context.Context, req *pb.GetPremisesRequest) (*pb.GetPremisesResponse, error) {
+func (s *AddressServer) GetPremises(ctx context.Context, req *pb.GetPremisesRequest) (*pb.GetPremisesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -286,12 +288,12 @@ func (s *AddressServer) GetPremises(_ context.Context, req *pb.GetPremisesReques
 
 	result, err := mgr.GetPremises()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPremisesResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetSubAdminArea(_ context.Context, req *pb.GetSubAdminAreaRequest) (*pb.GetSubAdminAreaResponse, error) {
+func (s *AddressServer) GetSubAdminArea(ctx context.Context, req *pb.GetSubAdminAreaRequest) (*pb.GetSubAdminAreaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -300,12 +302,12 @@ func (s *AddressServer) GetSubAdminArea(_ context.Context, req *pb.GetSubAdminAr
 
 	result, err := mgr.GetSubAdminArea()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSubAdminAreaResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetSubLocality(_ context.Context, req *pb.GetSubLocalityRequest) (*pb.GetSubLocalityResponse, error) {
+func (s *AddressServer) GetSubLocality(ctx context.Context, req *pb.GetSubLocalityRequest) (*pb.GetSubLocalityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -314,12 +316,12 @@ func (s *AddressServer) GetSubLocality(_ context.Context, req *pb.GetSubLocality
 
 	result, err := mgr.GetSubLocality()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSubLocalityResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetSubThoroughfare(_ context.Context, req *pb.GetSubThoroughfareRequest) (*pb.GetSubThoroughfareResponse, error) {
+func (s *AddressServer) GetSubThoroughfare(ctx context.Context, req *pb.GetSubThoroughfareRequest) (*pb.GetSubThoroughfareResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -328,12 +330,12 @@ func (s *AddressServer) GetSubThoroughfare(_ context.Context, req *pb.GetSubThor
 
 	result, err := mgr.GetSubThoroughfare()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSubThoroughfareResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetThoroughfare(_ context.Context, req *pb.GetThoroughfareRequest) (*pb.GetThoroughfareResponse, error) {
+func (s *AddressServer) GetThoroughfare(ctx context.Context, req *pb.GetThoroughfareRequest) (*pb.GetThoroughfareResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -342,12 +344,12 @@ func (s *AddressServer) GetThoroughfare(_ context.Context, req *pb.GetThoroughfa
 
 	result, err := mgr.GetThoroughfare()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetThoroughfareResponse{Result: result}, nil
 }
 
-func (s *AddressServer) GetUrl(_ context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
+func (s *AddressServer) GetUrl(ctx context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -356,12 +358,12 @@ func (s *AddressServer) GetUrl(_ context.Context, req *pb.GetUrlRequest) (*pb.Ge
 
 	result, err := mgr.GetUrl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUrlResponse{Result: result}, nil
 }
 
-func (s *AddressServer) HasLatitude(_ context.Context, req *pb.HasLatitudeRequest) (*pb.HasLatitudeResponse, error) {
+func (s *AddressServer) HasLatitude(ctx context.Context, req *pb.HasLatitudeRequest) (*pb.HasLatitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -370,12 +372,12 @@ func (s *AddressServer) HasLatitude(_ context.Context, req *pb.HasLatitudeReques
 
 	result, err := mgr.HasLatitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasLatitudeResponse{Result: result}, nil
 }
 
-func (s *AddressServer) HasLongitude(_ context.Context, req *pb.HasLongitudeRequest) (*pb.HasLongitudeResponse, error) {
+func (s *AddressServer) HasLongitude(ctx context.Context, req *pb.HasLongitudeRequest) (*pb.HasLongitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -384,12 +386,12 @@ func (s *AddressServer) HasLongitude(_ context.Context, req *pb.HasLongitudeRequ
 
 	result, err := mgr.HasLongitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasLongitudeResponse{Result: result}, nil
 }
 
-func (s *AddressServer) SetAddressLine(_ context.Context, req *pb.SetAddressLineRequest) (*pb.SetAddressLineResponse, error) {
+func (s *AddressServer) SetAddressLine(ctx context.Context, req *pb.SetAddressLineRequest) (*pb.SetAddressLineResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -397,12 +399,12 @@ func (s *AddressServer) SetAddressLine(_ context.Context, req *pb.SetAddressLine
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAddressLine(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAddressLineResponse{}, nil
 }
 
-func (s *AddressServer) SetAdminArea(_ context.Context, req *pb.SetAdminAreaRequest) (*pb.SetAdminAreaResponse, error) {
+func (s *AddressServer) SetAdminArea(ctx context.Context, req *pb.SetAdminAreaRequest) (*pb.SetAdminAreaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -410,12 +412,12 @@ func (s *AddressServer) SetAdminArea(_ context.Context, req *pb.SetAdminAreaRequ
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAdminArea(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAdminAreaResponse{}, nil
 }
 
-func (s *AddressServer) SetCountryCode(_ context.Context, req *pb.SetCountryCodeRequest) (*pb.SetCountryCodeResponse, error) {
+func (s *AddressServer) SetCountryCode(ctx context.Context, req *pb.SetCountryCodeRequest) (*pb.SetCountryCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -423,12 +425,12 @@ func (s *AddressServer) SetCountryCode(_ context.Context, req *pb.SetCountryCode
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCountryCode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCountryCodeResponse{}, nil
 }
 
-func (s *AddressServer) SetCountryName(_ context.Context, req *pb.SetCountryNameRequest) (*pb.SetCountryNameResponse, error) {
+func (s *AddressServer) SetCountryName(ctx context.Context, req *pb.SetCountryNameRequest) (*pb.SetCountryNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -436,12 +438,12 @@ func (s *AddressServer) SetCountryName(_ context.Context, req *pb.SetCountryName
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCountryName(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCountryNameResponse{}, nil
 }
 
-func (s *AddressServer) SetExtras(_ context.Context, req *pb.SetExtrasRequest) (*pb.SetExtrasResponse, error) {
+func (s *AddressServer) SetExtras(ctx context.Context, req *pb.SetExtrasRequest) (*pb.SetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -449,12 +451,12 @@ func (s *AddressServer) SetExtras(_ context.Context, req *pb.SetExtrasRequest) (
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExtras(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtrasResponse{}, nil
 }
 
-func (s *AddressServer) SetFeatureName(_ context.Context, req *pb.SetFeatureNameRequest) (*pb.SetFeatureNameResponse, error) {
+func (s *AddressServer) SetFeatureName(ctx context.Context, req *pb.SetFeatureNameRequest) (*pb.SetFeatureNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -462,12 +464,12 @@ func (s *AddressServer) SetFeatureName(_ context.Context, req *pb.SetFeatureName
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFeatureName(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFeatureNameResponse{}, nil
 }
 
-func (s *AddressServer) SetLatitude(_ context.Context, req *pb.SetLatitudeRequest) (*pb.SetLatitudeResponse, error) {
+func (s *AddressServer) SetLatitude(ctx context.Context, req *pb.SetLatitudeRequest) (*pb.SetLatitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -475,12 +477,12 @@ func (s *AddressServer) SetLatitude(_ context.Context, req *pb.SetLatitudeReques
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLatitude(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLatitudeResponse{}, nil
 }
 
-func (s *AddressServer) SetLocality(_ context.Context, req *pb.SetLocalityRequest) (*pb.SetLocalityResponse, error) {
+func (s *AddressServer) SetLocality(ctx context.Context, req *pb.SetLocalityRequest) (*pb.SetLocalityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -488,12 +490,12 @@ func (s *AddressServer) SetLocality(_ context.Context, req *pb.SetLocalityReques
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLocality(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLocalityResponse{}, nil
 }
 
-func (s *AddressServer) SetLongitude(_ context.Context, req *pb.SetLongitudeRequest) (*pb.SetLongitudeResponse, error) {
+func (s *AddressServer) SetLongitude(ctx context.Context, req *pb.SetLongitudeRequest) (*pb.SetLongitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -501,12 +503,12 @@ func (s *AddressServer) SetLongitude(_ context.Context, req *pb.SetLongitudeRequ
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLongitude(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLongitudeResponse{}, nil
 }
 
-func (s *AddressServer) SetPhone(_ context.Context, req *pb.SetPhoneRequest) (*pb.SetPhoneResponse, error) {
+func (s *AddressServer) SetPhone(ctx context.Context, req *pb.SetPhoneRequest) (*pb.SetPhoneResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -514,12 +516,12 @@ func (s *AddressServer) SetPhone(_ context.Context, req *pb.SetPhoneRequest) (*p
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPhone(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPhoneResponse{}, nil
 }
 
-func (s *AddressServer) SetPostalCode(_ context.Context, req *pb.SetPostalCodeRequest) (*pb.SetPostalCodeResponse, error) {
+func (s *AddressServer) SetPostalCode(ctx context.Context, req *pb.SetPostalCodeRequest) (*pb.SetPostalCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -527,12 +529,12 @@ func (s *AddressServer) SetPostalCode(_ context.Context, req *pb.SetPostalCodeRe
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPostalCode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostalCodeResponse{}, nil
 }
 
-func (s *AddressServer) SetPremises(_ context.Context, req *pb.SetPremisesRequest) (*pb.SetPremisesResponse, error) {
+func (s *AddressServer) SetPremises(ctx context.Context, req *pb.SetPremisesRequest) (*pb.SetPremisesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -540,12 +542,12 @@ func (s *AddressServer) SetPremises(_ context.Context, req *pb.SetPremisesReques
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPremises(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPremisesResponse{}, nil
 }
 
-func (s *AddressServer) SetSubAdminArea(_ context.Context, req *pb.SetSubAdminAreaRequest) (*pb.SetSubAdminAreaResponse, error) {
+func (s *AddressServer) SetSubAdminArea(ctx context.Context, req *pb.SetSubAdminAreaRequest) (*pb.SetSubAdminAreaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -553,12 +555,12 @@ func (s *AddressServer) SetSubAdminArea(_ context.Context, req *pb.SetSubAdminAr
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSubAdminArea(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSubAdminAreaResponse{}, nil
 }
 
-func (s *AddressServer) SetSubLocality(_ context.Context, req *pb.SetSubLocalityRequest) (*pb.SetSubLocalityResponse, error) {
+func (s *AddressServer) SetSubLocality(ctx context.Context, req *pb.SetSubLocalityRequest) (*pb.SetSubLocalityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -566,12 +568,12 @@ func (s *AddressServer) SetSubLocality(_ context.Context, req *pb.SetSubLocality
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSubLocality(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSubLocalityResponse{}, nil
 }
 
-func (s *AddressServer) SetSubThoroughfare(_ context.Context, req *pb.SetSubThoroughfareRequest) (*pb.SetSubThoroughfareResponse, error) {
+func (s *AddressServer) SetSubThoroughfare(ctx context.Context, req *pb.SetSubThoroughfareRequest) (*pb.SetSubThoroughfareResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -579,12 +581,12 @@ func (s *AddressServer) SetSubThoroughfare(_ context.Context, req *pb.SetSubThor
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSubThoroughfare(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSubThoroughfareResponse{}, nil
 }
 
-func (s *AddressServer) SetThoroughfare(_ context.Context, req *pb.SetThoroughfareRequest) (*pb.SetThoroughfareResponse, error) {
+func (s *AddressServer) SetThoroughfare(ctx context.Context, req *pb.SetThoroughfareRequest) (*pb.SetThoroughfareResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -592,12 +594,12 @@ func (s *AddressServer) SetThoroughfare(_ context.Context, req *pb.SetThoroughfa
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetThoroughfare(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetThoroughfareResponse{}, nil
 }
 
-func (s *AddressServer) SetUrl(_ context.Context, req *pb.SetUrlRequest) (*pb.SetUrlResponse, error) {
+func (s *AddressServer) SetUrl(ctx context.Context, req *pb.SetUrlRequest) (*pb.SetUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -605,12 +607,12 @@ func (s *AddressServer) SetUrl(_ context.Context, req *pb.SetUrlRequest) (*pb.Se
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetUrl(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUrlResponse{}, nil
 }
 
-func (s *AddressServer) ToString(_ context.Context, req *pb.AddressToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AddressServer) ToString(ctx context.Context, req *pb.AddressToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -619,12 +621,12 @@ func (s *AddressServer) ToString(_ context.Context, req *pb.AddressToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AddressServer) WriteToParcel(_ context.Context, req *pb.AddressWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AddressServer) WriteToParcel(ctx context.Context, req *pb.AddressWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -632,7 +634,7 @@ func (s *AddressServer) WriteToParcel(_ context.Context, req *pb.AddressWriteToP
 	mgr := &jnipkg.Address{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -644,22 +646,22 @@ type CriteriaServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CriteriaServer) NewCriteria(_ context.Context, req *pb.NewCriteriaRequest) (*pb.NewCriteriaResponse, error) {
+func (s *CriteriaServer) NewCriteria(ctx context.Context, req *pb.NewCriteriaRequest) (*pb.NewCriteriaResponse, error) {
 	obj, err := jnipkg.NewCriteria(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCriteriaResponse{Result: handle}, nil
 }
 
-func (s *CriteriaServer) DescribeContents(_ context.Context, req *pb.CriteriaDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *CriteriaServer) DescribeContents(ctx context.Context, req *pb.CriteriaDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -668,12 +670,12 @@ func (s *CriteriaServer) DescribeContents(_ context.Context, req *pb.CriteriaDes
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) GetAccuracy(_ context.Context, req *pb.CriteriaGetAccuracyRequest) (*pb.GetAccuracyResponse, error) {
+func (s *CriteriaServer) GetAccuracy(ctx context.Context, req *pb.CriteriaGetAccuracyRequest) (*pb.GetAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -682,12 +684,12 @@ func (s *CriteriaServer) GetAccuracy(_ context.Context, req *pb.CriteriaGetAccur
 
 	result, err := mgr.GetAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAccuracyResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) GetBearingAccuracy(_ context.Context, req *pb.GetBearingAccuracyRequest) (*pb.GetBearingAccuracyResponse, error) {
+func (s *CriteriaServer) GetBearingAccuracy(ctx context.Context, req *pb.GetBearingAccuracyRequest) (*pb.GetBearingAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -696,12 +698,12 @@ func (s *CriteriaServer) GetBearingAccuracy(_ context.Context, req *pb.GetBearin
 
 	result, err := mgr.GetBearingAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBearingAccuracyResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) GetHorizontalAccuracy(_ context.Context, req *pb.GetHorizontalAccuracyRequest) (*pb.GetHorizontalAccuracyResponse, error) {
+func (s *CriteriaServer) GetHorizontalAccuracy(ctx context.Context, req *pb.GetHorizontalAccuracyRequest) (*pb.GetHorizontalAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -710,12 +712,12 @@ func (s *CriteriaServer) GetHorizontalAccuracy(_ context.Context, req *pb.GetHor
 
 	result, err := mgr.GetHorizontalAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHorizontalAccuracyResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) GetPowerRequirement(_ context.Context, req *pb.CriteriaGetPowerRequirementRequest) (*pb.GetPowerRequirementResponse, error) {
+func (s *CriteriaServer) GetPowerRequirement(ctx context.Context, req *pb.CriteriaGetPowerRequirementRequest) (*pb.GetPowerRequirementResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -724,12 +726,12 @@ func (s *CriteriaServer) GetPowerRequirement(_ context.Context, req *pb.Criteria
 
 	result, err := mgr.GetPowerRequirement()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPowerRequirementResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) GetSpeedAccuracy(_ context.Context, req *pb.GetSpeedAccuracyRequest) (*pb.GetSpeedAccuracyResponse, error) {
+func (s *CriteriaServer) GetSpeedAccuracy(ctx context.Context, req *pb.GetSpeedAccuracyRequest) (*pb.GetSpeedAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -738,12 +740,12 @@ func (s *CriteriaServer) GetSpeedAccuracy(_ context.Context, req *pb.GetSpeedAcc
 
 	result, err := mgr.GetSpeedAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSpeedAccuracyResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) GetVerticalAccuracy(_ context.Context, req *pb.GetVerticalAccuracyRequest) (*pb.GetVerticalAccuracyResponse, error) {
+func (s *CriteriaServer) GetVerticalAccuracy(ctx context.Context, req *pb.GetVerticalAccuracyRequest) (*pb.GetVerticalAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -752,12 +754,12 @@ func (s *CriteriaServer) GetVerticalAccuracy(_ context.Context, req *pb.GetVerti
 
 	result, err := mgr.GetVerticalAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVerticalAccuracyResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) IsAltitudeRequired(_ context.Context, req *pb.IsAltitudeRequiredRequest) (*pb.IsAltitudeRequiredResponse, error) {
+func (s *CriteriaServer) IsAltitudeRequired(ctx context.Context, req *pb.IsAltitudeRequiredRequest) (*pb.IsAltitudeRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -766,12 +768,12 @@ func (s *CriteriaServer) IsAltitudeRequired(_ context.Context, req *pb.IsAltitud
 
 	result, err := mgr.IsAltitudeRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAltitudeRequiredResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) IsBearingRequired(_ context.Context, req *pb.IsBearingRequiredRequest) (*pb.IsBearingRequiredResponse, error) {
+func (s *CriteriaServer) IsBearingRequired(ctx context.Context, req *pb.IsBearingRequiredRequest) (*pb.IsBearingRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -780,12 +782,12 @@ func (s *CriteriaServer) IsBearingRequired(_ context.Context, req *pb.IsBearingR
 
 	result, err := mgr.IsBearingRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsBearingRequiredResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) IsCostAllowed(_ context.Context, req *pb.IsCostAllowedRequest) (*pb.IsCostAllowedResponse, error) {
+func (s *CriteriaServer) IsCostAllowed(ctx context.Context, req *pb.IsCostAllowedRequest) (*pb.IsCostAllowedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -794,12 +796,12 @@ func (s *CriteriaServer) IsCostAllowed(_ context.Context, req *pb.IsCostAllowedR
 
 	result, err := mgr.IsCostAllowed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCostAllowedResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) IsSpeedRequired(_ context.Context, req *pb.IsSpeedRequiredRequest) (*pb.IsSpeedRequiredResponse, error) {
+func (s *CriteriaServer) IsSpeedRequired(ctx context.Context, req *pb.IsSpeedRequiredRequest) (*pb.IsSpeedRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -808,12 +810,12 @@ func (s *CriteriaServer) IsSpeedRequired(_ context.Context, req *pb.IsSpeedRequi
 
 	result, err := mgr.IsSpeedRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSpeedRequiredResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) SetAccuracy(_ context.Context, req *pb.SetAccuracyRequest) (*pb.SetAccuracyResponse, error) {
+func (s *CriteriaServer) SetAccuracy(ctx context.Context, req *pb.SetAccuracyRequest) (*pb.SetAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -821,12 +823,12 @@ func (s *CriteriaServer) SetAccuracy(_ context.Context, req *pb.SetAccuracyReque
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAccuracy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccuracyResponse{}, nil
 }
 
-func (s *CriteriaServer) SetAltitudeRequired(_ context.Context, req *pb.SetAltitudeRequiredRequest) (*pb.SetAltitudeRequiredResponse, error) {
+func (s *CriteriaServer) SetAltitudeRequired(ctx context.Context, req *pb.SetAltitudeRequiredRequest) (*pb.SetAltitudeRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -834,12 +836,12 @@ func (s *CriteriaServer) SetAltitudeRequired(_ context.Context, req *pb.SetAltit
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAltitudeRequired(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAltitudeRequiredResponse{}, nil
 }
 
-func (s *CriteriaServer) SetBearingAccuracy(_ context.Context, req *pb.SetBearingAccuracyRequest) (*pb.SetBearingAccuracyResponse, error) {
+func (s *CriteriaServer) SetBearingAccuracy(ctx context.Context, req *pb.SetBearingAccuracyRequest) (*pb.SetBearingAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -847,12 +849,12 @@ func (s *CriteriaServer) SetBearingAccuracy(_ context.Context, req *pb.SetBearin
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetBearingAccuracy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBearingAccuracyResponse{}, nil
 }
 
-func (s *CriteriaServer) SetBearingRequired(_ context.Context, req *pb.SetBearingRequiredRequest) (*pb.SetBearingRequiredResponse, error) {
+func (s *CriteriaServer) SetBearingRequired(ctx context.Context, req *pb.SetBearingRequiredRequest) (*pb.SetBearingRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -860,12 +862,12 @@ func (s *CriteriaServer) SetBearingRequired(_ context.Context, req *pb.SetBearin
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetBearingRequired(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBearingRequiredResponse{}, nil
 }
 
-func (s *CriteriaServer) SetCostAllowed(_ context.Context, req *pb.SetCostAllowedRequest) (*pb.SetCostAllowedResponse, error) {
+func (s *CriteriaServer) SetCostAllowed(ctx context.Context, req *pb.SetCostAllowedRequest) (*pb.SetCostAllowedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -873,12 +875,12 @@ func (s *CriteriaServer) SetCostAllowed(_ context.Context, req *pb.SetCostAllowe
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCostAllowed(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCostAllowedResponse{}, nil
 }
 
-func (s *CriteriaServer) SetHorizontalAccuracy(_ context.Context, req *pb.SetHorizontalAccuracyRequest) (*pb.SetHorizontalAccuracyResponse, error) {
+func (s *CriteriaServer) SetHorizontalAccuracy(ctx context.Context, req *pb.SetHorizontalAccuracyRequest) (*pb.SetHorizontalAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -886,12 +888,12 @@ func (s *CriteriaServer) SetHorizontalAccuracy(_ context.Context, req *pb.SetHor
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetHorizontalAccuracy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHorizontalAccuracyResponse{}, nil
 }
 
-func (s *CriteriaServer) SetPowerRequirement(_ context.Context, req *pb.SetPowerRequirementRequest) (*pb.SetPowerRequirementResponse, error) {
+func (s *CriteriaServer) SetPowerRequirement(ctx context.Context, req *pb.SetPowerRequirementRequest) (*pb.SetPowerRequirementResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -899,12 +901,12 @@ func (s *CriteriaServer) SetPowerRequirement(_ context.Context, req *pb.SetPower
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPowerRequirement(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPowerRequirementResponse{}, nil
 }
 
-func (s *CriteriaServer) SetSpeedAccuracy(_ context.Context, req *pb.SetSpeedAccuracyRequest) (*pb.SetSpeedAccuracyResponse, error) {
+func (s *CriteriaServer) SetSpeedAccuracy(ctx context.Context, req *pb.SetSpeedAccuracyRequest) (*pb.SetSpeedAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -912,12 +914,12 @@ func (s *CriteriaServer) SetSpeedAccuracy(_ context.Context, req *pb.SetSpeedAcc
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSpeedAccuracy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSpeedAccuracyResponse{}, nil
 }
 
-func (s *CriteriaServer) SetSpeedRequired(_ context.Context, req *pb.SetSpeedRequiredRequest) (*pb.SetSpeedRequiredResponse, error) {
+func (s *CriteriaServer) SetSpeedRequired(ctx context.Context, req *pb.SetSpeedRequiredRequest) (*pb.SetSpeedRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -925,12 +927,12 @@ func (s *CriteriaServer) SetSpeedRequired(_ context.Context, req *pb.SetSpeedReq
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSpeedRequired(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSpeedRequiredResponse{}, nil
 }
 
-func (s *CriteriaServer) SetVerticalAccuracy(_ context.Context, req *pb.SetVerticalAccuracyRequest) (*pb.SetVerticalAccuracyResponse, error) {
+func (s *CriteriaServer) SetVerticalAccuracy(ctx context.Context, req *pb.SetVerticalAccuracyRequest) (*pb.SetVerticalAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -938,12 +940,12 @@ func (s *CriteriaServer) SetVerticalAccuracy(_ context.Context, req *pb.SetVerti
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetVerticalAccuracy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVerticalAccuracyResponse{}, nil
 }
 
-func (s *CriteriaServer) ToString(_ context.Context, req *pb.CriteriaToStringRequest) (*pb.ToStringResponse, error) {
+func (s *CriteriaServer) ToString(ctx context.Context, req *pb.CriteriaToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -952,12 +954,12 @@ func (s *CriteriaServer) ToString(_ context.Context, req *pb.CriteriaToStringReq
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *CriteriaServer) WriteToParcel(_ context.Context, req *pb.CriteriaWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *CriteriaServer) WriteToParcel(ctx context.Context, req *pb.CriteriaWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -965,7 +967,7 @@ func (s *CriteriaServer) WriteToParcel(_ context.Context, req *pb.CriteriaWriteT
 	mgr := &jnipkg.Criteria{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -977,22 +979,22 @@ type GeocoderServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *GeocoderServer) NewGeocoder(_ context.Context, req *pb.NewGeocoderRequest) (*pb.NewGeocoderResponse, error) {
+func (s *GeocoderServer) NewGeocoder(ctx context.Context, req *pb.NewGeocoderRequest) (*pb.NewGeocoderResponse, error) {
 	obj, err := jnipkg.NewGeocoder(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGeocoderResponse{Result: handle}, nil
 }
 
-func (s *GeocoderServer) GetFromLocation3(_ context.Context, req *pb.GetFromLocation3Request) (*pb.GetFromLocation3Response, error) {
+func (s *GeocoderServer) GetFromLocation3(ctx context.Context, req *pb.GetFromLocation3Request) (*pb.GetFromLocation3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1001,21 +1003,21 @@ func (s *GeocoderServer) GetFromLocation3(_ context.Context, req *pb.GetFromLoca
 
 	result, err := mgr.GetFromLocation3(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFromLocation3Response{Result: handle}, nil
 }
 
-func (s *GeocoderServer) GetFromLocation4_1(_ context.Context, req *pb.GetFromLocation4_1Request) (*pb.GetFromLocation4_1Response, error) {
+func (s *GeocoderServer) GetFromLocation4_1(ctx context.Context, req *pb.GetFromLocation4_1Request) (*pb.GetFromLocation4_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1023,12 +1025,12 @@ func (s *GeocoderServer) GetFromLocation4_1(_ context.Context, req *pb.GetFromLo
 	mgr := &jnipkg.Geocoder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.GetFromLocation4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFromLocation4_1Response{}, nil
 }
 
-func (s *GeocoderServer) GetFromLocationName2(_ context.Context, req *pb.GetFromLocationName2Request) (*pb.GetFromLocationName2Response, error) {
+func (s *GeocoderServer) GetFromLocationName2(ctx context.Context, req *pb.GetFromLocationName2Request) (*pb.GetFromLocationName2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1037,21 +1039,21 @@ func (s *GeocoderServer) GetFromLocationName2(_ context.Context, req *pb.GetFrom
 
 	result, err := mgr.GetFromLocationName2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFromLocationName2Response{Result: handle}, nil
 }
 
-func (s *GeocoderServer) GetFromLocationName3_1(_ context.Context, req *pb.GetFromLocationName3_1Request) (*pb.GetFromLocationName3_1Response, error) {
+func (s *GeocoderServer) GetFromLocationName3_1(ctx context.Context, req *pb.GetFromLocationName3_1Request) (*pb.GetFromLocationName3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1059,12 +1061,12 @@ func (s *GeocoderServer) GetFromLocationName3_1(_ context.Context, req *pb.GetFr
 	mgr := &jnipkg.Geocoder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.GetFromLocationName3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFromLocationName3_1Response{}, nil
 }
 
-func (s *GeocoderServer) GetFromLocationName6_2(_ context.Context, req *pb.GetFromLocationName6_2Request) (*pb.GetFromLocationName6_2Response, error) {
+func (s *GeocoderServer) GetFromLocationName6_2(ctx context.Context, req *pb.GetFromLocationName6_2Request) (*pb.GetFromLocationName6_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1073,21 +1075,21 @@ func (s *GeocoderServer) GetFromLocationName6_2(_ context.Context, req *pb.GetFr
 
 	result, err := mgr.GetFromLocationName6_2(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFromLocationName6_2Response{Result: handle}, nil
 }
 
-func (s *GeocoderServer) GetFromLocationName7_3(_ context.Context, req *pb.GetFromLocationName7_3Request) (*pb.GetFromLocationName7_3Response, error) {
+func (s *GeocoderServer) GetFromLocationName7_3(ctx context.Context, req *pb.GetFromLocationName7_3Request) (*pb.GetFromLocationName7_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1095,12 +1097,12 @@ func (s *GeocoderServer) GetFromLocationName7_3(_ context.Context, req *pb.GetFr
 	mgr := &jnipkg.Geocoder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.GetFromLocationName7_3(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFromLocationName7_3Response{}, nil
 }
 
-func (s *GeocoderServer) IsPresent(_ context.Context, req *pb.IsPresentRequest) (*pb.IsPresentResponse, error) {
+func (s *GeocoderServer) IsPresent(ctx context.Context, req *pb.IsPresentRequest) (*pb.IsPresentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1109,7 +1111,7 @@ func (s *GeocoderServer) IsPresent(_ context.Context, req *pb.IsPresentRequest) 
 
 	result, err := mgr.IsPresent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPresentResponse{Result: result}, nil
 }
@@ -1121,930 +1123,930 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AddGpsStatusListener(_ context.Context, req *pb.AddGpsStatusListenerRequest) (*pb.AddGpsStatusListenerResponse, error) {
+func (s *ManagerServer) AddGpsStatusListener(ctx context.Context, req *pb.AddGpsStatusListenerRequest) (*pb.AddGpsStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddGpsStatusListener(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddGpsStatusListenerResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AddNmeaListener1(_ context.Context, req *pb.AddNmeaListener1Request) (*pb.AddNmeaListener1Response, error) {
+func (s *ManagerServer) AddNmeaListener1(ctx context.Context, req *pb.AddNmeaListener1Request) (*pb.AddNmeaListener1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddNmeaListener1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddNmeaListener1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) AddNmeaListener1_1(_ context.Context, req *pb.AddNmeaListener1_1Request) (*pb.AddNmeaListener1_1Response, error) {
+func (s *ManagerServer) AddNmeaListener1_1(ctx context.Context, req *pb.AddNmeaListener1_1Request) (*pb.AddNmeaListener1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddNmeaListener1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddNmeaListener1_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) AddNmeaListener2_2(_ context.Context, req *pb.AddNmeaListener2_2Request) (*pb.AddNmeaListener2_2Response, error) {
+func (s *ManagerServer) AddNmeaListener2_2(ctx context.Context, req *pb.AddNmeaListener2_2Request) (*pb.AddNmeaListener2_2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddNmeaListener2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddNmeaListener2_2Response{Result: result}, nil
 }
 
-func (s *ManagerServer) AddProximityAlert(_ context.Context, req *pb.AddProximityAlertRequest) (*pb.AddProximityAlertResponse, error) {
+func (s *ManagerServer) AddProximityAlert(ctx context.Context, req *pb.AddProximityAlertRequest) (*pb.AddProximityAlertResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddProximityAlert(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddProximityAlertResponse{}, nil
 }
 
-func (s *ManagerServer) AddTestProvider2(_ context.Context, req *pb.AddTestProvider2Request) (*pb.AddTestProvider2Response, error) {
+func (s *ManagerServer) AddTestProvider2(ctx context.Context, req *pb.AddTestProvider2Request) (*pb.AddTestProvider2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddTestProvider2(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddTestProvider2Response{}, nil
 }
 
-func (s *ManagerServer) AddTestProvider10_1(_ context.Context, req *pb.AddTestProvider10_1Request) (*pb.AddTestProvider10_1Response, error) {
+func (s *ManagerServer) AddTestProvider10_1(ctx context.Context, req *pb.AddTestProvider10_1Request) (*pb.AddTestProvider10_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddTestProvider10_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddTestProvider10_1Response{}, nil
 }
 
-func (s *ManagerServer) ClearTestProviderEnabled(_ context.Context, req *pb.ClearTestProviderEnabledRequest) (*pb.ClearTestProviderEnabledResponse, error) {
+func (s *ManagerServer) ClearTestProviderEnabled(ctx context.Context, req *pb.ClearTestProviderEnabledRequest) (*pb.ClearTestProviderEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearTestProviderEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearTestProviderEnabledResponse{}, nil
 }
 
-func (s *ManagerServer) ClearTestProviderLocation(_ context.Context, req *pb.ClearTestProviderLocationRequest) (*pb.ClearTestProviderLocationResponse, error) {
+func (s *ManagerServer) ClearTestProviderLocation(ctx context.Context, req *pb.ClearTestProviderLocationRequest) (*pb.ClearTestProviderLocationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearTestProviderLocation(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearTestProviderLocationResponse{}, nil
 }
 
-func (s *ManagerServer) ClearTestProviderStatus(_ context.Context, req *pb.ClearTestProviderStatusRequest) (*pb.ClearTestProviderStatusResponse, error) {
+func (s *ManagerServer) ClearTestProviderStatus(ctx context.Context, req *pb.ClearTestProviderStatusRequest) (*pb.ClearTestProviderStatusResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearTestProviderStatus(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearTestProviderStatusResponse{}, nil
 }
 
-func (s *ManagerServer) GetAllProviders(_ context.Context, req *pb.GetAllProvidersRequest) (*pb.GetAllProvidersResponse, error) {
+func (s *ManagerServer) GetAllProviders(ctx context.Context, req *pb.GetAllProvidersRequest) (*pb.GetAllProvidersResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAllProviders()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAllProvidersResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetBestProvider(_ context.Context, req *pb.GetBestProviderRequest) (*pb.GetBestProviderResponse, error) {
+func (s *ManagerServer) GetBestProvider(ctx context.Context, req *pb.GetBestProviderRequest) (*pb.GetBestProviderResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetBestProvider(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBestProviderResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetGnssAntennaInfos(_ context.Context, req *pb.GetGnssAntennaInfosRequest) (*pb.GetGnssAntennaInfosResponse, error) {
+func (s *ManagerServer) GetGnssAntennaInfos(ctx context.Context, req *pb.GetGnssAntennaInfosRequest) (*pb.GetGnssAntennaInfosResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGnssAntennaInfos()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGnssAntennaInfosResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetGnssCapabilities(_ context.Context, req *pb.GetGnssCapabilitiesRequest) (*pb.GetGnssCapabilitiesResponse, error) {
+func (s *ManagerServer) GetGnssCapabilities(ctx context.Context, req *pb.GetGnssCapabilitiesRequest) (*pb.GetGnssCapabilitiesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGnssCapabilities()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGnssCapabilitiesResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetGnssHardwareModelName(_ context.Context, req *pb.GetGnssHardwareModelNameRequest) (*pb.GetGnssHardwareModelNameResponse, error) {
+func (s *ManagerServer) GetGnssHardwareModelName(ctx context.Context, req *pb.GetGnssHardwareModelNameRequest) (*pb.GetGnssHardwareModelNameResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGnssHardwareModelName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGnssHardwareModelNameResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetGnssYearOfHardware(_ context.Context, req *pb.GetGnssYearOfHardwareRequest) (*pb.GetGnssYearOfHardwareResponse, error) {
+func (s *ManagerServer) GetGnssYearOfHardware(ctx context.Context, req *pb.GetGnssYearOfHardwareRequest) (*pb.GetGnssYearOfHardwareResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGnssYearOfHardware()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGnssYearOfHardwareResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetGpsStatus(_ context.Context, req *pb.GetGpsStatusRequest) (*pb.GetGpsStatusResponse, error) {
+func (s *ManagerServer) GetGpsStatus(ctx context.Context, req *pb.GetGpsStatusRequest) (*pb.GetGpsStatusResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGpsStatus(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGpsStatusResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetLastKnownLocation(_ context.Context, req *pb.GetLastKnownLocationRequest) (*pb.GetLastKnownLocationResponse, error) {
+func (s *ManagerServer) GetLastKnownLocation(ctx context.Context, req *pb.GetLastKnownLocationRequest) (*pb.GetLastKnownLocationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLastKnownLocation(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLastKnownLocationResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetProvider(_ context.Context, req *pb.GetProviderRequest) (*pb.GetProviderResponse, error) {
+func (s *ManagerServer) GetProvider(ctx context.Context, req *pb.GetProviderRequest) (*pb.GetProviderResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetProvider(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProviderResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetProviderProperties(_ context.Context, req *pb.GetProviderPropertiesRequest) (*pb.GetProviderPropertiesResponse, error) {
+func (s *ManagerServer) GetProviderProperties(ctx context.Context, req *pb.GetProviderPropertiesRequest) (*pb.GetProviderPropertiesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetProviderProperties(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProviderPropertiesResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetProviders2(_ context.Context, req *pb.GetProviders2Request) (*pb.GetProviders2Response, error) {
+func (s *ManagerServer) GetProviders2(ctx context.Context, req *pb.GetProviders2Request) (*pb.GetProviders2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetProviders2(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProviders2Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetProviders1_1(_ context.Context, req *pb.GetProviders1_1Request) (*pb.GetProviders1_1Response, error) {
+func (s *ManagerServer) GetProviders1_1(ctx context.Context, req *pb.GetProviders1_1Request) (*pb.GetProviders1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetProviders1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProviders1_1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) HasProvider(_ context.Context, req *pb.HasProviderRequest) (*pb.HasProviderResponse, error) {
+func (s *ManagerServer) HasProvider(ctx context.Context, req *pb.HasProviderRequest) (*pb.HasProviderResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasProvider(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasProviderResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsLocationEnabled(_ context.Context, req *pb.IsLocationEnabledRequest) (*pb.IsLocationEnabledResponse, error) {
+func (s *ManagerServer) IsLocationEnabled(ctx context.Context, req *pb.IsLocationEnabledRequest) (*pb.IsLocationEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsLocationEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLocationEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsProviderEnabled(_ context.Context, req *pb.IsProviderEnabledRequest) (*pb.IsProviderEnabledResponse, error) {
+func (s *ManagerServer) IsProviderEnabled(ctx context.Context, req *pb.IsProviderEnabledRequest) (*pb.IsProviderEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsProviderEnabled(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsProviderEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterAntennaInfoListener(_ context.Context, req *pb.RegisterAntennaInfoListenerRequest) (*pb.RegisterAntennaInfoListenerResponse, error) {
+func (s *ManagerServer) RegisterAntennaInfoListener(ctx context.Context, req *pb.RegisterAntennaInfoListenerRequest) (*pb.RegisterAntennaInfoListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterAntennaInfoListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAntennaInfoListenerResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssMeasurementsCallback3(_ context.Context, req *pb.RegisterGnssMeasurementsCallback3Request) (*pb.RegisterGnssMeasurementsCallback3Response, error) {
+func (s *ManagerServer) RegisterGnssMeasurementsCallback3(ctx context.Context, req *pb.RegisterGnssMeasurementsCallback3Request) (*pb.RegisterGnssMeasurementsCallback3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssMeasurementsCallback3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssMeasurementsCallback3Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssMeasurementsCallback1_1(_ context.Context, req *pb.RegisterGnssMeasurementsCallback1_1Request) (*pb.RegisterGnssMeasurementsCallback1_1Response, error) {
+func (s *ManagerServer) RegisterGnssMeasurementsCallback1_1(ctx context.Context, req *pb.RegisterGnssMeasurementsCallback1_1Request) (*pb.RegisterGnssMeasurementsCallback1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssMeasurementsCallback1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssMeasurementsCallback1_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssMeasurementsCallback2_2(_ context.Context, req *pb.RegisterGnssMeasurementsCallback2_2Request) (*pb.RegisterGnssMeasurementsCallback2_2Response, error) {
+func (s *ManagerServer) RegisterGnssMeasurementsCallback2_2(ctx context.Context, req *pb.RegisterGnssMeasurementsCallback2_2Request) (*pb.RegisterGnssMeasurementsCallback2_2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssMeasurementsCallback2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssMeasurementsCallback2_2Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssNavigationMessageCallback1(_ context.Context, req *pb.RegisterGnssNavigationMessageCallback1Request) (*pb.RegisterGnssNavigationMessageCallback1Response, error) {
+func (s *ManagerServer) RegisterGnssNavigationMessageCallback1(ctx context.Context, req *pb.RegisterGnssNavigationMessageCallback1Request) (*pb.RegisterGnssNavigationMessageCallback1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssNavigationMessageCallback1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssNavigationMessageCallback1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssNavigationMessageCallback2_1(_ context.Context, req *pb.RegisterGnssNavigationMessageCallback2_1Request) (*pb.RegisterGnssNavigationMessageCallback2_1Response, error) {
+func (s *ManagerServer) RegisterGnssNavigationMessageCallback2_1(ctx context.Context, req *pb.RegisterGnssNavigationMessageCallback2_1Request) (*pb.RegisterGnssNavigationMessageCallback2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssNavigationMessageCallback2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssNavigationMessageCallback2_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssStatusCallback1(_ context.Context, req *pb.RegisterGnssStatusCallback1Request) (*pb.RegisterGnssStatusCallback1Response, error) {
+func (s *ManagerServer) RegisterGnssStatusCallback1(ctx context.Context, req *pb.RegisterGnssStatusCallback1Request) (*pb.RegisterGnssStatusCallback1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssStatusCallback1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssStatusCallback1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterGnssStatusCallback2_1(_ context.Context, req *pb.RegisterGnssStatusCallback2_1Request) (*pb.RegisterGnssStatusCallback2_1Response, error) {
+func (s *ManagerServer) RegisterGnssStatusCallback2_1(ctx context.Context, req *pb.RegisterGnssStatusCallback2_1Request) (*pb.RegisterGnssStatusCallback2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterGnssStatusCallback2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterGnssStatusCallback2_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) RemoveGpsStatusListener(_ context.Context, req *pb.RemoveGpsStatusListenerRequest) (*pb.RemoveGpsStatusListenerResponse, error) {
+func (s *ManagerServer) RemoveGpsStatusListener(ctx context.Context, req *pb.RemoveGpsStatusListenerRequest) (*pb.RemoveGpsStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveGpsStatusListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveGpsStatusListenerResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveNmeaListener1(_ context.Context, req *pb.RemoveNmeaListener1Request) (*pb.RemoveNmeaListener1Response, error) {
+func (s *ManagerServer) RemoveNmeaListener1(ctx context.Context, req *pb.RemoveNmeaListener1Request) (*pb.RemoveNmeaListener1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveNmeaListener1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveNmeaListener1Response{}, nil
 }
 
-func (s *ManagerServer) RemoveNmeaListener1_1(_ context.Context, req *pb.RemoveNmeaListener1_1Request) (*pb.RemoveNmeaListener1_1Response, error) {
+func (s *ManagerServer) RemoveNmeaListener1_1(ctx context.Context, req *pb.RemoveNmeaListener1_1Request) (*pb.RemoveNmeaListener1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveNmeaListener1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveNmeaListener1_1Response{}, nil
 }
 
-func (s *ManagerServer) RemoveProximityAlert(_ context.Context, req *pb.RemoveProximityAlertRequest) (*pb.RemoveProximityAlertResponse, error) {
+func (s *ManagerServer) RemoveProximityAlert(ctx context.Context, req *pb.RemoveProximityAlertRequest) (*pb.RemoveProximityAlertResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveProximityAlert(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveProximityAlertResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveTestProvider(_ context.Context, req *pb.RemoveTestProviderRequest) (*pb.RemoveTestProviderResponse, error) {
+func (s *ManagerServer) RemoveTestProvider(ctx context.Context, req *pb.RemoveTestProviderRequest) (*pb.RemoveTestProviderResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveTestProvider(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveTestProviderResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveUpdates1(_ context.Context, req *pb.RemoveUpdates1Request) (*pb.RemoveUpdates1Response, error) {
+func (s *ManagerServer) RemoveUpdates1(ctx context.Context, req *pb.RemoveUpdates1Request) (*pb.RemoveUpdates1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveUpdates1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveUpdates1Response{}, nil
 }
 
-func (s *ManagerServer) RemoveUpdates1_1(_ context.Context, req *pb.RemoveUpdates1_1Request) (*pb.RemoveUpdates1_1Response, error) {
+func (s *ManagerServer) RemoveUpdates1_1(ctx context.Context, req *pb.RemoveUpdates1_1Request) (*pb.RemoveUpdates1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveUpdates1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveUpdates1_1Response{}, nil
 }
 
-func (s *ManagerServer) RequestFlush3(_ context.Context, req *pb.RequestFlush3Request) (*pb.RequestFlush3Response, error) {
+func (s *ManagerServer) RequestFlush3(ctx context.Context, req *pb.RequestFlush3Request) (*pb.RequestFlush3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestFlush3(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestFlush3Response{}, nil
 }
 
-func (s *ManagerServer) RequestFlush3_1(_ context.Context, req *pb.RequestFlush3_1Request) (*pb.RequestFlush3_1Response, error) {
+func (s *ManagerServer) RequestFlush3_1(ctx context.Context, req *pb.RequestFlush3_1Request) (*pb.RequestFlush3_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestFlush3_1(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestFlush3_1Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates3(_ context.Context, req *pb.RequestLocationUpdates3Request) (*pb.RequestLocationUpdates3Response, error) {
+func (s *ManagerServer) RequestLocationUpdates3(ctx context.Context, req *pb.RequestLocationUpdates3Request) (*pb.RequestLocationUpdates3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates3(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates3Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates4_1(_ context.Context, req *pb.RequestLocationUpdates4_1Request) (*pb.RequestLocationUpdates4_1Response, error) {
+func (s *ManagerServer) RequestLocationUpdates4_1(ctx context.Context, req *pb.RequestLocationUpdates4_1Request) (*pb.RequestLocationUpdates4_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates4_1(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates4_1Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates4_2(_ context.Context, req *pb.RequestLocationUpdates4_2Request) (*pb.RequestLocationUpdates4_2Response, error) {
+func (s *ManagerServer) RequestLocationUpdates4_2(ctx context.Context, req *pb.RequestLocationUpdates4_2Request) (*pb.RequestLocationUpdates4_2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates4_2(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates4_2Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates4_3(_ context.Context, req *pb.RequestLocationUpdates4_3Request) (*pb.RequestLocationUpdates4_3Response, error) {
+func (s *ManagerServer) RequestLocationUpdates4_3(ctx context.Context, req *pb.RequestLocationUpdates4_3Request) (*pb.RequestLocationUpdates4_3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates4_3(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates4_3Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates5_4(_ context.Context, req *pb.RequestLocationUpdates5_4Request) (*pb.RequestLocationUpdates5_4Response, error) {
+func (s *ManagerServer) RequestLocationUpdates5_4(ctx context.Context, req *pb.RequestLocationUpdates5_4Request) (*pb.RequestLocationUpdates5_4Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates5_4(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates5_4Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates5_5(_ context.Context, req *pb.RequestLocationUpdates5_5Request) (*pb.RequestLocationUpdates5_5Response, error) {
+func (s *ManagerServer) RequestLocationUpdates5_5(ctx context.Context, req *pb.RequestLocationUpdates5_5Request) (*pb.RequestLocationUpdates5_5Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates5_5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates5_5Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates4_6(_ context.Context, req *pb.RequestLocationUpdates4_6Request) (*pb.RequestLocationUpdates4_6Response, error) {
+func (s *ManagerServer) RequestLocationUpdates4_6(ctx context.Context, req *pb.RequestLocationUpdates4_6Request) (*pb.RequestLocationUpdates4_6Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates4_6(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates4_6Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates5_7(_ context.Context, req *pb.RequestLocationUpdates5_7Request) (*pb.RequestLocationUpdates5_7Response, error) {
+func (s *ManagerServer) RequestLocationUpdates5_7(ctx context.Context, req *pb.RequestLocationUpdates5_7Request) (*pb.RequestLocationUpdates5_7Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates5_7(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates5_7Response{}, nil
 }
 
-func (s *ManagerServer) RequestLocationUpdates5_8(_ context.Context, req *pb.RequestLocationUpdates5_8Request) (*pb.RequestLocationUpdates5_8Response, error) {
+func (s *ManagerServer) RequestLocationUpdates5_8(ctx context.Context, req *pb.RequestLocationUpdates5_8Request) (*pb.RequestLocationUpdates5_8Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestLocationUpdates5_8(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestLocationUpdates5_8Response{}, nil
 }
 
-func (s *ManagerServer) RequestSingleUpdate2(_ context.Context, req *pb.RequestSingleUpdate2Request) (*pb.RequestSingleUpdate2Response, error) {
+func (s *ManagerServer) RequestSingleUpdate2(ctx context.Context, req *pb.RequestSingleUpdate2Request) (*pb.RequestSingleUpdate2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestSingleUpdate2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestSingleUpdate2Response{}, nil
 }
 
-func (s *ManagerServer) RequestSingleUpdate3_1(_ context.Context, req *pb.RequestSingleUpdate3_1Request) (*pb.RequestSingleUpdate3_1Response, error) {
+func (s *ManagerServer) RequestSingleUpdate3_1(ctx context.Context, req *pb.RequestSingleUpdate3_1Request) (*pb.RequestSingleUpdate3_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestSingleUpdate3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestSingleUpdate3_1Response{}, nil
 }
 
-func (s *ManagerServer) RequestSingleUpdate2_2(_ context.Context, req *pb.RequestSingleUpdate2_2Request) (*pb.RequestSingleUpdate2_2Response, error) {
+func (s *ManagerServer) RequestSingleUpdate2_2(ctx context.Context, req *pb.RequestSingleUpdate2_2Request) (*pb.RequestSingleUpdate2_2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestSingleUpdate2_2(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestSingleUpdate2_2Response{}, nil
 }
 
-func (s *ManagerServer) RequestSingleUpdate3_3(_ context.Context, req *pb.RequestSingleUpdate3_3Request) (*pb.RequestSingleUpdate3_3Response, error) {
+func (s *ManagerServer) RequestSingleUpdate3_3(ctx context.Context, req *pb.RequestSingleUpdate3_3Request) (*pb.RequestSingleUpdate3_3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestSingleUpdate3_3(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestSingleUpdate3_3Response{}, nil
 }
 
-func (s *ManagerServer) SendExtraCommand(_ context.Context, req *pb.SendExtraCommandRequest) (*pb.SendExtraCommandResponse, error) {
+func (s *ManagerServer) SendExtraCommand(ctx context.Context, req *pb.SendExtraCommandRequest) (*pb.SendExtraCommandResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SendExtraCommand(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendExtraCommandResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) SetTestProviderEnabled(_ context.Context, req *pb.SetTestProviderEnabledRequest) (*pb.SetTestProviderEnabledResponse, error) {
+func (s *ManagerServer) SetTestProviderEnabled(ctx context.Context, req *pb.SetTestProviderEnabledRequest) (*pb.SetTestProviderEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTestProviderEnabled(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTestProviderEnabledResponse{}, nil
 }
 
-func (s *ManagerServer) SetTestProviderLocation(_ context.Context, req *pb.SetTestProviderLocationRequest) (*pb.SetTestProviderLocationResponse, error) {
+func (s *ManagerServer) SetTestProviderLocation(ctx context.Context, req *pb.SetTestProviderLocationRequest) (*pb.SetTestProviderLocationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTestProviderLocation(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTestProviderLocationResponse{}, nil
 }
 
-func (s *ManagerServer) SetTestProviderStatus(_ context.Context, req *pb.SetTestProviderStatusRequest) (*pb.SetTestProviderStatusResponse, error) {
+func (s *ManagerServer) SetTestProviderStatus(ctx context.Context, req *pb.SetTestProviderStatusRequest) (*pb.SetTestProviderStatusResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTestProviderStatus(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTestProviderStatusResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterAntennaInfoListener(_ context.Context, req *pb.UnregisterAntennaInfoListenerRequest) (*pb.UnregisterAntennaInfoListenerResponse, error) {
+func (s *ManagerServer) UnregisterAntennaInfoListener(ctx context.Context, req *pb.UnregisterAntennaInfoListenerRequest) (*pb.UnregisterAntennaInfoListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterAntennaInfoListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAntennaInfoListenerResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterGnssMeasurementsCallback(_ context.Context, req *pb.UnregisterGnssMeasurementsCallbackRequest) (*pb.UnregisterGnssMeasurementsCallbackResponse, error) {
+func (s *ManagerServer) UnregisterGnssMeasurementsCallback(ctx context.Context, req *pb.UnregisterGnssMeasurementsCallbackRequest) (*pb.UnregisterGnssMeasurementsCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterGnssMeasurementsCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterGnssMeasurementsCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterGnssNavigationMessageCallback(_ context.Context, req *pb.UnregisterGnssNavigationMessageCallbackRequest) (*pb.UnregisterGnssNavigationMessageCallbackResponse, error) {
+func (s *ManagerServer) UnregisterGnssNavigationMessageCallback(ctx context.Context, req *pb.UnregisterGnssNavigationMessageCallbackRequest) (*pb.UnregisterGnssNavigationMessageCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterGnssNavigationMessageCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterGnssNavigationMessageCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterGnssStatusCallback(_ context.Context, req *pb.UnregisterGnssStatusCallbackRequest) (*pb.UnregisterGnssStatusCallbackResponse, error) {
+func (s *ManagerServer) UnregisterGnssStatusCallback(ctx context.Context, req *pb.UnregisterGnssStatusCallbackRequest) (*pb.UnregisterGnssStatusCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterGnssStatusCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterGnssStatusCallbackResponse{}, nil
 }
@@ -2056,22 +2058,22 @@ type LocationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *LocationServer) NewLocation(_ context.Context, req *pb.NewLocationRequest) (*pb.NewLocationResponse, error) {
+func (s *LocationServer) NewLocation(ctx context.Context, req *pb.NewLocationRequest) (*pb.NewLocationResponse, error) {
 	obj, err := jnipkg.NewLocation(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewLocationResponse{Result: handle}, nil
 }
 
-func (s *LocationServer) BearingTo(_ context.Context, req *pb.BearingToRequest) (*pb.BearingToResponse, error) {
+func (s *LocationServer) BearingTo(ctx context.Context, req *pb.BearingToRequest) (*pb.BearingToResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2080,12 +2082,12 @@ func (s *LocationServer) BearingTo(_ context.Context, req *pb.BearingToRequest) 
 
 	result, err := mgr.BearingTo(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BearingToResponse{Result: result}, nil
 }
 
-func (s *LocationServer) DescribeContents(_ context.Context, req *pb.LocationDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *LocationServer) DescribeContents(ctx context.Context, req *pb.LocationDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2094,12 +2096,12 @@ func (s *LocationServer) DescribeContents(_ context.Context, req *pb.LocationDes
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *LocationServer) DistanceTo(_ context.Context, req *pb.DistanceToRequest) (*pb.DistanceToResponse, error) {
+func (s *LocationServer) DistanceTo(ctx context.Context, req *pb.DistanceToRequest) (*pb.DistanceToResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2108,12 +2110,12 @@ func (s *LocationServer) DistanceTo(_ context.Context, req *pb.DistanceToRequest
 
 	result, err := mgr.DistanceTo(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DistanceToResponse{Result: result}, nil
 }
 
-func (s *LocationServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
+func (s *LocationServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2121,12 +2123,12 @@ func (s *LocationServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpR
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Dump(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
-func (s *LocationServer) Equals(_ context.Context, req *pb.LocationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *LocationServer) Equals(ctx context.Context, req *pb.LocationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2135,12 +2137,12 @@ func (s *LocationServer) Equals(_ context.Context, req *pb.LocationEqualsRequest
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetAccuracy(_ context.Context, req *pb.LocationGetAccuracyRequest) (*pb.LocationGetAccuracyResponse, error) {
+func (s *LocationServer) GetAccuracy(ctx context.Context, req *pb.LocationGetAccuracyRequest) (*pb.LocationGetAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2149,12 +2151,12 @@ func (s *LocationServer) GetAccuracy(_ context.Context, req *pb.LocationGetAccur
 
 	result, err := mgr.GetAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LocationGetAccuracyResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetAltitude(_ context.Context, req *pb.GetAltitudeRequest) (*pb.GetAltitudeResponse, error) {
+func (s *LocationServer) GetAltitude(ctx context.Context, req *pb.GetAltitudeRequest) (*pb.GetAltitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2163,12 +2165,12 @@ func (s *LocationServer) GetAltitude(_ context.Context, req *pb.GetAltitudeReque
 
 	result, err := mgr.GetAltitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAltitudeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetBearing(_ context.Context, req *pb.GetBearingRequest) (*pb.GetBearingResponse, error) {
+func (s *LocationServer) GetBearing(ctx context.Context, req *pb.GetBearingRequest) (*pb.GetBearingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2177,12 +2179,12 @@ func (s *LocationServer) GetBearing(_ context.Context, req *pb.GetBearingRequest
 
 	result, err := mgr.GetBearing()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBearingResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetBearingAccuracyDegrees(_ context.Context, req *pb.GetBearingAccuracyDegreesRequest) (*pb.GetBearingAccuracyDegreesResponse, error) {
+func (s *LocationServer) GetBearingAccuracyDegrees(ctx context.Context, req *pb.GetBearingAccuracyDegreesRequest) (*pb.GetBearingAccuracyDegreesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2191,12 +2193,12 @@ func (s *LocationServer) GetBearingAccuracyDegrees(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetBearingAccuracyDegrees()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBearingAccuracyDegreesResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetElapsedRealtimeAgeMillis0(_ context.Context, req *pb.GetElapsedRealtimeAgeMillis0Request) (*pb.GetElapsedRealtimeAgeMillis0Response, error) {
+func (s *LocationServer) GetElapsedRealtimeAgeMillis0(ctx context.Context, req *pb.GetElapsedRealtimeAgeMillis0Request) (*pb.GetElapsedRealtimeAgeMillis0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2205,12 +2207,12 @@ func (s *LocationServer) GetElapsedRealtimeAgeMillis0(_ context.Context, req *pb
 
 	result, err := mgr.GetElapsedRealtimeAgeMillis0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetElapsedRealtimeAgeMillis0Response{Result: result}, nil
 }
 
-func (s *LocationServer) GetElapsedRealtimeAgeMillis1_1(_ context.Context, req *pb.GetElapsedRealtimeAgeMillis1_1Request) (*pb.GetElapsedRealtimeAgeMillis1_1Response, error) {
+func (s *LocationServer) GetElapsedRealtimeAgeMillis1_1(ctx context.Context, req *pb.GetElapsedRealtimeAgeMillis1_1Request) (*pb.GetElapsedRealtimeAgeMillis1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2219,12 +2221,12 @@ func (s *LocationServer) GetElapsedRealtimeAgeMillis1_1(_ context.Context, req *
 
 	result, err := mgr.GetElapsedRealtimeAgeMillis1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetElapsedRealtimeAgeMillis1_1Response{Result: result}, nil
 }
 
-func (s *LocationServer) GetElapsedRealtimeMillis(_ context.Context, req *pb.GetElapsedRealtimeMillisRequest) (*pb.GetElapsedRealtimeMillisResponse, error) {
+func (s *LocationServer) GetElapsedRealtimeMillis(ctx context.Context, req *pb.GetElapsedRealtimeMillisRequest) (*pb.GetElapsedRealtimeMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2233,12 +2235,12 @@ func (s *LocationServer) GetElapsedRealtimeMillis(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetElapsedRealtimeMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetElapsedRealtimeMillisResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetElapsedRealtimeNanos(_ context.Context, req *pb.GetElapsedRealtimeNanosRequest) (*pb.GetElapsedRealtimeNanosResponse, error) {
+func (s *LocationServer) GetElapsedRealtimeNanos(ctx context.Context, req *pb.GetElapsedRealtimeNanosRequest) (*pb.GetElapsedRealtimeNanosResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2247,12 +2249,12 @@ func (s *LocationServer) GetElapsedRealtimeNanos(_ context.Context, req *pb.GetE
 
 	result, err := mgr.GetElapsedRealtimeNanos()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetElapsedRealtimeNanosResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetElapsedRealtimeUncertaintyNanos(_ context.Context, req *pb.GetElapsedRealtimeUncertaintyNanosRequest) (*pb.GetElapsedRealtimeUncertaintyNanosResponse, error) {
+func (s *LocationServer) GetElapsedRealtimeUncertaintyNanos(ctx context.Context, req *pb.GetElapsedRealtimeUncertaintyNanosRequest) (*pb.GetElapsedRealtimeUncertaintyNanosResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2261,12 +2263,12 @@ func (s *LocationServer) GetElapsedRealtimeUncertaintyNanos(_ context.Context, r
 
 	result, err := mgr.GetElapsedRealtimeUncertaintyNanos()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetElapsedRealtimeUncertaintyNanosResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
+func (s *LocationServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2275,21 +2277,21 @@ func (s *LocationServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) 
 
 	result, err := mgr.GetExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtrasResponse{Result: handle}, nil
 }
 
-func (s *LocationServer) GetLatitude(_ context.Context, req *pb.GetLatitudeRequest) (*pb.GetLatitudeResponse, error) {
+func (s *LocationServer) GetLatitude(ctx context.Context, req *pb.GetLatitudeRequest) (*pb.GetLatitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2298,12 +2300,12 @@ func (s *LocationServer) GetLatitude(_ context.Context, req *pb.GetLatitudeReque
 
 	result, err := mgr.GetLatitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLatitudeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetLongitude(_ context.Context, req *pb.GetLongitudeRequest) (*pb.GetLongitudeResponse, error) {
+func (s *LocationServer) GetLongitude(ctx context.Context, req *pb.GetLongitudeRequest) (*pb.GetLongitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2312,12 +2314,12 @@ func (s *LocationServer) GetLongitude(_ context.Context, req *pb.GetLongitudeReq
 
 	result, err := mgr.GetLongitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLongitudeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetMslAltitudeAccuracyMeters(_ context.Context, req *pb.GetMslAltitudeAccuracyMetersRequest) (*pb.GetMslAltitudeAccuracyMetersResponse, error) {
+func (s *LocationServer) GetMslAltitudeAccuracyMeters(ctx context.Context, req *pb.GetMslAltitudeAccuracyMetersRequest) (*pb.GetMslAltitudeAccuracyMetersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2326,12 +2328,12 @@ func (s *LocationServer) GetMslAltitudeAccuracyMeters(_ context.Context, req *pb
 
 	result, err := mgr.GetMslAltitudeAccuracyMeters()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMslAltitudeAccuracyMetersResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetMslAltitudeMeters(_ context.Context, req *pb.GetMslAltitudeMetersRequest) (*pb.GetMslAltitudeMetersResponse, error) {
+func (s *LocationServer) GetMslAltitudeMeters(ctx context.Context, req *pb.GetMslAltitudeMetersRequest) (*pb.GetMslAltitudeMetersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2340,12 +2342,12 @@ func (s *LocationServer) GetMslAltitudeMeters(_ context.Context, req *pb.GetMslA
 
 	result, err := mgr.GetMslAltitudeMeters()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMslAltitudeMetersResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetProvider(_ context.Context, req *pb.LocationGetProviderRequest) (*pb.LocationGetProviderResponse, error) {
+func (s *LocationServer) GetProvider(ctx context.Context, req *pb.LocationGetProviderRequest) (*pb.LocationGetProviderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2354,12 +2356,12 @@ func (s *LocationServer) GetProvider(_ context.Context, req *pb.LocationGetProvi
 
 	result, err := mgr.GetProvider()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LocationGetProviderResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetSpeed(_ context.Context, req *pb.GetSpeedRequest) (*pb.GetSpeedResponse, error) {
+func (s *LocationServer) GetSpeed(ctx context.Context, req *pb.GetSpeedRequest) (*pb.GetSpeedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2368,12 +2370,12 @@ func (s *LocationServer) GetSpeed(_ context.Context, req *pb.GetSpeedRequest) (*
 
 	result, err := mgr.GetSpeed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSpeedResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetSpeedAccuracyMetersPerSecond(_ context.Context, req *pb.GetSpeedAccuracyMetersPerSecondRequest) (*pb.GetSpeedAccuracyMetersPerSecondResponse, error) {
+func (s *LocationServer) GetSpeedAccuracyMetersPerSecond(ctx context.Context, req *pb.GetSpeedAccuracyMetersPerSecondRequest) (*pb.GetSpeedAccuracyMetersPerSecondResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2382,12 +2384,12 @@ func (s *LocationServer) GetSpeedAccuracyMetersPerSecond(_ context.Context, req 
 
 	result, err := mgr.GetSpeedAccuracyMetersPerSecond()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSpeedAccuracyMetersPerSecondResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetTime(_ context.Context, req *pb.GetTimeRequest) (*pb.GetTimeResponse, error) {
+func (s *LocationServer) GetTime(ctx context.Context, req *pb.GetTimeRequest) (*pb.GetTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2396,12 +2398,12 @@ func (s *LocationServer) GetTime(_ context.Context, req *pb.GetTimeRequest) (*pb
 
 	result, err := mgr.GetTime()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTimeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) GetVerticalAccuracyMeters(_ context.Context, req *pb.GetVerticalAccuracyMetersRequest) (*pb.GetVerticalAccuracyMetersResponse, error) {
+func (s *LocationServer) GetVerticalAccuracyMeters(ctx context.Context, req *pb.GetVerticalAccuracyMetersRequest) (*pb.GetVerticalAccuracyMetersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2410,12 +2412,12 @@ func (s *LocationServer) GetVerticalAccuracyMeters(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetVerticalAccuracyMeters()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVerticalAccuracyMetersResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasAccuracy(_ context.Context, req *pb.HasAccuracyRequest) (*pb.HasAccuracyResponse, error) {
+func (s *LocationServer) HasAccuracy(ctx context.Context, req *pb.HasAccuracyRequest) (*pb.HasAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2424,12 +2426,12 @@ func (s *LocationServer) HasAccuracy(_ context.Context, req *pb.HasAccuracyReque
 
 	result, err := mgr.HasAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasAccuracyResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasAltitude(_ context.Context, req *pb.HasAltitudeRequest) (*pb.HasAltitudeResponse, error) {
+func (s *LocationServer) HasAltitude(ctx context.Context, req *pb.HasAltitudeRequest) (*pb.HasAltitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2438,12 +2440,12 @@ func (s *LocationServer) HasAltitude(_ context.Context, req *pb.HasAltitudeReque
 
 	result, err := mgr.HasAltitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasAltitudeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasBearing(_ context.Context, req *pb.HasBearingRequest) (*pb.HasBearingResponse, error) {
+func (s *LocationServer) HasBearing(ctx context.Context, req *pb.HasBearingRequest) (*pb.HasBearingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2452,12 +2454,12 @@ func (s *LocationServer) HasBearing(_ context.Context, req *pb.HasBearingRequest
 
 	result, err := mgr.HasBearing()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasBearingResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasBearingAccuracy(_ context.Context, req *pb.HasBearingAccuracyRequest) (*pb.HasBearingAccuracyResponse, error) {
+func (s *LocationServer) HasBearingAccuracy(ctx context.Context, req *pb.HasBearingAccuracyRequest) (*pb.HasBearingAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2466,12 +2468,12 @@ func (s *LocationServer) HasBearingAccuracy(_ context.Context, req *pb.HasBearin
 
 	result, err := mgr.HasBearingAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasBearingAccuracyResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasElapsedRealtimeUncertaintyNanos(_ context.Context, req *pb.HasElapsedRealtimeUncertaintyNanosRequest) (*pb.HasElapsedRealtimeUncertaintyNanosResponse, error) {
+func (s *LocationServer) HasElapsedRealtimeUncertaintyNanos(ctx context.Context, req *pb.HasElapsedRealtimeUncertaintyNanosRequest) (*pb.HasElapsedRealtimeUncertaintyNanosResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2480,12 +2482,12 @@ func (s *LocationServer) HasElapsedRealtimeUncertaintyNanos(_ context.Context, r
 
 	result, err := mgr.HasElapsedRealtimeUncertaintyNanos()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasElapsedRealtimeUncertaintyNanosResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasMslAltitude(_ context.Context, req *pb.HasMslAltitudeRequest) (*pb.HasMslAltitudeResponse, error) {
+func (s *LocationServer) HasMslAltitude(ctx context.Context, req *pb.HasMslAltitudeRequest) (*pb.HasMslAltitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2494,12 +2496,12 @@ func (s *LocationServer) HasMslAltitude(_ context.Context, req *pb.HasMslAltitud
 
 	result, err := mgr.HasMslAltitude()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasMslAltitudeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasMslAltitudeAccuracy(_ context.Context, req *pb.HasMslAltitudeAccuracyRequest) (*pb.HasMslAltitudeAccuracyResponse, error) {
+func (s *LocationServer) HasMslAltitudeAccuracy(ctx context.Context, req *pb.HasMslAltitudeAccuracyRequest) (*pb.HasMslAltitudeAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2508,12 +2510,12 @@ func (s *LocationServer) HasMslAltitudeAccuracy(_ context.Context, req *pb.HasMs
 
 	result, err := mgr.HasMslAltitudeAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasMslAltitudeAccuracyResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasSpeed(_ context.Context, req *pb.HasSpeedRequest) (*pb.HasSpeedResponse, error) {
+func (s *LocationServer) HasSpeed(ctx context.Context, req *pb.HasSpeedRequest) (*pb.HasSpeedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2522,12 +2524,12 @@ func (s *LocationServer) HasSpeed(_ context.Context, req *pb.HasSpeedRequest) (*
 
 	result, err := mgr.HasSpeed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasSpeedResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasSpeedAccuracy(_ context.Context, req *pb.HasSpeedAccuracyRequest) (*pb.HasSpeedAccuracyResponse, error) {
+func (s *LocationServer) HasSpeedAccuracy(ctx context.Context, req *pb.HasSpeedAccuracyRequest) (*pb.HasSpeedAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2536,12 +2538,12 @@ func (s *LocationServer) HasSpeedAccuracy(_ context.Context, req *pb.HasSpeedAcc
 
 	result, err := mgr.HasSpeedAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasSpeedAccuracyResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HasVerticalAccuracy(_ context.Context, req *pb.HasVerticalAccuracyRequest) (*pb.HasVerticalAccuracyResponse, error) {
+func (s *LocationServer) HasVerticalAccuracy(ctx context.Context, req *pb.HasVerticalAccuracyRequest) (*pb.HasVerticalAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2550,12 +2552,12 @@ func (s *LocationServer) HasVerticalAccuracy(_ context.Context, req *pb.HasVerti
 
 	result, err := mgr.HasVerticalAccuracy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasVerticalAccuracyResponse{Result: result}, nil
 }
 
-func (s *LocationServer) HashCode(_ context.Context, req *pb.LocationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *LocationServer) HashCode(ctx context.Context, req *pb.LocationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2564,12 +2566,12 @@ func (s *LocationServer) HashCode(_ context.Context, req *pb.LocationHashCodeReq
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *LocationServer) IsComplete(_ context.Context, req *pb.IsCompleteRequest) (*pb.IsCompleteResponse, error) {
+func (s *LocationServer) IsComplete(ctx context.Context, req *pb.IsCompleteRequest) (*pb.IsCompleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2578,12 +2580,12 @@ func (s *LocationServer) IsComplete(_ context.Context, req *pb.IsCompleteRequest
 
 	result, err := mgr.IsComplete()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCompleteResponse{Result: result}, nil
 }
 
-func (s *LocationServer) IsFromMockProvider(_ context.Context, req *pb.IsFromMockProviderRequest) (*pb.IsFromMockProviderResponse, error) {
+func (s *LocationServer) IsFromMockProvider(ctx context.Context, req *pb.IsFromMockProviderRequest) (*pb.IsFromMockProviderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2592,12 +2594,12 @@ func (s *LocationServer) IsFromMockProvider(_ context.Context, req *pb.IsFromMoc
 
 	result, err := mgr.IsFromMockProvider()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFromMockProviderResponse{Result: result}, nil
 }
 
-func (s *LocationServer) IsMock(_ context.Context, req *pb.IsMockRequest) (*pb.IsMockResponse, error) {
+func (s *LocationServer) IsMock(ctx context.Context, req *pb.IsMockRequest) (*pb.IsMockResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2606,12 +2608,12 @@ func (s *LocationServer) IsMock(_ context.Context, req *pb.IsMockRequest) (*pb.I
 
 	result, err := mgr.IsMock()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsMockResponse{Result: result}, nil
 }
 
-func (s *LocationServer) RemoveAccuracy(_ context.Context, req *pb.RemoveAccuracyRequest) (*pb.RemoveAccuracyResponse, error) {
+func (s *LocationServer) RemoveAccuracy(ctx context.Context, req *pb.RemoveAccuracyRequest) (*pb.RemoveAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2619,12 +2621,12 @@ func (s *LocationServer) RemoveAccuracy(_ context.Context, req *pb.RemoveAccurac
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAccuracy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAccuracyResponse{}, nil
 }
 
-func (s *LocationServer) RemoveAltitude(_ context.Context, req *pb.RemoveAltitudeRequest) (*pb.RemoveAltitudeResponse, error) {
+func (s *LocationServer) RemoveAltitude(ctx context.Context, req *pb.RemoveAltitudeRequest) (*pb.RemoveAltitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2632,12 +2634,12 @@ func (s *LocationServer) RemoveAltitude(_ context.Context, req *pb.RemoveAltitud
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAltitude(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAltitudeResponse{}, nil
 }
 
-func (s *LocationServer) RemoveBearing(_ context.Context, req *pb.RemoveBearingRequest) (*pb.RemoveBearingResponse, error) {
+func (s *LocationServer) RemoveBearing(ctx context.Context, req *pb.RemoveBearingRequest) (*pb.RemoveBearingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2645,12 +2647,12 @@ func (s *LocationServer) RemoveBearing(_ context.Context, req *pb.RemoveBearingR
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveBearing(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveBearingResponse{}, nil
 }
 
-func (s *LocationServer) RemoveBearingAccuracy(_ context.Context, req *pb.RemoveBearingAccuracyRequest) (*pb.RemoveBearingAccuracyResponse, error) {
+func (s *LocationServer) RemoveBearingAccuracy(ctx context.Context, req *pb.RemoveBearingAccuracyRequest) (*pb.RemoveBearingAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2658,12 +2660,12 @@ func (s *LocationServer) RemoveBearingAccuracy(_ context.Context, req *pb.Remove
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveBearingAccuracy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveBearingAccuracyResponse{}, nil
 }
 
-func (s *LocationServer) RemoveElapsedRealtimeUncertaintyNanos(_ context.Context, req *pb.RemoveElapsedRealtimeUncertaintyNanosRequest) (*pb.RemoveElapsedRealtimeUncertaintyNanosResponse, error) {
+func (s *LocationServer) RemoveElapsedRealtimeUncertaintyNanos(ctx context.Context, req *pb.RemoveElapsedRealtimeUncertaintyNanosRequest) (*pb.RemoveElapsedRealtimeUncertaintyNanosResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2671,12 +2673,12 @@ func (s *LocationServer) RemoveElapsedRealtimeUncertaintyNanos(_ context.Context
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveElapsedRealtimeUncertaintyNanos(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveElapsedRealtimeUncertaintyNanosResponse{}, nil
 }
 
-func (s *LocationServer) RemoveMslAltitude(_ context.Context, req *pb.RemoveMslAltitudeRequest) (*pb.RemoveMslAltitudeResponse, error) {
+func (s *LocationServer) RemoveMslAltitude(ctx context.Context, req *pb.RemoveMslAltitudeRequest) (*pb.RemoveMslAltitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2684,12 +2686,12 @@ func (s *LocationServer) RemoveMslAltitude(_ context.Context, req *pb.RemoveMslA
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveMslAltitude(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveMslAltitudeResponse{}, nil
 }
 
-func (s *LocationServer) RemoveMslAltitudeAccuracy(_ context.Context, req *pb.RemoveMslAltitudeAccuracyRequest) (*pb.RemoveMslAltitudeAccuracyResponse, error) {
+func (s *LocationServer) RemoveMslAltitudeAccuracy(ctx context.Context, req *pb.RemoveMslAltitudeAccuracyRequest) (*pb.RemoveMslAltitudeAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2697,12 +2699,12 @@ func (s *LocationServer) RemoveMslAltitudeAccuracy(_ context.Context, req *pb.Re
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveMslAltitudeAccuracy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveMslAltitudeAccuracyResponse{}, nil
 }
 
-func (s *LocationServer) RemoveSpeed(_ context.Context, req *pb.RemoveSpeedRequest) (*pb.RemoveSpeedResponse, error) {
+func (s *LocationServer) RemoveSpeed(ctx context.Context, req *pb.RemoveSpeedRequest) (*pb.RemoveSpeedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2710,12 +2712,12 @@ func (s *LocationServer) RemoveSpeed(_ context.Context, req *pb.RemoveSpeedReque
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveSpeed(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSpeedResponse{}, nil
 }
 
-func (s *LocationServer) RemoveSpeedAccuracy(_ context.Context, req *pb.RemoveSpeedAccuracyRequest) (*pb.RemoveSpeedAccuracyResponse, error) {
+func (s *LocationServer) RemoveSpeedAccuracy(ctx context.Context, req *pb.RemoveSpeedAccuracyRequest) (*pb.RemoveSpeedAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2723,12 +2725,12 @@ func (s *LocationServer) RemoveSpeedAccuracy(_ context.Context, req *pb.RemoveSp
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveSpeedAccuracy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSpeedAccuracyResponse{}, nil
 }
 
-func (s *LocationServer) RemoveVerticalAccuracy(_ context.Context, req *pb.RemoveVerticalAccuracyRequest) (*pb.RemoveVerticalAccuracyResponse, error) {
+func (s *LocationServer) RemoveVerticalAccuracy(ctx context.Context, req *pb.RemoveVerticalAccuracyRequest) (*pb.RemoveVerticalAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2736,12 +2738,12 @@ func (s *LocationServer) RemoveVerticalAccuracy(_ context.Context, req *pb.Remov
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveVerticalAccuracy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveVerticalAccuracyResponse{}, nil
 }
 
-func (s *LocationServer) Reset(_ context.Context, req *pb.ResetRequest) (*pb.ResetResponse, error) {
+func (s *LocationServer) Reset(ctx context.Context, req *pb.ResetRequest) (*pb.ResetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2749,12 +2751,12 @@ func (s *LocationServer) Reset(_ context.Context, req *pb.ResetRequest) (*pb.Res
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetResponse{}, nil
 }
 
-func (s *LocationServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
+func (s *LocationServer) Set(ctx context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2762,12 +2764,12 @@ func (s *LocationServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResp
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Set(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
 }
 
-func (s *LocationServer) SetAccuracy(_ context.Context, req *pb.LocationSetAccuracyRequest) (*pb.SetAccuracyResponse, error) {
+func (s *LocationServer) SetAccuracy(ctx context.Context, req *pb.LocationSetAccuracyRequest) (*pb.SetAccuracyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2775,12 +2777,12 @@ func (s *LocationServer) SetAccuracy(_ context.Context, req *pb.LocationSetAccur
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAccuracy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccuracyResponse{}, nil
 }
 
-func (s *LocationServer) SetAltitude(_ context.Context, req *pb.SetAltitudeRequest) (*pb.SetAltitudeResponse, error) {
+func (s *LocationServer) SetAltitude(ctx context.Context, req *pb.SetAltitudeRequest) (*pb.SetAltitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2788,12 +2790,12 @@ func (s *LocationServer) SetAltitude(_ context.Context, req *pb.SetAltitudeReque
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAltitude(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAltitudeResponse{}, nil
 }
 
-func (s *LocationServer) SetBearing(_ context.Context, req *pb.SetBearingRequest) (*pb.SetBearingResponse, error) {
+func (s *LocationServer) SetBearing(ctx context.Context, req *pb.SetBearingRequest) (*pb.SetBearingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2801,12 +2803,12 @@ func (s *LocationServer) SetBearing(_ context.Context, req *pb.SetBearingRequest
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetBearing(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBearingResponse{}, nil
 }
 
-func (s *LocationServer) SetBearingAccuracyDegrees(_ context.Context, req *pb.SetBearingAccuracyDegreesRequest) (*pb.SetBearingAccuracyDegreesResponse, error) {
+func (s *LocationServer) SetBearingAccuracyDegrees(ctx context.Context, req *pb.SetBearingAccuracyDegreesRequest) (*pb.SetBearingAccuracyDegreesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2814,12 +2816,12 @@ func (s *LocationServer) SetBearingAccuracyDegrees(_ context.Context, req *pb.Se
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetBearingAccuracyDegrees(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBearingAccuracyDegreesResponse{}, nil
 }
 
-func (s *LocationServer) SetElapsedRealtimeNanos(_ context.Context, req *pb.SetElapsedRealtimeNanosRequest) (*pb.SetElapsedRealtimeNanosResponse, error) {
+func (s *LocationServer) SetElapsedRealtimeNanos(ctx context.Context, req *pb.SetElapsedRealtimeNanosRequest) (*pb.SetElapsedRealtimeNanosResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2827,12 +2829,12 @@ func (s *LocationServer) SetElapsedRealtimeNanos(_ context.Context, req *pb.SetE
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetElapsedRealtimeNanos(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetElapsedRealtimeNanosResponse{}, nil
 }
 
-func (s *LocationServer) SetElapsedRealtimeUncertaintyNanos(_ context.Context, req *pb.SetElapsedRealtimeUncertaintyNanosRequest) (*pb.SetElapsedRealtimeUncertaintyNanosResponse, error) {
+func (s *LocationServer) SetElapsedRealtimeUncertaintyNanos(ctx context.Context, req *pb.SetElapsedRealtimeUncertaintyNanosRequest) (*pb.SetElapsedRealtimeUncertaintyNanosResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2840,12 +2842,12 @@ func (s *LocationServer) SetElapsedRealtimeUncertaintyNanos(_ context.Context, r
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetElapsedRealtimeUncertaintyNanos(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetElapsedRealtimeUncertaintyNanosResponse{}, nil
 }
 
-func (s *LocationServer) SetExtras(_ context.Context, req *pb.SetExtrasRequest) (*pb.SetExtrasResponse, error) {
+func (s *LocationServer) SetExtras(ctx context.Context, req *pb.SetExtrasRequest) (*pb.SetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2853,12 +2855,12 @@ func (s *LocationServer) SetExtras(_ context.Context, req *pb.SetExtrasRequest) 
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExtras(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtrasResponse{}, nil
 }
 
-func (s *LocationServer) SetLatitude(_ context.Context, req *pb.SetLatitudeRequest) (*pb.SetLatitudeResponse, error) {
+func (s *LocationServer) SetLatitude(ctx context.Context, req *pb.SetLatitudeRequest) (*pb.SetLatitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2866,12 +2868,12 @@ func (s *LocationServer) SetLatitude(_ context.Context, req *pb.SetLatitudeReque
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLatitude(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLatitudeResponse{}, nil
 }
 
-func (s *LocationServer) SetLongitude(_ context.Context, req *pb.SetLongitudeRequest) (*pb.SetLongitudeResponse, error) {
+func (s *LocationServer) SetLongitude(ctx context.Context, req *pb.SetLongitudeRequest) (*pb.SetLongitudeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2879,12 +2881,12 @@ func (s *LocationServer) SetLongitude(_ context.Context, req *pb.SetLongitudeReq
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLongitude(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLongitudeResponse{}, nil
 }
 
-func (s *LocationServer) SetMock(_ context.Context, req *pb.SetMockRequest) (*pb.SetMockResponse, error) {
+func (s *LocationServer) SetMock(ctx context.Context, req *pb.SetMockRequest) (*pb.SetMockResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2892,12 +2894,12 @@ func (s *LocationServer) SetMock(_ context.Context, req *pb.SetMockRequest) (*pb
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMock(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMockResponse{}, nil
 }
 
-func (s *LocationServer) SetMslAltitudeAccuracyMeters(_ context.Context, req *pb.SetMslAltitudeAccuracyMetersRequest) (*pb.SetMslAltitudeAccuracyMetersResponse, error) {
+func (s *LocationServer) SetMslAltitudeAccuracyMeters(ctx context.Context, req *pb.SetMslAltitudeAccuracyMetersRequest) (*pb.SetMslAltitudeAccuracyMetersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2905,12 +2907,12 @@ func (s *LocationServer) SetMslAltitudeAccuracyMeters(_ context.Context, req *pb
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMslAltitudeAccuracyMeters(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMslAltitudeAccuracyMetersResponse{}, nil
 }
 
-func (s *LocationServer) SetMslAltitudeMeters(_ context.Context, req *pb.SetMslAltitudeMetersRequest) (*pb.SetMslAltitudeMetersResponse, error) {
+func (s *LocationServer) SetMslAltitudeMeters(ctx context.Context, req *pb.SetMslAltitudeMetersRequest) (*pb.SetMslAltitudeMetersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2918,12 +2920,12 @@ func (s *LocationServer) SetMslAltitudeMeters(_ context.Context, req *pb.SetMslA
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMslAltitudeMeters(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMslAltitudeMetersResponse{}, nil
 }
 
-func (s *LocationServer) SetProvider(_ context.Context, req *pb.SetProviderRequest) (*pb.SetProviderResponse, error) {
+func (s *LocationServer) SetProvider(ctx context.Context, req *pb.SetProviderRequest) (*pb.SetProviderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2931,12 +2933,12 @@ func (s *LocationServer) SetProvider(_ context.Context, req *pb.SetProviderReque
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetProvider(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProviderResponse{}, nil
 }
 
-func (s *LocationServer) SetSpeed(_ context.Context, req *pb.SetSpeedRequest) (*pb.SetSpeedResponse, error) {
+func (s *LocationServer) SetSpeed(ctx context.Context, req *pb.SetSpeedRequest) (*pb.SetSpeedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2944,12 +2946,12 @@ func (s *LocationServer) SetSpeed(_ context.Context, req *pb.SetSpeedRequest) (*
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSpeed(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSpeedResponse{}, nil
 }
 
-func (s *LocationServer) SetSpeedAccuracyMetersPerSecond(_ context.Context, req *pb.SetSpeedAccuracyMetersPerSecondRequest) (*pb.SetSpeedAccuracyMetersPerSecondResponse, error) {
+func (s *LocationServer) SetSpeedAccuracyMetersPerSecond(ctx context.Context, req *pb.SetSpeedAccuracyMetersPerSecondRequest) (*pb.SetSpeedAccuracyMetersPerSecondResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2957,12 +2959,12 @@ func (s *LocationServer) SetSpeedAccuracyMetersPerSecond(_ context.Context, req 
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSpeedAccuracyMetersPerSecond(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSpeedAccuracyMetersPerSecondResponse{}, nil
 }
 
-func (s *LocationServer) SetTime(_ context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
+func (s *LocationServer) SetTime(ctx context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2970,12 +2972,12 @@ func (s *LocationServer) SetTime(_ context.Context, req *pb.SetTimeRequest) (*pb
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTime(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeResponse{}, nil
 }
 
-func (s *LocationServer) SetVerticalAccuracyMeters(_ context.Context, req *pb.SetVerticalAccuracyMetersRequest) (*pb.SetVerticalAccuracyMetersResponse, error) {
+func (s *LocationServer) SetVerticalAccuracyMeters(ctx context.Context, req *pb.SetVerticalAccuracyMetersRequest) (*pb.SetVerticalAccuracyMetersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2983,12 +2985,12 @@ func (s *LocationServer) SetVerticalAccuracyMeters(_ context.Context, req *pb.Se
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetVerticalAccuracyMeters(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVerticalAccuracyMetersResponse{}, nil
 }
 
-func (s *LocationServer) ToString(_ context.Context, req *pb.LocationToStringRequest) (*pb.ToStringResponse, error) {
+func (s *LocationServer) ToString(ctx context.Context, req *pb.LocationToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2997,12 +2999,12 @@ func (s *LocationServer) ToString(_ context.Context, req *pb.LocationToStringReq
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *LocationServer) WriteToParcel(_ context.Context, req *pb.LocationWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *LocationServer) WriteToParcel(ctx context.Context, req *pb.LocationWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3010,12 +3012,12 @@ func (s *LocationServer) WriteToParcel(_ context.Context, req *pb.LocationWriteT
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
-func (s *LocationServer) Convert2(_ context.Context, req *pb.Convert2Request) (*pb.Convert2Response, error) {
+func (s *LocationServer) Convert2(ctx context.Context, req *pb.Convert2Request) (*pb.Convert2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3024,12 +3026,12 @@ func (s *LocationServer) Convert2(_ context.Context, req *pb.Convert2Request) (*
 
 	result, err := mgr.Convert2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Convert2Response{Result: result}, nil
 }
 
-func (s *LocationServer) Convert1_1(_ context.Context, req *pb.Convert1_1Request) (*pb.Convert1_1Response, error) {
+func (s *LocationServer) Convert1_1(ctx context.Context, req *pb.Convert1_1Request) (*pb.Convert1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3038,12 +3040,12 @@ func (s *LocationServer) Convert1_1(_ context.Context, req *pb.Convert1_1Request
 
 	result, err := mgr.Convert1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Convert1_1Response{Result: result}, nil
 }
 
-func (s *LocationServer) DistanceBetween(_ context.Context, req *pb.DistanceBetweenRequest) (*pb.DistanceBetweenResponse, error) {
+func (s *LocationServer) DistanceBetween(ctx context.Context, req *pb.DistanceBetweenRequest) (*pb.DistanceBetweenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3051,7 +3053,7 @@ func (s *LocationServer) DistanceBetween(_ context.Context, req *pb.DistanceBetw
 	mgr := &jnipkg.Location{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DistanceBetween(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DistanceBetweenResponse{}, nil
 }

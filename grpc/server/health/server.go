@@ -4,10 +4,12 @@ package health
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/health"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/health"
@@ -22,22 +24,22 @@ type TimerStatServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TimerStatServer) NewTimerStat(_ context.Context, req *pb.NewTimerStatRequest) (*pb.NewTimerStatResponse, error) {
+func (s *TimerStatServer) NewTimerStat(ctx context.Context, req *pb.NewTimerStatRequest) (*pb.NewTimerStatResponse, error) {
 	obj, err := jnipkg.NewTimerStat(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTimerStatResponse{Result: handle}, nil
 }
 
-func (s *TimerStatServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *TimerStatServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *TimerStatServer) DescribeContents(_ context.Context, req *pb.DescribeCo
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *TimerStatServer) GetCount(_ context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
+func (s *TimerStatServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *TimerStatServer) GetCount(_ context.Context, req *pb.GetCountRequest) (
 
 	result, err := mgr.GetCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountResponse{Result: result}, nil
 }
 
-func (s *TimerStatServer) GetTime(_ context.Context, req *pb.GetTimeRequest) (*pb.GetTimeResponse, error) {
+func (s *TimerStatServer) GetTime(ctx context.Context, req *pb.GetTimeRequest) (*pb.GetTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *TimerStatServer) GetTime(_ context.Context, req *pb.GetTimeRequest) (*p
 
 	result, err := mgr.GetTime()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTimeResponse{Result: result}, nil
 }
 
-func (s *TimerStatServer) SetCount(_ context.Context, req *pb.SetCountRequest) (*pb.SetCountResponse, error) {
+func (s *TimerStatServer) SetCount(ctx context.Context, req *pb.SetCountRequest) (*pb.SetCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -87,12 +89,12 @@ func (s *TimerStatServer) SetCount(_ context.Context, req *pb.SetCountRequest) (
 	mgr := &jnipkg.TimerStat{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCount(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCountResponse{}, nil
 }
 
-func (s *TimerStatServer) SetTime(_ context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
+func (s *TimerStatServer) SetTime(ctx context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -100,12 +102,12 @@ func (s *TimerStatServer) SetTime(_ context.Context, req *pb.SetTimeRequest) (*p
 	mgr := &jnipkg.TimerStat{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTime(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeResponse{}, nil
 }
 
-func (s *TimerStatServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *TimerStatServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -113,7 +115,7 @@ func (s *TimerStatServer) WriteToParcel(_ context.Context, req *pb.WriteToParcel
 	mgr := &jnipkg.TimerStat{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -125,140 +127,140 @@ type SystemHealthManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SystemHealthManagerServer) GetCpuHeadroom(_ context.Context, req *pb.GetCpuHeadroomRequest) (*pb.GetCpuHeadroomResponse, error) {
+func (s *SystemHealthManagerServer) GetCpuHeadroom(ctx context.Context, req *pb.GetCpuHeadroomRequest) (*pb.GetCpuHeadroomResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCpuHeadroom(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCpuHeadroomResponse{Result: result}, nil
 }
 
-func (s *SystemHealthManagerServer) GetCpuHeadroomMinIntervalMillis(_ context.Context, req *pb.GetCpuHeadroomMinIntervalMillisRequest) (*pb.GetCpuHeadroomMinIntervalMillisResponse, error) {
+func (s *SystemHealthManagerServer) GetCpuHeadroomMinIntervalMillis(ctx context.Context, req *pb.GetCpuHeadroomMinIntervalMillisRequest) (*pb.GetCpuHeadroomMinIntervalMillisResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCpuHeadroomMinIntervalMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCpuHeadroomMinIntervalMillisResponse{Result: result}, nil
 }
 
-func (s *SystemHealthManagerServer) GetGpuHeadroom(_ context.Context, req *pb.GetGpuHeadroomRequest) (*pb.GetGpuHeadroomResponse, error) {
+func (s *SystemHealthManagerServer) GetGpuHeadroom(ctx context.Context, req *pb.GetGpuHeadroomRequest) (*pb.GetGpuHeadroomResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGpuHeadroom(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGpuHeadroomResponse{Result: result}, nil
 }
 
-func (s *SystemHealthManagerServer) GetGpuHeadroomMinIntervalMillis(_ context.Context, req *pb.GetGpuHeadroomMinIntervalMillisRequest) (*pb.GetGpuHeadroomMinIntervalMillisResponse, error) {
+func (s *SystemHealthManagerServer) GetGpuHeadroomMinIntervalMillis(ctx context.Context, req *pb.GetGpuHeadroomMinIntervalMillisRequest) (*pb.GetGpuHeadroomMinIntervalMillisResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGpuHeadroomMinIntervalMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGpuHeadroomMinIntervalMillisResponse{Result: result}, nil
 }
 
-func (s *SystemHealthManagerServer) GetMaxCpuHeadroomTidsSize(_ context.Context, req *pb.GetMaxCpuHeadroomTidsSizeRequest) (*pb.GetMaxCpuHeadroomTidsSizeResponse, error) {
+func (s *SystemHealthManagerServer) GetMaxCpuHeadroomTidsSize(ctx context.Context, req *pb.GetMaxCpuHeadroomTidsSizeRequest) (*pb.GetMaxCpuHeadroomTidsSizeResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaxCpuHeadroomTidsSize()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxCpuHeadroomTidsSizeResponse{Result: result}, nil
 }
 
-func (s *SystemHealthManagerServer) TakeMyUidSnapshot(_ context.Context, req *pb.TakeMyUidSnapshotRequest) (*pb.TakeMyUidSnapshotResponse, error) {
+func (s *SystemHealthManagerServer) TakeMyUidSnapshot(ctx context.Context, req *pb.TakeMyUidSnapshotRequest) (*pb.TakeMyUidSnapshotResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.TakeMyUidSnapshot()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.TakeMyUidSnapshotResponse{Result: handle}, nil
 }
 
-func (s *SystemHealthManagerServer) TakeUidSnapshot(_ context.Context, req *pb.TakeUidSnapshotRequest) (*pb.TakeUidSnapshotResponse, error) {
+func (s *SystemHealthManagerServer) TakeUidSnapshot(ctx context.Context, req *pb.TakeUidSnapshotRequest) (*pb.TakeUidSnapshotResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.TakeUidSnapshot(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.TakeUidSnapshotResponse{Result: handle}, nil
 }
 
-func (s *SystemHealthManagerServer) TakeUidSnapshots(_ context.Context, req *pb.TakeUidSnapshotsRequest) (*pb.TakeUidSnapshotsResponse, error) {
+func (s *SystemHealthManagerServer) TakeUidSnapshots(ctx context.Context, req *pb.TakeUidSnapshotsRequest) (*pb.TakeUidSnapshotsResponse, error) {
 	mgr, err := jnipkg.NewSystemHealthManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.TakeUidSnapshots(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.TakeUidSnapshotsResponse{Result: handle}, nil

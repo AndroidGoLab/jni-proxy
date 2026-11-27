@@ -4,10 +4,12 @@ package exceptions
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/exceptions"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/appsearch/exceptions"
@@ -23,22 +25,22 @@ type AppSearchExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppSearchExceptionServer) NewAppSearchException(_ context.Context, req *pb.NewAppSearchExceptionRequest) (*pb.NewAppSearchExceptionResponse, error) {
+func (s *AppSearchExceptionServer) NewAppSearchException(ctx context.Context, req *pb.NewAppSearchExceptionRequest) (*pb.NewAppSearchExceptionResponse, error) {
 	obj, err := jnipkg.NewAppSearchException(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppSearchExceptionResponse{Result: handle}, nil
 }
 
-func (s *AppSearchExceptionServer) GetResultCode(_ context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
+func (s *AppSearchExceptionServer) GetResultCode(ctx context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -47,7 +49,7 @@ func (s *AppSearchExceptionServer) GetResultCode(_ context.Context, req *pb.GetR
 
 	result, err := mgr.GetResultCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResultCodeResponse{Result: result}, nil
 }
@@ -59,22 +61,22 @@ type InvalidSelectorsExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InvalidSelectorsExceptionServer) NewInvalidSelectorsException(_ context.Context, req *pb.NewInvalidSelectorsExceptionRequest) (*pb.NewInvalidSelectorsExceptionResponse, error) {
+func (s *InvalidSelectorsExceptionServer) NewInvalidSelectorsException(ctx context.Context, req *pb.NewInvalidSelectorsExceptionRequest) (*pb.NewInvalidSelectorsExceptionResponse, error) {
 	obj, err := jnipkg2.NewInvalidSelectorsException(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInvalidSelectorsExceptionResponse{Result: handle}, nil
 }
 
-func (s *InvalidSelectorsExceptionServer) GetIpSecPacketInfo(_ context.Context, req *pb.GetIpSecPacketInfoRequest) (*pb.GetIpSecPacketInfoResponse, error) {
+func (s *InvalidSelectorsExceptionServer) GetIpSecPacketInfo(ctx context.Context, req *pb.GetIpSecPacketInfoRequest) (*pb.GetIpSecPacketInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,21 +85,21 @@ func (s *InvalidSelectorsExceptionServer) GetIpSecPacketInfo(_ context.Context, 
 
 	result, err := mgr.GetIpSecPacketInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIpSecPacketInfoResponse{Result: handle}, nil
 }
 
-func (s *InvalidSelectorsExceptionServer) GetIpSecSpi(_ context.Context, req *pb.GetIpSecSpiRequest) (*pb.GetIpSecSpiResponse, error) {
+func (s *InvalidSelectorsExceptionServer) GetIpSecSpi(ctx context.Context, req *pb.GetIpSecSpiRequest) (*pb.GetIpSecSpiResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,7 +108,7 @@ func (s *InvalidSelectorsExceptionServer) GetIpSecSpi(_ context.Context, req *pb
 
 	result, err := mgr.GetIpSecSpi()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIpSecSpiResponse{Result: result}, nil
 }
@@ -118,22 +120,22 @@ type InvalidKeExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InvalidKeExceptionServer) NewInvalidKeException(_ context.Context, req *pb.NewInvalidKeExceptionRequest) (*pb.NewInvalidKeExceptionResponse, error) {
+func (s *InvalidKeExceptionServer) NewInvalidKeException(ctx context.Context, req *pb.NewInvalidKeExceptionRequest) (*pb.NewInvalidKeExceptionResponse, error) {
 	obj, err := jnipkg2.NewInvalidKeException(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInvalidKeExceptionResponse{Result: handle}, nil
 }
 
-func (s *InvalidKeExceptionServer) GetDhGroup(_ context.Context, req *pb.GetDhGroupRequest) (*pb.GetDhGroupResponse, error) {
+func (s *InvalidKeExceptionServer) GetDhGroup(ctx context.Context, req *pb.GetDhGroupRequest) (*pb.GetDhGroupResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -142,7 +144,7 @@ func (s *InvalidKeExceptionServer) GetDhGroup(_ context.Context, req *pb.GetDhGr
 
 	result, err := mgr.GetDhGroup()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDhGroupResponse{Result: result}, nil
 }
@@ -154,22 +156,22 @@ type IkeNetworkLostExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *IkeNetworkLostExceptionServer) NewIkeNetworkLostException(_ context.Context, req *pb.NewIkeNetworkLostExceptionRequest) (*pb.NewIkeNetworkLostExceptionResponse, error) {
+func (s *IkeNetworkLostExceptionServer) NewIkeNetworkLostException(ctx context.Context, req *pb.NewIkeNetworkLostExceptionRequest) (*pb.NewIkeNetworkLostExceptionResponse, error) {
 	obj, err := jnipkg2.NewIkeNetworkLostException(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIkeNetworkLostExceptionResponse{Result: handle}, nil
 }
 
-func (s *IkeNetworkLostExceptionServer) GetNetwork(_ context.Context, req *pb.GetNetworkRequest) (*pb.GetNetworkResponse, error) {
+func (s *IkeNetworkLostExceptionServer) GetNetwork(ctx context.Context, req *pb.GetNetworkRequest) (*pb.GetNetworkResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -178,15 +180,15 @@ func (s *IkeNetworkLostExceptionServer) GetNetwork(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetNetwork()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNetworkResponse{Result: handle}, nil
@@ -199,22 +201,22 @@ type InvalidMajorVersionExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InvalidMajorVersionExceptionServer) NewInvalidMajorVersionException(_ context.Context, req *pb.NewInvalidMajorVersionExceptionRequest) (*pb.NewInvalidMajorVersionExceptionResponse, error) {
+func (s *InvalidMajorVersionExceptionServer) NewInvalidMajorVersionException(ctx context.Context, req *pb.NewInvalidMajorVersionExceptionRequest) (*pb.NewInvalidMajorVersionExceptionResponse, error) {
 	obj, err := jnipkg2.NewInvalidMajorVersionException(s.Ctx.VM, int8(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInvalidMajorVersionExceptionResponse{Result: handle}, nil
 }
 
-func (s *InvalidMajorVersionExceptionServer) GetMajorVersion(_ context.Context, req *pb.GetMajorVersionRequest) (*pb.GetMajorVersionResponse, error) {
+func (s *InvalidMajorVersionExceptionServer) GetMajorVersion(ctx context.Context, req *pb.GetMajorVersionRequest) (*pb.GetMajorVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -223,7 +225,7 @@ func (s *InvalidMajorVersionExceptionServer) GetMajorVersion(_ context.Context, 
 
 	result, err := mgr.GetMajorVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMajorVersionResponse{Result: uint32(result)}, nil
 }
@@ -235,22 +237,22 @@ type IkeIOExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *IkeIOExceptionServer) NewIkeIOException(_ context.Context, req *pb.NewIkeIOExceptionRequest) (*pb.NewIkeIOExceptionResponse, error) {
+func (s *IkeIOExceptionServer) NewIkeIOException(ctx context.Context, req *pb.NewIkeIOExceptionRequest) (*pb.NewIkeIOExceptionResponse, error) {
 	obj, err := jnipkg2.NewIkeIOException(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIkeIOExceptionResponse{Result: handle}, nil
 }
 
-func (s *IkeIOExceptionServer) GetCause0(_ context.Context, req *pb.GetCause0Request) (*pb.GetCause0Response, error) {
+func (s *IkeIOExceptionServer) GetCause0(ctx context.Context, req *pb.GetCause0Request) (*pb.GetCause0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -259,21 +261,21 @@ func (s *IkeIOExceptionServer) GetCause0(_ context.Context, req *pb.GetCause0Req
 
 	result, err := mgr.GetCause0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCause0Response{Result: handle}, nil
 }
 
-func (s *IkeIOExceptionServer) GetCause0_1(_ context.Context, req *pb.GetCause0_1Request) (*pb.GetCause0_1Response, error) {
+func (s *IkeIOExceptionServer) GetCause0_1(ctx context.Context, req *pb.GetCause0_1Request) (*pb.GetCause0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -282,15 +284,15 @@ func (s *IkeIOExceptionServer) GetCause0_1(_ context.Context, req *pb.GetCause0_
 
 	result, err := mgr.GetCause0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCause0_1Response{Result: handle}, nil

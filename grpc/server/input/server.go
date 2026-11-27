@@ -4,15 +4,15 @@ package input
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/input"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/input"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,157 +22,157 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) GetHostUsiVersion(_ context.Context, req *pb.GetHostUsiVersionRequest) (*pb.GetHostUsiVersionResponse, error) {
+func (s *ManagerServer) GetHostUsiVersion(ctx context.Context, req *pb.GetHostUsiVersionRequest) (*pb.GetHostUsiVersionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetHostUsiVersion(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHostUsiVersionResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetInputDevice(_ context.Context, req *pb.GetInputDeviceRequest) (*pb.GetInputDeviceResponse, error) {
+func (s *ManagerServer) GetInputDevice(ctx context.Context, req *pb.GetInputDeviceRequest) (*pb.GetInputDeviceResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInputDevice(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInputDeviceResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetInputDeviceIds(_ context.Context, req *pb.GetInputDeviceIdsRequest) (*pb.GetInputDeviceIdsResponse, error) {
+func (s *ManagerServer) GetInputDeviceIds(ctx context.Context, req *pb.GetInputDeviceIdsRequest) (*pb.GetInputDeviceIdsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInputDeviceIds()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInputDeviceIdsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetInputDeviceViewBehavior(_ context.Context, req *pb.GetInputDeviceViewBehaviorRequest) (*pb.GetInputDeviceViewBehaviorResponse, error) {
+func (s *ManagerServer) GetInputDeviceViewBehavior(ctx context.Context, req *pb.GetInputDeviceViewBehaviorRequest) (*pb.GetInputDeviceViewBehaviorResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInputDeviceViewBehavior(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInputDeviceViewBehaviorResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetMaximumObscuringOpacityForTouch(_ context.Context, req *pb.GetMaximumObscuringOpacityForTouchRequest) (*pb.GetMaximumObscuringOpacityForTouchResponse, error) {
+func (s *ManagerServer) GetMaximumObscuringOpacityForTouch(ctx context.Context, req *pb.GetMaximumObscuringOpacityForTouchRequest) (*pb.GetMaximumObscuringOpacityForTouchResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaximumObscuringOpacityForTouch()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaximumObscuringOpacityForTouchResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsStylusPointerIconEnabled(_ context.Context, req *pb.IsStylusPointerIconEnabledRequest) (*pb.IsStylusPointerIconEnabledResponse, error) {
+func (s *ManagerServer) IsStylusPointerIconEnabled(ctx context.Context, req *pb.IsStylusPointerIconEnabledRequest) (*pb.IsStylusPointerIconEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsStylusPointerIconEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStylusPointerIconEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) UnregisterInputDeviceListener(_ context.Context, req *pb.UnregisterInputDeviceListenerRequest) (*pb.UnregisterInputDeviceListenerResponse, error) {
+func (s *ManagerServer) UnregisterInputDeviceListener(ctx context.Context, req *pb.UnregisterInputDeviceListenerRequest) (*pb.UnregisterInputDeviceListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterInputDeviceListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterInputDeviceListenerResponse{}, nil
 }
 
-func (s *ManagerServer) VerifyInputEvent(_ context.Context, req *pb.VerifyInputEventRequest) (*pb.VerifyInputEventResponse, error) {
+func (s *ManagerServer) VerifyInputEvent(ctx context.Context, req *pb.VerifyInputEventRequest) (*pb.VerifyInputEventResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.VerifyInputEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.VerifyInputEventResponse{Result: handle}, nil

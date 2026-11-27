@@ -4,10 +4,12 @@ package sqlite
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/sqlite"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/database/sqlite"
@@ -22,22 +24,22 @@ type SQLiteCursorServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SQLiteCursorServer) NewSQLiteCursor(_ context.Context, req *pb.NewSQLiteCursorRequest) (*pb.NewSQLiteCursorResponse, error) {
+func (s *SQLiteCursorServer) NewSQLiteCursor(ctx context.Context, req *pb.NewSQLiteCursorRequest) (*pb.NewSQLiteCursorResponse, error) {
 	obj, err := jnipkg.NewSQLiteCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSQLiteCursorResponse{Result: handle}, nil
 }
 
-func (s *SQLiteCursorServer) Close(_ context.Context, req *pb.SQLiteCursorCloseRequest) (*pb.CloseResponse, error) {
+func (s *SQLiteCursorServer) Close(ctx context.Context, req *pb.SQLiteCursorCloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *SQLiteCursorServer) Close(_ context.Context, req *pb.SQLiteCursorCloseR
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *SQLiteCursorServer) Deactivate(_ context.Context, req *pb.DeactivateRequest) (*pb.DeactivateResponse, error) {
+func (s *SQLiteCursorServer) Deactivate(ctx context.Context, req *pb.DeactivateRequest) (*pb.DeactivateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *SQLiteCursorServer) Deactivate(_ context.Context, req *pb.DeactivateReq
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Deactivate(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeactivateResponse{}, nil
 }
 
-func (s *SQLiteCursorServer) GetColumnIndex(_ context.Context, req *pb.GetColumnIndexRequest) (*pb.GetColumnIndexResponse, error) {
+func (s *SQLiteCursorServer) GetColumnIndex(ctx context.Context, req *pb.GetColumnIndexRequest) (*pb.GetColumnIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -72,12 +74,12 @@ func (s *SQLiteCursorServer) GetColumnIndex(_ context.Context, req *pb.GetColumn
 
 	result, err := mgr.GetColumnIndex(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetColumnIndexResponse{Result: result}, nil
 }
 
-func (s *SQLiteCursorServer) GetColumnNames(_ context.Context, req *pb.GetColumnNamesRequest) (*pb.GetColumnNamesResponse, error) {
+func (s *SQLiteCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColumnNamesRequest) (*pb.GetColumnNamesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -86,21 +88,21 @@ func (s *SQLiteCursorServer) GetColumnNames(_ context.Context, req *pb.GetColumn
 
 	result, err := mgr.GetColumnNames()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetColumnNamesResponse{Result: handle}, nil
 }
 
-func (s *SQLiteCursorServer) GetCount(_ context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
+func (s *SQLiteCursorServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -109,12 +111,12 @@ func (s *SQLiteCursorServer) GetCount(_ context.Context, req *pb.GetCountRequest
 
 	result, err := mgr.GetCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountResponse{Result: result}, nil
 }
 
-func (s *SQLiteCursorServer) GetDatabase(_ context.Context, req *pb.GetDatabaseRequest) (*pb.GetDatabaseResponse, error) {
+func (s *SQLiteCursorServer) GetDatabase(ctx context.Context, req *pb.GetDatabaseRequest) (*pb.GetDatabaseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -123,21 +125,21 @@ func (s *SQLiteCursorServer) GetDatabase(_ context.Context, req *pb.GetDatabaseR
 
 	result, err := mgr.GetDatabase()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDatabaseResponse{Result: handle}, nil
 }
 
-func (s *SQLiteCursorServer) OnMove(_ context.Context, req *pb.OnMoveRequest) (*pb.OnMoveResponse, error) {
+func (s *SQLiteCursorServer) OnMove(ctx context.Context, req *pb.OnMoveRequest) (*pb.OnMoveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -146,12 +148,12 @@ func (s *SQLiteCursorServer) OnMove(_ context.Context, req *pb.OnMoveRequest) (*
 
 	result, err := mgr.OnMove(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMoveResponse{Result: result}, nil
 }
 
-func (s *SQLiteCursorServer) Requery(_ context.Context, req *pb.RequeryRequest) (*pb.RequeryResponse, error) {
+func (s *SQLiteCursorServer) Requery(ctx context.Context, req *pb.RequeryRequest) (*pb.RequeryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -160,12 +162,12 @@ func (s *SQLiteCursorServer) Requery(_ context.Context, req *pb.RequeryRequest) 
 
 	result, err := mgr.Requery()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequeryResponse{Result: result}, nil
 }
 
-func (s *SQLiteCursorServer) SetFillWindowForwardOnly(_ context.Context, req *pb.SetFillWindowForwardOnlyRequest) (*pb.SetFillWindowForwardOnlyResponse, error) {
+func (s *SQLiteCursorServer) SetFillWindowForwardOnly(ctx context.Context, req *pb.SetFillWindowForwardOnlyRequest) (*pb.SetFillWindowForwardOnlyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -173,12 +175,12 @@ func (s *SQLiteCursorServer) SetFillWindowForwardOnly(_ context.Context, req *pb
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFillWindowForwardOnly(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFillWindowForwardOnlyResponse{}, nil
 }
 
-func (s *SQLiteCursorServer) SetSelectionArguments(_ context.Context, req *pb.SetSelectionArgumentsRequest) (*pb.SetSelectionArgumentsResponse, error) {
+func (s *SQLiteCursorServer) SetSelectionArguments(ctx context.Context, req *pb.SetSelectionArgumentsRequest) (*pb.SetSelectionArgumentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -186,12 +188,12 @@ func (s *SQLiteCursorServer) SetSelectionArguments(_ context.Context, req *pb.Se
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSelectionArguments(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSelectionArgumentsResponse{}, nil
 }
 
-func (s *SQLiteCursorServer) SetWindow(_ context.Context, req *pb.SetWindowRequest) (*pb.SetWindowResponse, error) {
+func (s *SQLiteCursorServer) SetWindow(ctx context.Context, req *pb.SetWindowRequest) (*pb.SetWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -199,7 +201,7 @@ func (s *SQLiteCursorServer) SetWindow(_ context.Context, req *pb.SetWindowReque
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWindow(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindowResponse{}, nil
 }
@@ -211,22 +213,22 @@ type SQLiteQueryBuilderServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SQLiteQueryBuilderServer) NewSQLiteQueryBuilder(_ context.Context, req *pb.NewSQLiteQueryBuilderRequest) (*pb.NewSQLiteQueryBuilderResponse, error) {
+func (s *SQLiteQueryBuilderServer) NewSQLiteQueryBuilder(ctx context.Context, req *pb.NewSQLiteQueryBuilderRequest) (*pb.NewSQLiteQueryBuilderResponse, error) {
 	obj, err := jnipkg.NewSQLiteQueryBuilder(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSQLiteQueryBuilderResponse{Result: handle}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) AppendWhere(_ context.Context, req *pb.AppendWhereRequest) (*pb.AppendWhereResponse, error) {
+func (s *SQLiteQueryBuilderServer) AppendWhere(ctx context.Context, req *pb.AppendWhereRequest) (*pb.AppendWhereResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -234,12 +236,12 @@ func (s *SQLiteQueryBuilderServer) AppendWhere(_ context.Context, req *pb.Append
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AppendWhere(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendWhereResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) AppendWhereEscapeString(_ context.Context, req *pb.AppendWhereEscapeStringRequest) (*pb.AppendWhereEscapeStringResponse, error) {
+func (s *SQLiteQueryBuilderServer) AppendWhereEscapeString(ctx context.Context, req *pb.AppendWhereEscapeStringRequest) (*pb.AppendWhereEscapeStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -247,12 +249,12 @@ func (s *SQLiteQueryBuilderServer) AppendWhereEscapeString(_ context.Context, re
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AppendWhereEscapeString(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendWhereEscapeStringResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) AppendWhereStandalone(_ context.Context, req *pb.AppendWhereStandaloneRequest) (*pb.AppendWhereStandaloneResponse, error) {
+func (s *SQLiteQueryBuilderServer) AppendWhereStandalone(ctx context.Context, req *pb.AppendWhereStandaloneRequest) (*pb.AppendWhereStandaloneResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -260,12 +262,12 @@ func (s *SQLiteQueryBuilderServer) AppendWhereStandalone(_ context.Context, req 
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AppendWhereStandalone(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendWhereStandaloneResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) BuildQuery6(_ context.Context, req *pb.BuildQuery6Request) (*pb.BuildQuery6Response, error) {
+func (s *SQLiteQueryBuilderServer) BuildQuery6(ctx context.Context, req *pb.BuildQuery6Request) (*pb.BuildQuery6Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -274,12 +276,12 @@ func (s *SQLiteQueryBuilderServer) BuildQuery6(_ context.Context, req *pb.BuildQ
 
 	result, err := mgr.BuildQuery6(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BuildQuery6Response{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) BuildQuery7_1(_ context.Context, req *pb.BuildQuery7_1Request) (*pb.BuildQuery7_1Response, error) {
+func (s *SQLiteQueryBuilderServer) BuildQuery7_1(ctx context.Context, req *pb.BuildQuery7_1Request) (*pb.BuildQuery7_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -288,12 +290,12 @@ func (s *SQLiteQueryBuilderServer) BuildQuery7_1(_ context.Context, req *pb.Buil
 
 	result, err := mgr.BuildQuery7_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BuildQuery7_1Response{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) BuildUnionQuery(_ context.Context, req *pb.BuildUnionQueryRequest) (*pb.BuildUnionQueryResponse, error) {
+func (s *SQLiteQueryBuilderServer) BuildUnionQuery(ctx context.Context, req *pb.BuildUnionQueryRequest) (*pb.BuildUnionQueryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -302,12 +304,12 @@ func (s *SQLiteQueryBuilderServer) BuildUnionQuery(_ context.Context, req *pb.Bu
 
 	result, err := mgr.BuildUnionQuery(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BuildUnionQueryResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) Delete(_ context.Context, req *pb.SQLiteQueryBuilderDeleteRequest) (*pb.DeleteResponse, error) {
+func (s *SQLiteQueryBuilderServer) Delete(ctx context.Context, req *pb.SQLiteQueryBuilderDeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -316,12 +318,12 @@ func (s *SQLiteQueryBuilderServer) Delete(_ context.Context, req *pb.SQLiteQuery
 
 	result, err := mgr.Delete(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) GetCursorFactory(_ context.Context, req *pb.SQLiteQueryBuilderGetCursorFactoryRequest) (*pb.GetCursorFactoryResponse, error) {
+func (s *SQLiteQueryBuilderServer) GetCursorFactory(ctx context.Context, req *pb.SQLiteQueryBuilderGetCursorFactoryRequest) (*pb.GetCursorFactoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -330,21 +332,21 @@ func (s *SQLiteQueryBuilderServer) GetCursorFactory(_ context.Context, req *pb.S
 
 	result, err := mgr.GetCursorFactory()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCursorFactoryResponse{Result: handle}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) GetProjectionGreylist(_ context.Context, req *pb.GetProjectionGreylistRequest) (*pb.GetProjectionGreylistResponse, error) {
+func (s *SQLiteQueryBuilderServer) GetProjectionGreylist(ctx context.Context, req *pb.GetProjectionGreylistRequest) (*pb.GetProjectionGreylistResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -353,21 +355,21 @@ func (s *SQLiteQueryBuilderServer) GetProjectionGreylist(_ context.Context, req 
 
 	result, err := mgr.GetProjectionGreylist()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProjectionGreylistResponse{Result: handle}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) GetTables(_ context.Context, req *pb.GetTablesRequest) (*pb.GetTablesResponse, error) {
+func (s *SQLiteQueryBuilderServer) GetTables(ctx context.Context, req *pb.GetTablesRequest) (*pb.GetTablesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -376,12 +378,12 @@ func (s *SQLiteQueryBuilderServer) GetTables(_ context.Context, req *pb.GetTable
 
 	result, err := mgr.GetTables()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTablesResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) Insert(_ context.Context, req *pb.SQLiteQueryBuilderInsertRequest) (*pb.InsertResponse, error) {
+func (s *SQLiteQueryBuilderServer) Insert(ctx context.Context, req *pb.SQLiteQueryBuilderInsertRequest) (*pb.InsertResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -390,12 +392,12 @@ func (s *SQLiteQueryBuilderServer) Insert(_ context.Context, req *pb.SQLiteQuery
 
 	result, err := mgr.Insert(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InsertResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) IsDistinct(_ context.Context, req *pb.IsDistinctRequest) (*pb.IsDistinctResponse, error) {
+func (s *SQLiteQueryBuilderServer) IsDistinct(ctx context.Context, req *pb.IsDistinctRequest) (*pb.IsDistinctResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -404,12 +406,12 @@ func (s *SQLiteQueryBuilderServer) IsDistinct(_ context.Context, req *pb.IsDisti
 
 	result, err := mgr.IsDistinct()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDistinctResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) IsStrict(_ context.Context, req *pb.IsStrictRequest) (*pb.IsStrictResponse, error) {
+func (s *SQLiteQueryBuilderServer) IsStrict(ctx context.Context, req *pb.IsStrictRequest) (*pb.IsStrictResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -418,12 +420,12 @@ func (s *SQLiteQueryBuilderServer) IsStrict(_ context.Context, req *pb.IsStrictR
 
 	result, err := mgr.IsStrict()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStrictResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) IsStrictColumns(_ context.Context, req *pb.IsStrictColumnsRequest) (*pb.IsStrictColumnsResponse, error) {
+func (s *SQLiteQueryBuilderServer) IsStrictColumns(ctx context.Context, req *pb.IsStrictColumnsRequest) (*pb.IsStrictColumnsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -432,12 +434,12 @@ func (s *SQLiteQueryBuilderServer) IsStrictColumns(_ context.Context, req *pb.Is
 
 	result, err := mgr.IsStrictColumns()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStrictColumnsResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) IsStrictGrammar(_ context.Context, req *pb.IsStrictGrammarRequest) (*pb.IsStrictGrammarResponse, error) {
+func (s *SQLiteQueryBuilderServer) IsStrictGrammar(ctx context.Context, req *pb.IsStrictGrammarRequest) (*pb.IsStrictGrammarResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -446,12 +448,12 @@ func (s *SQLiteQueryBuilderServer) IsStrictGrammar(_ context.Context, req *pb.Is
 
 	result, err := mgr.IsStrictGrammar()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStrictGrammarResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) Query7(_ context.Context, req *pb.Query7Request) (*pb.Query7Response, error) {
+func (s *SQLiteQueryBuilderServer) Query7(ctx context.Context, req *pb.Query7Request) (*pb.Query7Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -460,21 +462,21 @@ func (s *SQLiteQueryBuilderServer) Query7(_ context.Context, req *pb.Query7Reque
 
 	result, err := mgr.Query7(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Query7Response{Result: handle}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) Query8_1(_ context.Context, req *pb.Query8_1Request) (*pb.Query8_1Response, error) {
+func (s *SQLiteQueryBuilderServer) Query8_1(ctx context.Context, req *pb.Query8_1Request) (*pb.Query8_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -483,21 +485,21 @@ func (s *SQLiteQueryBuilderServer) Query8_1(_ context.Context, req *pb.Query8_1R
 
 	result, err := mgr.Query8_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Query8_1Response{Result: handle}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) Query9_2(_ context.Context, req *pb.Query9_2Request) (*pb.Query9_2Response, error) {
+func (s *SQLiteQueryBuilderServer) Query9_2(ctx context.Context, req *pb.Query9_2Request) (*pb.Query9_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -506,21 +508,21 @@ func (s *SQLiteQueryBuilderServer) Query9_2(_ context.Context, req *pb.Query9_2R
 
 	result, err := mgr.Query9_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Query9_2Response{Result: handle}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) SetCursorFactory(_ context.Context, req *pb.SetCursorFactoryRequest) (*pb.SetCursorFactoryResponse, error) {
+func (s *SQLiteQueryBuilderServer) SetCursorFactory(ctx context.Context, req *pb.SetCursorFactoryRequest) (*pb.SetCursorFactoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -528,12 +530,12 @@ func (s *SQLiteQueryBuilderServer) SetCursorFactory(_ context.Context, req *pb.S
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCursorFactory(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCursorFactoryResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) SetDistinct(_ context.Context, req *pb.SetDistinctRequest) (*pb.SetDistinctResponse, error) {
+func (s *SQLiteQueryBuilderServer) SetDistinct(ctx context.Context, req *pb.SetDistinctRequest) (*pb.SetDistinctResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -541,12 +543,12 @@ func (s *SQLiteQueryBuilderServer) SetDistinct(_ context.Context, req *pb.SetDis
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDistinct(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDistinctResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) SetStrict(_ context.Context, req *pb.SetStrictRequest) (*pb.SetStrictResponse, error) {
+func (s *SQLiteQueryBuilderServer) SetStrict(ctx context.Context, req *pb.SetStrictRequest) (*pb.SetStrictResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -554,12 +556,12 @@ func (s *SQLiteQueryBuilderServer) SetStrict(_ context.Context, req *pb.SetStric
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetStrict(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStrictResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) SetStrictColumns(_ context.Context, req *pb.SetStrictColumnsRequest) (*pb.SetStrictColumnsResponse, error) {
+func (s *SQLiteQueryBuilderServer) SetStrictColumns(ctx context.Context, req *pb.SetStrictColumnsRequest) (*pb.SetStrictColumnsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -567,12 +569,12 @@ func (s *SQLiteQueryBuilderServer) SetStrictColumns(_ context.Context, req *pb.S
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetStrictColumns(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStrictColumnsResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) SetStrictGrammar(_ context.Context, req *pb.SetStrictGrammarRequest) (*pb.SetStrictGrammarResponse, error) {
+func (s *SQLiteQueryBuilderServer) SetStrictGrammar(ctx context.Context, req *pb.SetStrictGrammarRequest) (*pb.SetStrictGrammarResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -580,12 +582,12 @@ func (s *SQLiteQueryBuilderServer) SetStrictGrammar(_ context.Context, req *pb.S
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetStrictGrammar(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStrictGrammarResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) SetTables(_ context.Context, req *pb.SetTablesRequest) (*pb.SetTablesResponse, error) {
+func (s *SQLiteQueryBuilderServer) SetTables(ctx context.Context, req *pb.SetTablesRequest) (*pb.SetTablesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -593,12 +595,12 @@ func (s *SQLiteQueryBuilderServer) SetTables(_ context.Context, req *pb.SetTable
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTables(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTablesResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) Update(_ context.Context, req *pb.SQLiteQueryBuilderUpdateRequest) (*pb.UpdateResponse, error) {
+func (s *SQLiteQueryBuilderServer) Update(ctx context.Context, req *pb.SQLiteQueryBuilderUpdateRequest) (*pb.UpdateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -607,12 +609,12 @@ func (s *SQLiteQueryBuilderServer) Update(_ context.Context, req *pb.SQLiteQuery
 
 	result, err := mgr.Update(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateResponse{Result: result}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) AppendColumns(_ context.Context, req *pb.AppendColumnsRequest) (*pb.AppendColumnsResponse, error) {
+func (s *SQLiteQueryBuilderServer) AppendColumns(ctx context.Context, req *pb.AppendColumnsRequest) (*pb.AppendColumnsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -620,12 +622,12 @@ func (s *SQLiteQueryBuilderServer) AppendColumns(_ context.Context, req *pb.Appe
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AppendColumns(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendColumnsResponse{}, nil
 }
 
-func (s *SQLiteQueryBuilderServer) BuildQueryString(_ context.Context, req *pb.BuildQueryStringRequest) (*pb.BuildQueryStringResponse, error) {
+func (s *SQLiteQueryBuilderServer) BuildQueryString(ctx context.Context, req *pb.BuildQueryStringRequest) (*pb.BuildQueryStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -634,7 +636,7 @@ func (s *SQLiteQueryBuilderServer) BuildQueryString(_ context.Context, req *pb.B
 
 	result, err := mgr.BuildQueryString(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BuildQueryStringResponse{Result: result}, nil
 }

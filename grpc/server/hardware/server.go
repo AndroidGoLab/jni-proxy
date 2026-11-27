@@ -4,10 +4,12 @@ package hardware
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/hardware"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware"
@@ -22,22 +24,22 @@ type DisplayLutsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DisplayLutsServer) NewDisplayLuts(_ context.Context, req *pb.NewDisplayLutsRequest) (*pb.NewDisplayLutsResponse, error) {
+func (s *DisplayLutsServer) NewDisplayLuts(ctx context.Context, req *pb.NewDisplayLutsRequest) (*pb.NewDisplayLutsResponse, error) {
 	obj, err := jnipkg.NewDisplayLuts(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDisplayLutsResponse{Result: handle}, nil
 }
 
-func (s *DisplayLutsServer) Set1(_ context.Context, req *pb.Set1Request) (*pb.Set1Response, error) {
+func (s *DisplayLutsServer) Set1(ctx context.Context, req *pb.Set1Request) (*pb.Set1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *DisplayLutsServer) Set1(_ context.Context, req *pb.Set1Request) (*pb.Se
 	mgr := &jnipkg.DisplayLuts{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Set1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Set1Response{}, nil
 }
 
-func (s *DisplayLutsServer) Set2_1(_ context.Context, req *pb.Set2_1Request) (*pb.Set2_1Response, error) {
+func (s *DisplayLutsServer) Set2_1(ctx context.Context, req *pb.Set2_1Request) (*pb.Set2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *DisplayLutsServer) Set2_1(_ context.Context, req *pb.Set2_1Request) (*p
 	mgr := &jnipkg.DisplayLuts{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Set2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Set2_1Response{}, nil
 }
 
-func (s *DisplayLutsServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DisplayLutsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -72,7 +74,7 @@ func (s *DisplayLutsServer) ToString(_ context.Context, req *pb.ToStringRequest)
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -84,22 +86,22 @@ type SyncFenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SyncFenceServer) NewSyncFence(_ context.Context, req *pb.NewSyncFenceRequest) (*pb.NewSyncFenceResponse, error) {
+func (s *SyncFenceServer) NewSyncFence(ctx context.Context, req *pb.NewSyncFenceRequest) (*pb.NewSyncFenceResponse, error) {
 	obj, err := jnipkg.NewSyncFence(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSyncFenceResponse{Result: handle}, nil
 }
 
-func (s *SyncFenceServer) Await(_ context.Context, req *pb.AwaitRequest) (*pb.AwaitResponse, error) {
+func (s *SyncFenceServer) Await(ctx context.Context, req *pb.AwaitRequest) (*pb.AwaitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -108,12 +110,12 @@ func (s *SyncFenceServer) Await(_ context.Context, req *pb.AwaitRequest) (*pb.Aw
 
 	result, err := mgr.Await(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AwaitResponse{Result: result}, nil
 }
 
-func (s *SyncFenceServer) AwaitForever(_ context.Context, req *pb.AwaitForeverRequest) (*pb.AwaitForeverResponse, error) {
+func (s *SyncFenceServer) AwaitForever(ctx context.Context, req *pb.AwaitForeverRequest) (*pb.AwaitForeverResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -122,12 +124,12 @@ func (s *SyncFenceServer) AwaitForever(_ context.Context, req *pb.AwaitForeverRe
 
 	result, err := mgr.AwaitForever()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AwaitForeverResponse{Result: result}, nil
 }
 
-func (s *SyncFenceServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *SyncFenceServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -135,12 +137,12 @@ func (s *SyncFenceServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.Cl
 	mgr := &jnipkg.SyncFence{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *SyncFenceServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SyncFenceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -149,12 +151,12 @@ func (s *SyncFenceServer) DescribeContents(_ context.Context, req *pb.DescribeCo
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SyncFenceServer) GetSignalTime(_ context.Context, req *pb.GetSignalTimeRequest) (*pb.GetSignalTimeResponse, error) {
+func (s *SyncFenceServer) GetSignalTime(ctx context.Context, req *pb.GetSignalTimeRequest) (*pb.GetSignalTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -163,12 +165,12 @@ func (s *SyncFenceServer) GetSignalTime(_ context.Context, req *pb.GetSignalTime
 
 	result, err := mgr.GetSignalTime()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSignalTimeResponse{Result: result}, nil
 }
 
-func (s *SyncFenceServer) IsValid(_ context.Context, req *pb.IsValidRequest) (*pb.IsValidResponse, error) {
+func (s *SyncFenceServer) IsValid(ctx context.Context, req *pb.IsValidRequest) (*pb.IsValidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -177,12 +179,12 @@ func (s *SyncFenceServer) IsValid(_ context.Context, req *pb.IsValidRequest) (*p
 
 	result, err := mgr.IsValid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsValidResponse{Result: result}, nil
 }
 
-func (s *SyncFenceServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SyncFenceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -190,7 +192,7 @@ func (s *SyncFenceServer) WriteToParcel(_ context.Context, req *pb.WriteToParcel
 	mgr := &jnipkg.SyncFence{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -202,22 +204,22 @@ type GeomagneticFieldServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *GeomagneticFieldServer) NewGeomagneticField(_ context.Context, req *pb.NewGeomagneticFieldRequest) (*pb.NewGeomagneticFieldResponse, error) {
+func (s *GeomagneticFieldServer) NewGeomagneticField(ctx context.Context, req *pb.NewGeomagneticFieldRequest) (*pb.NewGeomagneticFieldResponse, error) {
 	obj, err := jnipkg.NewGeomagneticField(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGeomagneticFieldResponse{Result: handle}, nil
 }
 
-func (s *GeomagneticFieldServer) GetDeclination(_ context.Context, req *pb.GetDeclinationRequest) (*pb.GetDeclinationResponse, error) {
+func (s *GeomagneticFieldServer) GetDeclination(ctx context.Context, req *pb.GetDeclinationRequest) (*pb.GetDeclinationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -226,12 +228,12 @@ func (s *GeomagneticFieldServer) GetDeclination(_ context.Context, req *pb.GetDe
 
 	result, err := mgr.GetDeclination()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDeclinationResponse{Result: result}, nil
 }
 
-func (s *GeomagneticFieldServer) GetFieldStrength(_ context.Context, req *pb.GetFieldStrengthRequest) (*pb.GetFieldStrengthResponse, error) {
+func (s *GeomagneticFieldServer) GetFieldStrength(ctx context.Context, req *pb.GetFieldStrengthRequest) (*pb.GetFieldStrengthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -240,12 +242,12 @@ func (s *GeomagneticFieldServer) GetFieldStrength(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetFieldStrength()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFieldStrengthResponse{Result: result}, nil
 }
 
-func (s *GeomagneticFieldServer) GetHorizontalStrength(_ context.Context, req *pb.GetHorizontalStrengthRequest) (*pb.GetHorizontalStrengthResponse, error) {
+func (s *GeomagneticFieldServer) GetHorizontalStrength(ctx context.Context, req *pb.GetHorizontalStrengthRequest) (*pb.GetHorizontalStrengthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -254,12 +256,12 @@ func (s *GeomagneticFieldServer) GetHorizontalStrength(_ context.Context, req *p
 
 	result, err := mgr.GetHorizontalStrength()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHorizontalStrengthResponse{Result: result}, nil
 }
 
-func (s *GeomagneticFieldServer) GetInclination(_ context.Context, req *pb.GetInclinationRequest) (*pb.GetInclinationResponse, error) {
+func (s *GeomagneticFieldServer) GetInclination(ctx context.Context, req *pb.GetInclinationRequest) (*pb.GetInclinationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -268,12 +270,12 @@ func (s *GeomagneticFieldServer) GetInclination(_ context.Context, req *pb.GetIn
 
 	result, err := mgr.GetInclination()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInclinationResponse{Result: result}, nil
 }
 
-func (s *GeomagneticFieldServer) GetX(_ context.Context, req *pb.GetXRequest) (*pb.GetXResponse, error) {
+func (s *GeomagneticFieldServer) GetX(ctx context.Context, req *pb.GetXRequest) (*pb.GetXResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -282,12 +284,12 @@ func (s *GeomagneticFieldServer) GetX(_ context.Context, req *pb.GetXRequest) (*
 
 	result, err := mgr.GetX()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetXResponse{Result: result}, nil
 }
 
-func (s *GeomagneticFieldServer) GetY(_ context.Context, req *pb.GetYRequest) (*pb.GetYResponse, error) {
+func (s *GeomagneticFieldServer) GetY(ctx context.Context, req *pb.GetYRequest) (*pb.GetYResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -296,12 +298,12 @@ func (s *GeomagneticFieldServer) GetY(_ context.Context, req *pb.GetYRequest) (*
 
 	result, err := mgr.GetY()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetYResponse{Result: result}, nil
 }
 
-func (s *GeomagneticFieldServer) GetZ(_ context.Context, req *pb.GetZRequest) (*pb.GetZResponse, error) {
+func (s *GeomagneticFieldServer) GetZ(ctx context.Context, req *pb.GetZRequest) (*pb.GetZResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -310,7 +312,7 @@ func (s *GeomagneticFieldServer) GetZ(_ context.Context, req *pb.GetZRequest) (*
 
 	result, err := mgr.GetZ()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetZResponse{Result: result}, nil
 }
@@ -322,462 +324,462 @@ type SensorManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SensorManagerServer) CancelTriggerSensor(_ context.Context, req *pb.CancelTriggerSensorRequest) (*pb.CancelTriggerSensorResponse, error) {
+func (s *SensorManagerServer) CancelTriggerSensor(ctx context.Context, req *pb.CancelTriggerSensorRequest) (*pb.CancelTriggerSensorResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CancelTriggerSensor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelTriggerSensorResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) CreateDirectChannel1(_ context.Context, req *pb.CreateDirectChannel1Request) (*pb.CreateDirectChannel1Response, error) {
+func (s *SensorManagerServer) CreateDirectChannel1(ctx context.Context, req *pb.CreateDirectChannel1Request) (*pb.CreateDirectChannel1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateDirectChannel1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateDirectChannel1Response{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) CreateDirectChannel1_1(_ context.Context, req *pb.CreateDirectChannel1_1Request) (*pb.CreateDirectChannel1_1Response, error) {
+func (s *SensorManagerServer) CreateDirectChannel1_1(ctx context.Context, req *pb.CreateDirectChannel1_1Request) (*pb.CreateDirectChannel1_1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateDirectChannel1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateDirectChannel1_1Response{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) Flush(_ context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
+func (s *SensorManagerServer) Flush(ctx context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Flush(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FlushResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) GetDefaultSensor1(_ context.Context, req *pb.GetDefaultSensor1Request) (*pb.GetDefaultSensor1Response, error) {
+func (s *SensorManagerServer) GetDefaultSensor1(ctx context.Context, req *pb.GetDefaultSensor1Request) (*pb.GetDefaultSensor1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDefaultSensor1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultSensor1Response{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) GetDefaultSensor2_1(_ context.Context, req *pb.GetDefaultSensor2_1Request) (*pb.GetDefaultSensor2_1Response, error) {
+func (s *SensorManagerServer) GetDefaultSensor2_1(ctx context.Context, req *pb.GetDefaultSensor2_1Request) (*pb.GetDefaultSensor2_1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDefaultSensor2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultSensor2_1Response{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) GetDynamicSensorList(_ context.Context, req *pb.GetDynamicSensorListRequest) (*pb.GetDynamicSensorListResponse, error) {
+func (s *SensorManagerServer) GetDynamicSensorList(ctx context.Context, req *pb.GetDynamicSensorListRequest) (*pb.GetDynamicSensorListResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDynamicSensorList(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDynamicSensorListResponse{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) GetSensorList(_ context.Context, req *pb.GetSensorListRequest) (*pb.GetSensorListResponse, error) {
+func (s *SensorManagerServer) GetSensorList(ctx context.Context, req *pb.GetSensorListRequest) (*pb.GetSensorListResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSensorList(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSensorListResponse{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) GetSensors(_ context.Context, req *pb.GetSensorsRequest) (*pb.GetSensorsResponse, error) {
+func (s *SensorManagerServer) GetSensors(ctx context.Context, req *pb.GetSensorsRequest) (*pb.GetSensorsResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSensors()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSensorsResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) IsDynamicSensorDiscoverySupported(_ context.Context, req *pb.IsDynamicSensorDiscoverySupportedRequest) (*pb.IsDynamicSensorDiscoverySupportedResponse, error) {
+func (s *SensorManagerServer) IsDynamicSensorDiscoverySupported(ctx context.Context, req *pb.IsDynamicSensorDiscoverySupportedRequest) (*pb.IsDynamicSensorDiscoverySupportedResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDynamicSensorDiscoverySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDynamicSensorDiscoverySupportedResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) RegisterDynamicSensorCallback(_ context.Context, req *pb.RegisterDynamicSensorCallbackRequest) (*pb.RegisterDynamicSensorCallbackResponse, error) {
+func (s *SensorManagerServer) RegisterDynamicSensorCallback(ctx context.Context, req *pb.RegisterDynamicSensorCallbackRequest) (*pb.RegisterDynamicSensorCallbackResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterDynamicSensorCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDynamicSensorCallbackResponse{}, nil
 }
 
-func (s *SensorManagerServer) RegisterListener3(_ context.Context, req *pb.RegisterListener3Request) (*pb.RegisterListener3Response, error) {
+func (s *SensorManagerServer) RegisterListener3(ctx context.Context, req *pb.RegisterListener3Request) (*pb.RegisterListener3Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterListener3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterListener3Response{Result: result}, nil
 }
 
-func (s *SensorManagerServer) RegisterListener4_1(_ context.Context, req *pb.RegisterListener4_1Request) (*pb.RegisterListener4_1Response, error) {
+func (s *SensorManagerServer) RegisterListener4_1(ctx context.Context, req *pb.RegisterListener4_1Request) (*pb.RegisterListener4_1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterListener4_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterListener4_1Response{Result: result}, nil
 }
 
-func (s *SensorManagerServer) RegisterListener2_2(_ context.Context, req *pb.RegisterListener2_2Request) (*pb.RegisterListener2_2Response, error) {
+func (s *SensorManagerServer) RegisterListener2_2(ctx context.Context, req *pb.RegisterListener2_2Request) (*pb.RegisterListener2_2Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterListener2_2(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterListener2_2Response{Result: result}, nil
 }
 
-func (s *SensorManagerServer) RegisterListener3_3(_ context.Context, req *pb.RegisterListener3_3Request) (*pb.RegisterListener3_3Response, error) {
+func (s *SensorManagerServer) RegisterListener3_3(ctx context.Context, req *pb.RegisterListener3_3Request) (*pb.RegisterListener3_3Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RegisterListener3_3(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterListener3_3Response{Result: result}, nil
 }
 
-func (s *SensorManagerServer) RequestTriggerSensor(_ context.Context, req *pb.RequestTriggerSensorRequest) (*pb.RequestTriggerSensorResponse, error) {
+func (s *SensorManagerServer) RequestTriggerSensor(ctx context.Context, req *pb.RequestTriggerSensorRequest) (*pb.RequestTriggerSensorResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RequestTriggerSensor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestTriggerSensorResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) UnregisterDynamicSensorCallback(_ context.Context, req *pb.UnregisterDynamicSensorCallbackRequest) (*pb.UnregisterDynamicSensorCallbackResponse, error) {
+func (s *SensorManagerServer) UnregisterDynamicSensorCallback(ctx context.Context, req *pb.UnregisterDynamicSensorCallbackRequest) (*pb.UnregisterDynamicSensorCallbackResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterDynamicSensorCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDynamicSensorCallbackResponse{}, nil
 }
 
-func (s *SensorManagerServer) UnregisterListener1(_ context.Context, req *pb.UnregisterListener1Request) (*pb.UnregisterListener1Response, error) {
+func (s *SensorManagerServer) UnregisterListener1(ctx context.Context, req *pb.UnregisterListener1Request) (*pb.UnregisterListener1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterListener1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener1Response{}, nil
 }
 
-func (s *SensorManagerServer) UnregisterListener2_1(_ context.Context, req *pb.UnregisterListener2_1Request) (*pb.UnregisterListener2_1Response, error) {
+func (s *SensorManagerServer) UnregisterListener2_1(ctx context.Context, req *pb.UnregisterListener2_1Request) (*pb.UnregisterListener2_1Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterListener2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener2_1Response{}, nil
 }
 
-func (s *SensorManagerServer) UnregisterListener1_2(_ context.Context, req *pb.UnregisterListener1_2Request) (*pb.UnregisterListener1_2Response, error) {
+func (s *SensorManagerServer) UnregisterListener1_2(ctx context.Context, req *pb.UnregisterListener1_2Request) (*pb.UnregisterListener1_2Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterListener1_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener1_2Response{}, nil
 }
 
-func (s *SensorManagerServer) UnregisterListener2_3(_ context.Context, req *pb.UnregisterListener2_3Request) (*pb.UnregisterListener2_3Response, error) {
+func (s *SensorManagerServer) UnregisterListener2_3(ctx context.Context, req *pb.UnregisterListener2_3Request) (*pb.UnregisterListener2_3Response, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterListener2_3(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener2_3Response{}, nil
 }
 
-func (s *SensorManagerServer) GetAltitude(_ context.Context, req *pb.GetAltitudeRequest) (*pb.GetAltitudeResponse, error) {
+func (s *SensorManagerServer) GetAltitude(ctx context.Context, req *pb.GetAltitudeRequest) (*pb.GetAltitudeResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAltitude(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAltitudeResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) GetAngleChange(_ context.Context, req *pb.GetAngleChangeRequest) (*pb.GetAngleChangeResponse, error) {
+func (s *SensorManagerServer) GetAngleChange(ctx context.Context, req *pb.GetAngleChangeRequest) (*pb.GetAngleChangeResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetAngleChange(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAngleChangeResponse{}, nil
 }
 
-func (s *SensorManagerServer) GetInclination(_ context.Context, req *pb.SensorManagerGetInclinationRequest) (*pb.GetInclinationResponse, error) {
+func (s *SensorManagerServer) GetInclination(ctx context.Context, req *pb.SensorManagerGetInclinationRequest) (*pb.GetInclinationResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInclination(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInclinationResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) GetOrientation(_ context.Context, req *pb.GetOrientationRequest) (*pb.GetOrientationResponse, error) {
+func (s *SensorManagerServer) GetOrientation(ctx context.Context, req *pb.GetOrientationRequest) (*pb.GetOrientationResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetOrientation(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOrientationResponse{Result: handle}, nil
 }
 
-func (s *SensorManagerServer) GetQuaternionFromVector(_ context.Context, req *pb.GetQuaternionFromVectorRequest) (*pb.GetQuaternionFromVectorResponse, error) {
+func (s *SensorManagerServer) GetQuaternionFromVector(ctx context.Context, req *pb.GetQuaternionFromVectorRequest) (*pb.GetQuaternionFromVectorResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetQuaternionFromVector(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetQuaternionFromVectorResponse{}, nil
 }
 
-func (s *SensorManagerServer) GetRotationMatrix(_ context.Context, req *pb.GetRotationMatrixRequest) (*pb.GetRotationMatrixResponse, error) {
+func (s *SensorManagerServer) GetRotationMatrix(ctx context.Context, req *pb.GetRotationMatrixRequest) (*pb.GetRotationMatrixResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetRotationMatrix(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRotationMatrixResponse{Result: result}, nil
 }
 
-func (s *SensorManagerServer) GetRotationMatrixFromVector(_ context.Context, req *pb.GetRotationMatrixFromVectorRequest) (*pb.GetRotationMatrixFromVectorResponse, error) {
+func (s *SensorManagerServer) GetRotationMatrixFromVector(ctx context.Context, req *pb.GetRotationMatrixFromVectorRequest) (*pb.GetRotationMatrixFromVectorResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetRotationMatrixFromVector(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRotationMatrixFromVectorResponse{}, nil
 }
 
-func (s *SensorManagerServer) RemapCoordinateSystem(_ context.Context, req *pb.RemapCoordinateSystemRequest) (*pb.RemapCoordinateSystemResponse, error) {
+func (s *SensorManagerServer) RemapCoordinateSystem(ctx context.Context, req *pb.RemapCoordinateSystemRequest) (*pb.RemapCoordinateSystemResponse, error) {
 	mgr, err := jnipkg.NewSensorManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemapCoordinateSystem(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemapCoordinateSystemResponse{Result: result}, nil
 }

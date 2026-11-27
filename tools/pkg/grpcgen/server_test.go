@@ -184,7 +184,9 @@ func TestRenderServerToString_Location(t *testing.T) {
 		{"proto response", "&pb.GetLastKnownLocationResponse{"},
 		{"bool method", "func (s *ManagerServer) IsProviderEnabled"},
 		{"bool result", "Result: result"},
-		{"error return", "status.Errorf(codes.Internal,"},
+		{"error return", "jnistatus.FromError("},
+		{"jnistatus import", `"github.com/AndroidGoLab/jni/jnistatus"`},
+		{"named ctx", "GetLastKnownLocation(ctx context.Context,"},
 	}
 	for _, c := range checks {
 		if !strings.Contains(output, c.pattern) {

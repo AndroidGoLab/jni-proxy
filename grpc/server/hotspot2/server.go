@@ -4,10 +4,12 @@ package hotspot2
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/hotspot2"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/wifi/hotspot2"
@@ -22,22 +24,22 @@ type PasspointConfigurationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PasspointConfigurationServer) NewPasspointConfiguration(_ context.Context, req *pb.NewPasspointConfigurationRequest) (*pb.NewPasspointConfigurationResponse, error) {
+func (s *PasspointConfigurationServer) NewPasspointConfiguration(ctx context.Context, req *pb.NewPasspointConfigurationRequest) (*pb.NewPasspointConfigurationResponse, error) {
 	obj, err := jnipkg.NewPasspointConfiguration(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPasspointConfigurationResponse{Result: handle}, nil
 }
 
-func (s *PasspointConfigurationServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *PasspointConfigurationServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *PasspointConfigurationServer) DescribeContents(_ context.Context, req *
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *PasspointConfigurationServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *PasspointConfigurationServer) Equals(_ context.Context, req *pb.EqualsR
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) GetCredential(_ context.Context, req *pb.GetCredentialRequest) (*pb.GetCredentialResponse, error) {
+func (s *PasspointConfigurationServer) GetCredential(ctx context.Context, req *pb.GetCredentialRequest) (*pb.GetCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *PasspointConfigurationServer) GetCredential(_ context.Context, req *pb.
 
 	result, err := mgr.GetCredential()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCredentialResponse{Result: handle}, nil
 }
 
-func (s *PasspointConfigurationServer) GetDecoratedIdentityPrefix(_ context.Context, req *pb.GetDecoratedIdentityPrefixRequest) (*pb.GetDecoratedIdentityPrefixResponse, error) {
+func (s *PasspointConfigurationServer) GetDecoratedIdentityPrefix(ctx context.Context, req *pb.GetDecoratedIdentityPrefixRequest) (*pb.GetDecoratedIdentityPrefixResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *PasspointConfigurationServer) GetDecoratedIdentityPrefix(_ context.Cont
 
 	result, err := mgr.GetDecoratedIdentityPrefix()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDecoratedIdentityPrefixResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) GetHomeSp(_ context.Context, req *pb.GetHomeSpRequest) (*pb.GetHomeSpResponse, error) {
+func (s *PasspointConfigurationServer) GetHomeSp(ctx context.Context, req *pb.GetHomeSpRequest) (*pb.GetHomeSpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,21 +113,21 @@ func (s *PasspointConfigurationServer) GetHomeSp(_ context.Context, req *pb.GetH
 
 	result, err := mgr.GetHomeSp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHomeSpResponse{Result: handle}, nil
 }
 
-func (s *PasspointConfigurationServer) GetSubscriptionExpirationTimeMillis(_ context.Context, req *pb.GetSubscriptionExpirationTimeMillisRequest) (*pb.GetSubscriptionExpirationTimeMillisResponse, error) {
+func (s *PasspointConfigurationServer) GetSubscriptionExpirationTimeMillis(ctx context.Context, req *pb.GetSubscriptionExpirationTimeMillisRequest) (*pb.GetSubscriptionExpirationTimeMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *PasspointConfigurationServer) GetSubscriptionExpirationTimeMillis(_ con
 
 	result, err := mgr.GetSubscriptionExpirationTimeMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSubscriptionExpirationTimeMillisResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) GetUniqueId(_ context.Context, req *pb.GetUniqueIdRequest) (*pb.GetUniqueIdResponse, error) {
+func (s *PasspointConfigurationServer) GetUniqueId(ctx context.Context, req *pb.GetUniqueIdRequest) (*pb.GetUniqueIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -148,12 +150,12 @@ func (s *PasspointConfigurationServer) GetUniqueId(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetUniqueId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUniqueIdResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *PasspointConfigurationServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -162,12 +164,12 @@ func (s *PasspointConfigurationServer) HashCode(_ context.Context, req *pb.HashC
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) IsOsuProvisioned(_ context.Context, req *pb.IsOsuProvisionedRequest) (*pb.IsOsuProvisionedResponse, error) {
+func (s *PasspointConfigurationServer) IsOsuProvisioned(ctx context.Context, req *pb.IsOsuProvisionedRequest) (*pb.IsOsuProvisionedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -176,12 +178,12 @@ func (s *PasspointConfigurationServer) IsOsuProvisioned(_ context.Context, req *
 
 	result, err := mgr.IsOsuProvisioned()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsOsuProvisionedResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) SetCredential(_ context.Context, req *pb.SetCredentialRequest) (*pb.SetCredentialResponse, error) {
+func (s *PasspointConfigurationServer) SetCredential(ctx context.Context, req *pb.SetCredentialRequest) (*pb.SetCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -189,12 +191,12 @@ func (s *PasspointConfigurationServer) SetCredential(_ context.Context, req *pb.
 	mgr := &jnipkg.PasspointConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCredential(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCredentialResponse{}, nil
 }
 
-func (s *PasspointConfigurationServer) SetDecoratedIdentityPrefix(_ context.Context, req *pb.SetDecoratedIdentityPrefixRequest) (*pb.SetDecoratedIdentityPrefixResponse, error) {
+func (s *PasspointConfigurationServer) SetDecoratedIdentityPrefix(ctx context.Context, req *pb.SetDecoratedIdentityPrefixRequest) (*pb.SetDecoratedIdentityPrefixResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -202,12 +204,12 @@ func (s *PasspointConfigurationServer) SetDecoratedIdentityPrefix(_ context.Cont
 	mgr := &jnipkg.PasspointConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDecoratedIdentityPrefix(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDecoratedIdentityPrefixResponse{}, nil
 }
 
-func (s *PasspointConfigurationServer) SetHomeSp(_ context.Context, req *pb.SetHomeSpRequest) (*pb.SetHomeSpResponse, error) {
+func (s *PasspointConfigurationServer) SetHomeSp(ctx context.Context, req *pb.SetHomeSpRequest) (*pb.SetHomeSpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -215,12 +217,12 @@ func (s *PasspointConfigurationServer) SetHomeSp(_ context.Context, req *pb.SetH
 	mgr := &jnipkg.PasspointConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetHomeSp(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHomeSpResponse{}, nil
 }
 
-func (s *PasspointConfigurationServer) SetSubscriptionExpirationTimeInMillis(_ context.Context, req *pb.SetSubscriptionExpirationTimeInMillisRequest) (*pb.SetSubscriptionExpirationTimeInMillisResponse, error) {
+func (s *PasspointConfigurationServer) SetSubscriptionExpirationTimeInMillis(ctx context.Context, req *pb.SetSubscriptionExpirationTimeInMillisRequest) (*pb.SetSubscriptionExpirationTimeInMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -228,12 +230,12 @@ func (s *PasspointConfigurationServer) SetSubscriptionExpirationTimeInMillis(_ c
 	mgr := &jnipkg.PasspointConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSubscriptionExpirationTimeInMillis(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSubscriptionExpirationTimeInMillisResponse{}, nil
 }
 
-func (s *PasspointConfigurationServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PasspointConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -242,12 +244,12 @@ func (s *PasspointConfigurationServer) ToString(_ context.Context, req *pb.ToStr
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *PasspointConfigurationServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *PasspointConfigurationServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -255,7 +257,7 @@ func (s *PasspointConfigurationServer) WriteToParcel(_ context.Context, req *pb.
 	mgr := &jnipkg.PasspointConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

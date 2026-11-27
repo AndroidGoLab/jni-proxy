@@ -4,15 +4,15 @@ package people
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/people"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/people"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,63 +22,63 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AddOrUpdateStatus(_ context.Context, req *pb.AddOrUpdateStatusRequest) (*pb.AddOrUpdateStatusResponse, error) {
+func (s *ManagerServer) AddOrUpdateStatus(ctx context.Context, req *pb.AddOrUpdateStatusRequest) (*pb.AddOrUpdateStatusResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddOrUpdateStatus(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOrUpdateStatusResponse{}, nil
 }
 
-func (s *ManagerServer) ClearStatus(_ context.Context, req *pb.ClearStatusRequest) (*pb.ClearStatusResponse, error) {
+func (s *ManagerServer) ClearStatus(ctx context.Context, req *pb.ClearStatusRequest) (*pb.ClearStatusResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearStatus(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearStatusResponse{}, nil
 }
 
-func (s *ManagerServer) ClearStatuses(_ context.Context, req *pb.ClearStatusesRequest) (*pb.ClearStatusesResponse, error) {
+func (s *ManagerServer) ClearStatuses(ctx context.Context, req *pb.ClearStatusesRequest) (*pb.ClearStatusesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearStatuses(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearStatusesResponse{}, nil
 }
 
-func (s *ManagerServer) GetStatuses(_ context.Context, req *pb.GetStatusesRequest) (*pb.GetStatusesResponse, error) {
+func (s *ManagerServer) GetStatuses(ctx context.Context, req *pb.GetStatusesRequest) (*pb.GetStatusesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStatuses(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStatusesResponse{Result: handle}, nil

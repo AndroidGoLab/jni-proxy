@@ -4,15 +4,15 @@ package domain
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/domain"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/content/pm/verify/domain"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // VerificationManagerServer implements pb.VerificationManagerServiceServer.
@@ -22,24 +22,24 @@ type VerificationManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *VerificationManagerServer) GetDomainVerificationUserState(_ context.Context, req *pb.GetDomainVerificationUserStateRequest) (*pb.GetDomainVerificationUserStateResponse, error) {
+func (s *VerificationManagerServer) GetDomainVerificationUserState(ctx context.Context, req *pb.GetDomainVerificationUserStateRequest) (*pb.GetDomainVerificationUserStateResponse, error) {
 	mgr, err := jnipkg.NewVerificationManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDomainVerificationUserState(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDomainVerificationUserStateResponse{Result: handle}, nil

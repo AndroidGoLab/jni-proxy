@@ -4,10 +4,12 @@ package toast
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/toast"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/widget/toast"
@@ -22,22 +24,22 @@ type ToastServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ToastServer) NewToast(_ context.Context, req *pb.NewToastRequest) (*pb.NewToastResponse, error) {
+func (s *ToastServer) NewToast(ctx context.Context, req *pb.NewToastRequest) (*pb.NewToastResponse, error) {
 	obj, err := jnipkg.NewToast(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewToastResponse{Result: handle}, nil
 }
 
-func (s *ToastServer) AddCallback(_ context.Context, req *pb.AddCallbackRequest) (*pb.AddCallbackResponse, error) {
+func (s *ToastServer) AddCallback(ctx context.Context, req *pb.AddCallbackRequest) (*pb.AddCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *ToastServer) AddCallback(_ context.Context, req *pb.AddCallbackRequest)
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddCallbackResponse{}, nil
 }
 
-func (s *ToastServer) Cancel(_ context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
+func (s *ToastServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *ToastServer) Cancel(_ context.Context, req *pb.CancelRequest) (*pb.Canc
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Cancel(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelResponse{}, nil
 }
 
-func (s *ToastServer) GetDuration(_ context.Context, req *pb.GetDurationRequest) (*pb.GetDurationResponse, error) {
+func (s *ToastServer) GetDuration(ctx context.Context, req *pb.GetDurationRequest) (*pb.GetDurationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -72,12 +74,12 @@ func (s *ToastServer) GetDuration(_ context.Context, req *pb.GetDurationRequest)
 
 	result, err := mgr.GetDuration()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDurationResponse{Result: result}, nil
 }
 
-func (s *ToastServer) GetGravity(_ context.Context, req *pb.GetGravityRequest) (*pb.GetGravityResponse, error) {
+func (s *ToastServer) GetGravity(ctx context.Context, req *pb.GetGravityRequest) (*pb.GetGravityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -86,12 +88,12 @@ func (s *ToastServer) GetGravity(_ context.Context, req *pb.GetGravityRequest) (
 
 	result, err := mgr.GetGravity()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGravityResponse{Result: result}, nil
 }
 
-func (s *ToastServer) GetHorizontalMargin(_ context.Context, req *pb.GetHorizontalMarginRequest) (*pb.GetHorizontalMarginResponse, error) {
+func (s *ToastServer) GetHorizontalMargin(ctx context.Context, req *pb.GetHorizontalMarginRequest) (*pb.GetHorizontalMarginResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -100,12 +102,12 @@ func (s *ToastServer) GetHorizontalMargin(_ context.Context, req *pb.GetHorizont
 
 	result, err := mgr.GetHorizontalMargin()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHorizontalMarginResponse{Result: result}, nil
 }
 
-func (s *ToastServer) GetVerticalMargin(_ context.Context, req *pb.GetVerticalMarginRequest) (*pb.GetVerticalMarginResponse, error) {
+func (s *ToastServer) GetVerticalMargin(ctx context.Context, req *pb.GetVerticalMarginRequest) (*pb.GetVerticalMarginResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -114,12 +116,12 @@ func (s *ToastServer) GetVerticalMargin(_ context.Context, req *pb.GetVerticalMa
 
 	result, err := mgr.GetVerticalMargin()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVerticalMarginResponse{Result: result}, nil
 }
 
-func (s *ToastServer) GetView(_ context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
+func (s *ToastServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -128,21 +130,21 @@ func (s *ToastServer) GetView(_ context.Context, req *pb.GetViewRequest) (*pb.Ge
 
 	result, err := mgr.GetView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetViewResponse{Result: handle}, nil
 }
 
-func (s *ToastServer) GetXOffset(_ context.Context, req *pb.GetXOffsetRequest) (*pb.GetXOffsetResponse, error) {
+func (s *ToastServer) GetXOffset(ctx context.Context, req *pb.GetXOffsetRequest) (*pb.GetXOffsetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -151,12 +153,12 @@ func (s *ToastServer) GetXOffset(_ context.Context, req *pb.GetXOffsetRequest) (
 
 	result, err := mgr.GetXOffset()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetXOffsetResponse{Result: result}, nil
 }
 
-func (s *ToastServer) GetYOffset(_ context.Context, req *pb.GetYOffsetRequest) (*pb.GetYOffsetResponse, error) {
+func (s *ToastServer) GetYOffset(ctx context.Context, req *pb.GetYOffsetRequest) (*pb.GetYOffsetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -165,12 +167,12 @@ func (s *ToastServer) GetYOffset(_ context.Context, req *pb.GetYOffsetRequest) (
 
 	result, err := mgr.GetYOffset()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetYOffsetResponse{Result: result}, nil
 }
 
-func (s *ToastServer) RemoveCallback(_ context.Context, req *pb.RemoveCallbackRequest) (*pb.RemoveCallbackResponse, error) {
+func (s *ToastServer) RemoveCallback(ctx context.Context, req *pb.RemoveCallbackRequest) (*pb.RemoveCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -178,12 +180,12 @@ func (s *ToastServer) RemoveCallback(_ context.Context, req *pb.RemoveCallbackRe
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveCallbackResponse{}, nil
 }
 
-func (s *ToastServer) SetDuration(_ context.Context, req *pb.SetDurationRequest) (*pb.SetDurationResponse, error) {
+func (s *ToastServer) SetDuration(ctx context.Context, req *pb.SetDurationRequest) (*pb.SetDurationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -191,12 +193,12 @@ func (s *ToastServer) SetDuration(_ context.Context, req *pb.SetDurationRequest)
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDuration(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDurationResponse{}, nil
 }
 
-func (s *ToastServer) SetGravity(_ context.Context, req *pb.SetGravityRequest) (*pb.SetGravityResponse, error) {
+func (s *ToastServer) SetGravity(ctx context.Context, req *pb.SetGravityRequest) (*pb.SetGravityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -204,12 +206,12 @@ func (s *ToastServer) SetGravity(_ context.Context, req *pb.SetGravityRequest) (
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetGravity(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGravityResponse{}, nil
 }
 
-func (s *ToastServer) SetMargin(_ context.Context, req *pb.SetMarginRequest) (*pb.SetMarginResponse, error) {
+func (s *ToastServer) SetMargin(ctx context.Context, req *pb.SetMarginRequest) (*pb.SetMarginResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -217,12 +219,12 @@ func (s *ToastServer) SetMargin(_ context.Context, req *pb.SetMarginRequest) (*p
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMargin(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMarginResponse{}, nil
 }
 
-func (s *ToastServer) SetText1(_ context.Context, req *pb.SetText1Request) (*pb.SetText1Response, error) {
+func (s *ToastServer) SetText1(ctx context.Context, req *pb.SetText1Request) (*pb.SetText1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -230,12 +232,12 @@ func (s *ToastServer) SetText1(_ context.Context, req *pb.SetText1Request) (*pb.
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetText1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetText1Response{}, nil
 }
 
-func (s *ToastServer) SetText1_1(_ context.Context, req *pb.SetText1_1Request) (*pb.SetText1_1Response, error) {
+func (s *ToastServer) SetText1_1(ctx context.Context, req *pb.SetText1_1Request) (*pb.SetText1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -243,12 +245,12 @@ func (s *ToastServer) SetText1_1(_ context.Context, req *pb.SetText1_1Request) (
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetText1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetText1_1Response{}, nil
 }
 
-func (s *ToastServer) SetView(_ context.Context, req *pb.SetViewRequest) (*pb.SetViewResponse, error) {
+func (s *ToastServer) SetView(ctx context.Context, req *pb.SetViewRequest) (*pb.SetViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -256,12 +258,12 @@ func (s *ToastServer) SetView(_ context.Context, req *pb.SetViewRequest) (*pb.Se
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetView(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetViewResponse{}, nil
 }
 
-func (s *ToastServer) Show(_ context.Context, req *pb.ShowRequest) (*pb.ShowResponse, error) {
+func (s *ToastServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb.ShowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -269,12 +271,12 @@ func (s *ToastServer) Show(_ context.Context, req *pb.ShowRequest) (*pb.ShowResp
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Show(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowResponse{}, nil
 }
 
-func (s *ToastServer) MakeText3(_ context.Context, req *pb.MakeText3Request) (*pb.MakeText3Response, error) {
+func (s *ToastServer) MakeText3(ctx context.Context, req *pb.MakeText3Request) (*pb.MakeText3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -283,21 +285,21 @@ func (s *ToastServer) MakeText3(_ context.Context, req *pb.MakeText3Request) (*p
 
 	result, err := mgr.MakeText3(s.Ctx.Obj, req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.MakeText3Response{Result: handle}, nil
 }
 
-func (s *ToastServer) MakeText3_1(_ context.Context, req *pb.MakeText3_1Request) (*pb.MakeText3_1Response, error) {
+func (s *ToastServer) MakeText3_1(ctx context.Context, req *pb.MakeText3_1Request) (*pb.MakeText3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -306,15 +308,15 @@ func (s *ToastServer) MakeText3_1(_ context.Context, req *pb.MakeText3_1Request)
 
 	result, err := mgr.MakeText3_1(s.Ctx.Obj, req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.MakeText3_1Response{Result: handle}, nil

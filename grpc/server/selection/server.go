@@ -4,10 +4,12 @@ package selection
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/selection"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/graphics/pdf/models/selection"
@@ -22,22 +24,22 @@ type PageSelectionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PageSelectionServer) NewPageSelection(_ context.Context, req *pb.NewPageSelectionRequest) (*pb.NewPageSelectionResponse, error) {
+func (s *PageSelectionServer) NewPageSelection(ctx context.Context, req *pb.NewPageSelectionRequest) (*pb.NewPageSelectionResponse, error) {
 	obj, err := jnipkg.NewPageSelection(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPageSelectionResponse{Result: handle}, nil
 }
 
-func (s *PageSelectionServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *PageSelectionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *PageSelectionServer) DescribeContents(_ context.Context, req *pb.Descri
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *PageSelectionServer) GetPage(_ context.Context, req *pb.GetPageRequest) (*pb.GetPageResponse, error) {
+func (s *PageSelectionServer) GetPage(ctx context.Context, req *pb.GetPageRequest) (*pb.GetPageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *PageSelectionServer) GetPage(_ context.Context, req *pb.GetPageRequest)
 
 	result, err := mgr.GetPage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPageResponse{Result: result}, nil
 }
 
-func (s *PageSelectionServer) GetSelectedTextContents(_ context.Context, req *pb.GetSelectedTextContentsRequest) (*pb.GetSelectedTextContentsResponse, error) {
+func (s *PageSelectionServer) GetSelectedTextContents(ctx context.Context, req *pb.GetSelectedTextContentsRequest) (*pb.GetSelectedTextContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *PageSelectionServer) GetSelectedTextContents(_ context.Context, req *pb
 
 	result, err := mgr.GetSelectedTextContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSelectedTextContentsResponse{Result: handle}, nil
 }
 
-func (s *PageSelectionServer) GetStart(_ context.Context, req *pb.GetStartRequest) (*pb.GetStartResponse, error) {
+func (s *PageSelectionServer) GetStart(ctx context.Context, req *pb.GetStartRequest) (*pb.GetStartResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,21 +99,21 @@ func (s *PageSelectionServer) GetStart(_ context.Context, req *pb.GetStartReques
 
 	result, err := mgr.GetStart()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStartResponse{Result: handle}, nil
 }
 
-func (s *PageSelectionServer) GetStop(_ context.Context, req *pb.GetStopRequest) (*pb.GetStopResponse, error) {
+func (s *PageSelectionServer) GetStop(ctx context.Context, req *pb.GetStopRequest) (*pb.GetStopResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,21 +122,21 @@ func (s *PageSelectionServer) GetStop(_ context.Context, req *pb.GetStopRequest)
 
 	result, err := mgr.GetStop()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStopResponse{Result: handle}, nil
 }
 
-func (s *PageSelectionServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *PageSelectionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -142,7 +144,7 @@ func (s *PageSelectionServer) WriteToParcel(_ context.Context, req *pb.WriteToPa
 	mgr := &jnipkg.PageSelection{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -154,22 +156,22 @@ type BoundaryServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BoundaryServer) NewBoundary(_ context.Context, req *pb.NewBoundaryRequest) (*pb.NewBoundaryResponse, error) {
+func (s *BoundaryServer) NewBoundary(ctx context.Context, req *pb.NewBoundaryRequest) (*pb.NewBoundaryResponse, error) {
 	obj, err := jnipkg.NewBoundary(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBoundaryResponse{Result: handle}, nil
 }
 
-func (s *BoundaryServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *BoundaryServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -178,12 +180,12 @@ func (s *BoundaryServer) DescribeContents(_ context.Context, req *pb.DescribeCon
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *BoundaryServer) GetIndex(_ context.Context, req *pb.GetIndexRequest) (*pb.GetIndexResponse, error) {
+func (s *BoundaryServer) GetIndex(ctx context.Context, req *pb.GetIndexRequest) (*pb.GetIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -192,12 +194,12 @@ func (s *BoundaryServer) GetIndex(_ context.Context, req *pb.GetIndexRequest) (*
 
 	result, err := mgr.GetIndex()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIndexResponse{Result: result}, nil
 }
 
-func (s *BoundaryServer) GetIsRtl(_ context.Context, req *pb.GetIsRtlRequest) (*pb.GetIsRtlResponse, error) {
+func (s *BoundaryServer) GetIsRtl(ctx context.Context, req *pb.GetIsRtlRequest) (*pb.GetIsRtlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -206,12 +208,12 @@ func (s *BoundaryServer) GetIsRtl(_ context.Context, req *pb.GetIsRtlRequest) (*
 
 	result, err := mgr.GetIsRtl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIsRtlResponse{Result: result}, nil
 }
 
-func (s *BoundaryServer) GetPoint(_ context.Context, req *pb.GetPointRequest) (*pb.GetPointResponse, error) {
+func (s *BoundaryServer) GetPoint(ctx context.Context, req *pb.GetPointRequest) (*pb.GetPointResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -220,21 +222,21 @@ func (s *BoundaryServer) GetPoint(_ context.Context, req *pb.GetPointRequest) (*
 
 	result, err := mgr.GetPoint()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPointResponse{Result: handle}, nil
 }
 
-func (s *BoundaryServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *BoundaryServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -242,7 +244,7 @@ func (s *BoundaryServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelR
 	mgr := &jnipkg.Boundary{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

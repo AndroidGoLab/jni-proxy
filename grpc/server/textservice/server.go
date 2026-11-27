@@ -4,10 +4,12 @@ package textservice
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/textservice"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/view/textservice"
@@ -22,22 +24,22 @@ type TextInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TextInfoServer) NewTextInfo(_ context.Context, req *pb.NewTextInfoRequest) (*pb.NewTextInfoResponse, error) {
+func (s *TextInfoServer) NewTextInfo(ctx context.Context, req *pb.NewTextInfoRequest) (*pb.NewTextInfoResponse, error) {
 	obj, err := jnipkg.NewTextInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTextInfoResponse{Result: handle}, nil
 }
 
-func (s *TextInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *TextInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *TextInfoServer) DescribeContents(_ context.Context, req *pb.DescribeCon
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *TextInfoServer) GetCharSequence(_ context.Context, req *pb.GetCharSequenceRequest) (*pb.GetCharSequenceResponse, error) {
+func (s *TextInfoServer) GetCharSequence(ctx context.Context, req *pb.GetCharSequenceRequest) (*pb.GetCharSequenceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *TextInfoServer) GetCharSequence(_ context.Context, req *pb.GetCharSeque
 
 	result, err := mgr.GetCharSequence()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCharSequenceResponse{Result: handle}, nil
 }
 
-func (s *TextInfoServer) GetCookie(_ context.Context, req *pb.GetCookieRequest) (*pb.GetCookieResponse, error) {
+func (s *TextInfoServer) GetCookie(ctx context.Context, req *pb.GetCookieRequest) (*pb.GetCookieResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,12 +85,12 @@ func (s *TextInfoServer) GetCookie(_ context.Context, req *pb.GetCookieRequest) 
 
 	result, err := mgr.GetCookie()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCookieResponse{Result: result}, nil
 }
 
-func (s *TextInfoServer) GetSequence(_ context.Context, req *pb.GetSequenceRequest) (*pb.GetSequenceResponse, error) {
+func (s *TextInfoServer) GetSequence(ctx context.Context, req *pb.GetSequenceRequest) (*pb.GetSequenceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *TextInfoServer) GetSequence(_ context.Context, req *pb.GetSequenceReque
 
 	result, err := mgr.GetSequence()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSequenceResponse{Result: result}, nil
 }
 
-func (s *TextInfoServer) GetText(_ context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
+func (s *TextInfoServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,12 +113,12 @@ func (s *TextInfoServer) GetText(_ context.Context, req *pb.GetTextRequest) (*pb
 
 	result, err := mgr.GetText()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTextResponse{Result: result}, nil
 }
 
-func (s *TextInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *TextInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -124,7 +126,7 @@ func (s *TextInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelR
 	mgr := &jnipkg.TextInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -136,22 +138,22 @@ type SpellCheckerSubtypeServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SpellCheckerSubtypeServer) NewSpellCheckerSubtype(_ context.Context, req *pb.NewSpellCheckerSubtypeRequest) (*pb.NewSpellCheckerSubtypeResponse, error) {
+func (s *SpellCheckerSubtypeServer) NewSpellCheckerSubtype(ctx context.Context, req *pb.NewSpellCheckerSubtypeRequest) (*pb.NewSpellCheckerSubtypeResponse, error) {
 	obj, err := jnipkg.NewSpellCheckerSubtype(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSpellCheckerSubtypeResponse{Result: handle}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) ContainsExtraValueKey(_ context.Context, req *pb.ContainsExtraValueKeyRequest) (*pb.ContainsExtraValueKeyResponse, error) {
+func (s *SpellCheckerSubtypeServer) ContainsExtraValueKey(ctx context.Context, req *pb.ContainsExtraValueKeyRequest) (*pb.ContainsExtraValueKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -160,12 +162,12 @@ func (s *SpellCheckerSubtypeServer) ContainsExtraValueKey(_ context.Context, req
 
 	result, err := mgr.ContainsExtraValueKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContainsExtraValueKeyResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SpellCheckerSubtypeServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -174,12 +176,12 @@ func (s *SpellCheckerSubtypeServer) DescribeContents(_ context.Context, req *pb.
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SpellCheckerSubtypeServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -188,12 +190,12 @@ func (s *SpellCheckerSubtypeServer) Equals(_ context.Context, req *pb.EqualsRequ
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) GetDisplayName(_ context.Context, req *pb.GetDisplayNameRequest) (*pb.GetDisplayNameResponse, error) {
+func (s *SpellCheckerSubtypeServer) GetDisplayName(ctx context.Context, req *pb.GetDisplayNameRequest) (*pb.GetDisplayNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -202,21 +204,21 @@ func (s *SpellCheckerSubtypeServer) GetDisplayName(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetDisplayName(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDisplayNameResponse{Result: handle}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) GetExtraValue(_ context.Context, req *pb.GetExtraValueRequest) (*pb.GetExtraValueResponse, error) {
+func (s *SpellCheckerSubtypeServer) GetExtraValue(ctx context.Context, req *pb.GetExtraValueRequest) (*pb.GetExtraValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -225,12 +227,12 @@ func (s *SpellCheckerSubtypeServer) GetExtraValue(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetExtraValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetExtraValueResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) GetExtraValueOf(_ context.Context, req *pb.GetExtraValueOfRequest) (*pb.GetExtraValueOfResponse, error) {
+func (s *SpellCheckerSubtypeServer) GetExtraValueOf(ctx context.Context, req *pb.GetExtraValueOfRequest) (*pb.GetExtraValueOfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -239,12 +241,12 @@ func (s *SpellCheckerSubtypeServer) GetExtraValueOf(_ context.Context, req *pb.G
 
 	result, err := mgr.GetExtraValueOf(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetExtraValueOfResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) GetLanguageTag(_ context.Context, req *pb.GetLanguageTagRequest) (*pb.GetLanguageTagResponse, error) {
+func (s *SpellCheckerSubtypeServer) GetLanguageTag(ctx context.Context, req *pb.GetLanguageTagRequest) (*pb.GetLanguageTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -253,12 +255,12 @@ func (s *SpellCheckerSubtypeServer) GetLanguageTag(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetLanguageTag()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLanguageTagResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) GetLocale(_ context.Context, req *pb.SpellCheckerSubtypeGetLocaleRequest) (*pb.GetLocaleResponse, error) {
+func (s *SpellCheckerSubtypeServer) GetLocale(ctx context.Context, req *pb.SpellCheckerSubtypeGetLocaleRequest) (*pb.GetLocaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -267,12 +269,12 @@ func (s *SpellCheckerSubtypeServer) GetLocale(_ context.Context, req *pb.SpellCh
 
 	result, err := mgr.GetLocale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLocaleResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) GetNameResId(_ context.Context, req *pb.GetNameResIdRequest) (*pb.GetNameResIdResponse, error) {
+func (s *SpellCheckerSubtypeServer) GetNameResId(ctx context.Context, req *pb.GetNameResIdRequest) (*pb.GetNameResIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -281,12 +283,12 @@ func (s *SpellCheckerSubtypeServer) GetNameResId(_ context.Context, req *pb.GetN
 
 	result, err := mgr.GetNameResId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNameResIdResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *SpellCheckerSubtypeServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -295,12 +297,12 @@ func (s *SpellCheckerSubtypeServer) HashCode(_ context.Context, req *pb.HashCode
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SpellCheckerSubtypeServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SpellCheckerSubtypeServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -308,7 +310,7 @@ func (s *SpellCheckerSubtypeServer) WriteToParcel(_ context.Context, req *pb.Wri
 	mgr := &jnipkg.SpellCheckerSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -320,22 +322,22 @@ type SentenceSuggestionsInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SentenceSuggestionsInfoServer) NewSentenceSuggestionsInfo(_ context.Context, req *pb.NewSentenceSuggestionsInfoRequest) (*pb.NewSentenceSuggestionsInfoResponse, error) {
+func (s *SentenceSuggestionsInfoServer) NewSentenceSuggestionsInfo(ctx context.Context, req *pb.NewSentenceSuggestionsInfoRequest) (*pb.NewSentenceSuggestionsInfoResponse, error) {
 	obj, err := jnipkg.NewSentenceSuggestionsInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSentenceSuggestionsInfoResponse{Result: handle}, nil
 }
 
-func (s *SentenceSuggestionsInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SentenceSuggestionsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -344,12 +346,12 @@ func (s *SentenceSuggestionsInfoServer) DescribeContents(_ context.Context, req 
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SentenceSuggestionsInfoServer) GetLengthAt(_ context.Context, req *pb.GetLengthAtRequest) (*pb.GetLengthAtResponse, error) {
+func (s *SentenceSuggestionsInfoServer) GetLengthAt(ctx context.Context, req *pb.GetLengthAtRequest) (*pb.GetLengthAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -358,12 +360,12 @@ func (s *SentenceSuggestionsInfoServer) GetLengthAt(_ context.Context, req *pb.G
 
 	result, err := mgr.GetLengthAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLengthAtResponse{Result: result}, nil
 }
 
-func (s *SentenceSuggestionsInfoServer) GetOffsetAt(_ context.Context, req *pb.GetOffsetAtRequest) (*pb.GetOffsetAtResponse, error) {
+func (s *SentenceSuggestionsInfoServer) GetOffsetAt(ctx context.Context, req *pb.GetOffsetAtRequest) (*pb.GetOffsetAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -372,12 +374,12 @@ func (s *SentenceSuggestionsInfoServer) GetOffsetAt(_ context.Context, req *pb.G
 
 	result, err := mgr.GetOffsetAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOffsetAtResponse{Result: result}, nil
 }
 
-func (s *SentenceSuggestionsInfoServer) GetSuggestionsCount(_ context.Context, req *pb.GetSuggestionsCountRequest) (*pb.GetSuggestionsCountResponse, error) {
+func (s *SentenceSuggestionsInfoServer) GetSuggestionsCount(ctx context.Context, req *pb.GetSuggestionsCountRequest) (*pb.GetSuggestionsCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -386,12 +388,12 @@ func (s *SentenceSuggestionsInfoServer) GetSuggestionsCount(_ context.Context, r
 
 	result, err := mgr.GetSuggestionsCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSuggestionsCountResponse{Result: result}, nil
 }
 
-func (s *SentenceSuggestionsInfoServer) GetSuggestionsInfoAt(_ context.Context, req *pb.GetSuggestionsInfoAtRequest) (*pb.GetSuggestionsInfoAtResponse, error) {
+func (s *SentenceSuggestionsInfoServer) GetSuggestionsInfoAt(ctx context.Context, req *pb.GetSuggestionsInfoAtRequest) (*pb.GetSuggestionsInfoAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -400,21 +402,21 @@ func (s *SentenceSuggestionsInfoServer) GetSuggestionsInfoAt(_ context.Context, 
 
 	result, err := mgr.GetSuggestionsInfoAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSuggestionsInfoAtResponse{Result: handle}, nil
 }
 
-func (s *SentenceSuggestionsInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SentenceSuggestionsInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -422,7 +424,7 @@ func (s *SentenceSuggestionsInfoServer) WriteToParcel(_ context.Context, req *pb
 	mgr := &jnipkg.SentenceSuggestionsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -434,107 +436,107 @@ type TextServicesManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TextServicesManagerServer) GetCurrentSpellCheckerInfo(_ context.Context, req *pb.GetCurrentSpellCheckerInfoRequest) (*pb.GetCurrentSpellCheckerInfoResponse, error) {
+func (s *TextServicesManagerServer) GetCurrentSpellCheckerInfo(ctx context.Context, req *pb.GetCurrentSpellCheckerInfoRequest) (*pb.GetCurrentSpellCheckerInfoResponse, error) {
 	mgr, err := jnipkg.NewTextServicesManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCurrentSpellCheckerInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrentSpellCheckerInfoResponse{Result: handle}, nil
 }
 
-func (s *TextServicesManagerServer) GetEnabledSpellCheckerInfos(_ context.Context, req *pb.GetEnabledSpellCheckerInfosRequest) (*pb.GetEnabledSpellCheckerInfosResponse, error) {
+func (s *TextServicesManagerServer) GetEnabledSpellCheckerInfos(ctx context.Context, req *pb.GetEnabledSpellCheckerInfosRequest) (*pb.GetEnabledSpellCheckerInfosResponse, error) {
 	mgr, err := jnipkg.NewTextServicesManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetEnabledSpellCheckerInfos()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEnabledSpellCheckerInfosResponse{Result: handle}, nil
 }
 
-func (s *TextServicesManagerServer) IsSpellCheckerEnabled(_ context.Context, req *pb.IsSpellCheckerEnabledRequest) (*pb.IsSpellCheckerEnabledResponse, error) {
+func (s *TextServicesManagerServer) IsSpellCheckerEnabled(ctx context.Context, req *pb.IsSpellCheckerEnabledRequest) (*pb.IsSpellCheckerEnabledResponse, error) {
 	mgr, err := jnipkg.NewTextServicesManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSpellCheckerEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSpellCheckerEnabledResponse{Result: result}, nil
 }
 
-func (s *TextServicesManagerServer) NewSpellCheckerSession4(_ context.Context, req *pb.NewSpellCheckerSession4Request) (*pb.NewSpellCheckerSession4Response, error) {
+func (s *TextServicesManagerServer) NewSpellCheckerSession4(ctx context.Context, req *pb.NewSpellCheckerSession4Request) (*pb.NewSpellCheckerSession4Response, error) {
 	mgr, err := jnipkg.NewTextServicesManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.NewSpellCheckerSession4(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NewSpellCheckerSession4Response{Result: handle}, nil
 }
 
-func (s *TextServicesManagerServer) NewSpellCheckerSession3_1(_ context.Context, req *pb.NewSpellCheckerSession3_1Request) (*pb.NewSpellCheckerSession3_1Response, error) {
+func (s *TextServicesManagerServer) NewSpellCheckerSession3_1(ctx context.Context, req *pb.NewSpellCheckerSession3_1Request) (*pb.NewSpellCheckerSession3_1Response, error) {
 	mgr, err := jnipkg.NewTextServicesManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.NewSpellCheckerSession3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NewSpellCheckerSession3_1Response{Result: handle}, nil
@@ -547,22 +549,22 @@ type SuggestionsInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SuggestionsInfoServer) NewSuggestionsInfo(_ context.Context, req *pb.NewSuggestionsInfoRequest) (*pb.NewSuggestionsInfoResponse, error) {
+func (s *SuggestionsInfoServer) NewSuggestionsInfo(ctx context.Context, req *pb.NewSuggestionsInfoRequest) (*pb.NewSuggestionsInfoResponse, error) {
 	obj, err := jnipkg.NewSuggestionsInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSuggestionsInfoResponse{Result: handle}, nil
 }
 
-func (s *SuggestionsInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SuggestionsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -571,12 +573,12 @@ func (s *SuggestionsInfoServer) DescribeContents(_ context.Context, req *pb.Desc
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SuggestionsInfoServer) GetCookie(_ context.Context, req *pb.GetCookieRequest) (*pb.GetCookieResponse, error) {
+func (s *SuggestionsInfoServer) GetCookie(ctx context.Context, req *pb.GetCookieRequest) (*pb.GetCookieResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -585,12 +587,12 @@ func (s *SuggestionsInfoServer) GetCookie(_ context.Context, req *pb.GetCookieRe
 
 	result, err := mgr.GetCookie()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCookieResponse{Result: result}, nil
 }
 
-func (s *SuggestionsInfoServer) GetSequence(_ context.Context, req *pb.GetSequenceRequest) (*pb.GetSequenceResponse, error) {
+func (s *SuggestionsInfoServer) GetSequence(ctx context.Context, req *pb.GetSequenceRequest) (*pb.GetSequenceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -599,12 +601,12 @@ func (s *SuggestionsInfoServer) GetSequence(_ context.Context, req *pb.GetSequen
 
 	result, err := mgr.GetSequence()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSequenceResponse{Result: result}, nil
 }
 
-func (s *SuggestionsInfoServer) GetSuggestionAt(_ context.Context, req *pb.GetSuggestionAtRequest) (*pb.GetSuggestionAtResponse, error) {
+func (s *SuggestionsInfoServer) GetSuggestionAt(ctx context.Context, req *pb.GetSuggestionAtRequest) (*pb.GetSuggestionAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -613,12 +615,12 @@ func (s *SuggestionsInfoServer) GetSuggestionAt(_ context.Context, req *pb.GetSu
 
 	result, err := mgr.GetSuggestionAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSuggestionAtResponse{Result: result}, nil
 }
 
-func (s *SuggestionsInfoServer) GetSuggestionsAttributes(_ context.Context, req *pb.GetSuggestionsAttributesRequest) (*pb.GetSuggestionsAttributesResponse, error) {
+func (s *SuggestionsInfoServer) GetSuggestionsAttributes(ctx context.Context, req *pb.GetSuggestionsAttributesRequest) (*pb.GetSuggestionsAttributesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -627,12 +629,12 @@ func (s *SuggestionsInfoServer) GetSuggestionsAttributes(_ context.Context, req 
 
 	result, err := mgr.GetSuggestionsAttributes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSuggestionsAttributesResponse{Result: result}, nil
 }
 
-func (s *SuggestionsInfoServer) GetSuggestionsCount(_ context.Context, req *pb.GetSuggestionsCountRequest) (*pb.GetSuggestionsCountResponse, error) {
+func (s *SuggestionsInfoServer) GetSuggestionsCount(ctx context.Context, req *pb.GetSuggestionsCountRequest) (*pb.GetSuggestionsCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -641,12 +643,12 @@ func (s *SuggestionsInfoServer) GetSuggestionsCount(_ context.Context, req *pb.G
 
 	result, err := mgr.GetSuggestionsCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSuggestionsCountResponse{Result: result}, nil
 }
 
-func (s *SuggestionsInfoServer) SetCookieAndSequence(_ context.Context, req *pb.SetCookieAndSequenceRequest) (*pb.SetCookieAndSequenceResponse, error) {
+func (s *SuggestionsInfoServer) SetCookieAndSequence(ctx context.Context, req *pb.SetCookieAndSequenceRequest) (*pb.SetCookieAndSequenceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -654,12 +656,12 @@ func (s *SuggestionsInfoServer) SetCookieAndSequence(_ context.Context, req *pb.
 	mgr := &jnipkg.SuggestionsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCookieAndSequence(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCookieAndSequenceResponse{}, nil
 }
 
-func (s *SuggestionsInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SuggestionsInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -667,7 +669,7 @@ func (s *SuggestionsInfoServer) WriteToParcel(_ context.Context, req *pb.WriteTo
 	mgr := &jnipkg.SuggestionsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

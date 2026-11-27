@@ -4,15 +4,15 @@ package camera
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/camera"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/camera"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,236 +22,236 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) GetCameraCharacteristics(_ context.Context, req *pb.GetCameraCharacteristicsRequest) (*pb.GetCameraCharacteristicsResponse, error) {
+func (s *ManagerServer) GetCameraCharacteristics(ctx context.Context, req *pb.GetCameraCharacteristicsRequest) (*pb.GetCameraCharacteristicsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCameraCharacteristics(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCameraCharacteristicsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetCameraDeviceSetup(_ context.Context, req *pb.GetCameraDeviceSetupRequest) (*pb.GetCameraDeviceSetupResponse, error) {
+func (s *ManagerServer) GetCameraDeviceSetup(ctx context.Context, req *pb.GetCameraDeviceSetupRequest) (*pb.GetCameraDeviceSetupResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCameraDeviceSetup(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCameraDeviceSetupResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetCameraExtensionCharacteristics(_ context.Context, req *pb.GetCameraExtensionCharacteristicsRequest) (*pb.GetCameraExtensionCharacteristicsResponse, error) {
+func (s *ManagerServer) GetCameraExtensionCharacteristics(ctx context.Context, req *pb.GetCameraExtensionCharacteristicsRequest) (*pb.GetCameraExtensionCharacteristicsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCameraExtensionCharacteristics(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCameraExtensionCharacteristicsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetCameraIdList(_ context.Context, req *pb.GetCameraIdListRequest) (*pb.GetCameraIdListResponse, error) {
+func (s *ManagerServer) GetCameraIdList(ctx context.Context, req *pb.GetCameraIdListRequest) (*pb.GetCameraIdListResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCameraIdList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCameraIdListResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetConcurrentCameraIds(_ context.Context, req *pb.GetConcurrentCameraIdsRequest) (*pb.GetConcurrentCameraIdsResponse, error) {
+func (s *ManagerServer) GetConcurrentCameraIds(ctx context.Context, req *pb.GetConcurrentCameraIdsRequest) (*pb.GetConcurrentCameraIdsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetConcurrentCameraIds()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetConcurrentCameraIdsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetTorchStrengthLevel(_ context.Context, req *pb.GetTorchStrengthLevelRequest) (*pb.GetTorchStrengthLevelResponse, error) {
+func (s *ManagerServer) GetTorchStrengthLevel(ctx context.Context, req *pb.GetTorchStrengthLevelRequest) (*pb.GetTorchStrengthLevelResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetTorchStrengthLevel(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTorchStrengthLevelResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsCameraDeviceSetupSupported(_ context.Context, req *pb.IsCameraDeviceSetupSupportedRequest) (*pb.IsCameraDeviceSetupSupportedResponse, error) {
+func (s *ManagerServer) IsCameraDeviceSetupSupported(ctx context.Context, req *pb.IsCameraDeviceSetupSupportedRequest) (*pb.IsCameraDeviceSetupSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCameraDeviceSetupSupported(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCameraDeviceSetupSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) OpenCamera(_ context.Context, req *pb.OpenCameraRequest) (*pb.OpenCameraResponse, error) {
+func (s *ManagerServer) OpenCamera(ctx context.Context, req *pb.OpenCameraRequest) (*pb.OpenCameraResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.OpenCamera(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenCameraResponse{}, nil
 }
 
-func (s *ManagerServer) RegisterAvailabilityCallback(_ context.Context, req *pb.RegisterAvailabilityCallbackRequest) (*pb.RegisterAvailabilityCallbackResponse, error) {
+func (s *ManagerServer) RegisterAvailabilityCallback(ctx context.Context, req *pb.RegisterAvailabilityCallbackRequest) (*pb.RegisterAvailabilityCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterAvailabilityCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAvailabilityCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) RegisterTorchCallback(_ context.Context, req *pb.RegisterTorchCallbackRequest) (*pb.RegisterTorchCallbackResponse, error) {
+func (s *ManagerServer) RegisterTorchCallback(ctx context.Context, req *pb.RegisterTorchCallbackRequest) (*pb.RegisterTorchCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterTorchCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterTorchCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) SetTorchMode(_ context.Context, req *pb.SetTorchModeRequest) (*pb.SetTorchModeResponse, error) {
+func (s *ManagerServer) SetTorchMode(ctx context.Context, req *pb.SetTorchModeRequest) (*pb.SetTorchModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTorchMode(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTorchModeResponse{}, nil
 }
 
-func (s *ManagerServer) TurnOnTorchWithStrengthLevel(_ context.Context, req *pb.TurnOnTorchWithStrengthLevelRequest) (*pb.TurnOnTorchWithStrengthLevelResponse, error) {
+func (s *ManagerServer) TurnOnTorchWithStrengthLevel(ctx context.Context, req *pb.TurnOnTorchWithStrengthLevelRequest) (*pb.TurnOnTorchWithStrengthLevelResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.TurnOnTorchWithStrengthLevel(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TurnOnTorchWithStrengthLevelResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterAvailabilityCallback(_ context.Context, req *pb.UnregisterAvailabilityCallbackRequest) (*pb.UnregisterAvailabilityCallbackResponse, error) {
+func (s *ManagerServer) UnregisterAvailabilityCallback(ctx context.Context, req *pb.UnregisterAvailabilityCallbackRequest) (*pb.UnregisterAvailabilityCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterAvailabilityCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAvailabilityCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterTorchCallback(_ context.Context, req *pb.UnregisterTorchCallbackRequest) (*pb.UnregisterTorchCallbackResponse, error) {
+func (s *ManagerServer) UnregisterTorchCallback(ctx context.Context, req *pb.UnregisterTorchCallbackRequest) (*pb.UnregisterTorchCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterTorchCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterTorchCallbackResponse{}, nil
 }

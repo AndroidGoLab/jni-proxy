@@ -4,10 +4,12 @@ package omapi
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/omapi"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/se/omapi"
@@ -22,22 +24,22 @@ type SEServiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SEServiceServer) NewSEService(_ context.Context, req *pb.NewSEServiceRequest) (*pb.NewSEServiceResponse, error) {
+func (s *SEServiceServer) NewSEService(ctx context.Context, req *pb.NewSEServiceRequest) (*pb.NewSEServiceResponse, error) {
 	obj, err := jnipkg.NewSEService(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSEServiceResponse{Result: handle}, nil
 }
 
-func (s *SEServiceServer) GetReaders(_ context.Context, req *pb.GetReadersRequest) (*pb.GetReadersResponse, error) {
+func (s *SEServiceServer) GetReaders(ctx context.Context, req *pb.GetReadersRequest) (*pb.GetReadersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *SEServiceServer) GetReaders(_ context.Context, req *pb.GetReadersReques
 
 	result, err := mgr.GetReaders()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetReadersResponse{Result: handle}, nil
 }
 
-func (s *SEServiceServer) GetUiccReader(_ context.Context, req *pb.GetUiccReaderRequest) (*pb.GetUiccReaderResponse, error) {
+func (s *SEServiceServer) GetUiccReader(ctx context.Context, req *pb.GetUiccReaderRequest) (*pb.GetUiccReaderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,21 +71,21 @@ func (s *SEServiceServer) GetUiccReader(_ context.Context, req *pb.GetUiccReader
 
 	result, err := mgr.GetUiccReader(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUiccReaderResponse{Result: handle}, nil
 }
 
-func (s *SEServiceServer) GetVersion(_ context.Context, req *pb.GetVersionRequest) (*pb.GetVersionResponse, error) {
+func (s *SEServiceServer) GetVersion(ctx context.Context, req *pb.GetVersionRequest) (*pb.GetVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -92,12 +94,12 @@ func (s *SEServiceServer) GetVersion(_ context.Context, req *pb.GetVersionReques
 
 	result, err := mgr.GetVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVersionResponse{Result: result}, nil
 }
 
-func (s *SEServiceServer) IsConnected(_ context.Context, req *pb.IsConnectedRequest) (*pb.IsConnectedResponse, error) {
+func (s *SEServiceServer) IsConnected(ctx context.Context, req *pb.IsConnectedRequest) (*pb.IsConnectedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,12 +108,12 @@ func (s *SEServiceServer) IsConnected(_ context.Context, req *pb.IsConnectedRequ
 
 	result, err := mgr.IsConnected()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsConnectedResponse{Result: result}, nil
 }
 
-func (s *SEServiceServer) Shutdown(_ context.Context, req *pb.ShutdownRequest) (*pb.ShutdownResponse, error) {
+func (s *SEServiceServer) Shutdown(ctx context.Context, req *pb.ShutdownRequest) (*pb.ShutdownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -119,7 +121,7 @@ func (s *SEServiceServer) Shutdown(_ context.Context, req *pb.ShutdownRequest) (
 	mgr := &jnipkg.SEService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Shutdown(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShutdownResponse{}, nil
 }

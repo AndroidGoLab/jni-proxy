@@ -4,10 +4,12 @@ package preference
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/preference"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/preference"
@@ -22,22 +24,22 @@ type SwitchPreferenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SwitchPreferenceServer) NewSwitchPreference(_ context.Context, req *pb.NewSwitchPreferenceRequest) (*pb.NewSwitchPreferenceResponse, error) {
+func (s *SwitchPreferenceServer) NewSwitchPreference(ctx context.Context, req *pb.NewSwitchPreferenceRequest) (*pb.NewSwitchPreferenceResponse, error) {
 	obj, err := jnipkg.NewSwitchPreference(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSwitchPreferenceResponse{Result: handle}, nil
 }
 
-func (s *SwitchPreferenceServer) GetSwitchTextOff(_ context.Context, req *pb.GetSwitchTextOffRequest) (*pb.GetSwitchTextOffResponse, error) {
+func (s *SwitchPreferenceServer) GetSwitchTextOff(ctx context.Context, req *pb.GetSwitchTextOffRequest) (*pb.GetSwitchTextOffResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *SwitchPreferenceServer) GetSwitchTextOff(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetSwitchTextOff()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSwitchTextOffResponse{Result: handle}, nil
 }
 
-func (s *SwitchPreferenceServer) GetSwitchTextOn(_ context.Context, req *pb.GetSwitchTextOnRequest) (*pb.GetSwitchTextOnResponse, error) {
+func (s *SwitchPreferenceServer) GetSwitchTextOn(ctx context.Context, req *pb.GetSwitchTextOnRequest) (*pb.GetSwitchTextOnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,21 +71,21 @@ func (s *SwitchPreferenceServer) GetSwitchTextOn(_ context.Context, req *pb.GetS
 
 	result, err := mgr.GetSwitchTextOn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSwitchTextOnResponse{Result: handle}, nil
 }
 
-func (s *SwitchPreferenceServer) SetSwitchTextOff1(_ context.Context, req *pb.SetSwitchTextOff1Request) (*pb.SetSwitchTextOff1Response, error) {
+func (s *SwitchPreferenceServer) SetSwitchTextOff1(ctx context.Context, req *pb.SetSwitchTextOff1Request) (*pb.SetSwitchTextOff1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -91,12 +93,12 @@ func (s *SwitchPreferenceServer) SetSwitchTextOff1(_ context.Context, req *pb.Se
 	mgr := &jnipkg.SwitchPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSwitchTextOff1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSwitchTextOff1Response{}, nil
 }
 
-func (s *SwitchPreferenceServer) SetSwitchTextOff1_1(_ context.Context, req *pb.SetSwitchTextOff1_1Request) (*pb.SetSwitchTextOff1_1Response, error) {
+func (s *SwitchPreferenceServer) SetSwitchTextOff1_1(ctx context.Context, req *pb.SetSwitchTextOff1_1Request) (*pb.SetSwitchTextOff1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -104,12 +106,12 @@ func (s *SwitchPreferenceServer) SetSwitchTextOff1_1(_ context.Context, req *pb.
 	mgr := &jnipkg.SwitchPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSwitchTextOff1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSwitchTextOff1_1Response{}, nil
 }
 
-func (s *SwitchPreferenceServer) SetSwitchTextOn1(_ context.Context, req *pb.SetSwitchTextOn1Request) (*pb.SetSwitchTextOn1Response, error) {
+func (s *SwitchPreferenceServer) SetSwitchTextOn1(ctx context.Context, req *pb.SetSwitchTextOn1Request) (*pb.SetSwitchTextOn1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -117,12 +119,12 @@ func (s *SwitchPreferenceServer) SetSwitchTextOn1(_ context.Context, req *pb.Set
 	mgr := &jnipkg.SwitchPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSwitchTextOn1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSwitchTextOn1Response{}, nil
 }
 
-func (s *SwitchPreferenceServer) SetSwitchTextOn1_1(_ context.Context, req *pb.SetSwitchTextOn1_1Request) (*pb.SetSwitchTextOn1_1Response, error) {
+func (s *SwitchPreferenceServer) SetSwitchTextOn1_1(ctx context.Context, req *pb.SetSwitchTextOn1_1Request) (*pb.SetSwitchTextOn1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -130,7 +132,7 @@ func (s *SwitchPreferenceServer) SetSwitchTextOn1_1(_ context.Context, req *pb.S
 	mgr := &jnipkg.SwitchPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSwitchTextOn1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSwitchTextOn1_1Response{}, nil
 }
@@ -142,22 +144,22 @@ type PreferenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PreferenceServer) NewPreference(_ context.Context, req *pb.NewPreferenceRequest) (*pb.NewPreferenceResponse, error) {
+func (s *PreferenceServer) NewPreference(ctx context.Context, req *pb.NewPreferenceRequest) (*pb.NewPreferenceResponse, error) {
 	obj, err := jnipkg.NewPreference(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPreferenceResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) CompareTo1(_ context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
+func (s *PreferenceServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,12 +168,12 @@ func (s *PreferenceServer) CompareTo1(_ context.Context, req *pb.CompareTo1Reque
 
 	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1Response{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetContext(_ context.Context, req *pb.GetContextRequest) (*pb.GetContextResponse, error) {
+func (s *PreferenceServer) GetContext(ctx context.Context, req *pb.GetContextRequest) (*pb.GetContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -180,21 +182,21 @@ func (s *PreferenceServer) GetContext(_ context.Context, req *pb.GetContextReque
 
 	result, err := mgr.GetContext()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetContextResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetDependency(_ context.Context, req *pb.GetDependencyRequest) (*pb.GetDependencyResponse, error) {
+func (s *PreferenceServer) GetDependency(ctx context.Context, req *pb.GetDependencyRequest) (*pb.GetDependencyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,12 +205,12 @@ func (s *PreferenceServer) GetDependency(_ context.Context, req *pb.GetDependenc
 
 	result, err := mgr.GetDependency()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDependencyResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetEditor(_ context.Context, req *pb.GetEditorRequest) (*pb.GetEditorResponse, error) {
+func (s *PreferenceServer) GetEditor(ctx context.Context, req *pb.GetEditorRequest) (*pb.GetEditorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -217,21 +219,21 @@ func (s *PreferenceServer) GetEditor(_ context.Context, req *pb.GetEditorRequest
 
 	result, err := mgr.GetEditor()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEditorResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
+func (s *PreferenceServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -240,21 +242,21 @@ func (s *PreferenceServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest
 
 	result, err := mgr.GetExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtrasResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetFragment(_ context.Context, req *pb.GetFragmentRequest) (*pb.GetFragmentResponse, error) {
+func (s *PreferenceServer) GetFragment(ctx context.Context, req *pb.GetFragmentRequest) (*pb.GetFragmentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -263,12 +265,12 @@ func (s *PreferenceServer) GetFragment(_ context.Context, req *pb.GetFragmentReq
 
 	result, err := mgr.GetFragment()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFragmentResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetIcon(_ context.Context, req *pb.GetIconRequest) (*pb.GetIconResponse, error) {
+func (s *PreferenceServer) GetIcon(ctx context.Context, req *pb.GetIconRequest) (*pb.GetIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -277,21 +279,21 @@ func (s *PreferenceServer) GetIcon(_ context.Context, req *pb.GetIconRequest) (*
 
 	result, err := mgr.GetIcon()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIconResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetIntent(_ context.Context, req *pb.GetIntentRequest) (*pb.GetIntentResponse, error) {
+func (s *PreferenceServer) GetIntent(ctx context.Context, req *pb.GetIntentRequest) (*pb.GetIntentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -300,21 +302,21 @@ func (s *PreferenceServer) GetIntent(_ context.Context, req *pb.GetIntentRequest
 
 	result, err := mgr.GetIntent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIntentResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetKey(_ context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
+func (s *PreferenceServer) GetKey(ctx context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -323,12 +325,12 @@ func (s *PreferenceServer) GetKey(_ context.Context, req *pb.GetKeyRequest) (*pb
 
 	result, err := mgr.GetKey()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetKeyResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetLayoutResource(_ context.Context, req *pb.GetLayoutResourceRequest) (*pb.GetLayoutResourceResponse, error) {
+func (s *PreferenceServer) GetLayoutResource(ctx context.Context, req *pb.GetLayoutResourceRequest) (*pb.GetLayoutResourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -337,12 +339,12 @@ func (s *PreferenceServer) GetLayoutResource(_ context.Context, req *pb.GetLayou
 
 	result, err := mgr.GetLayoutResource()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLayoutResourceResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetOnPreferenceChangeListener(_ context.Context, req *pb.GetOnPreferenceChangeListenerRequest) (*pb.GetOnPreferenceChangeListenerResponse, error) {
+func (s *PreferenceServer) GetOnPreferenceChangeListener(ctx context.Context, req *pb.GetOnPreferenceChangeListenerRequest) (*pb.GetOnPreferenceChangeListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -351,21 +353,21 @@ func (s *PreferenceServer) GetOnPreferenceChangeListener(_ context.Context, req 
 
 	result, err := mgr.GetOnPreferenceChangeListener()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOnPreferenceChangeListenerResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetOnPreferenceClickListener(_ context.Context, req *pb.GetOnPreferenceClickListenerRequest) (*pb.GetOnPreferenceClickListenerResponse, error) {
+func (s *PreferenceServer) GetOnPreferenceClickListener(ctx context.Context, req *pb.GetOnPreferenceClickListenerRequest) (*pb.GetOnPreferenceClickListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -374,21 +376,21 @@ func (s *PreferenceServer) GetOnPreferenceClickListener(_ context.Context, req *
 
 	result, err := mgr.GetOnPreferenceClickListener()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOnPreferenceClickListenerResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetOrder(_ context.Context, req *pb.GetOrderRequest) (*pb.GetOrderResponse, error) {
+func (s *PreferenceServer) GetOrder(ctx context.Context, req *pb.GetOrderRequest) (*pb.GetOrderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -397,12 +399,12 @@ func (s *PreferenceServer) GetOrder(_ context.Context, req *pb.GetOrderRequest) 
 
 	result, err := mgr.GetOrder()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOrderResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetParent(_ context.Context, req *pb.GetParentRequest) (*pb.GetParentResponse, error) {
+func (s *PreferenceServer) GetParent(ctx context.Context, req *pb.GetParentRequest) (*pb.GetParentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -411,21 +413,21 @@ func (s *PreferenceServer) GetParent(_ context.Context, req *pb.GetParentRequest
 
 	result, err := mgr.GetParent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetParentResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetPreferenceDataStore(_ context.Context, req *pb.GetPreferenceDataStoreRequest) (*pb.GetPreferenceDataStoreResponse, error) {
+func (s *PreferenceServer) GetPreferenceDataStore(ctx context.Context, req *pb.GetPreferenceDataStoreRequest) (*pb.GetPreferenceDataStoreResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -434,21 +436,21 @@ func (s *PreferenceServer) GetPreferenceDataStore(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetPreferenceDataStore()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPreferenceDataStoreResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetPreferenceManager(_ context.Context, req *pb.PreferenceGetPreferenceManagerRequest) (*pb.GetPreferenceManagerResponse, error) {
+func (s *PreferenceServer) GetPreferenceManager(ctx context.Context, req *pb.PreferenceGetPreferenceManagerRequest) (*pb.GetPreferenceManagerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -457,21 +459,21 @@ func (s *PreferenceServer) GetPreferenceManager(_ context.Context, req *pb.Prefe
 
 	result, err := mgr.GetPreferenceManager()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPreferenceManagerResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetSharedPreferences(_ context.Context, req *pb.GetSharedPreferencesRequest) (*pb.GetSharedPreferencesResponse, error) {
+func (s *PreferenceServer) GetSharedPreferences(ctx context.Context, req *pb.GetSharedPreferencesRequest) (*pb.GetSharedPreferencesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -480,21 +482,21 @@ func (s *PreferenceServer) GetSharedPreferences(_ context.Context, req *pb.GetSh
 
 	result, err := mgr.GetSharedPreferences()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSharedPreferencesResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetShouldDisableView(_ context.Context, req *pb.GetShouldDisableViewRequest) (*pb.GetShouldDisableViewResponse, error) {
+func (s *PreferenceServer) GetShouldDisableView(ctx context.Context, req *pb.GetShouldDisableViewRequest) (*pb.GetShouldDisableViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -503,12 +505,12 @@ func (s *PreferenceServer) GetShouldDisableView(_ context.Context, req *pb.GetSh
 
 	result, err := mgr.GetShouldDisableView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetShouldDisableViewResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetSummary(_ context.Context, req *pb.GetSummaryRequest) (*pb.GetSummaryResponse, error) {
+func (s *PreferenceServer) GetSummary(ctx context.Context, req *pb.GetSummaryRequest) (*pb.GetSummaryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -517,21 +519,21 @@ func (s *PreferenceServer) GetSummary(_ context.Context, req *pb.GetSummaryReque
 
 	result, err := mgr.GetSummary()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSummaryResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetTitle(_ context.Context, req *pb.GetTitleRequest) (*pb.GetTitleResponse, error) {
+func (s *PreferenceServer) GetTitle(ctx context.Context, req *pb.GetTitleRequest) (*pb.GetTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -540,21 +542,21 @@ func (s *PreferenceServer) GetTitle(_ context.Context, req *pb.GetTitleRequest) 
 
 	result, err := mgr.GetTitle()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTitleResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetTitleRes(_ context.Context, req *pb.GetTitleResRequest) (*pb.GetTitleResResponse, error) {
+func (s *PreferenceServer) GetTitleRes(ctx context.Context, req *pb.GetTitleResRequest) (*pb.GetTitleResResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -563,12 +565,12 @@ func (s *PreferenceServer) GetTitleRes(_ context.Context, req *pb.GetTitleResReq
 
 	result, err := mgr.GetTitleRes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTitleResResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) GetView(_ context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
+func (s *PreferenceServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -577,21 +579,21 @@ func (s *PreferenceServer) GetView(_ context.Context, req *pb.GetViewRequest) (*
 
 	result, err := mgr.GetView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetViewResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) GetWidgetLayoutResource(_ context.Context, req *pb.GetWidgetLayoutResourceRequest) (*pb.GetWidgetLayoutResourceResponse, error) {
+func (s *PreferenceServer) GetWidgetLayoutResource(ctx context.Context, req *pb.GetWidgetLayoutResourceRequest) (*pb.GetWidgetLayoutResourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -600,12 +602,12 @@ func (s *PreferenceServer) GetWidgetLayoutResource(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetWidgetLayoutResource()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWidgetLayoutResourceResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) HasKey(_ context.Context, req *pb.HasKeyRequest) (*pb.HasKeyResponse, error) {
+func (s *PreferenceServer) HasKey(ctx context.Context, req *pb.HasKeyRequest) (*pb.HasKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -614,12 +616,12 @@ func (s *PreferenceServer) HasKey(_ context.Context, req *pb.HasKeyRequest) (*pb
 
 	result, err := mgr.HasKey()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasKeyResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) IsEnabled(_ context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
+func (s *PreferenceServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -628,12 +630,12 @@ func (s *PreferenceServer) IsEnabled(_ context.Context, req *pb.IsEnabledRequest
 
 	result, err := mgr.IsEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnabledResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) IsIconSpaceReserved(_ context.Context, req *pb.IsIconSpaceReservedRequest) (*pb.IsIconSpaceReservedResponse, error) {
+func (s *PreferenceServer) IsIconSpaceReserved(ctx context.Context, req *pb.IsIconSpaceReservedRequest) (*pb.IsIconSpaceReservedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -642,12 +644,12 @@ func (s *PreferenceServer) IsIconSpaceReserved(_ context.Context, req *pb.IsIcon
 
 	result, err := mgr.IsIconSpaceReserved()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsIconSpaceReservedResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) IsPersistent(_ context.Context, req *pb.IsPersistentRequest) (*pb.IsPersistentResponse, error) {
+func (s *PreferenceServer) IsPersistent(ctx context.Context, req *pb.IsPersistentRequest) (*pb.IsPersistentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -656,12 +658,12 @@ func (s *PreferenceServer) IsPersistent(_ context.Context, req *pb.IsPersistentR
 
 	result, err := mgr.IsPersistent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPersistentResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) IsRecycleEnabled(_ context.Context, req *pb.IsRecycleEnabledRequest) (*pb.IsRecycleEnabledResponse, error) {
+func (s *PreferenceServer) IsRecycleEnabled(ctx context.Context, req *pb.IsRecycleEnabledRequest) (*pb.IsRecycleEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -670,12 +672,12 @@ func (s *PreferenceServer) IsRecycleEnabled(_ context.Context, req *pb.IsRecycle
 
 	result, err := mgr.IsRecycleEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRecycleEnabledResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) IsSelectable(_ context.Context, req *pb.IsSelectableRequest) (*pb.IsSelectableResponse, error) {
+func (s *PreferenceServer) IsSelectable(ctx context.Context, req *pb.IsSelectableRequest) (*pb.IsSelectableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -684,12 +686,12 @@ func (s *PreferenceServer) IsSelectable(_ context.Context, req *pb.IsSelectableR
 
 	result, err := mgr.IsSelectable()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSelectableResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) IsSingleLineTitle(_ context.Context, req *pb.IsSingleLineTitleRequest) (*pb.IsSingleLineTitleResponse, error) {
+func (s *PreferenceServer) IsSingleLineTitle(ctx context.Context, req *pb.IsSingleLineTitleRequest) (*pb.IsSingleLineTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -698,12 +700,12 @@ func (s *PreferenceServer) IsSingleLineTitle(_ context.Context, req *pb.IsSingle
 
 	result, err := mgr.IsSingleLineTitle()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSingleLineTitleResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) NotifyDependencyChange(_ context.Context, req *pb.NotifyDependencyChangeRequest) (*pb.NotifyDependencyChangeResponse, error) {
+func (s *PreferenceServer) NotifyDependencyChange(ctx context.Context, req *pb.NotifyDependencyChangeRequest) (*pb.NotifyDependencyChangeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -711,12 +713,12 @@ func (s *PreferenceServer) NotifyDependencyChange(_ context.Context, req *pb.Not
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyDependencyChange(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyDependencyChangeResponse{}, nil
 }
 
-func (s *PreferenceServer) OnDependencyChanged(_ context.Context, req *pb.OnDependencyChangedRequest) (*pb.OnDependencyChangedResponse, error) {
+func (s *PreferenceServer) OnDependencyChanged(ctx context.Context, req *pb.OnDependencyChangedRequest) (*pb.OnDependencyChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -724,12 +726,12 @@ func (s *PreferenceServer) OnDependencyChanged(_ context.Context, req *pb.OnDepe
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDependencyChanged(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDependencyChangedResponse{}, nil
 }
 
-func (s *PreferenceServer) OnParentChanged(_ context.Context, req *pb.OnParentChangedRequest) (*pb.OnParentChangedResponse, error) {
+func (s *PreferenceServer) OnParentChanged(ctx context.Context, req *pb.OnParentChangedRequest) (*pb.OnParentChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -737,12 +739,12 @@ func (s *PreferenceServer) OnParentChanged(_ context.Context, req *pb.OnParentCh
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnParentChanged(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnParentChangedResponse{}, nil
 }
 
-func (s *PreferenceServer) PeekExtras(_ context.Context, req *pb.PeekExtrasRequest) (*pb.PeekExtrasResponse, error) {
+func (s *PreferenceServer) PeekExtras(ctx context.Context, req *pb.PeekExtrasRequest) (*pb.PeekExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -751,21 +753,21 @@ func (s *PreferenceServer) PeekExtras(_ context.Context, req *pb.PeekExtrasReque
 
 	result, err := mgr.PeekExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.PeekExtrasResponse{Result: handle}, nil
 }
 
-func (s *PreferenceServer) RestoreHierarchyState(_ context.Context, req *pb.RestoreHierarchyStateRequest) (*pb.RestoreHierarchyStateResponse, error) {
+func (s *PreferenceServer) RestoreHierarchyState(ctx context.Context, req *pb.RestoreHierarchyStateRequest) (*pb.RestoreHierarchyStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -773,12 +775,12 @@ func (s *PreferenceServer) RestoreHierarchyState(_ context.Context, req *pb.Rest
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RestoreHierarchyState(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RestoreHierarchyStateResponse{}, nil
 }
 
-func (s *PreferenceServer) SaveHierarchyState(_ context.Context, req *pb.SaveHierarchyStateRequest) (*pb.SaveHierarchyStateResponse, error) {
+func (s *PreferenceServer) SaveHierarchyState(ctx context.Context, req *pb.SaveHierarchyStateRequest) (*pb.SaveHierarchyStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -786,12 +788,12 @@ func (s *PreferenceServer) SaveHierarchyState(_ context.Context, req *pb.SaveHie
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SaveHierarchyState(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SaveHierarchyStateResponse{}, nil
 }
 
-func (s *PreferenceServer) SetDefaultValue(_ context.Context, req *pb.SetDefaultValueRequest) (*pb.SetDefaultValueResponse, error) {
+func (s *PreferenceServer) SetDefaultValue(ctx context.Context, req *pb.SetDefaultValueRequest) (*pb.SetDefaultValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -799,12 +801,12 @@ func (s *PreferenceServer) SetDefaultValue(_ context.Context, req *pb.SetDefault
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDefaultValue(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDefaultValueResponse{}, nil
 }
 
-func (s *PreferenceServer) SetDependency(_ context.Context, req *pb.SetDependencyRequest) (*pb.SetDependencyResponse, error) {
+func (s *PreferenceServer) SetDependency(ctx context.Context, req *pb.SetDependencyRequest) (*pb.SetDependencyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -812,12 +814,12 @@ func (s *PreferenceServer) SetDependency(_ context.Context, req *pb.SetDependenc
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDependency(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDependencyResponse{}, nil
 }
 
-func (s *PreferenceServer) SetEnabled(_ context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
+func (s *PreferenceServer) SetEnabled(ctx context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -825,12 +827,12 @@ func (s *PreferenceServer) SetEnabled(_ context.Context, req *pb.SetEnabledReque
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEnabledResponse{}, nil
 }
 
-func (s *PreferenceServer) SetFragment(_ context.Context, req *pb.SetFragmentRequest) (*pb.SetFragmentResponse, error) {
+func (s *PreferenceServer) SetFragment(ctx context.Context, req *pb.SetFragmentRequest) (*pb.SetFragmentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -838,12 +840,12 @@ func (s *PreferenceServer) SetFragment(_ context.Context, req *pb.SetFragmentReq
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFragment(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFragmentResponse{}, nil
 }
 
-func (s *PreferenceServer) SetIcon1(_ context.Context, req *pb.SetIcon1Request) (*pb.SetIcon1Response, error) {
+func (s *PreferenceServer) SetIcon1(ctx context.Context, req *pb.SetIcon1Request) (*pb.SetIcon1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -851,12 +853,12 @@ func (s *PreferenceServer) SetIcon1(_ context.Context, req *pb.SetIcon1Request) 
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIcon1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIcon1Response{}, nil
 }
 
-func (s *PreferenceServer) SetIcon1_1(_ context.Context, req *pb.SetIcon1_1Request) (*pb.SetIcon1_1Response, error) {
+func (s *PreferenceServer) SetIcon1_1(ctx context.Context, req *pb.SetIcon1_1Request) (*pb.SetIcon1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -864,12 +866,12 @@ func (s *PreferenceServer) SetIcon1_1(_ context.Context, req *pb.SetIcon1_1Reque
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIcon1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIcon1_1Response{}, nil
 }
 
-func (s *PreferenceServer) SetIconSpaceReserved(_ context.Context, req *pb.SetIconSpaceReservedRequest) (*pb.SetIconSpaceReservedResponse, error) {
+func (s *PreferenceServer) SetIconSpaceReserved(ctx context.Context, req *pb.SetIconSpaceReservedRequest) (*pb.SetIconSpaceReservedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -877,12 +879,12 @@ func (s *PreferenceServer) SetIconSpaceReserved(_ context.Context, req *pb.SetIc
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIconSpaceReserved(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIconSpaceReservedResponse{}, nil
 }
 
-func (s *PreferenceServer) SetIntent(_ context.Context, req *pb.SetIntentRequest) (*pb.SetIntentResponse, error) {
+func (s *PreferenceServer) SetIntent(ctx context.Context, req *pb.SetIntentRequest) (*pb.SetIntentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -890,12 +892,12 @@ func (s *PreferenceServer) SetIntent(_ context.Context, req *pb.SetIntentRequest
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIntent(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIntentResponse{}, nil
 }
 
-func (s *PreferenceServer) SetKey(_ context.Context, req *pb.SetKeyRequest) (*pb.SetKeyResponse, error) {
+func (s *PreferenceServer) SetKey(ctx context.Context, req *pb.SetKeyRequest) (*pb.SetKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -903,12 +905,12 @@ func (s *PreferenceServer) SetKey(_ context.Context, req *pb.SetKeyRequest) (*pb
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetKey(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeyResponse{}, nil
 }
 
-func (s *PreferenceServer) SetLayoutResource(_ context.Context, req *pb.SetLayoutResourceRequest) (*pb.SetLayoutResourceResponse, error) {
+func (s *PreferenceServer) SetLayoutResource(ctx context.Context, req *pb.SetLayoutResourceRequest) (*pb.SetLayoutResourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -916,12 +918,12 @@ func (s *PreferenceServer) SetLayoutResource(_ context.Context, req *pb.SetLayou
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLayoutResource(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLayoutResourceResponse{}, nil
 }
 
-func (s *PreferenceServer) SetOnPreferenceChangeListener(_ context.Context, req *pb.SetOnPreferenceChangeListenerRequest) (*pb.SetOnPreferenceChangeListenerResponse, error) {
+func (s *PreferenceServer) SetOnPreferenceChangeListener(ctx context.Context, req *pb.SetOnPreferenceChangeListenerRequest) (*pb.SetOnPreferenceChangeListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -929,12 +931,12 @@ func (s *PreferenceServer) SetOnPreferenceChangeListener(_ context.Context, req 
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOnPreferenceChangeListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnPreferenceChangeListenerResponse{}, nil
 }
 
-func (s *PreferenceServer) SetOnPreferenceClickListener(_ context.Context, req *pb.SetOnPreferenceClickListenerRequest) (*pb.SetOnPreferenceClickListenerResponse, error) {
+func (s *PreferenceServer) SetOnPreferenceClickListener(ctx context.Context, req *pb.SetOnPreferenceClickListenerRequest) (*pb.SetOnPreferenceClickListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -942,12 +944,12 @@ func (s *PreferenceServer) SetOnPreferenceClickListener(_ context.Context, req *
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOnPreferenceClickListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnPreferenceClickListenerResponse{}, nil
 }
 
-func (s *PreferenceServer) SetOrder(_ context.Context, req *pb.SetOrderRequest) (*pb.SetOrderResponse, error) {
+func (s *PreferenceServer) SetOrder(ctx context.Context, req *pb.SetOrderRequest) (*pb.SetOrderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -955,12 +957,12 @@ func (s *PreferenceServer) SetOrder(_ context.Context, req *pb.SetOrderRequest) 
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOrder(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOrderResponse{}, nil
 }
 
-func (s *PreferenceServer) SetPersistent(_ context.Context, req *pb.SetPersistentRequest) (*pb.SetPersistentResponse, error) {
+func (s *PreferenceServer) SetPersistent(ctx context.Context, req *pb.SetPersistentRequest) (*pb.SetPersistentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -968,12 +970,12 @@ func (s *PreferenceServer) SetPersistent(_ context.Context, req *pb.SetPersisten
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPersistent(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPersistentResponse{}, nil
 }
 
-func (s *PreferenceServer) SetPreferenceDataStore(_ context.Context, req *pb.SetPreferenceDataStoreRequest) (*pb.SetPreferenceDataStoreResponse, error) {
+func (s *PreferenceServer) SetPreferenceDataStore(ctx context.Context, req *pb.SetPreferenceDataStoreRequest) (*pb.SetPreferenceDataStoreResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -981,12 +983,12 @@ func (s *PreferenceServer) SetPreferenceDataStore(_ context.Context, req *pb.Set
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPreferenceDataStore(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreferenceDataStoreResponse{}, nil
 }
 
-func (s *PreferenceServer) SetRecycleEnabled(_ context.Context, req *pb.SetRecycleEnabledRequest) (*pb.SetRecycleEnabledResponse, error) {
+func (s *PreferenceServer) SetRecycleEnabled(ctx context.Context, req *pb.SetRecycleEnabledRequest) (*pb.SetRecycleEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -994,12 +996,12 @@ func (s *PreferenceServer) SetRecycleEnabled(_ context.Context, req *pb.SetRecyc
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRecycleEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRecycleEnabledResponse{}, nil
 }
 
-func (s *PreferenceServer) SetSelectable(_ context.Context, req *pb.SetSelectableRequest) (*pb.SetSelectableResponse, error) {
+func (s *PreferenceServer) SetSelectable(ctx context.Context, req *pb.SetSelectableRequest) (*pb.SetSelectableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1007,12 +1009,12 @@ func (s *PreferenceServer) SetSelectable(_ context.Context, req *pb.SetSelectabl
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSelectable(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSelectableResponse{}, nil
 }
 
-func (s *PreferenceServer) SetShouldDisableView(_ context.Context, req *pb.SetShouldDisableViewRequest) (*pb.SetShouldDisableViewResponse, error) {
+func (s *PreferenceServer) SetShouldDisableView(ctx context.Context, req *pb.SetShouldDisableViewRequest) (*pb.SetShouldDisableViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1020,12 +1022,12 @@ func (s *PreferenceServer) SetShouldDisableView(_ context.Context, req *pb.SetSh
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetShouldDisableView(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShouldDisableViewResponse{}, nil
 }
 
-func (s *PreferenceServer) SetSingleLineTitle(_ context.Context, req *pb.SetSingleLineTitleRequest) (*pb.SetSingleLineTitleResponse, error) {
+func (s *PreferenceServer) SetSingleLineTitle(ctx context.Context, req *pb.SetSingleLineTitleRequest) (*pb.SetSingleLineTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1033,12 +1035,12 @@ func (s *PreferenceServer) SetSingleLineTitle(_ context.Context, req *pb.SetSing
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSingleLineTitle(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSingleLineTitleResponse{}, nil
 }
 
-func (s *PreferenceServer) SetSummary1(_ context.Context, req *pb.SetSummary1Request) (*pb.SetSummary1Response, error) {
+func (s *PreferenceServer) SetSummary1(ctx context.Context, req *pb.SetSummary1Request) (*pb.SetSummary1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1046,12 +1048,12 @@ func (s *PreferenceServer) SetSummary1(_ context.Context, req *pb.SetSummary1Req
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSummary1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSummary1Response{}, nil
 }
 
-func (s *PreferenceServer) SetSummary1_1(_ context.Context, req *pb.SetSummary1_1Request) (*pb.SetSummary1_1Response, error) {
+func (s *PreferenceServer) SetSummary1_1(ctx context.Context, req *pb.SetSummary1_1Request) (*pb.SetSummary1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1059,12 +1061,12 @@ func (s *PreferenceServer) SetSummary1_1(_ context.Context, req *pb.SetSummary1_
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSummary1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSummary1_1Response{}, nil
 }
 
-func (s *PreferenceServer) SetTitle1(_ context.Context, req *pb.SetTitle1Request) (*pb.SetTitle1Response, error) {
+func (s *PreferenceServer) SetTitle1(ctx context.Context, req *pb.SetTitle1Request) (*pb.SetTitle1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1072,12 +1074,12 @@ func (s *PreferenceServer) SetTitle1(_ context.Context, req *pb.SetTitle1Request
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTitle1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTitle1Response{}, nil
 }
 
-func (s *PreferenceServer) SetTitle1_1(_ context.Context, req *pb.SetTitle1_1Request) (*pb.SetTitle1_1Response, error) {
+func (s *PreferenceServer) SetTitle1_1(ctx context.Context, req *pb.SetTitle1_1Request) (*pb.SetTitle1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1085,12 +1087,12 @@ func (s *PreferenceServer) SetTitle1_1(_ context.Context, req *pb.SetTitle1_1Req
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTitle1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTitle1_1Response{}, nil
 }
 
-func (s *PreferenceServer) SetWidgetLayoutResource(_ context.Context, req *pb.SetWidgetLayoutResourceRequest) (*pb.SetWidgetLayoutResourceResponse, error) {
+func (s *PreferenceServer) SetWidgetLayoutResource(ctx context.Context, req *pb.SetWidgetLayoutResourceRequest) (*pb.SetWidgetLayoutResourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1098,12 +1100,12 @@ func (s *PreferenceServer) SetWidgetLayoutResource(_ context.Context, req *pb.Se
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWidgetLayoutResource(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWidgetLayoutResourceResponse{}, nil
 }
 
-func (s *PreferenceServer) ShouldCommit(_ context.Context, req *pb.ShouldCommitRequest) (*pb.ShouldCommitResponse, error) {
+func (s *PreferenceServer) ShouldCommit(ctx context.Context, req *pb.ShouldCommitRequest) (*pb.ShouldCommitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1112,12 +1114,12 @@ func (s *PreferenceServer) ShouldCommit(_ context.Context, req *pb.ShouldCommitR
 
 	result, err := mgr.ShouldCommit()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldCommitResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) ShouldDisableDependents(_ context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
+func (s *PreferenceServer) ShouldDisableDependents(ctx context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1126,12 +1128,12 @@ func (s *PreferenceServer) ShouldDisableDependents(_ context.Context, req *pb.Sh
 
 	result, err := mgr.ShouldDisableDependents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDisableDependentsResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PreferenceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1140,12 +1142,12 @@ func (s *PreferenceServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *PreferenceServer) CompareTo1_1(_ context.Context, req *pb.CompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
+func (s *PreferenceServer) CompareTo1_1(ctx context.Context, req *pb.CompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1154,7 +1156,7 @@ func (s *PreferenceServer) CompareTo1_1(_ context.Context, req *pb.CompareTo1_1R
 
 	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_1Response{Result: result}, nil
 }
@@ -1166,22 +1168,22 @@ type RingtonePreferenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RingtonePreferenceServer) NewRingtonePreference(_ context.Context, req *pb.NewRingtonePreferenceRequest) (*pb.NewRingtonePreferenceResponse, error) {
+func (s *RingtonePreferenceServer) NewRingtonePreference(ctx context.Context, req *pb.NewRingtonePreferenceRequest) (*pb.NewRingtonePreferenceResponse, error) {
 	obj, err := jnipkg.NewRingtonePreference(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRingtonePreferenceResponse{Result: handle}, nil
 }
 
-func (s *RingtonePreferenceServer) GetRingtoneType(_ context.Context, req *pb.GetRingtoneTypeRequest) (*pb.GetRingtoneTypeResponse, error) {
+func (s *RingtonePreferenceServer) GetRingtoneType(ctx context.Context, req *pb.GetRingtoneTypeRequest) (*pb.GetRingtoneTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1190,12 +1192,12 @@ func (s *RingtonePreferenceServer) GetRingtoneType(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetRingtoneType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRingtoneTypeResponse{Result: result}, nil
 }
 
-func (s *RingtonePreferenceServer) GetShowDefault(_ context.Context, req *pb.GetShowDefaultRequest) (*pb.GetShowDefaultResponse, error) {
+func (s *RingtonePreferenceServer) GetShowDefault(ctx context.Context, req *pb.GetShowDefaultRequest) (*pb.GetShowDefaultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1204,12 +1206,12 @@ func (s *RingtonePreferenceServer) GetShowDefault(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetShowDefault()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetShowDefaultResponse{Result: result}, nil
 }
 
-func (s *RingtonePreferenceServer) GetShowSilent(_ context.Context, req *pb.GetShowSilentRequest) (*pb.GetShowSilentResponse, error) {
+func (s *RingtonePreferenceServer) GetShowSilent(ctx context.Context, req *pb.GetShowSilentRequest) (*pb.GetShowSilentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1218,12 +1220,12 @@ func (s *RingtonePreferenceServer) GetShowSilent(_ context.Context, req *pb.GetS
 
 	result, err := mgr.GetShowSilent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetShowSilentResponse{Result: result}, nil
 }
 
-func (s *RingtonePreferenceServer) OnActivityResult(_ context.Context, req *pb.RingtonePreferenceOnActivityResultRequest) (*pb.RingtonePreferenceOnActivityResultResponse, error) {
+func (s *RingtonePreferenceServer) OnActivityResult(ctx context.Context, req *pb.RingtonePreferenceOnActivityResultRequest) (*pb.RingtonePreferenceOnActivityResultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1232,12 +1234,12 @@ func (s *RingtonePreferenceServer) OnActivityResult(_ context.Context, req *pb.R
 
 	result, err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RingtonePreferenceOnActivityResultResponse{Result: result}, nil
 }
 
-func (s *RingtonePreferenceServer) SetRingtoneType(_ context.Context, req *pb.SetRingtoneTypeRequest) (*pb.SetRingtoneTypeResponse, error) {
+func (s *RingtonePreferenceServer) SetRingtoneType(ctx context.Context, req *pb.SetRingtoneTypeRequest) (*pb.SetRingtoneTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1245,12 +1247,12 @@ func (s *RingtonePreferenceServer) SetRingtoneType(_ context.Context, req *pb.Se
 	mgr := &jnipkg.RingtonePreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRingtoneType(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRingtoneTypeResponse{}, nil
 }
 
-func (s *RingtonePreferenceServer) SetShowDefault(_ context.Context, req *pb.SetShowDefaultRequest) (*pb.SetShowDefaultResponse, error) {
+func (s *RingtonePreferenceServer) SetShowDefault(ctx context.Context, req *pb.SetShowDefaultRequest) (*pb.SetShowDefaultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1258,12 +1260,12 @@ func (s *RingtonePreferenceServer) SetShowDefault(_ context.Context, req *pb.Set
 	mgr := &jnipkg.RingtonePreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetShowDefault(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShowDefaultResponse{}, nil
 }
 
-func (s *RingtonePreferenceServer) SetShowSilent(_ context.Context, req *pb.SetShowSilentRequest) (*pb.SetShowSilentResponse, error) {
+func (s *RingtonePreferenceServer) SetShowSilent(ctx context.Context, req *pb.SetShowSilentRequest) (*pb.SetShowSilentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1271,7 +1273,7 @@ func (s *RingtonePreferenceServer) SetShowSilent(_ context.Context, req *pb.SetS
 	mgr := &jnipkg.RingtonePreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetShowSilent(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShowSilentResponse{}, nil
 }
@@ -1283,22 +1285,22 @@ type MultiSelectListPreferenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MultiSelectListPreferenceServer) NewMultiSelectListPreference(_ context.Context, req *pb.NewMultiSelectListPreferenceRequest) (*pb.NewMultiSelectListPreferenceResponse, error) {
+func (s *MultiSelectListPreferenceServer) NewMultiSelectListPreference(ctx context.Context, req *pb.NewMultiSelectListPreferenceRequest) (*pb.NewMultiSelectListPreferenceResponse, error) {
 	obj, err := jnipkg.NewMultiSelectListPreference(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMultiSelectListPreferenceResponse{Result: handle}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) FindIndexOfValue(_ context.Context, req *pb.FindIndexOfValueRequest) (*pb.FindIndexOfValueResponse, error) {
+func (s *MultiSelectListPreferenceServer) FindIndexOfValue(ctx context.Context, req *pb.FindIndexOfValueRequest) (*pb.FindIndexOfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1307,12 +1309,12 @@ func (s *MultiSelectListPreferenceServer) FindIndexOfValue(_ context.Context, re
 
 	result, err := mgr.FindIndexOfValue(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindIndexOfValueResponse{Result: result}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) GetEntries(_ context.Context, req *pb.GetEntriesRequest) (*pb.GetEntriesResponse, error) {
+func (s *MultiSelectListPreferenceServer) GetEntries(ctx context.Context, req *pb.GetEntriesRequest) (*pb.GetEntriesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1321,21 +1323,21 @@ func (s *MultiSelectListPreferenceServer) GetEntries(_ context.Context, req *pb.
 
 	result, err := mgr.GetEntries()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEntriesResponse{Result: handle}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) GetEntryValues(_ context.Context, req *pb.GetEntryValuesRequest) (*pb.GetEntryValuesResponse, error) {
+func (s *MultiSelectListPreferenceServer) GetEntryValues(ctx context.Context, req *pb.GetEntryValuesRequest) (*pb.GetEntryValuesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1344,21 +1346,21 @@ func (s *MultiSelectListPreferenceServer) GetEntryValues(_ context.Context, req 
 
 	result, err := mgr.GetEntryValues()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEntryValuesResponse{Result: handle}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) GetValues(_ context.Context, req *pb.GetValuesRequest) (*pb.GetValuesResponse, error) {
+func (s *MultiSelectListPreferenceServer) GetValues(ctx context.Context, req *pb.GetValuesRequest) (*pb.GetValuesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1367,21 +1369,21 @@ func (s *MultiSelectListPreferenceServer) GetValues(_ context.Context, req *pb.G
 
 	result, err := mgr.GetValues()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetValuesResponse{Result: handle}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) SetEntries1(_ context.Context, req *pb.SetEntries1Request) (*pb.SetEntries1Response, error) {
+func (s *MultiSelectListPreferenceServer) SetEntries1(ctx context.Context, req *pb.SetEntries1Request) (*pb.SetEntries1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1389,12 +1391,12 @@ func (s *MultiSelectListPreferenceServer) SetEntries1(_ context.Context, req *pb
 	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntries1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntries1Response{}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) SetEntries1_1(_ context.Context, req *pb.SetEntries1_1Request) (*pb.SetEntries1_1Response, error) {
+func (s *MultiSelectListPreferenceServer) SetEntries1_1(ctx context.Context, req *pb.SetEntries1_1Request) (*pb.SetEntries1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1402,12 +1404,12 @@ func (s *MultiSelectListPreferenceServer) SetEntries1_1(_ context.Context, req *
 	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntries1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntries1_1Response{}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) SetEntryValues1(_ context.Context, req *pb.SetEntryValues1Request) (*pb.SetEntryValues1Response, error) {
+func (s *MultiSelectListPreferenceServer) SetEntryValues1(ctx context.Context, req *pb.SetEntryValues1Request) (*pb.SetEntryValues1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1415,12 +1417,12 @@ func (s *MultiSelectListPreferenceServer) SetEntryValues1(_ context.Context, req
 	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntryValues1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntryValues1Response{}, nil
 }
 
-func (s *MultiSelectListPreferenceServer) SetEntryValues1_1(_ context.Context, req *pb.SetEntryValues1_1Request) (*pb.SetEntryValues1_1Response, error) {
+func (s *MultiSelectListPreferenceServer) SetEntryValues1_1(ctx context.Context, req *pb.SetEntryValues1_1Request) (*pb.SetEntryValues1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1428,7 +1430,7 @@ func (s *MultiSelectListPreferenceServer) SetEntryValues1_1(_ context.Context, r
 	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntryValues1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntryValues1_1Response{}, nil
 }
@@ -1440,22 +1442,22 @@ type EditTextPreferenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *EditTextPreferenceServer) NewEditTextPreference(_ context.Context, req *pb.NewEditTextPreferenceRequest) (*pb.NewEditTextPreferenceResponse, error) {
+func (s *EditTextPreferenceServer) NewEditTextPreference(ctx context.Context, req *pb.NewEditTextPreferenceRequest) (*pb.NewEditTextPreferenceResponse, error) {
 	obj, err := jnipkg.NewEditTextPreference(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewEditTextPreferenceResponse{Result: handle}, nil
 }
 
-func (s *EditTextPreferenceServer) GetEditText(_ context.Context, req *pb.GetEditTextRequest) (*pb.GetEditTextResponse, error) {
+func (s *EditTextPreferenceServer) GetEditText(ctx context.Context, req *pb.GetEditTextRequest) (*pb.GetEditTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1464,21 +1466,21 @@ func (s *EditTextPreferenceServer) GetEditText(_ context.Context, req *pb.GetEdi
 
 	result, err := mgr.GetEditText()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEditTextResponse{Result: handle}, nil
 }
 
-func (s *EditTextPreferenceServer) GetText(_ context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
+func (s *EditTextPreferenceServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1487,12 +1489,12 @@ func (s *EditTextPreferenceServer) GetText(_ context.Context, req *pb.GetTextReq
 
 	result, err := mgr.GetText()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTextResponse{Result: result}, nil
 }
 
-func (s *EditTextPreferenceServer) SetText(_ context.Context, req *pb.SetTextRequest) (*pb.SetTextResponse, error) {
+func (s *EditTextPreferenceServer) SetText(ctx context.Context, req *pb.SetTextRequest) (*pb.SetTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1500,12 +1502,12 @@ func (s *EditTextPreferenceServer) SetText(_ context.Context, req *pb.SetTextReq
 	mgr := &jnipkg.EditTextPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetText(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTextResponse{}, nil
 }
 
-func (s *EditTextPreferenceServer) ShouldDisableDependents(_ context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
+func (s *EditTextPreferenceServer) ShouldDisableDependents(ctx context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1514,7 +1516,7 @@ func (s *EditTextPreferenceServer) ShouldDisableDependents(_ context.Context, re
 
 	result, err := mgr.ShouldDisableDependents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDisableDependentsResponse{Result: result}, nil
 }
@@ -1526,22 +1528,22 @@ type ListPreferenceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ListPreferenceServer) NewListPreference(_ context.Context, req *pb.NewListPreferenceRequest) (*pb.NewListPreferenceResponse, error) {
+func (s *ListPreferenceServer) NewListPreference(ctx context.Context, req *pb.NewListPreferenceRequest) (*pb.NewListPreferenceResponse, error) {
 	obj, err := jnipkg.NewListPreference(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewListPreferenceResponse{Result: handle}, nil
 }
 
-func (s *ListPreferenceServer) FindIndexOfValue(_ context.Context, req *pb.FindIndexOfValueRequest) (*pb.FindIndexOfValueResponse, error) {
+func (s *ListPreferenceServer) FindIndexOfValue(ctx context.Context, req *pb.FindIndexOfValueRequest) (*pb.FindIndexOfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1550,12 +1552,12 @@ func (s *ListPreferenceServer) FindIndexOfValue(_ context.Context, req *pb.FindI
 
 	result, err := mgr.FindIndexOfValue(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindIndexOfValueResponse{Result: result}, nil
 }
 
-func (s *ListPreferenceServer) GetEntries(_ context.Context, req *pb.GetEntriesRequest) (*pb.GetEntriesResponse, error) {
+func (s *ListPreferenceServer) GetEntries(ctx context.Context, req *pb.GetEntriesRequest) (*pb.GetEntriesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1564,21 +1566,21 @@ func (s *ListPreferenceServer) GetEntries(_ context.Context, req *pb.GetEntriesR
 
 	result, err := mgr.GetEntries()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEntriesResponse{Result: handle}, nil
 }
 
-func (s *ListPreferenceServer) GetEntry(_ context.Context, req *pb.GetEntryRequest) (*pb.GetEntryResponse, error) {
+func (s *ListPreferenceServer) GetEntry(ctx context.Context, req *pb.GetEntryRequest) (*pb.GetEntryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1587,21 +1589,21 @@ func (s *ListPreferenceServer) GetEntry(_ context.Context, req *pb.GetEntryReque
 
 	result, err := mgr.GetEntry()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEntryResponse{Result: handle}, nil
 }
 
-func (s *ListPreferenceServer) GetEntryValues(_ context.Context, req *pb.GetEntryValuesRequest) (*pb.GetEntryValuesResponse, error) {
+func (s *ListPreferenceServer) GetEntryValues(ctx context.Context, req *pb.GetEntryValuesRequest) (*pb.GetEntryValuesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1610,21 +1612,21 @@ func (s *ListPreferenceServer) GetEntryValues(_ context.Context, req *pb.GetEntr
 
 	result, err := mgr.GetEntryValues()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEntryValuesResponse{Result: handle}, nil
 }
 
-func (s *ListPreferenceServer) GetSummary(_ context.Context, req *pb.GetSummaryRequest) (*pb.GetSummaryResponse, error) {
+func (s *ListPreferenceServer) GetSummary(ctx context.Context, req *pb.GetSummaryRequest) (*pb.GetSummaryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1633,21 +1635,21 @@ func (s *ListPreferenceServer) GetSummary(_ context.Context, req *pb.GetSummaryR
 
 	result, err := mgr.GetSummary()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSummaryResponse{Result: handle}, nil
 }
 
-func (s *ListPreferenceServer) GetValue(_ context.Context, req *pb.GetValueRequest) (*pb.GetValueResponse, error) {
+func (s *ListPreferenceServer) GetValue(ctx context.Context, req *pb.GetValueRequest) (*pb.GetValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1656,12 +1658,12 @@ func (s *ListPreferenceServer) GetValue(_ context.Context, req *pb.GetValueReque
 
 	result, err := mgr.GetValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetValueResponse{Result: result}, nil
 }
 
-func (s *ListPreferenceServer) SetEntries1(_ context.Context, req *pb.SetEntries1Request) (*pb.SetEntries1Response, error) {
+func (s *ListPreferenceServer) SetEntries1(ctx context.Context, req *pb.SetEntries1Request) (*pb.SetEntries1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1669,12 +1671,12 @@ func (s *ListPreferenceServer) SetEntries1(_ context.Context, req *pb.SetEntries
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntries1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntries1Response{}, nil
 }
 
-func (s *ListPreferenceServer) SetEntries1_1(_ context.Context, req *pb.SetEntries1_1Request) (*pb.SetEntries1_1Response, error) {
+func (s *ListPreferenceServer) SetEntries1_1(ctx context.Context, req *pb.SetEntries1_1Request) (*pb.SetEntries1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1682,12 +1684,12 @@ func (s *ListPreferenceServer) SetEntries1_1(_ context.Context, req *pb.SetEntri
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntries1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntries1_1Response{}, nil
 }
 
-func (s *ListPreferenceServer) SetEntryValues1(_ context.Context, req *pb.SetEntryValues1Request) (*pb.SetEntryValues1Response, error) {
+func (s *ListPreferenceServer) SetEntryValues1(ctx context.Context, req *pb.SetEntryValues1Request) (*pb.SetEntryValues1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1695,12 +1697,12 @@ func (s *ListPreferenceServer) SetEntryValues1(_ context.Context, req *pb.SetEnt
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntryValues1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntryValues1Response{}, nil
 }
 
-func (s *ListPreferenceServer) SetEntryValues1_1(_ context.Context, req *pb.SetEntryValues1_1Request) (*pb.SetEntryValues1_1Response, error) {
+func (s *ListPreferenceServer) SetEntryValues1_1(ctx context.Context, req *pb.SetEntryValues1_1Request) (*pb.SetEntryValues1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1708,12 +1710,12 @@ func (s *ListPreferenceServer) SetEntryValues1_1(_ context.Context, req *pb.SetE
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEntryValues1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntryValues1_1Response{}, nil
 }
 
-func (s *ListPreferenceServer) SetSummary(_ context.Context, req *pb.SetSummaryRequest) (*pb.SetSummaryResponse, error) {
+func (s *ListPreferenceServer) SetSummary(ctx context.Context, req *pb.SetSummaryRequest) (*pb.SetSummaryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1721,12 +1723,12 @@ func (s *ListPreferenceServer) SetSummary(_ context.Context, req *pb.SetSummaryR
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSummary(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSummaryResponse{}, nil
 }
 
-func (s *ListPreferenceServer) SetValue(_ context.Context, req *pb.SetValueRequest) (*pb.SetValueResponse, error) {
+func (s *ListPreferenceServer) SetValue(ctx context.Context, req *pb.SetValueRequest) (*pb.SetValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1734,12 +1736,12 @@ func (s *ListPreferenceServer) SetValue(_ context.Context, req *pb.SetValueReque
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetValue(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetValueResponse{}, nil
 }
 
-func (s *ListPreferenceServer) SetValueIndex(_ context.Context, req *pb.SetValueIndexRequest) (*pb.SetValueIndexResponse, error) {
+func (s *ListPreferenceServer) SetValueIndex(ctx context.Context, req *pb.SetValueIndexRequest) (*pb.SetValueIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1747,7 +1749,7 @@ func (s *ListPreferenceServer) SetValueIndex(_ context.Context, req *pb.SetValue
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetValueIndex(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetValueIndexResponse{}, nil
 }
@@ -1759,22 +1761,22 @@ type CategoryServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CategoryServer) NewCategory(_ context.Context, req *pb.NewCategoryRequest) (*pb.NewCategoryResponse, error) {
+func (s *CategoryServer) NewCategory(ctx context.Context, req *pb.NewCategoryRequest) (*pb.NewCategoryResponse, error) {
 	obj, err := jnipkg.NewCategory(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCategoryResponse{Result: handle}, nil
 }
 
-func (s *CategoryServer) IsEnabled(_ context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
+func (s *CategoryServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1783,12 +1785,12 @@ func (s *CategoryServer) IsEnabled(_ context.Context, req *pb.IsEnabledRequest) 
 
 	result, err := mgr.IsEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnabledResponse{Result: result}, nil
 }
 
-func (s *CategoryServer) ShouldDisableDependents(_ context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
+func (s *CategoryServer) ShouldDisableDependents(ctx context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1797,7 +1799,7 @@ func (s *CategoryServer) ShouldDisableDependents(_ context.Context, req *pb.Shou
 
 	result, err := mgr.ShouldDisableDependents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDisableDependentsResponse{Result: result}, nil
 }

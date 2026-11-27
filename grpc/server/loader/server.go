@@ -4,10 +4,12 @@ package loader
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/loader"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/content/res/loader"
@@ -22,22 +24,22 @@ type ResourcesLoaderServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ResourcesLoaderServer) NewResourcesLoader(_ context.Context, req *pb.NewResourcesLoaderRequest) (*pb.NewResourcesLoaderResponse, error) {
+func (s *ResourcesLoaderServer) NewResourcesLoader(ctx context.Context, req *pb.NewResourcesLoaderRequest) (*pb.NewResourcesLoaderResponse, error) {
 	obj, err := jnipkg.NewResourcesLoader(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewResourcesLoaderResponse{Result: handle}, nil
 }
 
-func (s *ResourcesLoaderServer) AddProvider(_ context.Context, req *pb.AddProviderRequest) (*pb.AddProviderResponse, error) {
+func (s *ResourcesLoaderServer) AddProvider(ctx context.Context, req *pb.AddProviderRequest) (*pb.AddProviderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *ResourcesLoaderServer) AddProvider(_ context.Context, req *pb.AddProvid
 	mgr := &jnipkg.ResourcesLoader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddProvider(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddProviderResponse{}, nil
 }
 
-func (s *ResourcesLoaderServer) ClearProviders(_ context.Context, req *pb.ClearProvidersRequest) (*pb.ClearProvidersResponse, error) {
+func (s *ResourcesLoaderServer) ClearProviders(ctx context.Context, req *pb.ClearProvidersRequest) (*pb.ClearProvidersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *ResourcesLoaderServer) ClearProviders(_ context.Context, req *pb.ClearP
 	mgr := &jnipkg.ResourcesLoader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearProviders(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearProvidersResponse{}, nil
 }
 
-func (s *ResourcesLoaderServer) GetProviders(_ context.Context, req *pb.GetProvidersRequest) (*pb.GetProvidersResponse, error) {
+func (s *ResourcesLoaderServer) GetProviders(ctx context.Context, req *pb.GetProvidersRequest) (*pb.GetProvidersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -72,21 +74,21 @@ func (s *ResourcesLoaderServer) GetProviders(_ context.Context, req *pb.GetProvi
 
 	result, err := mgr.GetProviders()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProvidersResponse{Result: handle}, nil
 }
 
-func (s *ResourcesLoaderServer) RemoveProvider(_ context.Context, req *pb.RemoveProviderRequest) (*pb.RemoveProviderResponse, error) {
+func (s *ResourcesLoaderServer) RemoveProvider(ctx context.Context, req *pb.RemoveProviderRequest) (*pb.RemoveProviderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -94,7 +96,7 @@ func (s *ResourcesLoaderServer) RemoveProvider(_ context.Context, req *pb.Remove
 	mgr := &jnipkg.ResourcesLoader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveProvider(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveProviderResponse{}, nil
 }

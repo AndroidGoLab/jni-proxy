@@ -4,13 +4,13 @@ package satellite
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/satellite"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/telephony/satellite"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -20,28 +20,28 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) RegisterStateChangeListener(_ context.Context, req *pb.RegisterStateChangeListenerRequest) (*pb.RegisterStateChangeListenerResponse, error) {
+func (s *ManagerServer) RegisterStateChangeListener(ctx context.Context, req *pb.RegisterStateChangeListenerRequest) (*pb.RegisterStateChangeListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterStateChangeListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterStateChangeListenerResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterStateChangeListener(_ context.Context, req *pb.UnregisterStateChangeListenerRequest) (*pb.UnregisterStateChangeListenerResponse, error) {
+func (s *ManagerServer) UnregisterStateChangeListener(ctx context.Context, req *pb.UnregisterStateChangeListenerRequest) (*pb.UnregisterStateChangeListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterStateChangeListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterStateChangeListenerResponse{}, nil
 }

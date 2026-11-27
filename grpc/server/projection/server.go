@@ -4,15 +4,15 @@ package projection
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/projection"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/media/projection"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // MediaProjectionManagerServer implements pb.MediaProjectionManagerServiceServer.
@@ -22,70 +22,70 @@ type MediaProjectionManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaProjectionManagerServer) CreateScreenCaptureIntent0(_ context.Context, req *pb.CreateScreenCaptureIntent0Request) (*pb.CreateScreenCaptureIntent0Response, error) {
+func (s *MediaProjectionManagerServer) CreateScreenCaptureIntent0(ctx context.Context, req *pb.CreateScreenCaptureIntent0Request) (*pb.CreateScreenCaptureIntent0Response, error) {
 	mgr, err := jnipkg.NewMediaProjectionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateScreenCaptureIntent0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateScreenCaptureIntent0Response{Result: handle}, nil
 }
 
-func (s *MediaProjectionManagerServer) CreateScreenCaptureIntent1_1(_ context.Context, req *pb.CreateScreenCaptureIntent1_1Request) (*pb.CreateScreenCaptureIntent1_1Response, error) {
+func (s *MediaProjectionManagerServer) CreateScreenCaptureIntent1_1(ctx context.Context, req *pb.CreateScreenCaptureIntent1_1Request) (*pb.CreateScreenCaptureIntent1_1Response, error) {
 	mgr, err := jnipkg.NewMediaProjectionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateScreenCaptureIntent1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateScreenCaptureIntent1_1Response{Result: handle}, nil
 }
 
-func (s *MediaProjectionManagerServer) GetMediaProjection(_ context.Context, req *pb.GetMediaProjectionRequest) (*pb.GetMediaProjectionResponse, error) {
+func (s *MediaProjectionManagerServer) GetMediaProjection(ctx context.Context, req *pb.GetMediaProjectionRequest) (*pb.GetMediaProjectionResponse, error) {
 	mgr, err := jnipkg.NewMediaProjectionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMediaProjection(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMediaProjectionResponse{Result: handle}, nil

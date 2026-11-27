@@ -4,12 +4,12 @@ package fingerprint
 
 import (
 	"context"
+	"fmt"
 
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/fingerprint"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/fingerprint"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -18,30 +18,30 @@ type ManagerServer struct {
 	Ctx *app.Context
 }
 
-func (s *ManagerServer) HasEnrolledFingerprints(_ context.Context, req *pb.HasEnrolledFingerprintsRequest) (*pb.HasEnrolledFingerprintsResponse, error) {
+func (s *ManagerServer) HasEnrolledFingerprints(ctx context.Context, req *pb.HasEnrolledFingerprintsRequest) (*pb.HasEnrolledFingerprintsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasEnrolledFingerprints()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasEnrolledFingerprintsResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsHardwareDetected(_ context.Context, req *pb.IsHardwareDetectedRequest) (*pb.IsHardwareDetectedResponse, error) {
+func (s *ManagerServer) IsHardwareDetected(ctx context.Context, req *pb.IsHardwareDetectedRequest) (*pb.IsHardwareDetectedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsHardwareDetected()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsHardwareDetectedResponse{Result: result}, nil
 }

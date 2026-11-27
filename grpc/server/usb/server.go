@@ -4,10 +4,12 @@ package usb
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/usb"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/usb"
@@ -22,22 +24,22 @@ type RequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RequestServer) NewRequest(_ context.Context, req *pb.NewRequestRequest) (*pb.NewRequestResponse, error) {
+func (s *RequestServer) NewRequest(ctx context.Context, req *pb.NewRequestRequest) (*pb.NewRequestResponse, error) {
 	obj, err := jnipkg.NewRequest(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRequestResponse{Result: handle}, nil
 }
 
-func (s *RequestServer) Cancel(_ context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
+func (s *RequestServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *RequestServer) Cancel(_ context.Context, req *pb.CancelRequest) (*pb.Ca
 
 	result, err := mgr.Cancel()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelResponse{Result: result}, nil
 }
 
-func (s *RequestServer) Close(_ context.Context, req *pb.RequestCloseRequest) (*pb.CloseResponse, error) {
+func (s *RequestServer) Close(ctx context.Context, req *pb.RequestCloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,12 +61,12 @@ func (s *RequestServer) Close(_ context.Context, req *pb.RequestCloseRequest) (*
 	mgr := &jnipkg.Request{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *RequestServer) GetClientData(_ context.Context, req *pb.GetClientDataRequest) (*pb.GetClientDataResponse, error) {
+func (s *RequestServer) GetClientData(ctx context.Context, req *pb.GetClientDataRequest) (*pb.GetClientDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,21 +75,21 @@ func (s *RequestServer) GetClientData(_ context.Context, req *pb.GetClientDataRe
 
 	result, err := mgr.GetClientData()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientDataResponse{Result: handle}, nil
 }
 
-func (s *RequestServer) GetEndpoint(_ context.Context, req *pb.GetEndpointRequest) (*pb.GetEndpointResponse, error) {
+func (s *RequestServer) GetEndpoint(ctx context.Context, req *pb.GetEndpointRequest) (*pb.GetEndpointResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -96,21 +98,21 @@ func (s *RequestServer) GetEndpoint(_ context.Context, req *pb.GetEndpointReques
 
 	result, err := mgr.GetEndpoint()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEndpointResponse{Result: handle}, nil
 }
 
-func (s *RequestServer) Initialize(_ context.Context, req *pb.InitializeRequest) (*pb.InitializeResponse, error) {
+func (s *RequestServer) Initialize(ctx context.Context, req *pb.InitializeRequest) (*pb.InitializeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -119,12 +121,12 @@ func (s *RequestServer) Initialize(_ context.Context, req *pb.InitializeRequest)
 
 	result, err := mgr.Initialize(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InitializeResponse{Result: result}, nil
 }
 
-func (s *RequestServer) SetClientData(_ context.Context, req *pb.SetClientDataRequest) (*pb.SetClientDataResponse, error) {
+func (s *RequestServer) SetClientData(ctx context.Context, req *pb.SetClientDataRequest) (*pb.SetClientDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -132,7 +134,7 @@ func (s *RequestServer) SetClientData(_ context.Context, req *pb.SetClientDataRe
 	mgr := &jnipkg.Request{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetClientData(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientDataResponse{}, nil
 }
@@ -144,171 +146,171 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) GetAccessoryList(_ context.Context, req *pb.GetAccessoryListRequest) (*pb.GetAccessoryListResponse, error) {
+func (s *ManagerServer) GetAccessoryList(ctx context.Context, req *pb.GetAccessoryListRequest) (*pb.GetAccessoryListResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAccessoryList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccessoryListResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) HasPermission1(_ context.Context, req *pb.HasPermission1Request) (*pb.HasPermission1Response, error) {
+func (s *ManagerServer) HasPermission1(ctx context.Context, req *pb.HasPermission1Request) (*pb.HasPermission1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasPermission1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasPermission1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) HasPermission1_1(_ context.Context, req *pb.HasPermission1_1Request) (*pb.HasPermission1_1Response, error) {
+func (s *ManagerServer) HasPermission1_1(ctx context.Context, req *pb.HasPermission1_1Request) (*pb.HasPermission1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasPermission1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasPermission1_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) OpenAccessory(_ context.Context, req *pb.OpenAccessoryRequest) (*pb.OpenAccessoryResponse, error) {
+func (s *ManagerServer) OpenAccessory(ctx context.Context, req *pb.OpenAccessoryRequest) (*pb.OpenAccessoryResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.OpenAccessory(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenAccessoryResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) OpenAccessoryInputStream(_ context.Context, req *pb.OpenAccessoryInputStreamRequest) (*pb.OpenAccessoryInputStreamResponse, error) {
+func (s *ManagerServer) OpenAccessoryInputStream(ctx context.Context, req *pb.OpenAccessoryInputStreamRequest) (*pb.OpenAccessoryInputStreamResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.OpenAccessoryInputStream(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenAccessoryInputStreamResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) OpenAccessoryOutputStream(_ context.Context, req *pb.OpenAccessoryOutputStreamRequest) (*pb.OpenAccessoryOutputStreamResponse, error) {
+func (s *ManagerServer) OpenAccessoryOutputStream(ctx context.Context, req *pb.OpenAccessoryOutputStreamRequest) (*pb.OpenAccessoryOutputStreamResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.OpenAccessoryOutputStream(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenAccessoryOutputStreamResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) OpenDevice(_ context.Context, req *pb.OpenDeviceRequest) (*pb.OpenDeviceResponse, error) {
+func (s *ManagerServer) OpenDevice(ctx context.Context, req *pb.OpenDeviceRequest) (*pb.OpenDeviceResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.OpenDevice(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenDeviceResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) RequestPermission2(_ context.Context, req *pb.RequestPermission2Request) (*pb.RequestPermission2Response, error) {
+func (s *ManagerServer) RequestPermission2(ctx context.Context, req *pb.RequestPermission2Request) (*pb.RequestPermission2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestPermission2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermission2Response{}, nil
 }
 
-func (s *ManagerServer) RequestPermission2_1(_ context.Context, req *pb.RequestPermission2_1Request) (*pb.RequestPermission2_1Response, error) {
+func (s *ManagerServer) RequestPermission2_1(ctx context.Context, req *pb.RequestPermission2_1Request) (*pb.RequestPermission2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestPermission2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermission2_1Response{}, nil
 }

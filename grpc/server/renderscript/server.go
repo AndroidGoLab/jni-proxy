@@ -4,10 +4,12 @@ package renderscript
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/renderscript"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/renderscript"
@@ -22,22 +24,22 @@ type Matrix3fServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Matrix3fServer) NewMatrix3f(_ context.Context, req *pb.NewMatrix3FRequest) (*pb.NewMatrix3FResponse, error) {
+func (s *Matrix3fServer) NewMatrix3f(ctx context.Context, req *pb.NewMatrix3FRequest) (*pb.NewMatrix3FResponse, error) {
 	obj, err := jnipkg.NewMatrix3f(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMatrix3FResponse{Result: handle}, nil
 }
 
-func (s *Matrix3fServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
+func (s *Matrix3fServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *Matrix3fServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResp
 
 	result, err := mgr.Get(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResponse{Result: result}, nil
 }
 
-func (s *Matrix3fServer) GetArray(_ context.Context, req *pb.GetArrayRequest) (*pb.GetArrayResponse, error) {
+func (s *Matrix3fServer) GetArray(ctx context.Context, req *pb.GetArrayRequest) (*pb.GetArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *Matrix3fServer) GetArray(_ context.Context, req *pb.GetArrayRequest) (*
 
 	result, err := mgr.GetArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetArrayResponse{Result: handle}, nil
 }
 
-func (s *Matrix3fServer) Load(_ context.Context, req *pb.LoadRequest) (*pb.LoadResponse, error) {
+func (s *Matrix3fServer) Load(ctx context.Context, req *pb.LoadRequest) (*pb.LoadResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -82,12 +84,12 @@ func (s *Matrix3fServer) Load(_ context.Context, req *pb.LoadRequest) (*pb.LoadR
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Load(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadResponse{}, nil
 }
 
-func (s *Matrix3fServer) LoadIdentity(_ context.Context, req *pb.LoadIdentityRequest) (*pb.LoadIdentityResponse, error) {
+func (s *Matrix3fServer) LoadIdentity(ctx context.Context, req *pb.LoadIdentityRequest) (*pb.LoadIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -95,12 +97,12 @@ func (s *Matrix3fServer) LoadIdentity(_ context.Context, req *pb.LoadIdentityReq
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadIdentity(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadIdentityResponse{}, nil
 }
 
-func (s *Matrix3fServer) LoadMultiply(_ context.Context, req *pb.LoadMultiplyRequest) (*pb.LoadMultiplyResponse, error) {
+func (s *Matrix3fServer) LoadMultiply(ctx context.Context, req *pb.LoadMultiplyRequest) (*pb.LoadMultiplyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -108,12 +110,12 @@ func (s *Matrix3fServer) LoadMultiply(_ context.Context, req *pb.LoadMultiplyReq
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadMultiply(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadMultiplyResponse{}, nil
 }
 
-func (s *Matrix3fServer) LoadRotate1(_ context.Context, req *pb.LoadRotate1Request) (*pb.LoadRotate1Response, error) {
+func (s *Matrix3fServer) LoadRotate1(ctx context.Context, req *pb.LoadRotate1Request) (*pb.LoadRotate1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -121,12 +123,12 @@ func (s *Matrix3fServer) LoadRotate1(_ context.Context, req *pb.LoadRotate1Reque
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadRotate1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadRotate1Response{}, nil
 }
 
-func (s *Matrix3fServer) LoadRotate4_1(_ context.Context, req *pb.LoadRotate4_1Request) (*pb.LoadRotate4_1Response, error) {
+func (s *Matrix3fServer) LoadRotate4_1(ctx context.Context, req *pb.LoadRotate4_1Request) (*pb.LoadRotate4_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *Matrix3fServer) LoadRotate4_1(_ context.Context, req *pb.LoadRotate4_1R
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadRotate4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadRotate4_1Response{}, nil
 }
 
-func (s *Matrix3fServer) LoadScale2(_ context.Context, req *pb.LoadScale2Request) (*pb.LoadScale2Response, error) {
+func (s *Matrix3fServer) LoadScale2(ctx context.Context, req *pb.LoadScale2Request) (*pb.LoadScale2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -147,12 +149,12 @@ func (s *Matrix3fServer) LoadScale2(_ context.Context, req *pb.LoadScale2Request
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadScale2(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadScale2Response{}, nil
 }
 
-func (s *Matrix3fServer) LoadScale3_1(_ context.Context, req *pb.LoadScale3_1Request) (*pb.LoadScale3_1Response, error) {
+func (s *Matrix3fServer) LoadScale3_1(ctx context.Context, req *pb.LoadScale3_1Request) (*pb.LoadScale3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -160,12 +162,12 @@ func (s *Matrix3fServer) LoadScale3_1(_ context.Context, req *pb.LoadScale3_1Req
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadScale3_1(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadScale3_1Response{}, nil
 }
 
-func (s *Matrix3fServer) LoadTranslate(_ context.Context, req *pb.LoadTranslateRequest) (*pb.LoadTranslateResponse, error) {
+func (s *Matrix3fServer) LoadTranslate(ctx context.Context, req *pb.LoadTranslateRequest) (*pb.LoadTranslateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -173,12 +175,12 @@ func (s *Matrix3fServer) LoadTranslate(_ context.Context, req *pb.LoadTranslateR
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadTranslate(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadTranslateResponse{}, nil
 }
 
-func (s *Matrix3fServer) Multiply(_ context.Context, req *pb.MultiplyRequest) (*pb.MultiplyResponse, error) {
+func (s *Matrix3fServer) Multiply(ctx context.Context, req *pb.MultiplyRequest) (*pb.MultiplyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -186,12 +188,12 @@ func (s *Matrix3fServer) Multiply(_ context.Context, req *pb.MultiplyRequest) (*
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Multiply(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MultiplyResponse{}, nil
 }
 
-func (s *Matrix3fServer) Rotate1(_ context.Context, req *pb.Rotate1Request) (*pb.Rotate1Response, error) {
+func (s *Matrix3fServer) Rotate1(ctx context.Context, req *pb.Rotate1Request) (*pb.Rotate1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -199,12 +201,12 @@ func (s *Matrix3fServer) Rotate1(_ context.Context, req *pb.Rotate1Request) (*pb
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Rotate1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Rotate1Response{}, nil
 }
 
-func (s *Matrix3fServer) Rotate4_1(_ context.Context, req *pb.Rotate4_1Request) (*pb.Rotate4_1Response, error) {
+func (s *Matrix3fServer) Rotate4_1(ctx context.Context, req *pb.Rotate4_1Request) (*pb.Rotate4_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -212,12 +214,12 @@ func (s *Matrix3fServer) Rotate4_1(_ context.Context, req *pb.Rotate4_1Request) 
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Rotate4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Rotate4_1Response{}, nil
 }
 
-func (s *Matrix3fServer) Scale2(_ context.Context, req *pb.Scale2Request) (*pb.Scale2Response, error) {
+func (s *Matrix3fServer) Scale2(ctx context.Context, req *pb.Scale2Request) (*pb.Scale2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -225,12 +227,12 @@ func (s *Matrix3fServer) Scale2(_ context.Context, req *pb.Scale2Request) (*pb.S
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Scale2(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Scale2Response{}, nil
 }
 
-func (s *Matrix3fServer) Scale3_1(_ context.Context, req *pb.Scale3_1Request) (*pb.Scale3_1Response, error) {
+func (s *Matrix3fServer) Scale3_1(ctx context.Context, req *pb.Scale3_1Request) (*pb.Scale3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -238,12 +240,12 @@ func (s *Matrix3fServer) Scale3_1(_ context.Context, req *pb.Scale3_1Request) (*
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Scale3_1(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Scale3_1Response{}, nil
 }
 
-func (s *Matrix3fServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
+func (s *Matrix3fServer) Set(ctx context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -251,12 +253,12 @@ func (s *Matrix3fServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResp
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Set(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
 }
 
-func (s *Matrix3fServer) Translate(_ context.Context, req *pb.TranslateRequest) (*pb.TranslateResponse, error) {
+func (s *Matrix3fServer) Translate(ctx context.Context, req *pb.TranslateRequest) (*pb.TranslateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -264,12 +266,12 @@ func (s *Matrix3fServer) Translate(_ context.Context, req *pb.TranslateRequest) 
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Translate(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TranslateResponse{}, nil
 }
 
-func (s *Matrix3fServer) Transpose(_ context.Context, req *pb.TransposeRequest) (*pb.TransposeResponse, error) {
+func (s *Matrix3fServer) Transpose(ctx context.Context, req *pb.TransposeRequest) (*pb.TransposeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -277,7 +279,7 @@ func (s *Matrix3fServer) Transpose(_ context.Context, req *pb.TransposeRequest) 
 	mgr := &jnipkg.Matrix3f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Transpose(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransposeResponse{}, nil
 }
@@ -289,22 +291,22 @@ type Matrix4fServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Matrix4fServer) NewMatrix4f(_ context.Context, req *pb.NewMatrix4FRequest) (*pb.NewMatrix4FResponse, error) {
+func (s *Matrix4fServer) NewMatrix4f(ctx context.Context, req *pb.NewMatrix4FRequest) (*pb.NewMatrix4FResponse, error) {
 	obj, err := jnipkg.NewMatrix4f(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMatrix4FResponse{Result: handle}, nil
 }
 
-func (s *Matrix4fServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
+func (s *Matrix4fServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -313,12 +315,12 @@ func (s *Matrix4fServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResp
 
 	result, err := mgr.Get(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResponse{Result: result}, nil
 }
 
-func (s *Matrix4fServer) GetArray(_ context.Context, req *pb.GetArrayRequest) (*pb.GetArrayResponse, error) {
+func (s *Matrix4fServer) GetArray(ctx context.Context, req *pb.GetArrayRequest) (*pb.GetArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -327,21 +329,21 @@ func (s *Matrix4fServer) GetArray(_ context.Context, req *pb.GetArrayRequest) (*
 
 	result, err := mgr.GetArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetArrayResponse{Result: handle}, nil
 }
 
-func (s *Matrix4fServer) Inverse(_ context.Context, req *pb.InverseRequest) (*pb.InverseResponse, error) {
+func (s *Matrix4fServer) Inverse(ctx context.Context, req *pb.InverseRequest) (*pb.InverseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -350,12 +352,12 @@ func (s *Matrix4fServer) Inverse(_ context.Context, req *pb.InverseRequest) (*pb
 
 	result, err := mgr.Inverse()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InverseResponse{Result: result}, nil
 }
 
-func (s *Matrix4fServer) InverseTranspose(_ context.Context, req *pb.InverseTransposeRequest) (*pb.InverseTransposeResponse, error) {
+func (s *Matrix4fServer) InverseTranspose(ctx context.Context, req *pb.InverseTransposeRequest) (*pb.InverseTransposeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -364,12 +366,12 @@ func (s *Matrix4fServer) InverseTranspose(_ context.Context, req *pb.InverseTran
 
 	result, err := mgr.InverseTranspose()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InverseTransposeResponse{Result: result}, nil
 }
 
-func (s *Matrix4fServer) Load(_ context.Context, req *pb.LoadRequest) (*pb.LoadResponse, error) {
+func (s *Matrix4fServer) Load(ctx context.Context, req *pb.LoadRequest) (*pb.LoadResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -377,12 +379,12 @@ func (s *Matrix4fServer) Load(_ context.Context, req *pb.LoadRequest) (*pb.LoadR
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Load(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadFrustum(_ context.Context, req *pb.LoadFrustumRequest) (*pb.LoadFrustumResponse, error) {
+func (s *Matrix4fServer) LoadFrustum(ctx context.Context, req *pb.LoadFrustumRequest) (*pb.LoadFrustumResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -390,12 +392,12 @@ func (s *Matrix4fServer) LoadFrustum(_ context.Context, req *pb.LoadFrustumReque
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadFrustum(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadFrustumResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadIdentity(_ context.Context, req *pb.LoadIdentityRequest) (*pb.LoadIdentityResponse, error) {
+func (s *Matrix4fServer) LoadIdentity(ctx context.Context, req *pb.LoadIdentityRequest) (*pb.LoadIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -403,12 +405,12 @@ func (s *Matrix4fServer) LoadIdentity(_ context.Context, req *pb.LoadIdentityReq
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadIdentity(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadIdentityResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadMultiply(_ context.Context, req *pb.LoadMultiplyRequest) (*pb.LoadMultiplyResponse, error) {
+func (s *Matrix4fServer) LoadMultiply(ctx context.Context, req *pb.LoadMultiplyRequest) (*pb.LoadMultiplyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -416,12 +418,12 @@ func (s *Matrix4fServer) LoadMultiply(_ context.Context, req *pb.LoadMultiplyReq
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadMultiply(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadMultiplyResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadOrtho(_ context.Context, req *pb.LoadOrthoRequest) (*pb.LoadOrthoResponse, error) {
+func (s *Matrix4fServer) LoadOrtho(ctx context.Context, req *pb.LoadOrthoRequest) (*pb.LoadOrthoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -429,12 +431,12 @@ func (s *Matrix4fServer) LoadOrtho(_ context.Context, req *pb.LoadOrthoRequest) 
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadOrtho(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadOrthoResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadOrthoWindow(_ context.Context, req *pb.LoadOrthoWindowRequest) (*pb.LoadOrthoWindowResponse, error) {
+func (s *Matrix4fServer) LoadOrthoWindow(ctx context.Context, req *pb.LoadOrthoWindowRequest) (*pb.LoadOrthoWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -442,12 +444,12 @@ func (s *Matrix4fServer) LoadOrthoWindow(_ context.Context, req *pb.LoadOrthoWin
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadOrthoWindow(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadOrthoWindowResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadPerspective(_ context.Context, req *pb.LoadPerspectiveRequest) (*pb.LoadPerspectiveResponse, error) {
+func (s *Matrix4fServer) LoadPerspective(ctx context.Context, req *pb.LoadPerspectiveRequest) (*pb.LoadPerspectiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -455,12 +457,12 @@ func (s *Matrix4fServer) LoadPerspective(_ context.Context, req *pb.LoadPerspect
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadPerspective(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadPerspectiveResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadProjectionNormalized(_ context.Context, req *pb.LoadProjectionNormalizedRequest) (*pb.LoadProjectionNormalizedResponse, error) {
+func (s *Matrix4fServer) LoadProjectionNormalized(ctx context.Context, req *pb.LoadProjectionNormalizedRequest) (*pb.LoadProjectionNormalizedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -468,12 +470,12 @@ func (s *Matrix4fServer) LoadProjectionNormalized(_ context.Context, req *pb.Loa
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadProjectionNormalized(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadProjectionNormalizedResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadRotate(_ context.Context, req *pb.LoadRotateRequest) (*pb.LoadRotateResponse, error) {
+func (s *Matrix4fServer) LoadRotate(ctx context.Context, req *pb.LoadRotateRequest) (*pb.LoadRotateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -481,12 +483,12 @@ func (s *Matrix4fServer) LoadRotate(_ context.Context, req *pb.LoadRotateRequest
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadRotate(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadRotateResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadScale(_ context.Context, req *pb.LoadScaleRequest) (*pb.LoadScaleResponse, error) {
+func (s *Matrix4fServer) LoadScale(ctx context.Context, req *pb.LoadScaleRequest) (*pb.LoadScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -494,12 +496,12 @@ func (s *Matrix4fServer) LoadScale(_ context.Context, req *pb.LoadScaleRequest) 
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadScale(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadScaleResponse{}, nil
 }
 
-func (s *Matrix4fServer) LoadTranslate(_ context.Context, req *pb.Matrix4FLoadTranslateRequest) (*pb.LoadTranslateResponse, error) {
+func (s *Matrix4fServer) LoadTranslate(ctx context.Context, req *pb.Matrix4FLoadTranslateRequest) (*pb.LoadTranslateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -507,12 +509,12 @@ func (s *Matrix4fServer) LoadTranslate(_ context.Context, req *pb.Matrix4FLoadTr
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadTranslate(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadTranslateResponse{}, nil
 }
 
-func (s *Matrix4fServer) Multiply(_ context.Context, req *pb.MultiplyRequest) (*pb.MultiplyResponse, error) {
+func (s *Matrix4fServer) Multiply(ctx context.Context, req *pb.MultiplyRequest) (*pb.MultiplyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -520,12 +522,12 @@ func (s *Matrix4fServer) Multiply(_ context.Context, req *pb.MultiplyRequest) (*
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Multiply(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MultiplyResponse{}, nil
 }
 
-func (s *Matrix4fServer) Rotate(_ context.Context, req *pb.RotateRequest) (*pb.RotateResponse, error) {
+func (s *Matrix4fServer) Rotate(ctx context.Context, req *pb.RotateRequest) (*pb.RotateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -533,12 +535,12 @@ func (s *Matrix4fServer) Rotate(_ context.Context, req *pb.RotateRequest) (*pb.R
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Rotate(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RotateResponse{}, nil
 }
 
-func (s *Matrix4fServer) Scale(_ context.Context, req *pb.ScaleRequest) (*pb.ScaleResponse, error) {
+func (s *Matrix4fServer) Scale(ctx context.Context, req *pb.ScaleRequest) (*pb.ScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -546,12 +548,12 @@ func (s *Matrix4fServer) Scale(_ context.Context, req *pb.ScaleRequest) (*pb.Sca
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Scale(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ScaleResponse{}, nil
 }
 
-func (s *Matrix4fServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
+func (s *Matrix4fServer) Set(ctx context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -559,12 +561,12 @@ func (s *Matrix4fServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResp
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Set(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
 }
 
-func (s *Matrix4fServer) Translate(_ context.Context, req *pb.Matrix4FTranslateRequest) (*pb.TranslateResponse, error) {
+func (s *Matrix4fServer) Translate(ctx context.Context, req *pb.Matrix4FTranslateRequest) (*pb.TranslateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -572,12 +574,12 @@ func (s *Matrix4fServer) Translate(_ context.Context, req *pb.Matrix4FTranslateR
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Translate(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TranslateResponse{}, nil
 }
 
-func (s *Matrix4fServer) Transpose(_ context.Context, req *pb.TransposeRequest) (*pb.TransposeResponse, error) {
+func (s *Matrix4fServer) Transpose(ctx context.Context, req *pb.TransposeRequest) (*pb.TransposeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -585,7 +587,7 @@ func (s *Matrix4fServer) Transpose(_ context.Context, req *pb.TransposeRequest) 
 	mgr := &jnipkg.Matrix4f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Transpose(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransposeResponse{}, nil
 }
@@ -597,22 +599,22 @@ type FieldPackerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FieldPackerServer) NewFieldPacker(_ context.Context, req *pb.NewFieldPackerRequest) (*pb.NewFieldPackerResponse, error) {
+func (s *FieldPackerServer) NewFieldPacker(ctx context.Context, req *pb.NewFieldPackerRequest) (*pb.NewFieldPackerResponse, error) {
 	obj, err := jnipkg.NewFieldPacker(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFieldPackerResponse{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) AddBoolean(_ context.Context, req *pb.AddBooleanRequest) (*pb.AddBooleanResponse, error) {
+func (s *FieldPackerServer) AddBoolean(ctx context.Context, req *pb.AddBooleanRequest) (*pb.AddBooleanResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -620,12 +622,12 @@ func (s *FieldPackerServer) AddBoolean(_ context.Context, req *pb.AddBooleanRequ
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddBoolean(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddBooleanResponse{}, nil
 }
 
-func (s *FieldPackerServer) AddF321(_ context.Context, req *pb.AddF321Request) (*pb.AddF321Response, error) {
+func (s *FieldPackerServer) AddF321(ctx context.Context, req *pb.AddF321Request) (*pb.AddF321Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -633,12 +635,12 @@ func (s *FieldPackerServer) AddF321(_ context.Context, req *pb.AddF321Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF321(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF321Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF321_1(_ context.Context, req *pb.AddF321_1Request) (*pb.AddF321_1Response, error) {
+func (s *FieldPackerServer) AddF321_1(ctx context.Context, req *pb.AddF321_1Request) (*pb.AddF321_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -646,12 +648,12 @@ func (s *FieldPackerServer) AddF321_1(_ context.Context, req *pb.AddF321_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF321_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF321_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF321_2(_ context.Context, req *pb.AddF321_2Request) (*pb.AddF321_2Response, error) {
+func (s *FieldPackerServer) AddF321_2(ctx context.Context, req *pb.AddF321_2Request) (*pb.AddF321_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -659,12 +661,12 @@ func (s *FieldPackerServer) AddF321_2(_ context.Context, req *pb.AddF321_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF321_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF321_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF321_3(_ context.Context, req *pb.AddF321_3Request) (*pb.AddF321_3Response, error) {
+func (s *FieldPackerServer) AddF321_3(ctx context.Context, req *pb.AddF321_3Request) (*pb.AddF321_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -672,12 +674,12 @@ func (s *FieldPackerServer) AddF321_3(_ context.Context, req *pb.AddF321_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF321_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF321_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF641(_ context.Context, req *pb.AddF641Request) (*pb.AddF641Response, error) {
+func (s *FieldPackerServer) AddF641(ctx context.Context, req *pb.AddF641Request) (*pb.AddF641Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -685,12 +687,12 @@ func (s *FieldPackerServer) AddF641(_ context.Context, req *pb.AddF641Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF641(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF641Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF641_1(_ context.Context, req *pb.AddF641_1Request) (*pb.AddF641_1Response, error) {
+func (s *FieldPackerServer) AddF641_1(ctx context.Context, req *pb.AddF641_1Request) (*pb.AddF641_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -698,12 +700,12 @@ func (s *FieldPackerServer) AddF641_1(_ context.Context, req *pb.AddF641_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF641_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF641_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF641_2(_ context.Context, req *pb.AddF641_2Request) (*pb.AddF641_2Response, error) {
+func (s *FieldPackerServer) AddF641_2(ctx context.Context, req *pb.AddF641_2Request) (*pb.AddF641_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -711,12 +713,12 @@ func (s *FieldPackerServer) AddF641_2(_ context.Context, req *pb.AddF641_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF641_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF641_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddF641_3(_ context.Context, req *pb.AddF641_3Request) (*pb.AddF641_3Response, error) {
+func (s *FieldPackerServer) AddF641_3(ctx context.Context, req *pb.AddF641_3Request) (*pb.AddF641_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -724,12 +726,12 @@ func (s *FieldPackerServer) AddF641_3(_ context.Context, req *pb.AddF641_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddF641_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddF641_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI161(_ context.Context, req *pb.AddI161Request) (*pb.AddI161Response, error) {
+func (s *FieldPackerServer) AddI161(ctx context.Context, req *pb.AddI161Request) (*pb.AddI161Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -737,12 +739,12 @@ func (s *FieldPackerServer) AddI161(_ context.Context, req *pb.AddI161Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI161(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI161Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI161_1(_ context.Context, req *pb.AddI161_1Request) (*pb.AddI161_1Response, error) {
+func (s *FieldPackerServer) AddI161_1(ctx context.Context, req *pb.AddI161_1Request) (*pb.AddI161_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -750,12 +752,12 @@ func (s *FieldPackerServer) AddI161_1(_ context.Context, req *pb.AddI161_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI161_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI161_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI161_2(_ context.Context, req *pb.AddI161_2Request) (*pb.AddI161_2Response, error) {
+func (s *FieldPackerServer) AddI161_2(ctx context.Context, req *pb.AddI161_2Request) (*pb.AddI161_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -763,12 +765,12 @@ func (s *FieldPackerServer) AddI161_2(_ context.Context, req *pb.AddI161_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI161_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI161_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI161_3(_ context.Context, req *pb.AddI161_3Request) (*pb.AddI161_3Response, error) {
+func (s *FieldPackerServer) AddI161_3(ctx context.Context, req *pb.AddI161_3Request) (*pb.AddI161_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -776,12 +778,12 @@ func (s *FieldPackerServer) AddI161_3(_ context.Context, req *pb.AddI161_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI161_3(int16(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI161_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI321(_ context.Context, req *pb.AddI321Request) (*pb.AddI321Response, error) {
+func (s *FieldPackerServer) AddI321(ctx context.Context, req *pb.AddI321Request) (*pb.AddI321Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -789,12 +791,12 @@ func (s *FieldPackerServer) AddI321(_ context.Context, req *pb.AddI321Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI321(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI321Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI321_1(_ context.Context, req *pb.AddI321_1Request) (*pb.AddI321_1Response, error) {
+func (s *FieldPackerServer) AddI321_1(ctx context.Context, req *pb.AddI321_1Request) (*pb.AddI321_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -802,12 +804,12 @@ func (s *FieldPackerServer) AddI321_1(_ context.Context, req *pb.AddI321_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI321_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI321_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI321_2(_ context.Context, req *pb.AddI321_2Request) (*pb.AddI321_2Response, error) {
+func (s *FieldPackerServer) AddI321_2(ctx context.Context, req *pb.AddI321_2Request) (*pb.AddI321_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -815,12 +817,12 @@ func (s *FieldPackerServer) AddI321_2(_ context.Context, req *pb.AddI321_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI321_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI321_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI321_3(_ context.Context, req *pb.AddI321_3Request) (*pb.AddI321_3Response, error) {
+func (s *FieldPackerServer) AddI321_3(ctx context.Context, req *pb.AddI321_3Request) (*pb.AddI321_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -828,12 +830,12 @@ func (s *FieldPackerServer) AddI321_3(_ context.Context, req *pb.AddI321_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI321_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI321_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI641(_ context.Context, req *pb.AddI641Request) (*pb.AddI641Response, error) {
+func (s *FieldPackerServer) AddI641(ctx context.Context, req *pb.AddI641Request) (*pb.AddI641Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -841,12 +843,12 @@ func (s *FieldPackerServer) AddI641(_ context.Context, req *pb.AddI641Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI641(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI641Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI641_1(_ context.Context, req *pb.AddI641_1Request) (*pb.AddI641_1Response, error) {
+func (s *FieldPackerServer) AddI641_1(ctx context.Context, req *pb.AddI641_1Request) (*pb.AddI641_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -854,12 +856,12 @@ func (s *FieldPackerServer) AddI641_1(_ context.Context, req *pb.AddI641_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI641_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI641_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI641_2(_ context.Context, req *pb.AddI641_2Request) (*pb.AddI641_2Response, error) {
+func (s *FieldPackerServer) AddI641_2(ctx context.Context, req *pb.AddI641_2Request) (*pb.AddI641_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -867,12 +869,12 @@ func (s *FieldPackerServer) AddI641_2(_ context.Context, req *pb.AddI641_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI641_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI641_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI641_3(_ context.Context, req *pb.AddI641_3Request) (*pb.AddI641_3Response, error) {
+func (s *FieldPackerServer) AddI641_3(ctx context.Context, req *pb.AddI641_3Request) (*pb.AddI641_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -880,12 +882,12 @@ func (s *FieldPackerServer) AddI641_3(_ context.Context, req *pb.AddI641_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI641_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI641_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI81(_ context.Context, req *pb.AddI81Request) (*pb.AddI81Response, error) {
+func (s *FieldPackerServer) AddI81(ctx context.Context, req *pb.AddI81Request) (*pb.AddI81Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -893,12 +895,12 @@ func (s *FieldPackerServer) AddI81(_ context.Context, req *pb.AddI81Request) (*p
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI81(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI81Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI81_1(_ context.Context, req *pb.AddI81_1Request) (*pb.AddI81_1Response, error) {
+func (s *FieldPackerServer) AddI81_1(ctx context.Context, req *pb.AddI81_1Request) (*pb.AddI81_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -906,12 +908,12 @@ func (s *FieldPackerServer) AddI81_1(_ context.Context, req *pb.AddI81_1Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI81_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI81_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI81_2(_ context.Context, req *pb.AddI81_2Request) (*pb.AddI81_2Response, error) {
+func (s *FieldPackerServer) AddI81_2(ctx context.Context, req *pb.AddI81_2Request) (*pb.AddI81_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -919,12 +921,12 @@ func (s *FieldPackerServer) AddI81_2(_ context.Context, req *pb.AddI81_2Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI81_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI81_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddI81_3(_ context.Context, req *pb.AddI81_3Request) (*pb.AddI81_3Response, error) {
+func (s *FieldPackerServer) AddI81_3(ctx context.Context, req *pb.AddI81_3Request) (*pb.AddI81_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -932,12 +934,12 @@ func (s *FieldPackerServer) AddI81_3(_ context.Context, req *pb.AddI81_3Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddI81_3(int8(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddI81_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddMatrix1(_ context.Context, req *pb.AddMatrix1Request) (*pb.AddMatrix1Response, error) {
+func (s *FieldPackerServer) AddMatrix1(ctx context.Context, req *pb.AddMatrix1Request) (*pb.AddMatrix1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -945,12 +947,12 @@ func (s *FieldPackerServer) AddMatrix1(_ context.Context, req *pb.AddMatrix1Requ
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddMatrix1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddMatrix1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddMatrix1_1(_ context.Context, req *pb.AddMatrix1_1Request) (*pb.AddMatrix1_1Response, error) {
+func (s *FieldPackerServer) AddMatrix1_1(ctx context.Context, req *pb.AddMatrix1_1Request) (*pb.AddMatrix1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -958,12 +960,12 @@ func (s *FieldPackerServer) AddMatrix1_1(_ context.Context, req *pb.AddMatrix1_1
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddMatrix1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddMatrix1_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddMatrix1_2(_ context.Context, req *pb.AddMatrix1_2Request) (*pb.AddMatrix1_2Response, error) {
+func (s *FieldPackerServer) AddMatrix1_2(ctx context.Context, req *pb.AddMatrix1_2Request) (*pb.AddMatrix1_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -971,12 +973,12 @@ func (s *FieldPackerServer) AddMatrix1_2(_ context.Context, req *pb.AddMatrix1_2
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddMatrix1_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddMatrix1_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddObj(_ context.Context, req *pb.AddObjRequest) (*pb.AddObjResponse, error) {
+func (s *FieldPackerServer) AddObj(ctx context.Context, req *pb.AddObjRequest) (*pb.AddObjResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -984,12 +986,12 @@ func (s *FieldPackerServer) AddObj(_ context.Context, req *pb.AddObjRequest) (*p
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddObj(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddObjResponse{}, nil
 }
 
-func (s *FieldPackerServer) AddU161(_ context.Context, req *pb.AddU161Request) (*pb.AddU161Response, error) {
+func (s *FieldPackerServer) AddU161(ctx context.Context, req *pb.AddU161Request) (*pb.AddU161Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -997,12 +999,12 @@ func (s *FieldPackerServer) AddU161(_ context.Context, req *pb.AddU161Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU161(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU161Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU161_1(_ context.Context, req *pb.AddU161_1Request) (*pb.AddU161_1Response, error) {
+func (s *FieldPackerServer) AddU161_1(ctx context.Context, req *pb.AddU161_1Request) (*pb.AddU161_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1010,12 +1012,12 @@ func (s *FieldPackerServer) AddU161_1(_ context.Context, req *pb.AddU161_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU161_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU161_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU161_2(_ context.Context, req *pb.AddU161_2Request) (*pb.AddU161_2Response, error) {
+func (s *FieldPackerServer) AddU161_2(ctx context.Context, req *pb.AddU161_2Request) (*pb.AddU161_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1023,12 +1025,12 @@ func (s *FieldPackerServer) AddU161_2(_ context.Context, req *pb.AddU161_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU161_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU161_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU161_3(_ context.Context, req *pb.AddU161_3Request) (*pb.AddU161_3Response, error) {
+func (s *FieldPackerServer) AddU161_3(ctx context.Context, req *pb.AddU161_3Request) (*pb.AddU161_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1036,12 +1038,12 @@ func (s *FieldPackerServer) AddU161_3(_ context.Context, req *pb.AddU161_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU161_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU161_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU321(_ context.Context, req *pb.AddU321Request) (*pb.AddU321Response, error) {
+func (s *FieldPackerServer) AddU321(ctx context.Context, req *pb.AddU321Request) (*pb.AddU321Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1049,12 +1051,12 @@ func (s *FieldPackerServer) AddU321(_ context.Context, req *pb.AddU321Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU321(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU321Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU321_1(_ context.Context, req *pb.AddU321_1Request) (*pb.AddU321_1Response, error) {
+func (s *FieldPackerServer) AddU321_1(ctx context.Context, req *pb.AddU321_1Request) (*pb.AddU321_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1062,12 +1064,12 @@ func (s *FieldPackerServer) AddU321_1(_ context.Context, req *pb.AddU321_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU321_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU321_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU321_2(_ context.Context, req *pb.AddU321_2Request) (*pb.AddU321_2Response, error) {
+func (s *FieldPackerServer) AddU321_2(ctx context.Context, req *pb.AddU321_2Request) (*pb.AddU321_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1075,12 +1077,12 @@ func (s *FieldPackerServer) AddU321_2(_ context.Context, req *pb.AddU321_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU321_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU321_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU321_3(_ context.Context, req *pb.AddU321_3Request) (*pb.AddU321_3Response, error) {
+func (s *FieldPackerServer) AddU321_3(ctx context.Context, req *pb.AddU321_3Request) (*pb.AddU321_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1088,12 +1090,12 @@ func (s *FieldPackerServer) AddU321_3(_ context.Context, req *pb.AddU321_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU321_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU321_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU641(_ context.Context, req *pb.AddU641Request) (*pb.AddU641Response, error) {
+func (s *FieldPackerServer) AddU641(ctx context.Context, req *pb.AddU641Request) (*pb.AddU641Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1101,12 +1103,12 @@ func (s *FieldPackerServer) AddU641(_ context.Context, req *pb.AddU641Request) (
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU641(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU641Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU641_1(_ context.Context, req *pb.AddU641_1Request) (*pb.AddU641_1Response, error) {
+func (s *FieldPackerServer) AddU641_1(ctx context.Context, req *pb.AddU641_1Request) (*pb.AddU641_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1114,12 +1116,12 @@ func (s *FieldPackerServer) AddU641_1(_ context.Context, req *pb.AddU641_1Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU641_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU641_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU641_2(_ context.Context, req *pb.AddU641_2Request) (*pb.AddU641_2Response, error) {
+func (s *FieldPackerServer) AddU641_2(ctx context.Context, req *pb.AddU641_2Request) (*pb.AddU641_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1127,12 +1129,12 @@ func (s *FieldPackerServer) AddU641_2(_ context.Context, req *pb.AddU641_2Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU641_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU641_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU641_3(_ context.Context, req *pb.AddU641_3Request) (*pb.AddU641_3Response, error) {
+func (s *FieldPackerServer) AddU641_3(ctx context.Context, req *pb.AddU641_3Request) (*pb.AddU641_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1140,12 +1142,12 @@ func (s *FieldPackerServer) AddU641_3(_ context.Context, req *pb.AddU641_3Reques
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU641_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU641_3Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU81(_ context.Context, req *pb.AddU81Request) (*pb.AddU81Response, error) {
+func (s *FieldPackerServer) AddU81(ctx context.Context, req *pb.AddU81Request) (*pb.AddU81Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1153,12 +1155,12 @@ func (s *FieldPackerServer) AddU81(_ context.Context, req *pb.AddU81Request) (*p
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU81(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU81Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU81_1(_ context.Context, req *pb.AddU81_1Request) (*pb.AddU81_1Response, error) {
+func (s *FieldPackerServer) AddU81_1(ctx context.Context, req *pb.AddU81_1Request) (*pb.AddU81_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1166,12 +1168,12 @@ func (s *FieldPackerServer) AddU81_1(_ context.Context, req *pb.AddU81_1Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU81_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU81_1Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU81_2(_ context.Context, req *pb.AddU81_2Request) (*pb.AddU81_2Response, error) {
+func (s *FieldPackerServer) AddU81_2(ctx context.Context, req *pb.AddU81_2Request) (*pb.AddU81_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1179,12 +1181,12 @@ func (s *FieldPackerServer) AddU81_2(_ context.Context, req *pb.AddU81_2Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU81_2(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU81_2Response{}, nil
 }
 
-func (s *FieldPackerServer) AddU81_3(_ context.Context, req *pb.AddU81_3Request) (*pb.AddU81_3Response, error) {
+func (s *FieldPackerServer) AddU81_3(ctx context.Context, req *pb.AddU81_3Request) (*pb.AddU81_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1192,12 +1194,12 @@ func (s *FieldPackerServer) AddU81_3(_ context.Context, req *pb.AddU81_3Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddU81_3(int16(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddU81_3Response{}, nil
 }
 
-func (s *FieldPackerServer) Align(_ context.Context, req *pb.AlignRequest) (*pb.AlignResponse, error) {
+func (s *FieldPackerServer) Align(ctx context.Context, req *pb.AlignRequest) (*pb.AlignResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1205,12 +1207,12 @@ func (s *FieldPackerServer) Align(_ context.Context, req *pb.AlignRequest) (*pb.
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Align(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AlignResponse{}, nil
 }
 
-func (s *FieldPackerServer) GetData(_ context.Context, req *pb.GetDataRequest) (*pb.GetDataResponse, error) {
+func (s *FieldPackerServer) GetData(ctx context.Context, req *pb.GetDataRequest) (*pb.GetDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1219,21 +1221,21 @@ func (s *FieldPackerServer) GetData(_ context.Context, req *pb.GetDataRequest) (
 
 	result, err := mgr.GetData()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDataResponse{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) Reset0(_ context.Context, req *pb.Reset0Request) (*pb.Reset0Response, error) {
+func (s *FieldPackerServer) Reset0(ctx context.Context, req *pb.Reset0Request) (*pb.Reset0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1241,12 +1243,12 @@ func (s *FieldPackerServer) Reset0(_ context.Context, req *pb.Reset0Request) (*p
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset0(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Reset0Response{}, nil
 }
 
-func (s *FieldPackerServer) Reset1_1(_ context.Context, req *pb.Reset1_1Request) (*pb.Reset1_1Response, error) {
+func (s *FieldPackerServer) Reset1_1(ctx context.Context, req *pb.Reset1_1Request) (*pb.Reset1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1254,12 +1256,12 @@ func (s *FieldPackerServer) Reset1_1(_ context.Context, req *pb.Reset1_1Request)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Reset1_1Response{}, nil
 }
 
-func (s *FieldPackerServer) Skip(_ context.Context, req *pb.SkipRequest) (*pb.SkipResponse, error) {
+func (s *FieldPackerServer) Skip(ctx context.Context, req *pb.SkipRequest) (*pb.SkipResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1267,12 +1269,12 @@ func (s *FieldPackerServer) Skip(_ context.Context, req *pb.SkipRequest) (*pb.Sk
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Skip(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SkipResponse{}, nil
 }
 
-func (s *FieldPackerServer) SubBoolean(_ context.Context, req *pb.SubBooleanRequest) (*pb.SubBooleanResponse, error) {
+func (s *FieldPackerServer) SubBoolean(ctx context.Context, req *pb.SubBooleanRequest) (*pb.SubBooleanResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1281,12 +1283,12 @@ func (s *FieldPackerServer) SubBoolean(_ context.Context, req *pb.SubBooleanRequ
 
 	result, err := mgr.SubBoolean()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubBooleanResponse{Result: result}, nil
 }
 
-func (s *FieldPackerServer) SubByte2(_ context.Context, req *pb.SubByte2Request) (*pb.SubByte2Response, error) {
+func (s *FieldPackerServer) SubByte2(ctx context.Context, req *pb.SubByte2Request) (*pb.SubByte2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1295,21 +1297,21 @@ func (s *FieldPackerServer) SubByte2(_ context.Context, req *pb.SubByte2Request)
 
 	result, err := mgr.SubByte2()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubByte2Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubByte3(_ context.Context, req *pb.SubByte3Request) (*pb.SubByte3Response, error) {
+func (s *FieldPackerServer) SubByte3(ctx context.Context, req *pb.SubByte3Request) (*pb.SubByte3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1318,21 +1320,21 @@ func (s *FieldPackerServer) SubByte3(_ context.Context, req *pb.SubByte3Request)
 
 	result, err := mgr.SubByte3()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubByte3Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubByte4(_ context.Context, req *pb.SubByte4Request) (*pb.SubByte4Response, error) {
+func (s *FieldPackerServer) SubByte4(ctx context.Context, req *pb.SubByte4Request) (*pb.SubByte4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1341,21 +1343,21 @@ func (s *FieldPackerServer) SubByte4(_ context.Context, req *pb.SubByte4Request)
 
 	result, err := mgr.SubByte4()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubByte4Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubDouble2(_ context.Context, req *pb.SubDouble2Request) (*pb.SubDouble2Response, error) {
+func (s *FieldPackerServer) SubDouble2(ctx context.Context, req *pb.SubDouble2Request) (*pb.SubDouble2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1364,21 +1366,21 @@ func (s *FieldPackerServer) SubDouble2(_ context.Context, req *pb.SubDouble2Requ
 
 	result, err := mgr.SubDouble2()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubDouble2Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubDouble3(_ context.Context, req *pb.SubDouble3Request) (*pb.SubDouble3Response, error) {
+func (s *FieldPackerServer) SubDouble3(ctx context.Context, req *pb.SubDouble3Request) (*pb.SubDouble3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1387,21 +1389,21 @@ func (s *FieldPackerServer) SubDouble3(_ context.Context, req *pb.SubDouble3Requ
 
 	result, err := mgr.SubDouble3()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubDouble3Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubDouble4(_ context.Context, req *pb.SubDouble4Request) (*pb.SubDouble4Response, error) {
+func (s *FieldPackerServer) SubDouble4(ctx context.Context, req *pb.SubDouble4Request) (*pb.SubDouble4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1410,21 +1412,21 @@ func (s *FieldPackerServer) SubDouble4(_ context.Context, req *pb.SubDouble4Requ
 
 	result, err := mgr.SubDouble4()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubDouble4Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubF32(_ context.Context, req *pb.SubF32Request) (*pb.SubF32Response, error) {
+func (s *FieldPackerServer) SubF32(ctx context.Context, req *pb.SubF32Request) (*pb.SubF32Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1433,12 +1435,12 @@ func (s *FieldPackerServer) SubF32(_ context.Context, req *pb.SubF32Request) (*p
 
 	result, err := mgr.SubF32()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubF32Response{Result: result}, nil
 }
 
-func (s *FieldPackerServer) SubF64(_ context.Context, req *pb.SubF64Request) (*pb.SubF64Response, error) {
+func (s *FieldPackerServer) SubF64(ctx context.Context, req *pb.SubF64Request) (*pb.SubF64Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1447,12 +1449,12 @@ func (s *FieldPackerServer) SubF64(_ context.Context, req *pb.SubF64Request) (*p
 
 	result, err := mgr.SubF64()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubF64Response{Result: result}, nil
 }
 
-func (s *FieldPackerServer) SubFloat2(_ context.Context, req *pb.SubFloat2Request) (*pb.SubFloat2Response, error) {
+func (s *FieldPackerServer) SubFloat2(ctx context.Context, req *pb.SubFloat2Request) (*pb.SubFloat2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1461,21 +1463,21 @@ func (s *FieldPackerServer) SubFloat2(_ context.Context, req *pb.SubFloat2Reques
 
 	result, err := mgr.SubFloat2()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubFloat2Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubFloat3(_ context.Context, req *pb.SubFloat3Request) (*pb.SubFloat3Response, error) {
+func (s *FieldPackerServer) SubFloat3(ctx context.Context, req *pb.SubFloat3Request) (*pb.SubFloat3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1484,21 +1486,21 @@ func (s *FieldPackerServer) SubFloat3(_ context.Context, req *pb.SubFloat3Reques
 
 	result, err := mgr.SubFloat3()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubFloat3Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubFloat4(_ context.Context, req *pb.SubFloat4Request) (*pb.SubFloat4Response, error) {
+func (s *FieldPackerServer) SubFloat4(ctx context.Context, req *pb.SubFloat4Request) (*pb.SubFloat4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1507,21 +1509,21 @@ func (s *FieldPackerServer) SubFloat4(_ context.Context, req *pb.SubFloat4Reques
 
 	result, err := mgr.SubFloat4()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubFloat4Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubI16(_ context.Context, req *pb.SubI16Request) (*pb.SubI16Response, error) {
+func (s *FieldPackerServer) SubI16(ctx context.Context, req *pb.SubI16Request) (*pb.SubI16Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1530,12 +1532,12 @@ func (s *FieldPackerServer) SubI16(_ context.Context, req *pb.SubI16Request) (*p
 
 	result, err := mgr.SubI16()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubI16Response{Result: int32(result)}, nil
 }
 
-func (s *FieldPackerServer) SubI32(_ context.Context, req *pb.SubI32Request) (*pb.SubI32Response, error) {
+func (s *FieldPackerServer) SubI32(ctx context.Context, req *pb.SubI32Request) (*pb.SubI32Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1544,12 +1546,12 @@ func (s *FieldPackerServer) SubI32(_ context.Context, req *pb.SubI32Request) (*p
 
 	result, err := mgr.SubI32()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubI32Response{Result: result}, nil
 }
 
-func (s *FieldPackerServer) SubI64(_ context.Context, req *pb.SubI64Request) (*pb.SubI64Response, error) {
+func (s *FieldPackerServer) SubI64(ctx context.Context, req *pb.SubI64Request) (*pb.SubI64Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1558,12 +1560,12 @@ func (s *FieldPackerServer) SubI64(_ context.Context, req *pb.SubI64Request) (*p
 
 	result, err := mgr.SubI64()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubI64Response{Result: result}, nil
 }
 
-func (s *FieldPackerServer) SubI8(_ context.Context, req *pb.SubI8Request) (*pb.SubI8Response, error) {
+func (s *FieldPackerServer) SubI8(ctx context.Context, req *pb.SubI8Request) (*pb.SubI8Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1572,12 +1574,12 @@ func (s *FieldPackerServer) SubI8(_ context.Context, req *pb.SubI8Request) (*pb.
 
 	result, err := mgr.SubI8()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubI8Response{Result: uint32(result)}, nil
 }
 
-func (s *FieldPackerServer) SubInt2(_ context.Context, req *pb.SubInt2Request) (*pb.SubInt2Response, error) {
+func (s *FieldPackerServer) SubInt2(ctx context.Context, req *pb.SubInt2Request) (*pb.SubInt2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1586,21 +1588,21 @@ func (s *FieldPackerServer) SubInt2(_ context.Context, req *pb.SubInt2Request) (
 
 	result, err := mgr.SubInt2()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubInt2Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubInt3(_ context.Context, req *pb.SubInt3Request) (*pb.SubInt3Response, error) {
+func (s *FieldPackerServer) SubInt3(ctx context.Context, req *pb.SubInt3Request) (*pb.SubInt3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1609,21 +1611,21 @@ func (s *FieldPackerServer) SubInt3(_ context.Context, req *pb.SubInt3Request) (
 
 	result, err := mgr.SubInt3()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubInt3Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubInt4(_ context.Context, req *pb.SubInt4Request) (*pb.SubInt4Response, error) {
+func (s *FieldPackerServer) SubInt4(ctx context.Context, req *pb.SubInt4Request) (*pb.SubInt4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1632,21 +1634,21 @@ func (s *FieldPackerServer) SubInt4(_ context.Context, req *pb.SubInt4Request) (
 
 	result, err := mgr.SubInt4()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubInt4Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubLong2(_ context.Context, req *pb.SubLong2Request) (*pb.SubLong2Response, error) {
+func (s *FieldPackerServer) SubLong2(ctx context.Context, req *pb.SubLong2Request) (*pb.SubLong2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1655,21 +1657,21 @@ func (s *FieldPackerServer) SubLong2(_ context.Context, req *pb.SubLong2Request)
 
 	result, err := mgr.SubLong2()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubLong2Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubLong3(_ context.Context, req *pb.SubLong3Request) (*pb.SubLong3Response, error) {
+func (s *FieldPackerServer) SubLong3(ctx context.Context, req *pb.SubLong3Request) (*pb.SubLong3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1678,21 +1680,21 @@ func (s *FieldPackerServer) SubLong3(_ context.Context, req *pb.SubLong3Request)
 
 	result, err := mgr.SubLong3()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubLong3Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubLong4(_ context.Context, req *pb.SubLong4Request) (*pb.SubLong4Response, error) {
+func (s *FieldPackerServer) SubLong4(ctx context.Context, req *pb.SubLong4Request) (*pb.SubLong4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1701,21 +1703,21 @@ func (s *FieldPackerServer) SubLong4(_ context.Context, req *pb.SubLong4Request)
 
 	result, err := mgr.SubLong4()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubLong4Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubMatrix2F(_ context.Context, req *pb.SubMatrix2FRequest) (*pb.SubMatrix2FResponse, error) {
+func (s *FieldPackerServer) SubMatrix2F(ctx context.Context, req *pb.SubMatrix2FRequest) (*pb.SubMatrix2FResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1724,21 +1726,21 @@ func (s *FieldPackerServer) SubMatrix2F(_ context.Context, req *pb.SubMatrix2FRe
 
 	result, err := mgr.SubMatrix2f()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubMatrix2FResponse{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubMatrix3F(_ context.Context, req *pb.SubMatrix3FRequest) (*pb.SubMatrix3FResponse, error) {
+func (s *FieldPackerServer) SubMatrix3F(ctx context.Context, req *pb.SubMatrix3FRequest) (*pb.SubMatrix3FResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1747,21 +1749,21 @@ func (s *FieldPackerServer) SubMatrix3F(_ context.Context, req *pb.SubMatrix3FRe
 
 	result, err := mgr.SubMatrix3f()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubMatrix3FResponse{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubMatrix4F(_ context.Context, req *pb.SubMatrix4FRequest) (*pb.SubMatrix4FResponse, error) {
+func (s *FieldPackerServer) SubMatrix4F(ctx context.Context, req *pb.SubMatrix4FRequest) (*pb.SubMatrix4FResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1770,21 +1772,21 @@ func (s *FieldPackerServer) SubMatrix4F(_ context.Context, req *pb.SubMatrix4FRe
 
 	result, err := mgr.SubMatrix4f()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubMatrix4FResponse{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubShort2(_ context.Context, req *pb.SubShort2Request) (*pb.SubShort2Response, error) {
+func (s *FieldPackerServer) SubShort2(ctx context.Context, req *pb.SubShort2Request) (*pb.SubShort2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1793,21 +1795,21 @@ func (s *FieldPackerServer) SubShort2(_ context.Context, req *pb.SubShort2Reques
 
 	result, err := mgr.SubShort2()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubShort2Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubShort3(_ context.Context, req *pb.SubShort3Request) (*pb.SubShort3Response, error) {
+func (s *FieldPackerServer) SubShort3(ctx context.Context, req *pb.SubShort3Request) (*pb.SubShort3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1816,21 +1818,21 @@ func (s *FieldPackerServer) SubShort3(_ context.Context, req *pb.SubShort3Reques
 
 	result, err := mgr.SubShort3()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubShort3Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) SubShort4(_ context.Context, req *pb.SubShort4Request) (*pb.SubShort4Response, error) {
+func (s *FieldPackerServer) SubShort4(ctx context.Context, req *pb.SubShort4Request) (*pb.SubShort4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1839,21 +1841,21 @@ func (s *FieldPackerServer) SubShort4(_ context.Context, req *pb.SubShort4Reques
 
 	result, err := mgr.SubShort4()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SubShort4Response{Result: handle}, nil
 }
 
-func (s *FieldPackerServer) Subalign(_ context.Context, req *pb.SubalignRequest) (*pb.SubalignResponse, error) {
+func (s *FieldPackerServer) Subalign(ctx context.Context, req *pb.SubalignRequest) (*pb.SubalignResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1861,7 +1863,7 @@ func (s *FieldPackerServer) Subalign(_ context.Context, req *pb.SubalignRequest)
 	mgr := &jnipkg.FieldPacker{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Subalign(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SubalignResponse{}, nil
 }
@@ -1873,22 +1875,22 @@ type Matrix2fServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Matrix2fServer) NewMatrix2f(_ context.Context, req *pb.NewMatrix2FRequest) (*pb.NewMatrix2FResponse, error) {
+func (s *Matrix2fServer) NewMatrix2f(ctx context.Context, req *pb.NewMatrix2FRequest) (*pb.NewMatrix2FResponse, error) {
 	obj, err := jnipkg.NewMatrix2f(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMatrix2FResponse{Result: handle}, nil
 }
 
-func (s *Matrix2fServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
+func (s *Matrix2fServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1897,12 +1899,12 @@ func (s *Matrix2fServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResp
 
 	result, err := mgr.Get(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResponse{Result: result}, nil
 }
 
-func (s *Matrix2fServer) GetArray(_ context.Context, req *pb.GetArrayRequest) (*pb.GetArrayResponse, error) {
+func (s *Matrix2fServer) GetArray(ctx context.Context, req *pb.GetArrayRequest) (*pb.GetArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1911,21 +1913,21 @@ func (s *Matrix2fServer) GetArray(_ context.Context, req *pb.GetArrayRequest) (*
 
 	result, err := mgr.GetArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetArrayResponse{Result: handle}, nil
 }
 
-func (s *Matrix2fServer) Load(_ context.Context, req *pb.LoadRequest) (*pb.LoadResponse, error) {
+func (s *Matrix2fServer) Load(ctx context.Context, req *pb.LoadRequest) (*pb.LoadResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1933,12 +1935,12 @@ func (s *Matrix2fServer) Load(_ context.Context, req *pb.LoadRequest) (*pb.LoadR
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Load(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadResponse{}, nil
 }
 
-func (s *Matrix2fServer) LoadIdentity(_ context.Context, req *pb.LoadIdentityRequest) (*pb.LoadIdentityResponse, error) {
+func (s *Matrix2fServer) LoadIdentity(ctx context.Context, req *pb.LoadIdentityRequest) (*pb.LoadIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1946,12 +1948,12 @@ func (s *Matrix2fServer) LoadIdentity(_ context.Context, req *pb.LoadIdentityReq
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadIdentity(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadIdentityResponse{}, nil
 }
 
-func (s *Matrix2fServer) LoadMultiply(_ context.Context, req *pb.LoadMultiplyRequest) (*pb.LoadMultiplyResponse, error) {
+func (s *Matrix2fServer) LoadMultiply(ctx context.Context, req *pb.LoadMultiplyRequest) (*pb.LoadMultiplyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1959,12 +1961,12 @@ func (s *Matrix2fServer) LoadMultiply(_ context.Context, req *pb.LoadMultiplyReq
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadMultiply(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadMultiplyResponse{}, nil
 }
 
-func (s *Matrix2fServer) LoadRotate(_ context.Context, req *pb.Matrix2FLoadRotateRequest) (*pb.LoadRotateResponse, error) {
+func (s *Matrix2fServer) LoadRotate(ctx context.Context, req *pb.Matrix2FLoadRotateRequest) (*pb.LoadRotateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1972,12 +1974,12 @@ func (s *Matrix2fServer) LoadRotate(_ context.Context, req *pb.Matrix2FLoadRotat
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadRotate(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadRotateResponse{}, nil
 }
 
-func (s *Matrix2fServer) LoadScale(_ context.Context, req *pb.Matrix2FLoadScaleRequest) (*pb.LoadScaleResponse, error) {
+func (s *Matrix2fServer) LoadScale(ctx context.Context, req *pb.Matrix2FLoadScaleRequest) (*pb.LoadScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1985,12 +1987,12 @@ func (s *Matrix2fServer) LoadScale(_ context.Context, req *pb.Matrix2FLoadScaleR
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadScale(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadScaleResponse{}, nil
 }
 
-func (s *Matrix2fServer) Multiply(_ context.Context, req *pb.MultiplyRequest) (*pb.MultiplyResponse, error) {
+func (s *Matrix2fServer) Multiply(ctx context.Context, req *pb.MultiplyRequest) (*pb.MultiplyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1998,12 +2000,12 @@ func (s *Matrix2fServer) Multiply(_ context.Context, req *pb.MultiplyRequest) (*
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Multiply(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MultiplyResponse{}, nil
 }
 
-func (s *Matrix2fServer) Rotate(_ context.Context, req *pb.Matrix2FRotateRequest) (*pb.RotateResponse, error) {
+func (s *Matrix2fServer) Rotate(ctx context.Context, req *pb.Matrix2FRotateRequest) (*pb.RotateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2011,12 +2013,12 @@ func (s *Matrix2fServer) Rotate(_ context.Context, req *pb.Matrix2FRotateRequest
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Rotate(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RotateResponse{}, nil
 }
 
-func (s *Matrix2fServer) Scale(_ context.Context, req *pb.Matrix2FScaleRequest) (*pb.ScaleResponse, error) {
+func (s *Matrix2fServer) Scale(ctx context.Context, req *pb.Matrix2FScaleRequest) (*pb.ScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2024,12 +2026,12 @@ func (s *Matrix2fServer) Scale(_ context.Context, req *pb.Matrix2FScaleRequest) 
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Scale(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ScaleResponse{}, nil
 }
 
-func (s *Matrix2fServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
+func (s *Matrix2fServer) Set(ctx context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2037,12 +2039,12 @@ func (s *Matrix2fServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResp
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Set(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
 }
 
-func (s *Matrix2fServer) Transpose(_ context.Context, req *pb.TransposeRequest) (*pb.TransposeResponse, error) {
+func (s *Matrix2fServer) Transpose(ctx context.Context, req *pb.TransposeRequest) (*pb.TransposeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2050,7 +2052,7 @@ func (s *Matrix2fServer) Transpose(_ context.Context, req *pb.TransposeRequest) 
 	mgr := &jnipkg.Matrix2f{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Transpose(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransposeResponse{}, nil
 }

@@ -4,10 +4,12 @@ package adselection
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/adselection"
 	jnipkg "github.com/AndroidGoLab/jni/adservices/adselection"
 	"github.com/AndroidGoLab/jni/app"
@@ -22,22 +24,22 @@ type AddAdSelectionOverrideRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AddAdSelectionOverrideRequestServer) NewAddAdSelectionOverrideRequest(_ context.Context, req *pb.NewAddAdSelectionOverrideRequestRequest) (*pb.NewAddAdSelectionOverrideRequestResponse, error) {
+func (s *AddAdSelectionOverrideRequestServer) NewAddAdSelectionOverrideRequest(ctx context.Context, req *pb.NewAddAdSelectionOverrideRequestRequest) (*pb.NewAddAdSelectionOverrideRequestResponse, error) {
 	obj, err := jnipkg.NewAddAdSelectionOverrideRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAddAdSelectionOverrideRequestResponse{Result: handle}, nil
 }
 
-func (s *AddAdSelectionOverrideRequestServer) GetAdSelectionConfig(_ context.Context, req *pb.GetAdSelectionConfigRequest) (*pb.GetAdSelectionConfigResponse, error) {
+func (s *AddAdSelectionOverrideRequestServer) GetAdSelectionConfig(ctx context.Context, req *pb.GetAdSelectionConfigRequest) (*pb.GetAdSelectionConfigResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *AddAdSelectionOverrideRequestServer) GetAdSelectionConfig(_ context.Con
 
 	result, err := mgr.GetAdSelectionConfig()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAdSelectionConfigResponse{Result: handle}, nil
 }
 
-func (s *AddAdSelectionOverrideRequestServer) GetDecisionLogicJs(_ context.Context, req *pb.GetDecisionLogicJsRequest) (*pb.GetDecisionLogicJsResponse, error) {
+func (s *AddAdSelectionOverrideRequestServer) GetDecisionLogicJs(ctx context.Context, req *pb.GetDecisionLogicJsRequest) (*pb.GetDecisionLogicJsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,12 +71,12 @@ func (s *AddAdSelectionOverrideRequestServer) GetDecisionLogicJs(_ context.Conte
 
 	result, err := mgr.GetDecisionLogicJs()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDecisionLogicJsResponse{Result: result}, nil
 }
 
-func (s *AddAdSelectionOverrideRequestServer) GetPerBuyerDecisionLogic(_ context.Context, req *pb.GetPerBuyerDecisionLogicRequest) (*pb.GetPerBuyerDecisionLogicResponse, error) {
+func (s *AddAdSelectionOverrideRequestServer) GetPerBuyerDecisionLogic(ctx context.Context, req *pb.GetPerBuyerDecisionLogicRequest) (*pb.GetPerBuyerDecisionLogicResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,21 +85,21 @@ func (s *AddAdSelectionOverrideRequestServer) GetPerBuyerDecisionLogic(_ context
 
 	result, err := mgr.GetPerBuyerDecisionLogic()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPerBuyerDecisionLogicResponse{Result: handle}, nil
 }
 
-func (s *AddAdSelectionOverrideRequestServer) GetTrustedScoringSignals(_ context.Context, req *pb.GetTrustedScoringSignalsRequest) (*pb.GetTrustedScoringSignalsResponse, error) {
+func (s *AddAdSelectionOverrideRequestServer) GetTrustedScoringSignals(ctx context.Context, req *pb.GetTrustedScoringSignalsRequest) (*pb.GetTrustedScoringSignalsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,15 +108,15 @@ func (s *AddAdSelectionOverrideRequestServer) GetTrustedScoringSignals(_ context
 
 	result, err := mgr.GetTrustedScoringSignals()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTrustedScoringSignalsResponse{Result: handle}, nil
@@ -127,22 +129,22 @@ type DecisionLogicServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DecisionLogicServer) NewDecisionLogic(_ context.Context, req *pb.NewDecisionLogicRequest) (*pb.NewDecisionLogicResponse, error) {
+func (s *DecisionLogicServer) NewDecisionLogic(ctx context.Context, req *pb.NewDecisionLogicRequest) (*pb.NewDecisionLogicResponse, error) {
 	obj, err := jnipkg.NewDecisionLogic(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDecisionLogicResponse{Result: handle}, nil
 }
 
-func (s *DecisionLogicServer) DescribeContents(_ context.Context, req *pb.DecisionLogicDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *DecisionLogicServer) DescribeContents(ctx context.Context, req *pb.DecisionLogicDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -151,12 +153,12 @@ func (s *DecisionLogicServer) DescribeContents(_ context.Context, req *pb.Decisi
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *DecisionLogicServer) Equals(_ context.Context, req *pb.DecisionLogicEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *DecisionLogicServer) Equals(ctx context.Context, req *pb.DecisionLogicEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -165,12 +167,12 @@ func (s *DecisionLogicServer) Equals(_ context.Context, req *pb.DecisionLogicEqu
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *DecisionLogicServer) GetLogic(_ context.Context, req *pb.GetLogicRequest) (*pb.GetLogicResponse, error) {
+func (s *DecisionLogicServer) GetLogic(ctx context.Context, req *pb.GetLogicRequest) (*pb.GetLogicResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -179,12 +181,12 @@ func (s *DecisionLogicServer) GetLogic(_ context.Context, req *pb.GetLogicReques
 
 	result, err := mgr.GetLogic()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLogicResponse{Result: result}, nil
 }
 
-func (s *DecisionLogicServer) HashCode(_ context.Context, req *pb.DecisionLogicHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *DecisionLogicServer) HashCode(ctx context.Context, req *pb.DecisionLogicHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -193,12 +195,12 @@ func (s *DecisionLogicServer) HashCode(_ context.Context, req *pb.DecisionLogicH
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DecisionLogicServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DecisionLogicServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -207,12 +209,12 @@ func (s *DecisionLogicServer) ToString(_ context.Context, req *pb.ToStringReques
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *DecisionLogicServer) WriteToParcel(_ context.Context, req *pb.DecisionLogicWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *DecisionLogicServer) WriteToParcel(ctx context.Context, req *pb.DecisionLogicWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -220,7 +222,7 @@ func (s *DecisionLogicServer) WriteToParcel(_ context.Context, req *pb.DecisionL
 	mgr := &jnipkg.DecisionLogic{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -232,22 +234,22 @@ type PerBuyerDecisionLogicServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PerBuyerDecisionLogicServer) NewPerBuyerDecisionLogic(_ context.Context, req *pb.NewPerBuyerDecisionLogicRequest) (*pb.NewPerBuyerDecisionLogicResponse, error) {
+func (s *PerBuyerDecisionLogicServer) NewPerBuyerDecisionLogic(ctx context.Context, req *pb.NewPerBuyerDecisionLogicRequest) (*pb.NewPerBuyerDecisionLogicResponse, error) {
 	obj, err := jnipkg.NewPerBuyerDecisionLogic(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPerBuyerDecisionLogicResponse{Result: handle}, nil
 }
 
-func (s *PerBuyerDecisionLogicServer) DescribeContents(_ context.Context, req *pb.PerBuyerDecisionLogicDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *PerBuyerDecisionLogicServer) DescribeContents(ctx context.Context, req *pb.PerBuyerDecisionLogicDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -256,12 +258,12 @@ func (s *PerBuyerDecisionLogicServer) DescribeContents(_ context.Context, req *p
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *PerBuyerDecisionLogicServer) Equals(_ context.Context, req *pb.PerBuyerDecisionLogicEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *PerBuyerDecisionLogicServer) Equals(ctx context.Context, req *pb.PerBuyerDecisionLogicEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -270,12 +272,12 @@ func (s *PerBuyerDecisionLogicServer) Equals(_ context.Context, req *pb.PerBuyer
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *PerBuyerDecisionLogicServer) HashCode(_ context.Context, req *pb.PerBuyerDecisionLogicHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *PerBuyerDecisionLogicServer) HashCode(ctx context.Context, req *pb.PerBuyerDecisionLogicHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -284,12 +286,12 @@ func (s *PerBuyerDecisionLogicServer) HashCode(_ context.Context, req *pb.PerBuy
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *PerBuyerDecisionLogicServer) WriteToParcel(_ context.Context, req *pb.PerBuyerDecisionLogicWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *PerBuyerDecisionLogicServer) WriteToParcel(ctx context.Context, req *pb.PerBuyerDecisionLogicWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -297,7 +299,7 @@ func (s *PerBuyerDecisionLogicServer) WriteToParcel(_ context.Context, req *pb.P
 	mgr := &jnipkg.PerBuyerDecisionLogic{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -309,22 +311,22 @@ type RemoveAdSelectionOverrideRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RemoveAdSelectionOverrideRequestServer) NewRemoveAdSelectionOverrideRequest(_ context.Context, req *pb.NewRemoveAdSelectionOverrideRequestRequest) (*pb.NewRemoveAdSelectionOverrideRequestResponse, error) {
+func (s *RemoveAdSelectionOverrideRequestServer) NewRemoveAdSelectionOverrideRequest(ctx context.Context, req *pb.NewRemoveAdSelectionOverrideRequestRequest) (*pb.NewRemoveAdSelectionOverrideRequestResponse, error) {
 	obj, err := jnipkg.NewRemoveAdSelectionOverrideRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRemoveAdSelectionOverrideRequestResponse{Result: handle}, nil
 }
 
-func (s *RemoveAdSelectionOverrideRequestServer) GetAdSelectionConfig(_ context.Context, req *pb.GetAdSelectionConfigRequest) (*pb.GetAdSelectionConfigResponse, error) {
+func (s *RemoveAdSelectionOverrideRequestServer) GetAdSelectionConfig(ctx context.Context, req *pb.GetAdSelectionConfigRequest) (*pb.GetAdSelectionConfigResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -333,15 +335,15 @@ func (s *RemoveAdSelectionOverrideRequestServer) GetAdSelectionConfig(_ context.
 
 	result, err := mgr.GetAdSelectionConfig()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAdSelectionConfigResponse{Result: handle}, nil
@@ -354,22 +356,22 @@ type ReportImpressionRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ReportImpressionRequestServer) NewReportImpressionRequest(_ context.Context, req *pb.NewReportImpressionRequestRequest) (*pb.NewReportImpressionRequestResponse, error) {
+func (s *ReportImpressionRequestServer) NewReportImpressionRequest(ctx context.Context, req *pb.NewReportImpressionRequestRequest) (*pb.NewReportImpressionRequestResponse, error) {
 	obj, err := jnipkg.NewReportImpressionRequest(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewReportImpressionRequestResponse{Result: handle}, nil
 }
 
-func (s *ReportImpressionRequestServer) GetAdSelectionConfig(_ context.Context, req *pb.GetAdSelectionConfigRequest) (*pb.GetAdSelectionConfigResponse, error) {
+func (s *ReportImpressionRequestServer) GetAdSelectionConfig(ctx context.Context, req *pb.GetAdSelectionConfigRequest) (*pb.GetAdSelectionConfigResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -378,21 +380,21 @@ func (s *ReportImpressionRequestServer) GetAdSelectionConfig(_ context.Context, 
 
 	result, err := mgr.GetAdSelectionConfig()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAdSelectionConfigResponse{Result: handle}, nil
 }
 
-func (s *ReportImpressionRequestServer) GetAdSelectionId(_ context.Context, req *pb.ReportImpressionRequestGetAdSelectionIdRequest) (*pb.GetAdSelectionIdResponse, error) {
+func (s *ReportImpressionRequestServer) GetAdSelectionId(ctx context.Context, req *pb.ReportImpressionRequestGetAdSelectionIdRequest) (*pb.GetAdSelectionIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -401,7 +403,7 @@ func (s *ReportImpressionRequestServer) GetAdSelectionId(_ context.Context, req 
 
 	result, err := mgr.GetAdSelectionId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAdSelectionIdResponse{Result: result}, nil
 }
@@ -413,22 +415,22 @@ type AddAdSelectionFromOutcomesOverrideRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AddAdSelectionFromOutcomesOverrideRequestServer) NewAddAdSelectionFromOutcomesOverrideRequest(_ context.Context, req *pb.NewAddAdSelectionFromOutcomesOverrideRequestRequest) (*pb.NewAddAdSelectionFromOutcomesOverrideRequestResponse, error) {
+func (s *AddAdSelectionFromOutcomesOverrideRequestServer) NewAddAdSelectionFromOutcomesOverrideRequest(ctx context.Context, req *pb.NewAddAdSelectionFromOutcomesOverrideRequestRequest) (*pb.NewAddAdSelectionFromOutcomesOverrideRequestResponse, error) {
 	obj, err := jnipkg.NewAddAdSelectionFromOutcomesOverrideRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAddAdSelectionFromOutcomesOverrideRequestResponse{Result: handle}, nil
 }
 
-func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromOutcomesConfig(_ context.Context, req *pb.GetAdSelectionFromOutcomesConfigRequest) (*pb.GetAdSelectionFromOutcomesConfigResponse, error) {
+func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromOutcomesConfig(ctx context.Context, req *pb.GetAdSelectionFromOutcomesConfigRequest) (*pb.GetAdSelectionFromOutcomesConfigResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -437,21 +439,21 @@ func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromOutc
 
 	result, err := mgr.GetAdSelectionFromOutcomesConfig()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAdSelectionFromOutcomesConfigResponse{Result: handle}, nil
 }
 
-func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionLogicJs(_ context.Context, req *pb.GetOutcomeSelectionLogicJsRequest) (*pb.GetOutcomeSelectionLogicJsResponse, error) {
+func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionLogicJs(ctx context.Context, req *pb.GetOutcomeSelectionLogicJsRequest) (*pb.GetOutcomeSelectionLogicJsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -460,12 +462,12 @@ func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionLog
 
 	result, err := mgr.GetOutcomeSelectionLogicJs()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOutcomeSelectionLogicJsResponse{Result: result}, nil
 }
 
-func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionTrustedSignals(_ context.Context, req *pb.GetOutcomeSelectionTrustedSignalsRequest) (*pb.GetOutcomeSelectionTrustedSignalsResponse, error) {
+func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionTrustedSignals(ctx context.Context, req *pb.GetOutcomeSelectionTrustedSignalsRequest) (*pb.GetOutcomeSelectionTrustedSignalsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -474,15 +476,15 @@ func (s *AddAdSelectionFromOutcomesOverrideRequestServer) GetOutcomeSelectionTru
 
 	result, err := mgr.GetOutcomeSelectionTrustedSignals()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOutcomeSelectionTrustedSignalsResponse{Result: handle}, nil
@@ -495,22 +497,22 @@ type RemoveAdSelectionFromOutcomesOverrideRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) NewRemoveAdSelectionFromOutcomesOverrideRequest(_ context.Context, req *pb.NewRemoveAdSelectionFromOutcomesOverrideRequestRequest) (*pb.NewRemoveAdSelectionFromOutcomesOverrideRequestResponse, error) {
+func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) NewRemoveAdSelectionFromOutcomesOverrideRequest(ctx context.Context, req *pb.NewRemoveAdSelectionFromOutcomesOverrideRequestRequest) (*pb.NewRemoveAdSelectionFromOutcomesOverrideRequestResponse, error) {
 	obj, err := jnipkg.NewRemoveAdSelectionFromOutcomesOverrideRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRemoveAdSelectionFromOutcomesOverrideRequestResponse{Result: handle}, nil
 }
 
-func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromOutcomesConfig(_ context.Context, req *pb.GetAdSelectionFromOutcomesConfigRequest) (*pb.GetAdSelectionFromOutcomesConfigResponse, error) {
+func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromOutcomesConfig(ctx context.Context, req *pb.GetAdSelectionFromOutcomesConfigRequest) (*pb.GetAdSelectionFromOutcomesConfigResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -519,15 +521,15 @@ func (s *RemoveAdSelectionFromOutcomesOverrideRequestServer) GetAdSelectionFromO
 
 	result, err := mgr.GetAdSelectionFromOutcomesConfig()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAdSelectionFromOutcomesConfigResponse{Result: handle}, nil
@@ -540,22 +542,22 @@ type AdWithBidServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AdWithBidServer) NewAdWithBid(_ context.Context, req *pb.NewAdWithBidRequest) (*pb.NewAdWithBidResponse, error) {
+func (s *AdWithBidServer) NewAdWithBid(ctx context.Context, req *pb.NewAdWithBidRequest) (*pb.NewAdWithBidResponse, error) {
 	obj, err := jnipkg.NewAdWithBid(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAdWithBidResponse{Result: handle}, nil
 }
 
-func (s *AdWithBidServer) DescribeContents(_ context.Context, req *pb.AdWithBidDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AdWithBidServer) DescribeContents(ctx context.Context, req *pb.AdWithBidDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -564,12 +566,12 @@ func (s *AdWithBidServer) DescribeContents(_ context.Context, req *pb.AdWithBidD
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AdWithBidServer) Equals(_ context.Context, req *pb.AdWithBidEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AdWithBidServer) Equals(ctx context.Context, req *pb.AdWithBidEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -578,12 +580,12 @@ func (s *AdWithBidServer) Equals(_ context.Context, req *pb.AdWithBidEqualsReque
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AdWithBidServer) GetAdData(_ context.Context, req *pb.GetAdDataRequest) (*pb.GetAdDataResponse, error) {
+func (s *AdWithBidServer) GetAdData(ctx context.Context, req *pb.GetAdDataRequest) (*pb.GetAdDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -592,21 +594,21 @@ func (s *AdWithBidServer) GetAdData(_ context.Context, req *pb.GetAdDataRequest)
 
 	result, err := mgr.GetAdData()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAdDataResponse{Result: handle}, nil
 }
 
-func (s *AdWithBidServer) GetBid(_ context.Context, req *pb.GetBidRequest) (*pb.GetBidResponse, error) {
+func (s *AdWithBidServer) GetBid(ctx context.Context, req *pb.GetBidRequest) (*pb.GetBidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -615,12 +617,12 @@ func (s *AdWithBidServer) GetBid(_ context.Context, req *pb.GetBidRequest) (*pb.
 
 	result, err := mgr.GetBid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBidResponse{Result: result}, nil
 }
 
-func (s *AdWithBidServer) HashCode(_ context.Context, req *pb.AdWithBidHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AdWithBidServer) HashCode(ctx context.Context, req *pb.AdWithBidHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -629,12 +631,12 @@ func (s *AdWithBidServer) HashCode(_ context.Context, req *pb.AdWithBidHashCodeR
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AdWithBidServer) WriteToParcel(_ context.Context, req *pb.AdWithBidWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AdWithBidServer) WriteToParcel(ctx context.Context, req *pb.AdWithBidWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -642,7 +644,7 @@ func (s *AdWithBidServer) WriteToParcel(_ context.Context, req *pb.AdWithBidWrit
 	mgr := &jnipkg.AdWithBid{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

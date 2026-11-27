@@ -4,10 +4,12 @@ package vpn
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/vpn"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/vpn"
@@ -22,22 +24,22 @@ type ServiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ServiceServer) NewService(_ context.Context, req *pb.NewServiceRequest) (*pb.NewServiceResponse, error) {
+func (s *ServiceServer) NewService(ctx context.Context, req *pb.NewServiceRequest) (*pb.NewServiceResponse, error) {
 	obj, err := jnipkg.NewService(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewServiceResponse{Result: handle}, nil
 }
 
-func (s *ServiceServer) IsAlwaysOn(_ context.Context, req *pb.IsAlwaysOnRequest) (*pb.IsAlwaysOnResponse, error) {
+func (s *ServiceServer) IsAlwaysOn(ctx context.Context, req *pb.IsAlwaysOnRequest) (*pb.IsAlwaysOnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *ServiceServer) IsAlwaysOn(_ context.Context, req *pb.IsAlwaysOnRequest)
 
 	result, err := mgr.IsAlwaysOn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAlwaysOnResponse{Result: result}, nil
 }
 
-func (s *ServiceServer) IsLockdownEnabled(_ context.Context, req *pb.IsLockdownEnabledRequest) (*pb.IsLockdownEnabledResponse, error) {
+func (s *ServiceServer) IsLockdownEnabled(ctx context.Context, req *pb.IsLockdownEnabledRequest) (*pb.IsLockdownEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *ServiceServer) IsLockdownEnabled(_ context.Context, req *pb.IsLockdownE
 
 	result, err := mgr.IsLockdownEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLockdownEnabledResponse{Result: result}, nil
 }
 
-func (s *ServiceServer) OnBind(_ context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
+func (s *ServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *ServiceServer) OnBind(_ context.Context, req *pb.OnBindRequest) (*pb.On
 
 	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnBindResponse{Result: handle}, nil
 }
 
-func (s *ServiceServer) OnRevoke(_ context.Context, req *pb.OnRevokeRequest) (*pb.OnRevokeResponse, error) {
+func (s *ServiceServer) OnRevoke(ctx context.Context, req *pb.OnRevokeRequest) (*pb.OnRevokeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -96,12 +98,12 @@ func (s *ServiceServer) OnRevoke(_ context.Context, req *pb.OnRevokeRequest) (*p
 	mgr := &jnipkg.Service{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRevoke(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRevokeResponse{}, nil
 }
 
-func (s *ServiceServer) Protect1(_ context.Context, req *pb.Protect1Request) (*pb.Protect1Response, error) {
+func (s *ServiceServer) Protect1(ctx context.Context, req *pb.Protect1Request) (*pb.Protect1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -110,12 +112,12 @@ func (s *ServiceServer) Protect1(_ context.Context, req *pb.Protect1Request) (*p
 
 	result, err := mgr.Protect1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Protect1Response{Result: result}, nil
 }
 
-func (s *ServiceServer) Protect1_1(_ context.Context, req *pb.Protect1_1Request) (*pb.Protect1_1Response, error) {
+func (s *ServiceServer) Protect1_1(ctx context.Context, req *pb.Protect1_1Request) (*pb.Protect1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -124,12 +126,12 @@ func (s *ServiceServer) Protect1_1(_ context.Context, req *pb.Protect1_1Request)
 
 	result, err := mgr.Protect1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Protect1_1Response{Result: result}, nil
 }
 
-func (s *ServiceServer) Protect1_2(_ context.Context, req *pb.Protect1_2Request) (*pb.Protect1_2Response, error) {
+func (s *ServiceServer) Protect1_2(ctx context.Context, req *pb.Protect1_2Request) (*pb.Protect1_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -138,12 +140,12 @@ func (s *ServiceServer) Protect1_2(_ context.Context, req *pb.Protect1_2Request)
 
 	result, err := mgr.Protect1_2(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Protect1_2Response{Result: result}, nil
 }
 
-func (s *ServiceServer) SetUnderlyingNetworks(_ context.Context, req *pb.SetUnderlyingNetworksRequest) (*pb.SetUnderlyingNetworksResponse, error) {
+func (s *ServiceServer) SetUnderlyingNetworks(ctx context.Context, req *pb.SetUnderlyingNetworksRequest) (*pb.SetUnderlyingNetworksResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -152,12 +154,12 @@ func (s *ServiceServer) SetUnderlyingNetworks(_ context.Context, req *pb.SetUnde
 
 	result, err := mgr.SetUnderlyingNetworks(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUnderlyingNetworksResponse{Result: result}, nil
 }
 
-func (s *ServiceServer) Prepare(_ context.Context, req *pb.PrepareRequest) (*pb.PrepareResponse, error) {
+func (s *ServiceServer) Prepare(ctx context.Context, req *pb.PrepareRequest) (*pb.PrepareResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,15 +168,15 @@ func (s *ServiceServer) Prepare(_ context.Context, req *pb.PrepareRequest) (*pb.
 
 	result, err := mgr.Prepare(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.PrepareResponse{Result: handle}, nil

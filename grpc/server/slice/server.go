@@ -4,10 +4,12 @@ package slice
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/slice"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/slice"
@@ -22,22 +24,22 @@ type SpecServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SpecServer) NewSpec(_ context.Context, req *pb.NewSpecRequest) (*pb.NewSpecResponse, error) {
+func (s *SpecServer) NewSpec(ctx context.Context, req *pb.NewSpecRequest) (*pb.NewSpecResponse, error) {
 	obj, err := jnipkg.NewSpec(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSpecResponse{Result: handle}, nil
 }
 
-func (s *SpecServer) CanRender(_ context.Context, req *pb.CanRenderRequest) (*pb.CanRenderResponse, error) {
+func (s *SpecServer) CanRender(ctx context.Context, req *pb.CanRenderRequest) (*pb.CanRenderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *SpecServer) CanRender(_ context.Context, req *pb.CanRenderRequest) (*pb
 
 	result, err := mgr.CanRender(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanRenderResponse{Result: result}, nil
 }
 
-func (s *SpecServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SpecServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *SpecServer) DescribeContents(_ context.Context, req *pb.DescribeContent
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SpecServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SpecServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *SpecServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.Equal
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SpecServer) GetRevision(_ context.Context, req *pb.GetRevisionRequest) (*pb.GetRevisionResponse, error) {
+func (s *SpecServer) GetRevision(ctx context.Context, req *pb.GetRevisionRequest) (*pb.GetRevisionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *SpecServer) GetRevision(_ context.Context, req *pb.GetRevisionRequest) 
 
 	result, err := mgr.GetRevision()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRevisionResponse{Result: result}, nil
 }
 
-func (s *SpecServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *SpecServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,12 +104,12 @@ func (s *SpecServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.Get
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *SpecServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SpecServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -116,12 +118,12 @@ func (s *SpecServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.T
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SpecServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SpecServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -129,7 +131,7 @@ func (s *SpecServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelReque
 	mgr := &jnipkg.Spec{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -141,22 +143,22 @@ type MetricsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MetricsServer) NewMetrics(_ context.Context, req *pb.NewMetricsRequest) (*pb.NewMetricsResponse, error) {
+func (s *MetricsServer) NewMetrics(ctx context.Context, req *pb.NewMetricsRequest) (*pb.NewMetricsResponse, error) {
 	obj, err := jnipkg.NewMetrics(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMetricsResponse{Result: handle}, nil
 }
 
-func (s *MetricsServer) LogHidden(_ context.Context, req *pb.LogHiddenRequest) (*pb.LogHiddenResponse, error) {
+func (s *MetricsServer) LogHidden(ctx context.Context, req *pb.LogHiddenRequest) (*pb.LogHiddenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -164,12 +166,12 @@ func (s *MetricsServer) LogHidden(_ context.Context, req *pb.LogHiddenRequest) (
 	mgr := &jnipkg.Metrics{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LogHidden(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LogHiddenResponse{}, nil
 }
 
-func (s *MetricsServer) LogTouch(_ context.Context, req *pb.LogTouchRequest) (*pb.LogTouchResponse, error) {
+func (s *MetricsServer) LogTouch(ctx context.Context, req *pb.LogTouchRequest) (*pb.LogTouchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -177,12 +179,12 @@ func (s *MetricsServer) LogTouch(_ context.Context, req *pb.LogTouchRequest) (*p
 	mgr := &jnipkg.Metrics{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LogTouch(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LogTouchResponse{}, nil
 }
 
-func (s *MetricsServer) LogVisible(_ context.Context, req *pb.LogVisibleRequest) (*pb.LogVisibleResponse, error) {
+func (s *MetricsServer) LogVisible(ctx context.Context, req *pb.LogVisibleRequest) (*pb.LogVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -190,7 +192,7 @@ func (s *MetricsServer) LogVisible(_ context.Context, req *pb.LogVisibleRequest)
 	mgr := &jnipkg.Metrics{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LogVisible(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LogVisibleResponse{}, nil
 }

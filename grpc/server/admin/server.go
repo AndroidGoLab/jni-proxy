@@ -4,10 +4,12 @@ package admin
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/admin"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/admin"
@@ -22,22 +24,22 @@ type DeviceAdminServiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DeviceAdminServiceServer) NewDeviceAdminService(_ context.Context, req *pb.NewDeviceAdminServiceRequest) (*pb.NewDeviceAdminServiceResponse, error) {
+func (s *DeviceAdminServiceServer) NewDeviceAdminService(ctx context.Context, req *pb.NewDeviceAdminServiceRequest) (*pb.NewDeviceAdminServiceResponse, error) {
 	obj, err := jnipkg.NewDeviceAdminService(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDeviceAdminServiceResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminServiceServer) OnBind(_ context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
+func (s *DeviceAdminServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,15 +48,15 @@ func (s *DeviceAdminServiceServer) OnBind(_ context.Context, req *pb.OnBindReque
 
 	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnBindResponse{Result: handle}, nil
@@ -67,22 +69,22 @@ type FreezePeriodServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FreezePeriodServer) NewFreezePeriod(_ context.Context, req *pb.NewFreezePeriodRequest) (*pb.NewFreezePeriodResponse, error) {
+func (s *FreezePeriodServer) NewFreezePeriod(ctx context.Context, req *pb.NewFreezePeriodRequest) (*pb.NewFreezePeriodResponse, error) {
 	obj, err := jnipkg.NewFreezePeriod(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFreezePeriodResponse{Result: handle}, nil
 }
 
-func (s *FreezePeriodServer) GetEnd(_ context.Context, req *pb.GetEndRequest) (*pb.GetEndResponse, error) {
+func (s *FreezePeriodServer) GetEnd(ctx context.Context, req *pb.GetEndRequest) (*pb.GetEndResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -91,21 +93,21 @@ func (s *FreezePeriodServer) GetEnd(_ context.Context, req *pb.GetEndRequest) (*
 
 	result, err := mgr.GetEnd()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEndResponse{Result: handle}, nil
 }
 
-func (s *FreezePeriodServer) GetStart(_ context.Context, req *pb.GetStartRequest) (*pb.GetStartResponse, error) {
+func (s *FreezePeriodServer) GetStart(ctx context.Context, req *pb.GetStartRequest) (*pb.GetStartResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -114,21 +116,21 @@ func (s *FreezePeriodServer) GetStart(_ context.Context, req *pb.GetStartRequest
 
 	result, err := mgr.GetStart()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStartResponse{Result: handle}, nil
 }
 
-func (s *FreezePeriodServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *FreezePeriodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -137,7 +139,7 @@ func (s *FreezePeriodServer) ToString(_ context.Context, req *pb.ToStringRequest
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -149,22 +151,22 @@ type PackagePolicyServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PackagePolicyServer) NewPackagePolicy(_ context.Context, req *pb.NewPackagePolicyRequest) (*pb.NewPackagePolicyResponse, error) {
+func (s *PackagePolicyServer) NewPackagePolicy(ctx context.Context, req *pb.NewPackagePolicyRequest) (*pb.NewPackagePolicyResponse, error) {
 	obj, err := jnipkg.NewPackagePolicy(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPackagePolicyResponse{Result: handle}, nil
 }
 
-func (s *PackagePolicyServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *PackagePolicyServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -173,12 +175,12 @@ func (s *PackagePolicyServer) DescribeContents(_ context.Context, req *pb.Descri
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *PackagePolicyServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *PackagePolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -187,12 +189,12 @@ func (s *PackagePolicyServer) Equals(_ context.Context, req *pb.EqualsRequest) (
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *PackagePolicyServer) GetPackageNames(_ context.Context, req *pb.GetPackageNamesRequest) (*pb.GetPackageNamesResponse, error) {
+func (s *PackagePolicyServer) GetPackageNames(ctx context.Context, req *pb.GetPackageNamesRequest) (*pb.GetPackageNamesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -201,21 +203,21 @@ func (s *PackagePolicyServer) GetPackageNames(_ context.Context, req *pb.GetPack
 
 	result, err := mgr.GetPackageNames()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPackageNamesResponse{Result: handle}, nil
 }
 
-func (s *PackagePolicyServer) GetPolicyType(_ context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
+func (s *PackagePolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -224,12 +226,12 @@ func (s *PackagePolicyServer) GetPolicyType(_ context.Context, req *pb.GetPolicy
 
 	result, err := mgr.GetPolicyType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPolicyTypeResponse{Result: result}, nil
 }
 
-func (s *PackagePolicyServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *PackagePolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -238,12 +240,12 @@ func (s *PackagePolicyServer) HashCode(_ context.Context, req *pb.HashCodeReques
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *PackagePolicyServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *PackagePolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -251,7 +253,7 @@ func (s *PackagePolicyServer) WriteToParcel(_ context.Context, req *pb.WriteToPa
 	mgr := &jnipkg.PackagePolicy{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -263,4307 +265,4307 @@ type DevicePolicyManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DevicePolicyManagerServer) AcknowledgeDeviceCompliant(_ context.Context, req *pb.AcknowledgeDeviceCompliantRequest) (*pb.AcknowledgeDeviceCompliantResponse, error) {
+func (s *DevicePolicyManagerServer) AcknowledgeDeviceCompliant(ctx context.Context, req *pb.AcknowledgeDeviceCompliantRequest) (*pb.AcknowledgeDeviceCompliantResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AcknowledgeDeviceCompliant(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcknowledgeDeviceCompliantResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) AddCrossProfileIntentFilter(_ context.Context, req *pb.AddCrossProfileIntentFilterRequest) (*pb.AddCrossProfileIntentFilterResponse, error) {
+func (s *DevicePolicyManagerServer) AddCrossProfileIntentFilter(ctx context.Context, req *pb.AddCrossProfileIntentFilterRequest) (*pb.AddCrossProfileIntentFilterResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddCrossProfileIntentFilter(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddCrossProfileIntentFilterResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) AddCrossProfileWidgetProvider(_ context.Context, req *pb.AddCrossProfileWidgetProviderRequest) (*pb.AddCrossProfileWidgetProviderResponse, error) {
+func (s *DevicePolicyManagerServer) AddCrossProfileWidgetProvider(ctx context.Context, req *pb.AddCrossProfileWidgetProviderRequest) (*pb.AddCrossProfileWidgetProviderResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddCrossProfileWidgetProvider(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddCrossProfileWidgetProviderResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) AddOverrideApn(_ context.Context, req *pb.AddOverrideApnRequest) (*pb.AddOverrideApnResponse, error) {
+func (s *DevicePolicyManagerServer) AddOverrideApn(ctx context.Context, req *pb.AddOverrideApnRequest) (*pb.AddOverrideApnResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddOverrideApn(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOverrideApnResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) AddPersistentPreferredActivity(_ context.Context, req *pb.AddPersistentPreferredActivityRequest) (*pb.AddPersistentPreferredActivityResponse, error) {
+func (s *DevicePolicyManagerServer) AddPersistentPreferredActivity(ctx context.Context, req *pb.AddPersistentPreferredActivityRequest) (*pb.AddPersistentPreferredActivityResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddPersistentPreferredActivity(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddPersistentPreferredActivityResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) AddUserRestriction(_ context.Context, req *pb.AddUserRestrictionRequest) (*pb.AddUserRestrictionResponse, error) {
+func (s *DevicePolicyManagerServer) AddUserRestriction(ctx context.Context, req *pb.AddUserRestrictionRequest) (*pb.AddUserRestrictionResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddUserRestriction(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddUserRestrictionResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) AddUserRestrictionGlobally(_ context.Context, req *pb.AddUserRestrictionGloballyRequest) (*pb.AddUserRestrictionGloballyResponse, error) {
+func (s *DevicePolicyManagerServer) AddUserRestrictionGlobally(ctx context.Context, req *pb.AddUserRestrictionGloballyRequest) (*pb.AddUserRestrictionGloballyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddUserRestrictionGlobally(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddUserRestrictionGloballyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) BindDeviceAdminServiceAsUser5(_ context.Context, req *pb.BindDeviceAdminServiceAsUser5Request) (*pb.BindDeviceAdminServiceAsUser5Response, error) {
+func (s *DevicePolicyManagerServer) BindDeviceAdminServiceAsUser5(ctx context.Context, req *pb.BindDeviceAdminServiceAsUser5Request) (*pb.BindDeviceAdminServiceAsUser5Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BindDeviceAdminServiceAsUser5(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindDeviceAdminServiceAsUser5Response{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) BindDeviceAdminServiceAsUser5_1(_ context.Context, req *pb.BindDeviceAdminServiceAsUser5_1Request) (*pb.BindDeviceAdminServiceAsUser5_1Response, error) {
+func (s *DevicePolicyManagerServer) BindDeviceAdminServiceAsUser5_1(ctx context.Context, req *pb.BindDeviceAdminServiceAsUser5_1Request) (*pb.BindDeviceAdminServiceAsUser5_1Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BindDeviceAdminServiceAsUser5_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), s.Handles.Get(req.GetArg4()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindDeviceAdminServiceAsUser5_1Response{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) CanAdminGrantSensorsPermissions(_ context.Context, req *pb.CanAdminGrantSensorsPermissionsRequest) (*pb.CanAdminGrantSensorsPermissionsResponse, error) {
+func (s *DevicePolicyManagerServer) CanAdminGrantSensorsPermissions(ctx context.Context, req *pb.CanAdminGrantSensorsPermissionsRequest) (*pb.CanAdminGrantSensorsPermissionsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanAdminGrantSensorsPermissions()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanAdminGrantSensorsPermissionsResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) CanUsbDataSignalingBeDisabled(_ context.Context, req *pb.CanUsbDataSignalingBeDisabledRequest) (*pb.CanUsbDataSignalingBeDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) CanUsbDataSignalingBeDisabled(ctx context.Context, req *pb.CanUsbDataSignalingBeDisabledRequest) (*pb.CanUsbDataSignalingBeDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanUsbDataSignalingBeDisabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanUsbDataSignalingBeDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearApplicationUserData(_ context.Context, req *pb.ClearApplicationUserDataRequest) (*pb.ClearApplicationUserDataResponse, error) {
+func (s *DevicePolicyManagerServer) ClearApplicationUserData(ctx context.Context, req *pb.ClearApplicationUserDataRequest) (*pb.ClearApplicationUserDataResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearApplicationUserData(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearApplicationUserDataResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearCrossProfileIntentFilters(_ context.Context, req *pb.ClearCrossProfileIntentFiltersRequest) (*pb.ClearCrossProfileIntentFiltersResponse, error) {
+func (s *DevicePolicyManagerServer) ClearCrossProfileIntentFilters(ctx context.Context, req *pb.ClearCrossProfileIntentFiltersRequest) (*pb.ClearCrossProfileIntentFiltersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearCrossProfileIntentFilters(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearCrossProfileIntentFiltersResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearDeviceOwnerApp(_ context.Context, req *pb.ClearDeviceOwnerAppRequest) (*pb.ClearDeviceOwnerAppResponse, error) {
+func (s *DevicePolicyManagerServer) ClearDeviceOwnerApp(ctx context.Context, req *pb.ClearDeviceOwnerAppRequest) (*pb.ClearDeviceOwnerAppResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearDeviceOwnerApp(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearDeviceOwnerAppResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearPackagePersistentPreferredActivities(_ context.Context, req *pb.ClearPackagePersistentPreferredActivitiesRequest) (*pb.ClearPackagePersistentPreferredActivitiesResponse, error) {
+func (s *DevicePolicyManagerServer) ClearPackagePersistentPreferredActivities(ctx context.Context, req *pb.ClearPackagePersistentPreferredActivitiesRequest) (*pb.ClearPackagePersistentPreferredActivitiesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearPackagePersistentPreferredActivities(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearPackagePersistentPreferredActivitiesResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearProfileOwner(_ context.Context, req *pb.ClearProfileOwnerRequest) (*pb.ClearProfileOwnerResponse, error) {
+func (s *DevicePolicyManagerServer) ClearProfileOwner(ctx context.Context, req *pb.ClearProfileOwnerRequest) (*pb.ClearProfileOwnerResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearProfileOwner(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearProfileOwnerResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearResetPasswordToken(_ context.Context, req *pb.ClearResetPasswordTokenRequest) (*pb.ClearResetPasswordTokenResponse, error) {
+func (s *DevicePolicyManagerServer) ClearResetPasswordToken(ctx context.Context, req *pb.ClearResetPasswordTokenRequest) (*pb.ClearResetPasswordTokenResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ClearResetPasswordToken(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearResetPasswordTokenResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) ClearUserRestriction(_ context.Context, req *pb.ClearUserRestrictionRequest) (*pb.ClearUserRestrictionResponse, error) {
+func (s *DevicePolicyManagerServer) ClearUserRestriction(ctx context.Context, req *pb.ClearUserRestrictionRequest) (*pb.ClearUserRestrictionResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearUserRestriction(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearUserRestrictionResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) CreateAdminSupportIntent(_ context.Context, req *pb.CreateAdminSupportIntentRequest) (*pb.CreateAdminSupportIntentResponse, error) {
+func (s *DevicePolicyManagerServer) CreateAdminSupportIntent(ctx context.Context, req *pb.CreateAdminSupportIntentRequest) (*pb.CreateAdminSupportIntentResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateAdminSupportIntent(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateAdminSupportIntentResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) CreateAndManageUser(_ context.Context, req *pb.CreateAndManageUserRequest) (*pb.CreateAndManageUserResponse, error) {
+func (s *DevicePolicyManagerServer) CreateAndManageUser(ctx context.Context, req *pb.CreateAndManageUserRequest) (*pb.CreateAndManageUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateAndManageUser(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateAndManageUserResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) EnableSystemApp2(_ context.Context, req *pb.EnableSystemApp2Request) (*pb.EnableSystemApp2Response, error) {
+func (s *DevicePolicyManagerServer) EnableSystemApp2(ctx context.Context, req *pb.EnableSystemApp2Request) (*pb.EnableSystemApp2Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.EnableSystemApp2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableSystemApp2Response{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) EnableSystemApp2_1(_ context.Context, req *pb.EnableSystemApp2_1Request) (*pb.EnableSystemApp2_1Response, error) {
+func (s *DevicePolicyManagerServer) EnableSystemApp2_1(ctx context.Context, req *pb.EnableSystemApp2_1Request) (*pb.EnableSystemApp2_1Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.EnableSystemApp2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableSystemApp2_1Response{}, nil
 }
 
-func (s *DevicePolicyManagerServer) GenerateKeyPair(_ context.Context, req *pb.GenerateKeyPairRequest) (*pb.GenerateKeyPairResponse, error) {
+func (s *DevicePolicyManagerServer) GenerateKeyPair(ctx context.Context, req *pb.GenerateKeyPairRequest) (*pb.GenerateKeyPairResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GenerateKeyPair(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GenerateKeyPairResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAccountTypesWithManagementDisabled(_ context.Context, req *pb.GetAccountTypesWithManagementDisabledRequest) (*pb.GetAccountTypesWithManagementDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetAccountTypesWithManagementDisabled(ctx context.Context, req *pb.GetAccountTypesWithManagementDisabledRequest) (*pb.GetAccountTypesWithManagementDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAccountTypesWithManagementDisabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccountTypesWithManagementDisabledResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetActiveAdmins(_ context.Context, req *pb.GetActiveAdminsRequest) (*pb.GetActiveAdminsResponse, error) {
+func (s *DevicePolicyManagerServer) GetActiveAdmins(ctx context.Context, req *pb.GetActiveAdminsRequest) (*pb.GetActiveAdminsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetActiveAdmins()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActiveAdminsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAffiliationIds(_ context.Context, req *pb.GetAffiliationIdsRequest) (*pb.GetAffiliationIdsResponse, error) {
+func (s *DevicePolicyManagerServer) GetAffiliationIds(ctx context.Context, req *pb.GetAffiliationIdsRequest) (*pb.GetAffiliationIdsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAffiliationIds(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAffiliationIdsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAlwaysOnVpnLockdownWhitelist(_ context.Context, req *pb.GetAlwaysOnVpnLockdownWhitelistRequest) (*pb.GetAlwaysOnVpnLockdownWhitelistResponse, error) {
+func (s *DevicePolicyManagerServer) GetAlwaysOnVpnLockdownWhitelist(ctx context.Context, req *pb.GetAlwaysOnVpnLockdownWhitelistRequest) (*pb.GetAlwaysOnVpnLockdownWhitelistResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAlwaysOnVpnLockdownWhitelist(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAlwaysOnVpnLockdownWhitelistResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAlwaysOnVpnPackage(_ context.Context, req *pb.GetAlwaysOnVpnPackageRequest) (*pb.GetAlwaysOnVpnPackageResponse, error) {
+func (s *DevicePolicyManagerServer) GetAlwaysOnVpnPackage(ctx context.Context, req *pb.GetAlwaysOnVpnPackageRequest) (*pb.GetAlwaysOnVpnPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAlwaysOnVpnPackage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAlwaysOnVpnPackageResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAppFunctionsPolicy(_ context.Context, req *pb.GetAppFunctionsPolicyRequest) (*pb.GetAppFunctionsPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetAppFunctionsPolicy(ctx context.Context, req *pb.GetAppFunctionsPolicyRequest) (*pb.GetAppFunctionsPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAppFunctionsPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAppFunctionsPolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetApplicationRestrictions(_ context.Context, req *pb.GetApplicationRestrictionsRequest) (*pb.GetApplicationRestrictionsResponse, error) {
+func (s *DevicePolicyManagerServer) GetApplicationRestrictions(ctx context.Context, req *pb.GetApplicationRestrictionsRequest) (*pb.GetApplicationRestrictionsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetApplicationRestrictions(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetApplicationRestrictionsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetApplicationRestrictionsManagingPackage(_ context.Context, req *pb.GetApplicationRestrictionsManagingPackageRequest) (*pb.GetApplicationRestrictionsManagingPackageResponse, error) {
+func (s *DevicePolicyManagerServer) GetApplicationRestrictionsManagingPackage(ctx context.Context, req *pb.GetApplicationRestrictionsManagingPackageRequest) (*pb.GetApplicationRestrictionsManagingPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetApplicationRestrictionsManagingPackage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetApplicationRestrictionsManagingPackageResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAutoTimeEnabled(_ context.Context, req *pb.GetAutoTimeEnabledRequest) (*pb.GetAutoTimeEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetAutoTimeEnabled(ctx context.Context, req *pb.GetAutoTimeEnabledRequest) (*pb.GetAutoTimeEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutoTimeEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAutoTimeEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAutoTimePolicy(_ context.Context, req *pb.GetAutoTimePolicyRequest) (*pb.GetAutoTimePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetAutoTimePolicy(ctx context.Context, req *pb.GetAutoTimePolicyRequest) (*pb.GetAutoTimePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutoTimePolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAutoTimePolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAutoTimeRequired(_ context.Context, req *pb.GetAutoTimeRequiredRequest) (*pb.GetAutoTimeRequiredResponse, error) {
+func (s *DevicePolicyManagerServer) GetAutoTimeRequired(ctx context.Context, req *pb.GetAutoTimeRequiredRequest) (*pb.GetAutoTimeRequiredResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutoTimeRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAutoTimeRequiredResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAutoTimeZoneEnabled(_ context.Context, req *pb.GetAutoTimeZoneEnabledRequest) (*pb.GetAutoTimeZoneEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetAutoTimeZoneEnabled(ctx context.Context, req *pb.GetAutoTimeZoneEnabledRequest) (*pb.GetAutoTimeZoneEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutoTimeZoneEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAutoTimeZoneEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetAutoTimeZonePolicy(_ context.Context, req *pb.GetAutoTimeZonePolicyRequest) (*pb.GetAutoTimeZonePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetAutoTimeZonePolicy(ctx context.Context, req *pb.GetAutoTimeZonePolicyRequest) (*pb.GetAutoTimeZonePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutoTimeZonePolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAutoTimeZonePolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetBindDeviceAdminTargetUsers(_ context.Context, req *pb.GetBindDeviceAdminTargetUsersRequest) (*pb.GetBindDeviceAdminTargetUsersResponse, error) {
+func (s *DevicePolicyManagerServer) GetBindDeviceAdminTargetUsers(ctx context.Context, req *pb.GetBindDeviceAdminTargetUsersRequest) (*pb.GetBindDeviceAdminTargetUsersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetBindDeviceAdminTargetUsers(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetBindDeviceAdminTargetUsersResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetBluetoothContactSharingDisabled(_ context.Context, req *pb.GetBluetoothContactSharingDisabledRequest) (*pb.GetBluetoothContactSharingDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetBluetoothContactSharingDisabled(ctx context.Context, req *pb.GetBluetoothContactSharingDisabledRequest) (*pb.GetBluetoothContactSharingDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetBluetoothContactSharingDisabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBluetoothContactSharingDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCameraDisabled(_ context.Context, req *pb.GetCameraDisabledRequest) (*pb.GetCameraDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetCameraDisabled(ctx context.Context, req *pb.GetCameraDisabledRequest) (*pb.GetCameraDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCameraDisabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCameraDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCertInstallerPackage(_ context.Context, req *pb.GetCertInstallerPackageRequest) (*pb.GetCertInstallerPackageResponse, error) {
+func (s *DevicePolicyManagerServer) GetCertInstallerPackage(ctx context.Context, req *pb.GetCertInstallerPackageRequest) (*pb.GetCertInstallerPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCertInstallerPackage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCertInstallerPackageResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetContentProtectionPolicy(_ context.Context, req *pb.GetContentProtectionPolicyRequest) (*pb.GetContentProtectionPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetContentProtectionPolicy(ctx context.Context, req *pb.GetContentProtectionPolicyRequest) (*pb.GetContentProtectionPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetContentProtectionPolicy(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetContentProtectionPolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCredentialManagerPolicy(_ context.Context, req *pb.GetCredentialManagerPolicyRequest) (*pb.GetCredentialManagerPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetCredentialManagerPolicy(ctx context.Context, req *pb.GetCredentialManagerPolicyRequest) (*pb.GetCredentialManagerPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCredentialManagerPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCredentialManagerPolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCrossProfileCalendarPackages(_ context.Context, req *pb.GetCrossProfileCalendarPackagesRequest) (*pb.GetCrossProfileCalendarPackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetCrossProfileCalendarPackages(ctx context.Context, req *pb.GetCrossProfileCalendarPackagesRequest) (*pb.GetCrossProfileCalendarPackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCrossProfileCalendarPackages(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCrossProfileCalendarPackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCrossProfileCallerIdDisabled(_ context.Context, req *pb.GetCrossProfileCallerIdDisabledRequest) (*pb.GetCrossProfileCallerIdDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetCrossProfileCallerIdDisabled(ctx context.Context, req *pb.GetCrossProfileCallerIdDisabledRequest) (*pb.GetCrossProfileCallerIdDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCrossProfileCallerIdDisabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCrossProfileCallerIdDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCrossProfileContactsSearchDisabled(_ context.Context, req *pb.GetCrossProfileContactsSearchDisabledRequest) (*pb.GetCrossProfileContactsSearchDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetCrossProfileContactsSearchDisabled(ctx context.Context, req *pb.GetCrossProfileContactsSearchDisabledRequest) (*pb.GetCrossProfileContactsSearchDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCrossProfileContactsSearchDisabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCrossProfileContactsSearchDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCrossProfilePackages(_ context.Context, req *pb.GetCrossProfilePackagesRequest) (*pb.GetCrossProfilePackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetCrossProfilePackages(ctx context.Context, req *pb.GetCrossProfilePackagesRequest) (*pb.GetCrossProfilePackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCrossProfilePackages(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCrossProfilePackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCrossProfileWidgetProviders(_ context.Context, req *pb.GetCrossProfileWidgetProvidersRequest) (*pb.GetCrossProfileWidgetProvidersResponse, error) {
+func (s *DevicePolicyManagerServer) GetCrossProfileWidgetProviders(ctx context.Context, req *pb.GetCrossProfileWidgetProvidersRequest) (*pb.GetCrossProfileWidgetProvidersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCrossProfileWidgetProviders(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCrossProfileWidgetProvidersResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetCurrentFailedPasswordAttempts(_ context.Context, req *pb.GetCurrentFailedPasswordAttemptsRequest) (*pb.GetCurrentFailedPasswordAttemptsResponse, error) {
+func (s *DevicePolicyManagerServer) GetCurrentFailedPasswordAttempts(ctx context.Context, req *pb.GetCurrentFailedPasswordAttemptsRequest) (*pb.GetCurrentFailedPasswordAttemptsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCurrentFailedPasswordAttempts()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentFailedPasswordAttemptsResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetDelegatePackages(_ context.Context, req *pb.GetDelegatePackagesRequest) (*pb.GetDelegatePackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetDelegatePackages(ctx context.Context, req *pb.GetDelegatePackagesRequest) (*pb.GetDelegatePackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDelegatePackages(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDelegatePackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetDelegatedScopes(_ context.Context, req *pb.GetDelegatedScopesRequest) (*pb.GetDelegatedScopesResponse, error) {
+func (s *DevicePolicyManagerServer) GetDelegatedScopes(ctx context.Context, req *pb.GetDelegatedScopesRequest) (*pb.GetDelegatedScopesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDelegatedScopes(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDelegatedScopesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetDeviceOwnerLockScreenInfo(_ context.Context, req *pb.GetDeviceOwnerLockScreenInfoRequest) (*pb.GetDeviceOwnerLockScreenInfoResponse, error) {
+func (s *DevicePolicyManagerServer) GetDeviceOwnerLockScreenInfo(ctx context.Context, req *pb.GetDeviceOwnerLockScreenInfoRequest) (*pb.GetDeviceOwnerLockScreenInfoResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDeviceOwnerLockScreenInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDeviceOwnerLockScreenInfoResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetDevicePolicyManagementRoleHolderPackage(_ context.Context, req *pb.GetDevicePolicyManagementRoleHolderPackageRequest) (*pb.GetDevicePolicyManagementRoleHolderPackageResponse, error) {
+func (s *DevicePolicyManagerServer) GetDevicePolicyManagementRoleHolderPackage(ctx context.Context, req *pb.GetDevicePolicyManagementRoleHolderPackageRequest) (*pb.GetDevicePolicyManagementRoleHolderPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDevicePolicyManagementRoleHolderPackage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDevicePolicyManagementRoleHolderPackageResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetEndUserSessionMessage(_ context.Context, req *pb.GetEndUserSessionMessageRequest) (*pb.GetEndUserSessionMessageResponse, error) {
+func (s *DevicePolicyManagerServer) GetEndUserSessionMessage(ctx context.Context, req *pb.GetEndUserSessionMessageRequest) (*pb.GetEndUserSessionMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetEndUserSessionMessage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEndUserSessionMessageResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetEnrollmentSpecificId(_ context.Context, req *pb.GetEnrollmentSpecificIdRequest) (*pb.GetEnrollmentSpecificIdResponse, error) {
+func (s *DevicePolicyManagerServer) GetEnrollmentSpecificId(ctx context.Context, req *pb.GetEnrollmentSpecificIdRequest) (*pb.GetEnrollmentSpecificIdResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetEnrollmentSpecificId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEnrollmentSpecificIdResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetFactoryResetProtectionPolicy(_ context.Context, req *pb.GetFactoryResetProtectionPolicyRequest) (*pb.GetFactoryResetProtectionPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetFactoryResetProtectionPolicy(ctx context.Context, req *pb.GetFactoryResetProtectionPolicyRequest) (*pb.GetFactoryResetProtectionPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetFactoryResetProtectionPolicy(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFactoryResetProtectionPolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetGlobalPrivateDnsHost(_ context.Context, req *pb.GetGlobalPrivateDnsHostRequest) (*pb.GetGlobalPrivateDnsHostResponse, error) {
+func (s *DevicePolicyManagerServer) GetGlobalPrivateDnsHost(ctx context.Context, req *pb.GetGlobalPrivateDnsHostRequest) (*pb.GetGlobalPrivateDnsHostResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGlobalPrivateDnsHost(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGlobalPrivateDnsHostResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetGlobalPrivateDnsMode(_ context.Context, req *pb.GetGlobalPrivateDnsModeRequest) (*pb.GetGlobalPrivateDnsModeResponse, error) {
+func (s *DevicePolicyManagerServer) GetGlobalPrivateDnsMode(ctx context.Context, req *pb.GetGlobalPrivateDnsModeRequest) (*pb.GetGlobalPrivateDnsModeResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGlobalPrivateDnsMode(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGlobalPrivateDnsModeResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetInstalledCaCerts(_ context.Context, req *pb.GetInstalledCaCertsRequest) (*pb.GetInstalledCaCertsResponse, error) {
+func (s *DevicePolicyManagerServer) GetInstalledCaCerts(ctx context.Context, req *pb.GetInstalledCaCertsRequest) (*pb.GetInstalledCaCertsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInstalledCaCerts(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInstalledCaCertsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetKeepUninstalledPackages(_ context.Context, req *pb.GetKeepUninstalledPackagesRequest) (*pb.GetKeepUninstalledPackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetKeepUninstalledPackages(ctx context.Context, req *pb.GetKeepUninstalledPackagesRequest) (*pb.GetKeepUninstalledPackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetKeepUninstalledPackages(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetKeepUninstalledPackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetKeyguardDisabledFeatures(_ context.Context, req *pb.GetKeyguardDisabledFeaturesRequest) (*pb.GetKeyguardDisabledFeaturesResponse, error) {
+func (s *DevicePolicyManagerServer) GetKeyguardDisabledFeatures(ctx context.Context, req *pb.GetKeyguardDisabledFeaturesRequest) (*pb.GetKeyguardDisabledFeaturesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetKeyguardDisabledFeatures(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetKeyguardDisabledFeaturesResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetLockTaskFeatures(_ context.Context, req *pb.GetLockTaskFeaturesRequest) (*pb.GetLockTaskFeaturesResponse, error) {
+func (s *DevicePolicyManagerServer) GetLockTaskFeatures(ctx context.Context, req *pb.GetLockTaskFeaturesRequest) (*pb.GetLockTaskFeaturesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLockTaskFeatures(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLockTaskFeaturesResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetLockTaskPackages(_ context.Context, req *pb.GetLockTaskPackagesRequest) (*pb.GetLockTaskPackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetLockTaskPackages(ctx context.Context, req *pb.GetLockTaskPackagesRequest) (*pb.GetLockTaskPackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLockTaskPackages(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLockTaskPackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetLongSupportMessage(_ context.Context, req *pb.GetLongSupportMessageRequest) (*pb.GetLongSupportMessageResponse, error) {
+func (s *DevicePolicyManagerServer) GetLongSupportMessage(ctx context.Context, req *pb.GetLongSupportMessageRequest) (*pb.GetLongSupportMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLongSupportMessage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLongSupportMessageResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetManagedProfileCallerIdAccessPolicy(_ context.Context, req *pb.GetManagedProfileCallerIdAccessPolicyRequest) (*pb.GetManagedProfileCallerIdAccessPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetManagedProfileCallerIdAccessPolicy(ctx context.Context, req *pb.GetManagedProfileCallerIdAccessPolicyRequest) (*pb.GetManagedProfileCallerIdAccessPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetManagedProfileCallerIdAccessPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetManagedProfileCallerIdAccessPolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetManagedProfileContactsAccessPolicy(_ context.Context, req *pb.GetManagedProfileContactsAccessPolicyRequest) (*pb.GetManagedProfileContactsAccessPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetManagedProfileContactsAccessPolicy(ctx context.Context, req *pb.GetManagedProfileContactsAccessPolicyRequest) (*pb.GetManagedProfileContactsAccessPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetManagedProfileContactsAccessPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetManagedProfileContactsAccessPolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetManagedProfileMaximumTimeOff(_ context.Context, req *pb.GetManagedProfileMaximumTimeOffRequest) (*pb.GetManagedProfileMaximumTimeOffResponse, error) {
+func (s *DevicePolicyManagerServer) GetManagedProfileMaximumTimeOff(ctx context.Context, req *pb.GetManagedProfileMaximumTimeOffRequest) (*pb.GetManagedProfileMaximumTimeOffResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetManagedProfileMaximumTimeOff(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetManagedProfileMaximumTimeOffResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetManagedSubscriptionsPolicy(_ context.Context, req *pb.GetManagedSubscriptionsPolicyRequest) (*pb.GetManagedSubscriptionsPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetManagedSubscriptionsPolicy(ctx context.Context, req *pb.GetManagedSubscriptionsPolicyRequest) (*pb.GetManagedSubscriptionsPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetManagedSubscriptionsPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetManagedSubscriptionsPolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetMaximumFailedPasswordsForWipe(_ context.Context, req *pb.GetMaximumFailedPasswordsForWipeRequest) (*pb.GetMaximumFailedPasswordsForWipeResponse, error) {
+func (s *DevicePolicyManagerServer) GetMaximumFailedPasswordsForWipe(ctx context.Context, req *pb.GetMaximumFailedPasswordsForWipeRequest) (*pb.GetMaximumFailedPasswordsForWipeResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaximumFailedPasswordsForWipe(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaximumFailedPasswordsForWipeResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetMaximumTimeToLock(_ context.Context, req *pb.GetMaximumTimeToLockRequest) (*pb.GetMaximumTimeToLockResponse, error) {
+func (s *DevicePolicyManagerServer) GetMaximumTimeToLock(ctx context.Context, req *pb.GetMaximumTimeToLockRequest) (*pb.GetMaximumTimeToLockResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaximumTimeToLock(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaximumTimeToLockResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetMeteredDataDisabledPackages(_ context.Context, req *pb.GetMeteredDataDisabledPackagesRequest) (*pb.GetMeteredDataDisabledPackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetMeteredDataDisabledPackages(ctx context.Context, req *pb.GetMeteredDataDisabledPackagesRequest) (*pb.GetMeteredDataDisabledPackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMeteredDataDisabledPackages(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMeteredDataDisabledPackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetMinimumRequiredWifiSecurityLevel(_ context.Context, req *pb.GetMinimumRequiredWifiSecurityLevelRequest) (*pb.GetMinimumRequiredWifiSecurityLevelResponse, error) {
+func (s *DevicePolicyManagerServer) GetMinimumRequiredWifiSecurityLevel(ctx context.Context, req *pb.GetMinimumRequiredWifiSecurityLevelRequest) (*pb.GetMinimumRequiredWifiSecurityLevelResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMinimumRequiredWifiSecurityLevel()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinimumRequiredWifiSecurityLevelResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetMtePolicy(_ context.Context, req *pb.GetMtePolicyRequest) (*pb.GetMtePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetMtePolicy(ctx context.Context, req *pb.GetMtePolicyRequest) (*pb.GetMtePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMtePolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMtePolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetNearbyAppStreamingPolicy(_ context.Context, req *pb.GetNearbyAppStreamingPolicyRequest) (*pb.GetNearbyAppStreamingPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetNearbyAppStreamingPolicy(ctx context.Context, req *pb.GetNearbyAppStreamingPolicyRequest) (*pb.GetNearbyAppStreamingPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNearbyAppStreamingPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNearbyAppStreamingPolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetNearbyNotificationStreamingPolicy(_ context.Context, req *pb.GetNearbyNotificationStreamingPolicyRequest) (*pb.GetNearbyNotificationStreamingPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetNearbyNotificationStreamingPolicy(ctx context.Context, req *pb.GetNearbyNotificationStreamingPolicyRequest) (*pb.GetNearbyNotificationStreamingPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNearbyNotificationStreamingPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNearbyNotificationStreamingPolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetOrganizationColor(_ context.Context, req *pb.GetOrganizationColorRequest) (*pb.GetOrganizationColorResponse, error) {
+func (s *DevicePolicyManagerServer) GetOrganizationColor(ctx context.Context, req *pb.GetOrganizationColorRequest) (*pb.GetOrganizationColorResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetOrganizationColor(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOrganizationColorResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetOrganizationName(_ context.Context, req *pb.GetOrganizationNameRequest) (*pb.GetOrganizationNameResponse, error) {
+func (s *DevicePolicyManagerServer) GetOrganizationName(ctx context.Context, req *pb.GetOrganizationNameRequest) (*pb.GetOrganizationNameResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetOrganizationName(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOrganizationNameResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetOverrideApns(_ context.Context, req *pb.GetOverrideApnsRequest) (*pb.GetOverrideApnsResponse, error) {
+func (s *DevicePolicyManagerServer) GetOverrideApns(ctx context.Context, req *pb.GetOverrideApnsRequest) (*pb.GetOverrideApnsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetOverrideApns(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOverrideApnsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetParentProfileInstance(_ context.Context, req *pb.GetParentProfileInstanceRequest) (*pb.GetParentProfileInstanceResponse, error) {
+func (s *DevicePolicyManagerServer) GetParentProfileInstance(ctx context.Context, req *pb.GetParentProfileInstanceRequest) (*pb.GetParentProfileInstanceResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetParentProfileInstance(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetParentProfileInstanceResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordComplexity(_ context.Context, req *pb.GetPasswordComplexityRequest) (*pb.GetPasswordComplexityResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordComplexity(ctx context.Context, req *pb.GetPasswordComplexityRequest) (*pb.GetPasswordComplexityResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordComplexity()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordComplexityResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordExpiration(_ context.Context, req *pb.GetPasswordExpirationRequest) (*pb.GetPasswordExpirationResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordExpiration(ctx context.Context, req *pb.GetPasswordExpirationRequest) (*pb.GetPasswordExpirationResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordExpiration(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordExpirationResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordExpirationTimeout(_ context.Context, req *pb.GetPasswordExpirationTimeoutRequest) (*pb.GetPasswordExpirationTimeoutResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordExpirationTimeout(ctx context.Context, req *pb.GetPasswordExpirationTimeoutRequest) (*pb.GetPasswordExpirationTimeoutResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordExpirationTimeout(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordExpirationTimeoutResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordHistoryLength(_ context.Context, req *pb.GetPasswordHistoryLengthRequest) (*pb.GetPasswordHistoryLengthResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordHistoryLength(ctx context.Context, req *pb.GetPasswordHistoryLengthRequest) (*pb.GetPasswordHistoryLengthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordHistoryLength(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordHistoryLengthResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMaximumLength(_ context.Context, req *pb.GetPasswordMaximumLengthRequest) (*pb.GetPasswordMaximumLengthResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMaximumLength(ctx context.Context, req *pb.GetPasswordMaximumLengthRequest) (*pb.GetPasswordMaximumLengthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMaximumLength(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMaximumLengthResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumLength(_ context.Context, req *pb.GetPasswordMinimumLengthRequest) (*pb.GetPasswordMinimumLengthResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumLength(ctx context.Context, req *pb.GetPasswordMinimumLengthRequest) (*pb.GetPasswordMinimumLengthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumLength(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumLengthResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumLetters(_ context.Context, req *pb.GetPasswordMinimumLettersRequest) (*pb.GetPasswordMinimumLettersResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumLetters(ctx context.Context, req *pb.GetPasswordMinimumLettersRequest) (*pb.GetPasswordMinimumLettersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumLetters(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumLettersResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumLowerCase(_ context.Context, req *pb.GetPasswordMinimumLowerCaseRequest) (*pb.GetPasswordMinimumLowerCaseResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumLowerCase(ctx context.Context, req *pb.GetPasswordMinimumLowerCaseRequest) (*pb.GetPasswordMinimumLowerCaseResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumLowerCase(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumLowerCaseResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumNonLetter(_ context.Context, req *pb.GetPasswordMinimumNonLetterRequest) (*pb.GetPasswordMinimumNonLetterResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumNonLetter(ctx context.Context, req *pb.GetPasswordMinimumNonLetterRequest) (*pb.GetPasswordMinimumNonLetterResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumNonLetter(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumNonLetterResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumNumeric(_ context.Context, req *pb.GetPasswordMinimumNumericRequest) (*pb.GetPasswordMinimumNumericResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumNumeric(ctx context.Context, req *pb.GetPasswordMinimumNumericRequest) (*pb.GetPasswordMinimumNumericResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumNumeric(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumNumericResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumSymbols(_ context.Context, req *pb.GetPasswordMinimumSymbolsRequest) (*pb.GetPasswordMinimumSymbolsResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumSymbols(ctx context.Context, req *pb.GetPasswordMinimumSymbolsRequest) (*pb.GetPasswordMinimumSymbolsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumSymbols(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumSymbolsResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordMinimumUpperCase(_ context.Context, req *pb.GetPasswordMinimumUpperCaseRequest) (*pb.GetPasswordMinimumUpperCaseResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordMinimumUpperCase(ctx context.Context, req *pb.GetPasswordMinimumUpperCaseRequest) (*pb.GetPasswordMinimumUpperCaseResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordMinimumUpperCase(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordMinimumUpperCaseResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPasswordQuality(_ context.Context, req *pb.GetPasswordQualityRequest) (*pb.GetPasswordQualityResponse, error) {
+func (s *DevicePolicyManagerServer) GetPasswordQuality(ctx context.Context, req *pb.GetPasswordQualityRequest) (*pb.GetPasswordQualityResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasswordQuality(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordQualityResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPendingSystemUpdate(_ context.Context, req *pb.GetPendingSystemUpdateRequest) (*pb.GetPendingSystemUpdateResponse, error) {
+func (s *DevicePolicyManagerServer) GetPendingSystemUpdate(ctx context.Context, req *pb.GetPendingSystemUpdateRequest) (*pb.GetPendingSystemUpdateResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPendingSystemUpdate(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPendingSystemUpdateResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPermissionGrantState(_ context.Context, req *pb.GetPermissionGrantStateRequest) (*pb.GetPermissionGrantStateResponse, error) {
+func (s *DevicePolicyManagerServer) GetPermissionGrantState(ctx context.Context, req *pb.GetPermissionGrantStateRequest) (*pb.GetPermissionGrantStateResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPermissionGrantState(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPermissionGrantStateResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPermissionPolicy(_ context.Context, req *pb.GetPermissionPolicyRequest) (*pb.GetPermissionPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetPermissionPolicy(ctx context.Context, req *pb.GetPermissionPolicyRequest) (*pb.GetPermissionPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPermissionPolicy(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPermissionPolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPermittedAccessibilityServices(_ context.Context, req *pb.GetPermittedAccessibilityServicesRequest) (*pb.GetPermittedAccessibilityServicesResponse, error) {
+func (s *DevicePolicyManagerServer) GetPermittedAccessibilityServices(ctx context.Context, req *pb.GetPermittedAccessibilityServicesRequest) (*pb.GetPermittedAccessibilityServicesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPermittedAccessibilityServices(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPermittedAccessibilityServicesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPermittedCrossProfileNotificationListeners(_ context.Context, req *pb.GetPermittedCrossProfileNotificationListenersRequest) (*pb.GetPermittedCrossProfileNotificationListenersResponse, error) {
+func (s *DevicePolicyManagerServer) GetPermittedCrossProfileNotificationListeners(ctx context.Context, req *pb.GetPermittedCrossProfileNotificationListenersRequest) (*pb.GetPermittedCrossProfileNotificationListenersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPermittedCrossProfileNotificationListeners(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPermittedCrossProfileNotificationListenersResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPermittedInputMethods(_ context.Context, req *pb.GetPermittedInputMethodsRequest) (*pb.GetPermittedInputMethodsResponse, error) {
+func (s *DevicePolicyManagerServer) GetPermittedInputMethods(ctx context.Context, req *pb.GetPermittedInputMethodsRequest) (*pb.GetPermittedInputMethodsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPermittedInputMethods(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPermittedInputMethodsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPersonalAppsSuspendedReasons(_ context.Context, req *pb.GetPersonalAppsSuspendedReasonsRequest) (*pb.GetPersonalAppsSuspendedReasonsResponse, error) {
+func (s *DevicePolicyManagerServer) GetPersonalAppsSuspendedReasons(ctx context.Context, req *pb.GetPersonalAppsSuspendedReasonsRequest) (*pb.GetPersonalAppsSuspendedReasonsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPersonalAppsSuspendedReasons(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPersonalAppsSuspendedReasonsResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetPreferentialNetworkServiceConfigs(_ context.Context, req *pb.GetPreferentialNetworkServiceConfigsRequest) (*pb.GetPreferentialNetworkServiceConfigsResponse, error) {
+func (s *DevicePolicyManagerServer) GetPreferentialNetworkServiceConfigs(ctx context.Context, req *pb.GetPreferentialNetworkServiceConfigsRequest) (*pb.GetPreferentialNetworkServiceConfigsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPreferentialNetworkServiceConfigs()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPreferentialNetworkServiceConfigsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetRequiredPasswordComplexity(_ context.Context, req *pb.GetRequiredPasswordComplexityRequest) (*pb.GetRequiredPasswordComplexityResponse, error) {
+func (s *DevicePolicyManagerServer) GetRequiredPasswordComplexity(ctx context.Context, req *pb.GetRequiredPasswordComplexityRequest) (*pb.GetRequiredPasswordComplexityResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetRequiredPasswordComplexity()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRequiredPasswordComplexityResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetRequiredStrongAuthTimeout(_ context.Context, req *pb.GetRequiredStrongAuthTimeoutRequest) (*pb.GetRequiredStrongAuthTimeoutResponse, error) {
+func (s *DevicePolicyManagerServer) GetRequiredStrongAuthTimeout(ctx context.Context, req *pb.GetRequiredStrongAuthTimeoutRequest) (*pb.GetRequiredStrongAuthTimeoutResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetRequiredStrongAuthTimeout(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRequiredStrongAuthTimeoutResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetResources(_ context.Context, req *pb.GetResourcesRequest) (*pb.GetResourcesResponse, error) {
+func (s *DevicePolicyManagerServer) GetResources(ctx context.Context, req *pb.GetResourcesRequest) (*pb.GetResourcesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetResources()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetResourcesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetScreenCaptureDisabled(_ context.Context, req *pb.GetScreenCaptureDisabledRequest) (*pb.GetScreenCaptureDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) GetScreenCaptureDisabled(ctx context.Context, req *pb.GetScreenCaptureDisabledRequest) (*pb.GetScreenCaptureDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetScreenCaptureDisabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetScreenCaptureDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetSecondaryUsers(_ context.Context, req *pb.GetSecondaryUsersRequest) (*pb.GetSecondaryUsersResponse, error) {
+func (s *DevicePolicyManagerServer) GetSecondaryUsers(ctx context.Context, req *pb.GetSecondaryUsersRequest) (*pb.GetSecondaryUsersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSecondaryUsers(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSecondaryUsersResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetShortSupportMessage(_ context.Context, req *pb.GetShortSupportMessageRequest) (*pb.GetShortSupportMessageResponse, error) {
+func (s *DevicePolicyManagerServer) GetShortSupportMessage(ctx context.Context, req *pb.GetShortSupportMessageRequest) (*pb.GetShortSupportMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetShortSupportMessage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetShortSupportMessageResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetStartUserSessionMessage(_ context.Context, req *pb.GetStartUserSessionMessageRequest) (*pb.GetStartUserSessionMessageResponse, error) {
+func (s *DevicePolicyManagerServer) GetStartUserSessionMessage(ctx context.Context, req *pb.GetStartUserSessionMessageRequest) (*pb.GetStartUserSessionMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStartUserSessionMessage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStartUserSessionMessageResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetStorageEncryption(_ context.Context, req *pb.GetStorageEncryptionRequest) (*pb.GetStorageEncryptionResponse, error) {
+func (s *DevicePolicyManagerServer) GetStorageEncryption(ctx context.Context, req *pb.GetStorageEncryptionRequest) (*pb.GetStorageEncryptionResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStorageEncryption(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStorageEncryptionResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetStorageEncryptionStatus(_ context.Context, req *pb.GetStorageEncryptionStatusRequest) (*pb.GetStorageEncryptionStatusResponse, error) {
+func (s *DevicePolicyManagerServer) GetStorageEncryptionStatus(ctx context.Context, req *pb.GetStorageEncryptionStatusRequest) (*pb.GetStorageEncryptionStatusResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStorageEncryptionStatus()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStorageEncryptionStatusResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetSubscriptionIds(_ context.Context, req *pb.GetSubscriptionIdsRequest) (*pb.GetSubscriptionIdsResponse, error) {
+func (s *DevicePolicyManagerServer) GetSubscriptionIds(ctx context.Context, req *pb.GetSubscriptionIdsRequest) (*pb.GetSubscriptionIdsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSubscriptionIds()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSubscriptionIdsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetSystemUpdatePolicy(_ context.Context, req *pb.GetSystemUpdatePolicyRequest) (*pb.GetSystemUpdatePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetSystemUpdatePolicy(ctx context.Context, req *pb.GetSystemUpdatePolicyRequest) (*pb.GetSystemUpdatePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSystemUpdatePolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSystemUpdatePolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetTransferOwnershipBundle(_ context.Context, req *pb.GetTransferOwnershipBundleRequest) (*pb.GetTransferOwnershipBundleResponse, error) {
+func (s *DevicePolicyManagerServer) GetTransferOwnershipBundle(ctx context.Context, req *pb.GetTransferOwnershipBundleRequest) (*pb.GetTransferOwnershipBundleResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetTransferOwnershipBundle()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTransferOwnershipBundleResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetTrustAgentConfiguration(_ context.Context, req *pb.GetTrustAgentConfigurationRequest) (*pb.GetTrustAgentConfigurationResponse, error) {
+func (s *DevicePolicyManagerServer) GetTrustAgentConfiguration(ctx context.Context, req *pb.GetTrustAgentConfigurationRequest) (*pb.GetTrustAgentConfigurationResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetTrustAgentConfiguration(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTrustAgentConfigurationResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetUserControlDisabledPackages(_ context.Context, req *pb.GetUserControlDisabledPackagesRequest) (*pb.GetUserControlDisabledPackagesResponse, error) {
+func (s *DevicePolicyManagerServer) GetUserControlDisabledPackages(ctx context.Context, req *pb.GetUserControlDisabledPackagesRequest) (*pb.GetUserControlDisabledPackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetUserControlDisabledPackages(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUserControlDisabledPackagesResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetUserRestrictions(_ context.Context, req *pb.GetUserRestrictionsRequest) (*pb.GetUserRestrictionsResponse, error) {
+func (s *DevicePolicyManagerServer) GetUserRestrictions(ctx context.Context, req *pb.GetUserRestrictionsRequest) (*pb.GetUserRestrictionsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetUserRestrictions(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUserRestrictionsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetUserRestrictionsGlobally(_ context.Context, req *pb.GetUserRestrictionsGloballyRequest) (*pb.GetUserRestrictionsGloballyResponse, error) {
+func (s *DevicePolicyManagerServer) GetUserRestrictionsGlobally(ctx context.Context, req *pb.GetUserRestrictionsGloballyRequest) (*pb.GetUserRestrictionsGloballyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetUserRestrictionsGlobally()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUserRestrictionsGloballyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetWifiMacAddress(_ context.Context, req *pb.GetWifiMacAddressRequest) (*pb.GetWifiMacAddressResponse, error) {
+func (s *DevicePolicyManagerServer) GetWifiMacAddress(ctx context.Context, req *pb.GetWifiMacAddressRequest) (*pb.GetWifiMacAddressResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetWifiMacAddress(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWifiMacAddressResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GetWifiSsidPolicy(_ context.Context, req *pb.GetWifiSsidPolicyRequest) (*pb.GetWifiSsidPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) GetWifiSsidPolicy(ctx context.Context, req *pb.GetWifiSsidPolicyRequest) (*pb.GetWifiSsidPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetWifiSsidPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWifiSsidPolicyResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) GrantKeyPairToApp(_ context.Context, req *pb.GrantKeyPairToAppRequest) (*pb.GrantKeyPairToAppResponse, error) {
+func (s *DevicePolicyManagerServer) GrantKeyPairToApp(ctx context.Context, req *pb.GrantKeyPairToAppRequest) (*pb.GrantKeyPairToAppResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GrantKeyPairToApp(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GrantKeyPairToAppResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) GrantKeyPairToWifiAuth(_ context.Context, req *pb.GrantKeyPairToWifiAuthRequest) (*pb.GrantKeyPairToWifiAuthResponse, error) {
+func (s *DevicePolicyManagerServer) GrantKeyPairToWifiAuth(ctx context.Context, req *pb.GrantKeyPairToWifiAuthRequest) (*pb.GrantKeyPairToWifiAuthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GrantKeyPairToWifiAuth(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GrantKeyPairToWifiAuthResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) HasCaCertInstalled(_ context.Context, req *pb.HasCaCertInstalledRequest) (*pb.HasCaCertInstalledResponse, error) {
+func (s *DevicePolicyManagerServer) HasCaCertInstalled(ctx context.Context, req *pb.HasCaCertInstalledRequest) (*pb.HasCaCertInstalledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasCaCertInstalled(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasCaCertInstalledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) HasGrantedPolicy(_ context.Context, req *pb.HasGrantedPolicyRequest) (*pb.HasGrantedPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) HasGrantedPolicy(ctx context.Context, req *pb.HasGrantedPolicyRequest) (*pb.HasGrantedPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasGrantedPolicy(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasGrantedPolicyResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) HasKeyPair(_ context.Context, req *pb.HasKeyPairRequest) (*pb.HasKeyPairResponse, error) {
+func (s *DevicePolicyManagerServer) HasKeyPair(ctx context.Context, req *pb.HasKeyPairRequest) (*pb.HasKeyPairResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasKeyPair(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasKeyPairResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) HasLockdownAdminConfiguredNetworks(_ context.Context, req *pb.HasLockdownAdminConfiguredNetworksRequest) (*pb.HasLockdownAdminConfiguredNetworksResponse, error) {
+func (s *DevicePolicyManagerServer) HasLockdownAdminConfiguredNetworks(ctx context.Context, req *pb.HasLockdownAdminConfiguredNetworksRequest) (*pb.HasLockdownAdminConfiguredNetworksResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasLockdownAdminConfiguredNetworks(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasLockdownAdminConfiguredNetworksResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) InstallCaCert(_ context.Context, req *pb.InstallCaCertRequest) (*pb.InstallCaCertResponse, error) {
+func (s *DevicePolicyManagerServer) InstallCaCert(ctx context.Context, req *pb.InstallCaCertRequest) (*pb.InstallCaCertResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.InstallCaCert(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallCaCertResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) InstallExistingPackage(_ context.Context, req *pb.InstallExistingPackageRequest) (*pb.InstallExistingPackageResponse, error) {
+func (s *DevicePolicyManagerServer) InstallExistingPackage(ctx context.Context, req *pb.InstallExistingPackageRequest) (*pb.InstallExistingPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.InstallExistingPackage(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallExistingPackageResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) InstallKeyPair4(_ context.Context, req *pb.InstallKeyPair4Request) (*pb.InstallKeyPair4Response, error) {
+func (s *DevicePolicyManagerServer) InstallKeyPair4(ctx context.Context, req *pb.InstallKeyPair4Request) (*pb.InstallKeyPair4Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.InstallKeyPair4(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallKeyPair4Response{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) InstallKeyPair5_1(_ context.Context, req *pb.InstallKeyPair5_1Request) (*pb.InstallKeyPair5_1Response, error) {
+func (s *DevicePolicyManagerServer) InstallKeyPair5_1(ctx context.Context, req *pb.InstallKeyPair5_1Request) (*pb.InstallKeyPair5_1Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.InstallKeyPair5_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallKeyPair5_1Response{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) InstallKeyPair5_2(_ context.Context, req *pb.InstallKeyPair5_2Request) (*pb.InstallKeyPair5_2Response, error) {
+func (s *DevicePolicyManagerServer) InstallKeyPair5_2(ctx context.Context, req *pb.InstallKeyPair5_2Request) (*pb.InstallKeyPair5_2Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.InstallKeyPair5_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallKeyPair5_2Response{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) InstallSystemUpdate(_ context.Context, req *pb.InstallSystemUpdateRequest) (*pb.InstallSystemUpdateResponse, error) {
+func (s *DevicePolicyManagerServer) InstallSystemUpdate(ctx context.Context, req *pb.InstallSystemUpdateRequest) (*pb.InstallSystemUpdateResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.InstallSystemUpdate(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallSystemUpdateResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsActivePasswordSufficient(_ context.Context, req *pb.IsActivePasswordSufficientRequest) (*pb.IsActivePasswordSufficientResponse, error) {
+func (s *DevicePolicyManagerServer) IsActivePasswordSufficient(ctx context.Context, req *pb.IsActivePasswordSufficientRequest) (*pb.IsActivePasswordSufficientResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsActivePasswordSufficient()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsActivePasswordSufficientResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsActivePasswordSufficientForDeviceRequirement(_ context.Context, req *pb.IsActivePasswordSufficientForDeviceRequirementRequest) (*pb.IsActivePasswordSufficientForDeviceRequirementResponse, error) {
+func (s *DevicePolicyManagerServer) IsActivePasswordSufficientForDeviceRequirement(ctx context.Context, req *pb.IsActivePasswordSufficientForDeviceRequirementRequest) (*pb.IsActivePasswordSufficientForDeviceRequirementResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsActivePasswordSufficientForDeviceRequirement()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsActivePasswordSufficientForDeviceRequirementResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsAdminActive(_ context.Context, req *pb.IsAdminActiveRequest) (*pb.IsAdminActiveResponse, error) {
+func (s *DevicePolicyManagerServer) IsAdminActive(ctx context.Context, req *pb.IsAdminActiveRequest) (*pb.IsAdminActiveResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAdminActive(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAdminActiveResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsAffiliatedUser(_ context.Context, req *pb.IsAffiliatedUserRequest) (*pb.IsAffiliatedUserResponse, error) {
+func (s *DevicePolicyManagerServer) IsAffiliatedUser(ctx context.Context, req *pb.IsAffiliatedUserRequest) (*pb.IsAffiliatedUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAffiliatedUser()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAffiliatedUserResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsAlwaysOnVpnLockdownEnabled(_ context.Context, req *pb.IsAlwaysOnVpnLockdownEnabledRequest) (*pb.IsAlwaysOnVpnLockdownEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsAlwaysOnVpnLockdownEnabled(ctx context.Context, req *pb.IsAlwaysOnVpnLockdownEnabledRequest) (*pb.IsAlwaysOnVpnLockdownEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAlwaysOnVpnLockdownEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAlwaysOnVpnLockdownEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsApplicationHidden(_ context.Context, req *pb.IsApplicationHiddenRequest) (*pb.IsApplicationHiddenResponse, error) {
+func (s *DevicePolicyManagerServer) IsApplicationHidden(ctx context.Context, req *pb.IsApplicationHiddenRequest) (*pb.IsApplicationHiddenResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsApplicationHidden(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsApplicationHiddenResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsBackupServiceEnabled(_ context.Context, req *pb.IsBackupServiceEnabledRequest) (*pb.IsBackupServiceEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsBackupServiceEnabled(ctx context.Context, req *pb.IsBackupServiceEnabledRequest) (*pb.IsBackupServiceEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsBackupServiceEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsBackupServiceEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsCallerApplicationRestrictionsManagingPackage(_ context.Context, req *pb.IsCallerApplicationRestrictionsManagingPackageRequest) (*pb.IsCallerApplicationRestrictionsManagingPackageResponse, error) {
+func (s *DevicePolicyManagerServer) IsCallerApplicationRestrictionsManagingPackage(ctx context.Context, req *pb.IsCallerApplicationRestrictionsManagingPackageRequest) (*pb.IsCallerApplicationRestrictionsManagingPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCallerApplicationRestrictionsManagingPackage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCallerApplicationRestrictionsManagingPackageResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsCommonCriteriaModeEnabled(_ context.Context, req *pb.IsCommonCriteriaModeEnabledRequest) (*pb.IsCommonCriteriaModeEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsCommonCriteriaModeEnabled(ctx context.Context, req *pb.IsCommonCriteriaModeEnabledRequest) (*pb.IsCommonCriteriaModeEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCommonCriteriaModeEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCommonCriteriaModeEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsComplianceAcknowledgementRequired(_ context.Context, req *pb.IsComplianceAcknowledgementRequiredRequest) (*pb.IsComplianceAcknowledgementRequiredResponse, error) {
+func (s *DevicePolicyManagerServer) IsComplianceAcknowledgementRequired(ctx context.Context, req *pb.IsComplianceAcknowledgementRequiredRequest) (*pb.IsComplianceAcknowledgementRequiredResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsComplianceAcknowledgementRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsComplianceAcknowledgementRequiredResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsDeviceFinanced(_ context.Context, req *pb.IsDeviceFinancedRequest) (*pb.IsDeviceFinancedResponse, error) {
+func (s *DevicePolicyManagerServer) IsDeviceFinanced(ctx context.Context, req *pb.IsDeviceFinancedRequest) (*pb.IsDeviceFinancedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceFinanced()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceFinancedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsDeviceIdAttestationSupported(_ context.Context, req *pb.IsDeviceIdAttestationSupportedRequest) (*pb.IsDeviceIdAttestationSupportedResponse, error) {
+func (s *DevicePolicyManagerServer) IsDeviceIdAttestationSupported(ctx context.Context, req *pb.IsDeviceIdAttestationSupportedRequest) (*pb.IsDeviceIdAttestationSupportedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceIdAttestationSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceIdAttestationSupportedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsDeviceOwnerApp(_ context.Context, req *pb.IsDeviceOwnerAppRequest) (*pb.IsDeviceOwnerAppResponse, error) {
+func (s *DevicePolicyManagerServer) IsDeviceOwnerApp(ctx context.Context, req *pb.IsDeviceOwnerAppRequest) (*pb.IsDeviceOwnerAppResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceOwnerApp(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceOwnerAppResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsEphemeralUser(_ context.Context, req *pb.IsEphemeralUserRequest) (*pb.IsEphemeralUserResponse, error) {
+func (s *DevicePolicyManagerServer) IsEphemeralUser(ctx context.Context, req *pb.IsEphemeralUserRequest) (*pb.IsEphemeralUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEphemeralUser(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEphemeralUserResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsKeyPairGrantedToWifiAuth(_ context.Context, req *pb.IsKeyPairGrantedToWifiAuthRequest) (*pb.IsKeyPairGrantedToWifiAuthResponse, error) {
+func (s *DevicePolicyManagerServer) IsKeyPairGrantedToWifiAuth(ctx context.Context, req *pb.IsKeyPairGrantedToWifiAuthRequest) (*pb.IsKeyPairGrantedToWifiAuthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsKeyPairGrantedToWifiAuth(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsKeyPairGrantedToWifiAuthResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsLockTaskPermitted(_ context.Context, req *pb.IsLockTaskPermittedRequest) (*pb.IsLockTaskPermittedResponse, error) {
+func (s *DevicePolicyManagerServer) IsLockTaskPermitted(ctx context.Context, req *pb.IsLockTaskPermittedRequest) (*pb.IsLockTaskPermittedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsLockTaskPermitted(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLockTaskPermittedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsLogoutEnabled(_ context.Context, req *pb.IsLogoutEnabledRequest) (*pb.IsLogoutEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsLogoutEnabled(ctx context.Context, req *pb.IsLogoutEnabledRequest) (*pb.IsLogoutEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsLogoutEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLogoutEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsManagedProfile(_ context.Context, req *pb.IsManagedProfileRequest) (*pb.IsManagedProfileResponse, error) {
+func (s *DevicePolicyManagerServer) IsManagedProfile(ctx context.Context, req *pb.IsManagedProfileRequest) (*pb.IsManagedProfileResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsManagedProfile(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsManagedProfileResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsMasterVolumeMuted(_ context.Context, req *pb.IsMasterVolumeMutedRequest) (*pb.IsMasterVolumeMutedResponse, error) {
+func (s *DevicePolicyManagerServer) IsMasterVolumeMuted(ctx context.Context, req *pb.IsMasterVolumeMutedRequest) (*pb.IsMasterVolumeMutedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsMasterVolumeMuted(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsMasterVolumeMutedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsNetworkLoggingEnabled(_ context.Context, req *pb.IsNetworkLoggingEnabledRequest) (*pb.IsNetworkLoggingEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsNetworkLoggingEnabled(ctx context.Context, req *pb.IsNetworkLoggingEnabledRequest) (*pb.IsNetworkLoggingEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsNetworkLoggingEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNetworkLoggingEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsOrganizationOwnedDeviceWithManagedProfile(_ context.Context, req *pb.IsOrganizationOwnedDeviceWithManagedProfileRequest) (*pb.IsOrganizationOwnedDeviceWithManagedProfileResponse, error) {
+func (s *DevicePolicyManagerServer) IsOrganizationOwnedDeviceWithManagedProfile(ctx context.Context, req *pb.IsOrganizationOwnedDeviceWithManagedProfileRequest) (*pb.IsOrganizationOwnedDeviceWithManagedProfileResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsOrganizationOwnedDeviceWithManagedProfile()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsOrganizationOwnedDeviceWithManagedProfileResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsOverrideApnEnabled(_ context.Context, req *pb.IsOverrideApnEnabledRequest) (*pb.IsOverrideApnEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsOverrideApnEnabled(ctx context.Context, req *pb.IsOverrideApnEnabledRequest) (*pb.IsOverrideApnEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsOverrideApnEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsOverrideApnEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsPackageSuspended(_ context.Context, req *pb.IsPackageSuspendedRequest) (*pb.IsPackageSuspendedResponse, error) {
+func (s *DevicePolicyManagerServer) IsPackageSuspended(ctx context.Context, req *pb.IsPackageSuspendedRequest) (*pb.IsPackageSuspendedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPackageSuspended(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPackageSuspendedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsPreferentialNetworkServiceEnabled(_ context.Context, req *pb.IsPreferentialNetworkServiceEnabledRequest) (*pb.IsPreferentialNetworkServiceEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsPreferentialNetworkServiceEnabled(ctx context.Context, req *pb.IsPreferentialNetworkServiceEnabledRequest) (*pb.IsPreferentialNetworkServiceEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPreferentialNetworkServiceEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPreferentialNetworkServiceEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsProfileOwnerApp(_ context.Context, req *pb.IsProfileOwnerAppRequest) (*pb.IsProfileOwnerAppResponse, error) {
+func (s *DevicePolicyManagerServer) IsProfileOwnerApp(ctx context.Context, req *pb.IsProfileOwnerAppRequest) (*pb.IsProfileOwnerAppResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsProfileOwnerApp(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsProfileOwnerAppResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsProvisioningAllowed(_ context.Context, req *pb.IsProvisioningAllowedRequest) (*pb.IsProvisioningAllowedResponse, error) {
+func (s *DevicePolicyManagerServer) IsProvisioningAllowed(ctx context.Context, req *pb.IsProvisioningAllowedRequest) (*pb.IsProvisioningAllowedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsProvisioningAllowed(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsProvisioningAllowedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsResetPasswordTokenActive(_ context.Context, req *pb.IsResetPasswordTokenActiveRequest) (*pb.IsResetPasswordTokenActiveResponse, error) {
+func (s *DevicePolicyManagerServer) IsResetPasswordTokenActive(ctx context.Context, req *pb.IsResetPasswordTokenActiveRequest) (*pb.IsResetPasswordTokenActiveResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsResetPasswordTokenActive(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsResetPasswordTokenActiveResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsSafeOperation(_ context.Context, req *pb.IsSafeOperationRequest) (*pb.IsSafeOperationResponse, error) {
+func (s *DevicePolicyManagerServer) IsSafeOperation(ctx context.Context, req *pb.IsSafeOperationRequest) (*pb.IsSafeOperationResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSafeOperation(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSafeOperationResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsSecurityLoggingEnabled(_ context.Context, req *pb.IsSecurityLoggingEnabledRequest) (*pb.IsSecurityLoggingEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsSecurityLoggingEnabled(ctx context.Context, req *pb.IsSecurityLoggingEnabledRequest) (*pb.IsSecurityLoggingEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSecurityLoggingEnabled(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSecurityLoggingEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsStatusBarDisabled(_ context.Context, req *pb.IsStatusBarDisabledRequest) (*pb.IsStatusBarDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsStatusBarDisabled(ctx context.Context, req *pb.IsStatusBarDisabledRequest) (*pb.IsStatusBarDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsStatusBarDisabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStatusBarDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsUninstallBlocked(_ context.Context, req *pb.IsUninstallBlockedRequest) (*pb.IsUninstallBlockedResponse, error) {
+func (s *DevicePolicyManagerServer) IsUninstallBlocked(ctx context.Context, req *pb.IsUninstallBlockedRequest) (*pb.IsUninstallBlockedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsUninstallBlocked(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsUninstallBlockedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsUniqueDeviceAttestationSupported(_ context.Context, req *pb.IsUniqueDeviceAttestationSupportedRequest) (*pb.IsUniqueDeviceAttestationSupportedResponse, error) {
+func (s *DevicePolicyManagerServer) IsUniqueDeviceAttestationSupported(ctx context.Context, req *pb.IsUniqueDeviceAttestationSupportedRequest) (*pb.IsUniqueDeviceAttestationSupportedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsUniqueDeviceAttestationSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsUniqueDeviceAttestationSupportedResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsUsbDataSignalingEnabled(_ context.Context, req *pb.IsUsbDataSignalingEnabledRequest) (*pb.IsUsbDataSignalingEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) IsUsbDataSignalingEnabled(ctx context.Context, req *pb.IsUsbDataSignalingEnabledRequest) (*pb.IsUsbDataSignalingEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsUsbDataSignalingEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsUsbDataSignalingEnabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsUsingUnifiedPassword(_ context.Context, req *pb.IsUsingUnifiedPasswordRequest) (*pb.IsUsingUnifiedPasswordResponse, error) {
+func (s *DevicePolicyManagerServer) IsUsingUnifiedPassword(ctx context.Context, req *pb.IsUsingUnifiedPasswordRequest) (*pb.IsUsingUnifiedPasswordResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsUsingUnifiedPassword(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsUsingUnifiedPasswordResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) ListForegroundAffiliatedUsers(_ context.Context, req *pb.ListForegroundAffiliatedUsersRequest) (*pb.ListForegroundAffiliatedUsersResponse, error) {
+func (s *DevicePolicyManagerServer) ListForegroundAffiliatedUsers(ctx context.Context, req *pb.ListForegroundAffiliatedUsersRequest) (*pb.ListForegroundAffiliatedUsersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ListForegroundAffiliatedUsers()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ListForegroundAffiliatedUsersResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) LockNow0(_ context.Context, req *pb.LockNow0Request) (*pb.LockNow0Response, error) {
+func (s *DevicePolicyManagerServer) LockNow0(ctx context.Context, req *pb.LockNow0Request) (*pb.LockNow0Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.LockNow0(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LockNow0Response{}, nil
 }
 
-func (s *DevicePolicyManagerServer) LockNow1_1(_ context.Context, req *pb.LockNow1_1Request) (*pb.LockNow1_1Response, error) {
+func (s *DevicePolicyManagerServer) LockNow1_1(ctx context.Context, req *pb.LockNow1_1Request) (*pb.LockNow1_1Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.LockNow1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LockNow1_1Response{}, nil
 }
 
-func (s *DevicePolicyManagerServer) LogoutUser(_ context.Context, req *pb.LogoutUserRequest) (*pb.LogoutUserResponse, error) {
+func (s *DevicePolicyManagerServer) LogoutUser(ctx context.Context, req *pb.LogoutUserRequest) (*pb.LogoutUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.LogoutUser(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LogoutUserResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) Reboot(_ context.Context, req *pb.RebootRequest) (*pb.RebootResponse, error) {
+func (s *DevicePolicyManagerServer) Reboot(ctx context.Context, req *pb.RebootRequest) (*pb.RebootResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Reboot(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RebootResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) RemoveActiveAdmin(_ context.Context, req *pb.RemoveActiveAdminRequest) (*pb.RemoveActiveAdminResponse, error) {
+func (s *DevicePolicyManagerServer) RemoveActiveAdmin(ctx context.Context, req *pb.RemoveActiveAdminRequest) (*pb.RemoveActiveAdminResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveActiveAdmin(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveActiveAdminResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) RemoveCrossProfileWidgetProvider(_ context.Context, req *pb.RemoveCrossProfileWidgetProviderRequest) (*pb.RemoveCrossProfileWidgetProviderResponse, error) {
+func (s *DevicePolicyManagerServer) RemoveCrossProfileWidgetProvider(ctx context.Context, req *pb.RemoveCrossProfileWidgetProviderRequest) (*pb.RemoveCrossProfileWidgetProviderResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveCrossProfileWidgetProvider(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveCrossProfileWidgetProviderResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) RemoveKeyPair(_ context.Context, req *pb.RemoveKeyPairRequest) (*pb.RemoveKeyPairResponse, error) {
+func (s *DevicePolicyManagerServer) RemoveKeyPair(ctx context.Context, req *pb.RemoveKeyPairRequest) (*pb.RemoveKeyPairResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveKeyPair(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveKeyPairResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) RemoveOverrideApn(_ context.Context, req *pb.RemoveOverrideApnRequest) (*pb.RemoveOverrideApnResponse, error) {
+func (s *DevicePolicyManagerServer) RemoveOverrideApn(ctx context.Context, req *pb.RemoveOverrideApnRequest) (*pb.RemoveOverrideApnResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveOverrideApn(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOverrideApnResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) RemoveUser(_ context.Context, req *pb.RemoveUserRequest) (*pb.RemoveUserResponse, error) {
+func (s *DevicePolicyManagerServer) RemoveUser(ctx context.Context, req *pb.RemoveUserRequest) (*pb.RemoveUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveUserResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) RequestBugreport(_ context.Context, req *pb.RequestBugreportRequest) (*pb.RequestBugreportResponse, error) {
+func (s *DevicePolicyManagerServer) RequestBugreport(ctx context.Context, req *pb.RequestBugreportRequest) (*pb.RequestBugreportResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RequestBugreport(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestBugreportResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) ResetPassword(_ context.Context, req *pb.ResetPasswordRequest) (*pb.ResetPasswordResponse, error) {
+func (s *DevicePolicyManagerServer) ResetPassword(ctx context.Context, req *pb.ResetPasswordRequest) (*pb.ResetPasswordResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ResetPassword(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetPasswordResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) ResetPasswordWithToken(_ context.Context, req *pb.ResetPasswordWithTokenRequest) (*pb.ResetPasswordWithTokenResponse, error) {
+func (s *DevicePolicyManagerServer) ResetPasswordWithToken(ctx context.Context, req *pb.ResetPasswordWithTokenRequest) (*pb.ResetPasswordWithTokenResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ResetPasswordWithToken(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetPasswordWithTokenResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) RetrieveNetworkLogs(_ context.Context, req *pb.RetrieveNetworkLogsRequest) (*pb.RetrieveNetworkLogsResponse, error) {
+func (s *DevicePolicyManagerServer) RetrieveNetworkLogs(ctx context.Context, req *pb.RetrieveNetworkLogsRequest) (*pb.RetrieveNetworkLogsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RetrieveNetworkLogs(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RetrieveNetworkLogsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) RetrievePreRebootSecurityLogs(_ context.Context, req *pb.RetrievePreRebootSecurityLogsRequest) (*pb.RetrievePreRebootSecurityLogsResponse, error) {
+func (s *DevicePolicyManagerServer) RetrievePreRebootSecurityLogs(ctx context.Context, req *pb.RetrievePreRebootSecurityLogsRequest) (*pb.RetrievePreRebootSecurityLogsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RetrievePreRebootSecurityLogs(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RetrievePreRebootSecurityLogsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) RetrieveSecurityLogs(_ context.Context, req *pb.RetrieveSecurityLogsRequest) (*pb.RetrieveSecurityLogsResponse, error) {
+func (s *DevicePolicyManagerServer) RetrieveSecurityLogs(ctx context.Context, req *pb.RetrieveSecurityLogsRequest) (*pb.RetrieveSecurityLogsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RetrieveSecurityLogs(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RetrieveSecurityLogsResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) RevokeKeyPairFromApp(_ context.Context, req *pb.RevokeKeyPairFromAppRequest) (*pb.RevokeKeyPairFromAppResponse, error) {
+func (s *DevicePolicyManagerServer) RevokeKeyPairFromApp(ctx context.Context, req *pb.RevokeKeyPairFromAppRequest) (*pb.RevokeKeyPairFromAppResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RevokeKeyPairFromApp(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RevokeKeyPairFromAppResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) RevokeKeyPairFromWifiAuth(_ context.Context, req *pb.RevokeKeyPairFromWifiAuthRequest) (*pb.RevokeKeyPairFromWifiAuthResponse, error) {
+func (s *DevicePolicyManagerServer) RevokeKeyPairFromWifiAuth(ctx context.Context, req *pb.RevokeKeyPairFromWifiAuthRequest) (*pb.RevokeKeyPairFromWifiAuthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RevokeKeyPairFromWifiAuth(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RevokeKeyPairFromWifiAuthResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAccountManagementDisabled(_ context.Context, req *pb.SetAccountManagementDisabledRequest) (*pb.SetAccountManagementDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetAccountManagementDisabled(ctx context.Context, req *pb.SetAccountManagementDisabledRequest) (*pb.SetAccountManagementDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAccountManagementDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccountManagementDisabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAlwaysOnVpnPackage(_ context.Context, req *pb.SetAlwaysOnVpnPackageRequest) (*pb.SetAlwaysOnVpnPackageResponse, error) {
+func (s *DevicePolicyManagerServer) SetAlwaysOnVpnPackage(ctx context.Context, req *pb.SetAlwaysOnVpnPackageRequest) (*pb.SetAlwaysOnVpnPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAlwaysOnVpnPackage(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAlwaysOnVpnPackageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAppFunctionsPolicy(_ context.Context, req *pb.SetAppFunctionsPolicyRequest) (*pb.SetAppFunctionsPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetAppFunctionsPolicy(ctx context.Context, req *pb.SetAppFunctionsPolicyRequest) (*pb.SetAppFunctionsPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAppFunctionsPolicy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAppFunctionsPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetApplicationHidden(_ context.Context, req *pb.SetApplicationHiddenRequest) (*pb.SetApplicationHiddenResponse, error) {
+func (s *DevicePolicyManagerServer) SetApplicationHidden(ctx context.Context, req *pb.SetApplicationHiddenRequest) (*pb.SetApplicationHiddenResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetApplicationHidden(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetApplicationHiddenResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetApplicationRestrictions(_ context.Context, req *pb.SetApplicationRestrictionsRequest) (*pb.SetApplicationRestrictionsResponse, error) {
+func (s *DevicePolicyManagerServer) SetApplicationRestrictions(ctx context.Context, req *pb.SetApplicationRestrictionsRequest) (*pb.SetApplicationRestrictionsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetApplicationRestrictions(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetApplicationRestrictionsResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetApplicationRestrictionsManagingPackage(_ context.Context, req *pb.SetApplicationRestrictionsManagingPackageRequest) (*pb.SetApplicationRestrictionsManagingPackageResponse, error) {
+func (s *DevicePolicyManagerServer) SetApplicationRestrictionsManagingPackage(ctx context.Context, req *pb.SetApplicationRestrictionsManagingPackageRequest) (*pb.SetApplicationRestrictionsManagingPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetApplicationRestrictionsManagingPackage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetApplicationRestrictionsManagingPackageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAutoTimeEnabled(_ context.Context, req *pb.SetAutoTimeEnabledRequest) (*pb.SetAutoTimeEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetAutoTimeEnabled(ctx context.Context, req *pb.SetAutoTimeEnabledRequest) (*pb.SetAutoTimeEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAutoTimeEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAutoTimePolicy(_ context.Context, req *pb.SetAutoTimePolicyRequest) (*pb.SetAutoTimePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetAutoTimePolicy(ctx context.Context, req *pb.SetAutoTimePolicyRequest) (*pb.SetAutoTimePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAutoTimePolicy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimePolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAutoTimeRequired(_ context.Context, req *pb.SetAutoTimeRequiredRequest) (*pb.SetAutoTimeRequiredResponse, error) {
+func (s *DevicePolicyManagerServer) SetAutoTimeRequired(ctx context.Context, req *pb.SetAutoTimeRequiredRequest) (*pb.SetAutoTimeRequiredResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAutoTimeRequired(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeRequiredResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAutoTimeZoneEnabled(_ context.Context, req *pb.SetAutoTimeZoneEnabledRequest) (*pb.SetAutoTimeZoneEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetAutoTimeZoneEnabled(ctx context.Context, req *pb.SetAutoTimeZoneEnabledRequest) (*pb.SetAutoTimeZoneEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAutoTimeZoneEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeZoneEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetAutoTimeZonePolicy(_ context.Context, req *pb.SetAutoTimeZonePolicyRequest) (*pb.SetAutoTimeZonePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetAutoTimeZonePolicy(ctx context.Context, req *pb.SetAutoTimeZonePolicyRequest) (*pb.SetAutoTimeZonePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAutoTimeZonePolicy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeZonePolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetBackupServiceEnabled(_ context.Context, req *pb.SetBackupServiceEnabledRequest) (*pb.SetBackupServiceEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetBackupServiceEnabled(ctx context.Context, req *pb.SetBackupServiceEnabledRequest) (*pb.SetBackupServiceEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetBackupServiceEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBackupServiceEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetBluetoothContactSharingDisabled(_ context.Context, req *pb.SetBluetoothContactSharingDisabledRequest) (*pb.SetBluetoothContactSharingDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetBluetoothContactSharingDisabled(ctx context.Context, req *pb.SetBluetoothContactSharingDisabledRequest) (*pb.SetBluetoothContactSharingDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetBluetoothContactSharingDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBluetoothContactSharingDisabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetCameraDisabled(_ context.Context, req *pb.SetCameraDisabledRequest) (*pb.SetCameraDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetCameraDisabled(ctx context.Context, req *pb.SetCameraDisabledRequest) (*pb.SetCameraDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCameraDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCameraDisabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetCertInstallerPackage(_ context.Context, req *pb.SetCertInstallerPackageRequest) (*pb.SetCertInstallerPackageResponse, error) {
+func (s *DevicePolicyManagerServer) SetCertInstallerPackage(ctx context.Context, req *pb.SetCertInstallerPackageRequest) (*pb.SetCertInstallerPackageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCertInstallerPackage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCertInstallerPackageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetCommonCriteriaModeEnabled(_ context.Context, req *pb.SetCommonCriteriaModeEnabledRequest) (*pb.SetCommonCriteriaModeEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetCommonCriteriaModeEnabled(ctx context.Context, req *pb.SetCommonCriteriaModeEnabledRequest) (*pb.SetCommonCriteriaModeEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCommonCriteriaModeEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCommonCriteriaModeEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetConfiguredNetworksLockdownState(_ context.Context, req *pb.SetConfiguredNetworksLockdownStateRequest) (*pb.SetConfiguredNetworksLockdownStateResponse, error) {
+func (s *DevicePolicyManagerServer) SetConfiguredNetworksLockdownState(ctx context.Context, req *pb.SetConfiguredNetworksLockdownStateRequest) (*pb.SetConfiguredNetworksLockdownStateResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetConfiguredNetworksLockdownState(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConfiguredNetworksLockdownStateResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetContentProtectionPolicy(_ context.Context, req *pb.SetContentProtectionPolicyRequest) (*pb.SetContentProtectionPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetContentProtectionPolicy(ctx context.Context, req *pb.SetContentProtectionPolicyRequest) (*pb.SetContentProtectionPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetContentProtectionPolicy(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentProtectionPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetCredentialManagerPolicy(_ context.Context, req *pb.SetCredentialManagerPolicyRequest) (*pb.SetCredentialManagerPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetCredentialManagerPolicy(ctx context.Context, req *pb.SetCredentialManagerPolicyRequest) (*pb.SetCredentialManagerPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCredentialManagerPolicy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCredentialManagerPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetCrossProfileCallerIdDisabled(_ context.Context, req *pb.SetCrossProfileCallerIdDisabledRequest) (*pb.SetCrossProfileCallerIdDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetCrossProfileCallerIdDisabled(ctx context.Context, req *pb.SetCrossProfileCallerIdDisabledRequest) (*pb.SetCrossProfileCallerIdDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCrossProfileCallerIdDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCrossProfileCallerIdDisabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetCrossProfileContactsSearchDisabled(_ context.Context, req *pb.SetCrossProfileContactsSearchDisabledRequest) (*pb.SetCrossProfileContactsSearchDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetCrossProfileContactsSearchDisabled(ctx context.Context, req *pb.SetCrossProfileContactsSearchDisabledRequest) (*pb.SetCrossProfileContactsSearchDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCrossProfileContactsSearchDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCrossProfileContactsSearchDisabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetDefaultDialerApplication(_ context.Context, req *pb.SetDefaultDialerApplicationRequest) (*pb.SetDefaultDialerApplicationResponse, error) {
+func (s *DevicePolicyManagerServer) SetDefaultDialerApplication(ctx context.Context, req *pb.SetDefaultDialerApplicationRequest) (*pb.SetDefaultDialerApplicationResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetDefaultDialerApplication(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDefaultDialerApplicationResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetDefaultSmsApplication(_ context.Context, req *pb.SetDefaultSmsApplicationRequest) (*pb.SetDefaultSmsApplicationResponse, error) {
+func (s *DevicePolicyManagerServer) SetDefaultSmsApplication(ctx context.Context, req *pb.SetDefaultSmsApplicationRequest) (*pb.SetDefaultSmsApplicationResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetDefaultSmsApplication(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDefaultSmsApplicationResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetDeviceOwnerLockScreenInfo(_ context.Context, req *pb.SetDeviceOwnerLockScreenInfoRequest) (*pb.SetDeviceOwnerLockScreenInfoResponse, error) {
+func (s *DevicePolicyManagerServer) SetDeviceOwnerLockScreenInfo(ctx context.Context, req *pb.SetDeviceOwnerLockScreenInfoRequest) (*pb.SetDeviceOwnerLockScreenInfoResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetDeviceOwnerLockScreenInfo(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDeviceOwnerLockScreenInfoResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetEndUserSessionMessage(_ context.Context, req *pb.SetEndUserSessionMessageRequest) (*pb.SetEndUserSessionMessageResponse, error) {
+func (s *DevicePolicyManagerServer) SetEndUserSessionMessage(ctx context.Context, req *pb.SetEndUserSessionMessageRequest) (*pb.SetEndUserSessionMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetEndUserSessionMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEndUserSessionMessageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetFactoryResetProtectionPolicy(_ context.Context, req *pb.SetFactoryResetProtectionPolicyRequest) (*pb.SetFactoryResetProtectionPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetFactoryResetProtectionPolicy(ctx context.Context, req *pb.SetFactoryResetProtectionPolicyRequest) (*pb.SetFactoryResetProtectionPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetFactoryResetProtectionPolicy(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFactoryResetProtectionPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetGlobalPrivateDnsModeOpportunistic(_ context.Context, req *pb.SetGlobalPrivateDnsModeOpportunisticRequest) (*pb.SetGlobalPrivateDnsModeOpportunisticResponse, error) {
+func (s *DevicePolicyManagerServer) SetGlobalPrivateDnsModeOpportunistic(ctx context.Context, req *pb.SetGlobalPrivateDnsModeOpportunisticRequest) (*pb.SetGlobalPrivateDnsModeOpportunisticResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetGlobalPrivateDnsModeOpportunistic(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGlobalPrivateDnsModeOpportunisticResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetGlobalPrivateDnsModeSpecifiedHost(_ context.Context, req *pb.SetGlobalPrivateDnsModeSpecifiedHostRequest) (*pb.SetGlobalPrivateDnsModeSpecifiedHostResponse, error) {
+func (s *DevicePolicyManagerServer) SetGlobalPrivateDnsModeSpecifiedHost(ctx context.Context, req *pb.SetGlobalPrivateDnsModeSpecifiedHostRequest) (*pb.SetGlobalPrivateDnsModeSpecifiedHostResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetGlobalPrivateDnsModeSpecifiedHost(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGlobalPrivateDnsModeSpecifiedHostResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetGlobalSetting(_ context.Context, req *pb.SetGlobalSettingRequest) (*pb.SetGlobalSettingResponse, error) {
+func (s *DevicePolicyManagerServer) SetGlobalSetting(ctx context.Context, req *pb.SetGlobalSettingRequest) (*pb.SetGlobalSettingResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetGlobalSetting(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGlobalSettingResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetKeyguardDisabled(_ context.Context, req *pb.SetKeyguardDisabledRequest) (*pb.SetKeyguardDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetKeyguardDisabled(ctx context.Context, req *pb.SetKeyguardDisabledRequest) (*pb.SetKeyguardDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetKeyguardDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeyguardDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetKeyguardDisabledFeatures(_ context.Context, req *pb.SetKeyguardDisabledFeaturesRequest) (*pb.SetKeyguardDisabledFeaturesResponse, error) {
+func (s *DevicePolicyManagerServer) SetKeyguardDisabledFeatures(ctx context.Context, req *pb.SetKeyguardDisabledFeaturesRequest) (*pb.SetKeyguardDisabledFeaturesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetKeyguardDisabledFeatures(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeyguardDisabledFeaturesResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetLocationEnabled(_ context.Context, req *pb.SetLocationEnabledRequest) (*pb.SetLocationEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetLocationEnabled(ctx context.Context, req *pb.SetLocationEnabledRequest) (*pb.SetLocationEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetLocationEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLocationEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetLockTaskFeatures(_ context.Context, req *pb.SetLockTaskFeaturesRequest) (*pb.SetLockTaskFeaturesResponse, error) {
+func (s *DevicePolicyManagerServer) SetLockTaskFeatures(ctx context.Context, req *pb.SetLockTaskFeaturesRequest) (*pb.SetLockTaskFeaturesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetLockTaskFeatures(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLockTaskFeaturesResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetLockTaskPackages(_ context.Context, req *pb.SetLockTaskPackagesRequest) (*pb.SetLockTaskPackagesResponse, error) {
+func (s *DevicePolicyManagerServer) SetLockTaskPackages(ctx context.Context, req *pb.SetLockTaskPackagesRequest) (*pb.SetLockTaskPackagesResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetLockTaskPackages(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLockTaskPackagesResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetLogoutEnabled(_ context.Context, req *pb.SetLogoutEnabledRequest) (*pb.SetLogoutEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetLogoutEnabled(ctx context.Context, req *pb.SetLogoutEnabledRequest) (*pb.SetLogoutEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetLogoutEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLogoutEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetLongSupportMessage(_ context.Context, req *pb.SetLongSupportMessageRequest) (*pb.SetLongSupportMessageResponse, error) {
+func (s *DevicePolicyManagerServer) SetLongSupportMessage(ctx context.Context, req *pb.SetLongSupportMessageRequest) (*pb.SetLongSupportMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetLongSupportMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLongSupportMessageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetManagedProfileCallerIdAccessPolicy(_ context.Context, req *pb.SetManagedProfileCallerIdAccessPolicyRequest) (*pb.SetManagedProfileCallerIdAccessPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetManagedProfileCallerIdAccessPolicy(ctx context.Context, req *pb.SetManagedProfileCallerIdAccessPolicyRequest) (*pb.SetManagedProfileCallerIdAccessPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetManagedProfileCallerIdAccessPolicy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedProfileCallerIdAccessPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetManagedProfileContactsAccessPolicy(_ context.Context, req *pb.SetManagedProfileContactsAccessPolicyRequest) (*pb.SetManagedProfileContactsAccessPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetManagedProfileContactsAccessPolicy(ctx context.Context, req *pb.SetManagedProfileContactsAccessPolicyRequest) (*pb.SetManagedProfileContactsAccessPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetManagedProfileContactsAccessPolicy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedProfileContactsAccessPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetManagedProfileMaximumTimeOff(_ context.Context, req *pb.SetManagedProfileMaximumTimeOffRequest) (*pb.SetManagedProfileMaximumTimeOffResponse, error) {
+func (s *DevicePolicyManagerServer) SetManagedProfileMaximumTimeOff(ctx context.Context, req *pb.SetManagedProfileMaximumTimeOffRequest) (*pb.SetManagedProfileMaximumTimeOffResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetManagedProfileMaximumTimeOff(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedProfileMaximumTimeOffResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetManagedSubscriptionsPolicy(_ context.Context, req *pb.SetManagedSubscriptionsPolicyRequest) (*pb.SetManagedSubscriptionsPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetManagedSubscriptionsPolicy(ctx context.Context, req *pb.SetManagedSubscriptionsPolicyRequest) (*pb.SetManagedSubscriptionsPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetManagedSubscriptionsPolicy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedSubscriptionsPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetMasterVolumeMuted(_ context.Context, req *pb.SetMasterVolumeMutedRequest) (*pb.SetMasterVolumeMutedResponse, error) {
+func (s *DevicePolicyManagerServer) SetMasterVolumeMuted(ctx context.Context, req *pb.SetMasterVolumeMutedRequest) (*pb.SetMasterVolumeMutedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetMasterVolumeMuted(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMasterVolumeMutedResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetMaximumFailedPasswordsForWipe(_ context.Context, req *pb.SetMaximumFailedPasswordsForWipeRequest) (*pb.SetMaximumFailedPasswordsForWipeResponse, error) {
+func (s *DevicePolicyManagerServer) SetMaximumFailedPasswordsForWipe(ctx context.Context, req *pb.SetMaximumFailedPasswordsForWipeRequest) (*pb.SetMaximumFailedPasswordsForWipeResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetMaximumFailedPasswordsForWipe(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMaximumFailedPasswordsForWipeResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetMaximumTimeToLock(_ context.Context, req *pb.SetMaximumTimeToLockRequest) (*pb.SetMaximumTimeToLockResponse, error) {
+func (s *DevicePolicyManagerServer) SetMaximumTimeToLock(ctx context.Context, req *pb.SetMaximumTimeToLockRequest) (*pb.SetMaximumTimeToLockResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetMaximumTimeToLock(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMaximumTimeToLockResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetMinimumRequiredWifiSecurityLevel(_ context.Context, req *pb.SetMinimumRequiredWifiSecurityLevelRequest) (*pb.SetMinimumRequiredWifiSecurityLevelResponse, error) {
+func (s *DevicePolicyManagerServer) SetMinimumRequiredWifiSecurityLevel(ctx context.Context, req *pb.SetMinimumRequiredWifiSecurityLevelRequest) (*pb.SetMinimumRequiredWifiSecurityLevelResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetMinimumRequiredWifiSecurityLevel(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMinimumRequiredWifiSecurityLevelResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetMtePolicy(_ context.Context, req *pb.SetMtePolicyRequest) (*pb.SetMtePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetMtePolicy(ctx context.Context, req *pb.SetMtePolicyRequest) (*pb.SetMtePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetMtePolicy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMtePolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetNearbyAppStreamingPolicy(_ context.Context, req *pb.SetNearbyAppStreamingPolicyRequest) (*pb.SetNearbyAppStreamingPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetNearbyAppStreamingPolicy(ctx context.Context, req *pb.SetNearbyAppStreamingPolicyRequest) (*pb.SetNearbyAppStreamingPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetNearbyAppStreamingPolicy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNearbyAppStreamingPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetNearbyNotificationStreamingPolicy(_ context.Context, req *pb.SetNearbyNotificationStreamingPolicyRequest) (*pb.SetNearbyNotificationStreamingPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetNearbyNotificationStreamingPolicy(ctx context.Context, req *pb.SetNearbyNotificationStreamingPolicyRequest) (*pb.SetNearbyNotificationStreamingPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetNearbyNotificationStreamingPolicy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNearbyNotificationStreamingPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetNetworkLoggingEnabled(_ context.Context, req *pb.SetNetworkLoggingEnabledRequest) (*pb.SetNetworkLoggingEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetNetworkLoggingEnabled(ctx context.Context, req *pb.SetNetworkLoggingEnabledRequest) (*pb.SetNetworkLoggingEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetNetworkLoggingEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNetworkLoggingEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetOrganizationColor(_ context.Context, req *pb.SetOrganizationColorRequest) (*pb.SetOrganizationColorResponse, error) {
+func (s *DevicePolicyManagerServer) SetOrganizationColor(ctx context.Context, req *pb.SetOrganizationColorRequest) (*pb.SetOrganizationColorResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetOrganizationColor(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOrganizationColorResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetOrganizationId(_ context.Context, req *pb.SetOrganizationIdRequest) (*pb.SetOrganizationIdResponse, error) {
+func (s *DevicePolicyManagerServer) SetOrganizationId(ctx context.Context, req *pb.SetOrganizationIdRequest) (*pb.SetOrganizationIdResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetOrganizationId(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOrganizationIdResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetOrganizationName(_ context.Context, req *pb.SetOrganizationNameRequest) (*pb.SetOrganizationNameResponse, error) {
+func (s *DevicePolicyManagerServer) SetOrganizationName(ctx context.Context, req *pb.SetOrganizationNameRequest) (*pb.SetOrganizationNameResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetOrganizationName(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOrganizationNameResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetOverrideApnsEnabled(_ context.Context, req *pb.SetOverrideApnsEnabledRequest) (*pb.SetOverrideApnsEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetOverrideApnsEnabled(ctx context.Context, req *pb.SetOverrideApnsEnabledRequest) (*pb.SetOverrideApnsEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetOverrideApnsEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOverrideApnsEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPackagesSuspended(_ context.Context, req *pb.SetPackagesSuspendedRequest) (*pb.SetPackagesSuspendedResponse, error) {
+func (s *DevicePolicyManagerServer) SetPackagesSuspended(ctx context.Context, req *pb.SetPackagesSuspendedRequest) (*pb.SetPackagesSuspendedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetPackagesSuspended(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SetPackagesSuspendedResponse{Result: handle}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordExpirationTimeout(_ context.Context, req *pb.SetPasswordExpirationTimeoutRequest) (*pb.SetPasswordExpirationTimeoutResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordExpirationTimeout(ctx context.Context, req *pb.SetPasswordExpirationTimeoutRequest) (*pb.SetPasswordExpirationTimeoutResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordExpirationTimeout(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordExpirationTimeoutResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordHistoryLength(_ context.Context, req *pb.SetPasswordHistoryLengthRequest) (*pb.SetPasswordHistoryLengthResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordHistoryLength(ctx context.Context, req *pb.SetPasswordHistoryLengthRequest) (*pb.SetPasswordHistoryLengthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordHistoryLength(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordHistoryLengthResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumLength(_ context.Context, req *pb.SetPasswordMinimumLengthRequest) (*pb.SetPasswordMinimumLengthResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumLength(ctx context.Context, req *pb.SetPasswordMinimumLengthRequest) (*pb.SetPasswordMinimumLengthResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumLength(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumLengthResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumLetters(_ context.Context, req *pb.SetPasswordMinimumLettersRequest) (*pb.SetPasswordMinimumLettersResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumLetters(ctx context.Context, req *pb.SetPasswordMinimumLettersRequest) (*pb.SetPasswordMinimumLettersResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumLetters(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumLettersResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumLowerCase(_ context.Context, req *pb.SetPasswordMinimumLowerCaseRequest) (*pb.SetPasswordMinimumLowerCaseResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumLowerCase(ctx context.Context, req *pb.SetPasswordMinimumLowerCaseRequest) (*pb.SetPasswordMinimumLowerCaseResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumLowerCase(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumLowerCaseResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumNonLetter(_ context.Context, req *pb.SetPasswordMinimumNonLetterRequest) (*pb.SetPasswordMinimumNonLetterResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumNonLetter(ctx context.Context, req *pb.SetPasswordMinimumNonLetterRequest) (*pb.SetPasswordMinimumNonLetterResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumNonLetter(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumNonLetterResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumNumeric(_ context.Context, req *pb.SetPasswordMinimumNumericRequest) (*pb.SetPasswordMinimumNumericResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumNumeric(ctx context.Context, req *pb.SetPasswordMinimumNumericRequest) (*pb.SetPasswordMinimumNumericResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumNumeric(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumNumericResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumSymbols(_ context.Context, req *pb.SetPasswordMinimumSymbolsRequest) (*pb.SetPasswordMinimumSymbolsResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumSymbols(ctx context.Context, req *pb.SetPasswordMinimumSymbolsRequest) (*pb.SetPasswordMinimumSymbolsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumSymbols(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumSymbolsResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordMinimumUpperCase(_ context.Context, req *pb.SetPasswordMinimumUpperCaseRequest) (*pb.SetPasswordMinimumUpperCaseResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordMinimumUpperCase(ctx context.Context, req *pb.SetPasswordMinimumUpperCaseRequest) (*pb.SetPasswordMinimumUpperCaseResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordMinimumUpperCase(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumUpperCaseResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPasswordQuality(_ context.Context, req *pb.SetPasswordQualityRequest) (*pb.SetPasswordQualityResponse, error) {
+func (s *DevicePolicyManagerServer) SetPasswordQuality(ctx context.Context, req *pb.SetPasswordQualityRequest) (*pb.SetPasswordQualityResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPasswordQuality(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordQualityResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPermissionGrantState(_ context.Context, req *pb.SetPermissionGrantStateRequest) (*pb.SetPermissionGrantStateResponse, error) {
+func (s *DevicePolicyManagerServer) SetPermissionGrantState(ctx context.Context, req *pb.SetPermissionGrantStateRequest) (*pb.SetPermissionGrantStateResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetPermissionGrantState(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPermissionGrantStateResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPermissionPolicy(_ context.Context, req *pb.SetPermissionPolicyRequest) (*pb.SetPermissionPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetPermissionPolicy(ctx context.Context, req *pb.SetPermissionPolicyRequest) (*pb.SetPermissionPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPermissionPolicy(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPermissionPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPersonalAppsSuspended(_ context.Context, req *pb.SetPersonalAppsSuspendedRequest) (*pb.SetPersonalAppsSuspendedResponse, error) {
+func (s *DevicePolicyManagerServer) SetPersonalAppsSuspended(ctx context.Context, req *pb.SetPersonalAppsSuspendedRequest) (*pb.SetPersonalAppsSuspendedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPersonalAppsSuspended(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPersonalAppsSuspendedResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetPreferentialNetworkServiceEnabled(_ context.Context, req *pb.SetPreferentialNetworkServiceEnabledRequest) (*pb.SetPreferentialNetworkServiceEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetPreferentialNetworkServiceEnabled(ctx context.Context, req *pb.SetPreferentialNetworkServiceEnabledRequest) (*pb.SetPreferentialNetworkServiceEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPreferentialNetworkServiceEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreferentialNetworkServiceEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetProfileEnabled(_ context.Context, req *pb.SetProfileEnabledRequest) (*pb.SetProfileEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetProfileEnabled(ctx context.Context, req *pb.SetProfileEnabledRequest) (*pb.SetProfileEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetProfileEnabled(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProfileEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetProfileName(_ context.Context, req *pb.SetProfileNameRequest) (*pb.SetProfileNameResponse, error) {
+func (s *DevicePolicyManagerServer) SetProfileName(ctx context.Context, req *pb.SetProfileNameRequest) (*pb.SetProfileNameResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetProfileName(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProfileNameResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetRecommendedGlobalProxy(_ context.Context, req *pb.SetRecommendedGlobalProxyRequest) (*pb.SetRecommendedGlobalProxyResponse, error) {
+func (s *DevicePolicyManagerServer) SetRecommendedGlobalProxy(ctx context.Context, req *pb.SetRecommendedGlobalProxyRequest) (*pb.SetRecommendedGlobalProxyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetRecommendedGlobalProxy(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRecommendedGlobalProxyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetRequiredPasswordComplexity(_ context.Context, req *pb.SetRequiredPasswordComplexityRequest) (*pb.SetRequiredPasswordComplexityResponse, error) {
+func (s *DevicePolicyManagerServer) SetRequiredPasswordComplexity(ctx context.Context, req *pb.SetRequiredPasswordComplexityRequest) (*pb.SetRequiredPasswordComplexityResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetRequiredPasswordComplexity(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRequiredPasswordComplexityResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetRequiredStrongAuthTimeout(_ context.Context, req *pb.SetRequiredStrongAuthTimeoutRequest) (*pb.SetRequiredStrongAuthTimeoutResponse, error) {
+func (s *DevicePolicyManagerServer) SetRequiredStrongAuthTimeout(ctx context.Context, req *pb.SetRequiredStrongAuthTimeoutRequest) (*pb.SetRequiredStrongAuthTimeoutResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetRequiredStrongAuthTimeout(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRequiredStrongAuthTimeoutResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetResetPasswordToken(_ context.Context, req *pb.SetResetPasswordTokenRequest) (*pb.SetResetPasswordTokenResponse, error) {
+func (s *DevicePolicyManagerServer) SetResetPasswordToken(ctx context.Context, req *pb.SetResetPasswordTokenRequest) (*pb.SetResetPasswordTokenResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetResetPasswordToken(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResetPasswordTokenResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetRestrictionsProvider(_ context.Context, req *pb.SetRestrictionsProviderRequest) (*pb.SetRestrictionsProviderResponse, error) {
+func (s *DevicePolicyManagerServer) SetRestrictionsProvider(ctx context.Context, req *pb.SetRestrictionsProviderRequest) (*pb.SetRestrictionsProviderResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetRestrictionsProvider(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRestrictionsProviderResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetScreenCaptureDisabled(_ context.Context, req *pb.SetScreenCaptureDisabledRequest) (*pb.SetScreenCaptureDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetScreenCaptureDisabled(ctx context.Context, req *pb.SetScreenCaptureDisabledRequest) (*pb.SetScreenCaptureDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetScreenCaptureDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetScreenCaptureDisabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetSecureSetting(_ context.Context, req *pb.SetSecureSettingRequest) (*pb.SetSecureSettingResponse, error) {
+func (s *DevicePolicyManagerServer) SetSecureSetting(ctx context.Context, req *pb.SetSecureSettingRequest) (*pb.SetSecureSettingResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetSecureSetting(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSecureSettingResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetSecurityLoggingEnabled(_ context.Context, req *pb.SetSecurityLoggingEnabledRequest) (*pb.SetSecurityLoggingEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetSecurityLoggingEnabled(ctx context.Context, req *pb.SetSecurityLoggingEnabledRequest) (*pb.SetSecurityLoggingEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetSecurityLoggingEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSecurityLoggingEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetShortSupportMessage(_ context.Context, req *pb.SetShortSupportMessageRequest) (*pb.SetShortSupportMessageResponse, error) {
+func (s *DevicePolicyManagerServer) SetShortSupportMessage(ctx context.Context, req *pb.SetShortSupportMessageRequest) (*pb.SetShortSupportMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetShortSupportMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShortSupportMessageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetStartUserSessionMessage(_ context.Context, req *pb.SetStartUserSessionMessageRequest) (*pb.SetStartUserSessionMessageResponse, error) {
+func (s *DevicePolicyManagerServer) SetStartUserSessionMessage(ctx context.Context, req *pb.SetStartUserSessionMessageRequest) (*pb.SetStartUserSessionMessageResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetStartUserSessionMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStartUserSessionMessageResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetStatusBarDisabled(_ context.Context, req *pb.SetStatusBarDisabledRequest) (*pb.SetStatusBarDisabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetStatusBarDisabled(ctx context.Context, req *pb.SetStatusBarDisabledRequest) (*pb.SetStatusBarDisabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetStatusBarDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStatusBarDisabledResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetStorageEncryption(_ context.Context, req *pb.SetStorageEncryptionRequest) (*pb.SetStorageEncryptionResponse, error) {
+func (s *DevicePolicyManagerServer) SetStorageEncryption(ctx context.Context, req *pb.SetStorageEncryptionRequest) (*pb.SetStorageEncryptionResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetStorageEncryption(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStorageEncryptionResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetSystemSetting(_ context.Context, req *pb.SetSystemSettingRequest) (*pb.SetSystemSettingResponse, error) {
+func (s *DevicePolicyManagerServer) SetSystemSetting(ctx context.Context, req *pb.SetSystemSettingRequest) (*pb.SetSystemSettingResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetSystemSetting(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSystemSettingResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetSystemUpdatePolicy(_ context.Context, req *pb.SetSystemUpdatePolicyRequest) (*pb.SetSystemUpdatePolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetSystemUpdatePolicy(ctx context.Context, req *pb.SetSystemUpdatePolicyRequest) (*pb.SetSystemUpdatePolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetSystemUpdatePolicy(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSystemUpdatePolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetTime(_ context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
+func (s *DevicePolicyManagerServer) SetTime(ctx context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetTime(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetTimeZone(_ context.Context, req *pb.SetTimeZoneRequest) (*pb.SetTimeZoneResponse, error) {
+func (s *DevicePolicyManagerServer) SetTimeZone(ctx context.Context, req *pb.SetTimeZoneRequest) (*pb.SetTimeZoneResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetTimeZone(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeZoneResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetTrustAgentConfiguration(_ context.Context, req *pb.SetTrustAgentConfigurationRequest) (*pb.SetTrustAgentConfigurationResponse, error) {
+func (s *DevicePolicyManagerServer) SetTrustAgentConfiguration(ctx context.Context, req *pb.SetTrustAgentConfigurationRequest) (*pb.SetTrustAgentConfigurationResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTrustAgentConfiguration(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTrustAgentConfigurationResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetUninstallBlocked(_ context.Context, req *pb.SetUninstallBlockedRequest) (*pb.SetUninstallBlockedResponse, error) {
+func (s *DevicePolicyManagerServer) SetUninstallBlocked(ctx context.Context, req *pb.SetUninstallBlockedRequest) (*pb.SetUninstallBlockedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetUninstallBlocked(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUninstallBlockedResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetUsbDataSignalingEnabled(_ context.Context, req *pb.SetUsbDataSignalingEnabledRequest) (*pb.SetUsbDataSignalingEnabledResponse, error) {
+func (s *DevicePolicyManagerServer) SetUsbDataSignalingEnabled(ctx context.Context, req *pb.SetUsbDataSignalingEnabledRequest) (*pb.SetUsbDataSignalingEnabledResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetUsbDataSignalingEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUsbDataSignalingEnabledResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetUserIcon(_ context.Context, req *pb.SetUserIconRequest) (*pb.SetUserIconResponse, error) {
+func (s *DevicePolicyManagerServer) SetUserIcon(ctx context.Context, req *pb.SetUserIconRequest) (*pb.SetUserIconResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetUserIcon(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUserIconResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) SetWifiSsidPolicy(_ context.Context, req *pb.SetWifiSsidPolicyRequest) (*pb.SetWifiSsidPolicyResponse, error) {
+func (s *DevicePolicyManagerServer) SetWifiSsidPolicy(ctx context.Context, req *pb.SetWifiSsidPolicyRequest) (*pb.SetWifiSsidPolicyResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetWifiSsidPolicy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWifiSsidPolicyResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) StartUserInBackground(_ context.Context, req *pb.StartUserInBackgroundRequest) (*pb.StartUserInBackgroundResponse, error) {
+func (s *DevicePolicyManagerServer) StartUserInBackground(ctx context.Context, req *pb.StartUserInBackgroundRequest) (*pb.StartUserInBackgroundResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.StartUserInBackground(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartUserInBackgroundResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) StopUser(_ context.Context, req *pb.StopUserRequest) (*pb.StopUserResponse, error) {
+func (s *DevicePolicyManagerServer) StopUser(ctx context.Context, req *pb.StopUserRequest) (*pb.StopUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.StopUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopUserResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) SwitchUser(_ context.Context, req *pb.SwitchUserRequest) (*pb.SwitchUserResponse, error) {
+func (s *DevicePolicyManagerServer) SwitchUser(ctx context.Context, req *pb.SwitchUserRequest) (*pb.SwitchUserResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SwitchUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchUserResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) TransferOwnership(_ context.Context, req *pb.TransferOwnershipRequest) (*pb.TransferOwnershipResponse, error) {
+func (s *DevicePolicyManagerServer) TransferOwnership(ctx context.Context, req *pb.TransferOwnershipRequest) (*pb.TransferOwnershipResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.TransferOwnership(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransferOwnershipResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) UninstallAllUserCaCerts(_ context.Context, req *pb.UninstallAllUserCaCertsRequest) (*pb.UninstallAllUserCaCertsResponse, error) {
+func (s *DevicePolicyManagerServer) UninstallAllUserCaCerts(ctx context.Context, req *pb.UninstallAllUserCaCertsRequest) (*pb.UninstallAllUserCaCertsResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UninstallAllUserCaCerts(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UninstallAllUserCaCertsResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) UninstallCaCert(_ context.Context, req *pb.UninstallCaCertRequest) (*pb.UninstallCaCertResponse, error) {
+func (s *DevicePolicyManagerServer) UninstallCaCert(ctx context.Context, req *pb.UninstallCaCertRequest) (*pb.UninstallCaCertResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UninstallCaCert(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UninstallCaCertResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) UpdateOverrideApn(_ context.Context, req *pb.UpdateOverrideApnRequest) (*pb.UpdateOverrideApnResponse, error) {
+func (s *DevicePolicyManagerServer) UpdateOverrideApn(ctx context.Context, req *pb.UpdateOverrideApnRequest) (*pb.UpdateOverrideApnResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.UpdateOverrideApn(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateOverrideApnResponse{Result: result}, nil
 }
 
-func (s *DevicePolicyManagerServer) WipeData1(_ context.Context, req *pb.WipeData1Request) (*pb.WipeData1Response, error) {
+func (s *DevicePolicyManagerServer) WipeData1(ctx context.Context, req *pb.WipeData1Request) (*pb.WipeData1Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.WipeData1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WipeData1Response{}, nil
 }
 
-func (s *DevicePolicyManagerServer) WipeData2_1(_ context.Context, req *pb.WipeData2_1Request) (*pb.WipeData2_1Response, error) {
+func (s *DevicePolicyManagerServer) WipeData2_1(ctx context.Context, req *pb.WipeData2_1Request) (*pb.WipeData2_1Response, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.WipeData2_1(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WipeData2_1Response{}, nil
 }
 
-func (s *DevicePolicyManagerServer) WipeDevice(_ context.Context, req *pb.WipeDeviceRequest) (*pb.WipeDeviceResponse, error) {
+func (s *DevicePolicyManagerServer) WipeDevice(ctx context.Context, req *pb.WipeDeviceRequest) (*pb.WipeDeviceResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.WipeDevice(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WipeDeviceResponse{}, nil
 }
 
-func (s *DevicePolicyManagerServer) IsMtePolicyEnforced(_ context.Context, req *pb.IsMtePolicyEnforcedRequest) (*pb.IsMtePolicyEnforcedResponse, error) {
+func (s *DevicePolicyManagerServer) IsMtePolicyEnforced(ctx context.Context, req *pb.IsMtePolicyEnforcedRequest) (*pb.IsMtePolicyEnforcedResponse, error) {
 	mgr, err := jnipkg.NewDevicePolicyManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsMtePolicyEnforced()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsMtePolicyEnforcedResponse{Result: result}, nil
 }
@@ -4575,22 +4577,22 @@ type ManagedSubscriptionsPolicyServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagedSubscriptionsPolicyServer) NewManagedSubscriptionsPolicy(_ context.Context, req *pb.NewManagedSubscriptionsPolicyRequest) (*pb.NewManagedSubscriptionsPolicyResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) NewManagedSubscriptionsPolicy(ctx context.Context, req *pb.NewManagedSubscriptionsPolicyRequest) (*pb.NewManagedSubscriptionsPolicyResponse, error) {
 	obj, err := jnipkg.NewManagedSubscriptionsPolicy(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewManagedSubscriptionsPolicyResponse{Result: handle}, nil
 }
 
-func (s *ManagedSubscriptionsPolicyServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4599,12 +4601,12 @@ func (s *ManagedSubscriptionsPolicyServer) DescribeContents(_ context.Context, r
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ManagedSubscriptionsPolicyServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4613,12 +4615,12 @@ func (s *ManagedSubscriptionsPolicyServer) Equals(_ context.Context, req *pb.Equ
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *ManagedSubscriptionsPolicyServer) GetPolicyType(_ context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4627,12 +4629,12 @@ func (s *ManagedSubscriptionsPolicyServer) GetPolicyType(_ context.Context, req 
 
 	result, err := mgr.GetPolicyType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPolicyTypeResponse{Result: result}, nil
 }
 
-func (s *ManagedSubscriptionsPolicyServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4641,12 +4643,12 @@ func (s *ManagedSubscriptionsPolicyServer) HashCode(_ context.Context, req *pb.H
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *ManagedSubscriptionsPolicyServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4655,12 +4657,12 @@ func (s *ManagedSubscriptionsPolicyServer) ToString(_ context.Context, req *pb.T
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ManagedSubscriptionsPolicyServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ManagedSubscriptionsPolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4668,7 +4670,7 @@ func (s *ManagedSubscriptionsPolicyServer) WriteToParcel(_ context.Context, req 
 	mgr := &jnipkg.ManagedSubscriptionsPolicy{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -4680,22 +4682,22 @@ type PolicyUpdateResultServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PolicyUpdateResultServer) NewPolicyUpdateResult(_ context.Context, req *pb.NewPolicyUpdateResultRequest) (*pb.NewPolicyUpdateResultResponse, error) {
+func (s *PolicyUpdateResultServer) NewPolicyUpdateResult(ctx context.Context, req *pb.NewPolicyUpdateResultRequest) (*pb.NewPolicyUpdateResultResponse, error) {
 	obj, err := jnipkg.NewPolicyUpdateResult(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPolicyUpdateResultResponse{Result: handle}, nil
 }
 
-func (s *PolicyUpdateResultServer) GetResultCode(_ context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
+func (s *PolicyUpdateResultServer) GetResultCode(ctx context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4704,7 +4706,7 @@ func (s *PolicyUpdateResultServer) GetResultCode(_ context.Context, req *pb.GetR
 
 	result, err := mgr.GetResultCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResultCodeResponse{Result: result}, nil
 }
@@ -4716,22 +4718,22 @@ type DeviceAdminReceiverServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DeviceAdminReceiverServer) NewDeviceAdminReceiver(_ context.Context, req *pb.NewDeviceAdminReceiverRequest) (*pb.NewDeviceAdminReceiverResponse, error) {
+func (s *DeviceAdminReceiverServer) NewDeviceAdminReceiver(ctx context.Context, req *pb.NewDeviceAdminReceiverRequest) (*pb.NewDeviceAdminReceiverResponse, error) {
 	obj, err := jnipkg.NewDeviceAdminReceiver(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDeviceAdminReceiverResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminReceiverServer) GetManager(_ context.Context, req *pb.GetManagerRequest) (*pb.GetManagerResponse, error) {
+func (s *DeviceAdminReceiverServer) GetManager(ctx context.Context, req *pb.GetManagerRequest) (*pb.GetManagerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4740,21 +4742,21 @@ func (s *DeviceAdminReceiverServer) GetManager(_ context.Context, req *pb.GetMan
 
 	result, err := mgr.GetManager(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetManagerResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminReceiverServer) GetWho(_ context.Context, req *pb.GetWhoRequest) (*pb.GetWhoResponse, error) {
+func (s *DeviceAdminReceiverServer) GetWho(ctx context.Context, req *pb.GetWhoRequest) (*pb.GetWhoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4763,21 +4765,21 @@ func (s *DeviceAdminReceiverServer) GetWho(_ context.Context, req *pb.GetWhoRequ
 
 	result, err := mgr.GetWho(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWhoResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnBugreportFailed(_ context.Context, req *pb.OnBugreportFailedRequest) (*pb.OnBugreportFailedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnBugreportFailed(ctx context.Context, req *pb.OnBugreportFailedRequest) (*pb.OnBugreportFailedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4785,12 +4787,12 @@ func (s *DeviceAdminReceiverServer) OnBugreportFailed(_ context.Context, req *pb
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnBugreportFailed(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBugreportFailedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnBugreportShared(_ context.Context, req *pb.OnBugreportSharedRequest) (*pb.OnBugreportSharedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnBugreportShared(ctx context.Context, req *pb.OnBugreportSharedRequest) (*pb.OnBugreportSharedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4798,12 +4800,12 @@ func (s *DeviceAdminReceiverServer) OnBugreportShared(_ context.Context, req *pb
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnBugreportShared(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBugreportSharedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnBugreportSharingDeclined(_ context.Context, req *pb.OnBugreportSharingDeclinedRequest) (*pb.OnBugreportSharingDeclinedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnBugreportSharingDeclined(ctx context.Context, req *pb.OnBugreportSharingDeclinedRequest) (*pb.OnBugreportSharingDeclinedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4811,12 +4813,12 @@ func (s *DeviceAdminReceiverServer) OnBugreportSharingDeclined(_ context.Context
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnBugreportSharingDeclined(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBugreportSharingDeclinedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnChoosePrivateKeyAlias(_ context.Context, req *pb.OnChoosePrivateKeyAliasRequest) (*pb.OnChoosePrivateKeyAliasResponse, error) {
+func (s *DeviceAdminReceiverServer) OnChoosePrivateKeyAlias(ctx context.Context, req *pb.OnChoosePrivateKeyAliasRequest) (*pb.OnChoosePrivateKeyAliasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4825,12 +4827,12 @@ func (s *DeviceAdminReceiverServer) OnChoosePrivateKeyAlias(_ context.Context, r
 
 	result, err := mgr.OnChoosePrivateKeyAlias(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnChoosePrivateKeyAliasResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnComplianceAcknowledgementRequired(_ context.Context, req *pb.OnComplianceAcknowledgementRequiredRequest) (*pb.OnComplianceAcknowledgementRequiredResponse, error) {
+func (s *DeviceAdminReceiverServer) OnComplianceAcknowledgementRequired(ctx context.Context, req *pb.OnComplianceAcknowledgementRequiredRequest) (*pb.OnComplianceAcknowledgementRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4838,12 +4840,12 @@ func (s *DeviceAdminReceiverServer) OnComplianceAcknowledgementRequired(_ contex
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnComplianceAcknowledgementRequired(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnComplianceAcknowledgementRequiredResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnDisableRequested(_ context.Context, req *pb.OnDisableRequestedRequest) (*pb.OnDisableRequestedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnDisableRequested(ctx context.Context, req *pb.OnDisableRequestedRequest) (*pb.OnDisableRequestedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4852,21 +4854,21 @@ func (s *DeviceAdminReceiverServer) OnDisableRequested(_ context.Context, req *p
 
 	result, err := mgr.OnDisableRequested(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnDisableRequestedResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnDisabled(_ context.Context, req *pb.OnDisabledRequest) (*pb.OnDisabledResponse, error) {
+func (s *DeviceAdminReceiverServer) OnDisabled(ctx context.Context, req *pb.OnDisabledRequest) (*pb.OnDisabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4874,12 +4876,12 @@ func (s *DeviceAdminReceiverServer) OnDisabled(_ context.Context, req *pb.OnDisa
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDisabled(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDisabledResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnEnabled(_ context.Context, req *pb.OnEnabledRequest) (*pb.OnEnabledResponse, error) {
+func (s *DeviceAdminReceiverServer) OnEnabled(ctx context.Context, req *pb.OnEnabledRequest) (*pb.OnEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4887,12 +4889,12 @@ func (s *DeviceAdminReceiverServer) OnEnabled(_ context.Context, req *pb.OnEnabl
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnEnabled(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnEnabledResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnLockTaskModeEntering(_ context.Context, req *pb.OnLockTaskModeEnteringRequest) (*pb.OnLockTaskModeEnteringResponse, error) {
+func (s *DeviceAdminReceiverServer) OnLockTaskModeEntering(ctx context.Context, req *pb.OnLockTaskModeEnteringRequest) (*pb.OnLockTaskModeEnteringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4900,12 +4902,12 @@ func (s *DeviceAdminReceiverServer) OnLockTaskModeEntering(_ context.Context, re
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLockTaskModeEntering(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLockTaskModeEnteringResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnLockTaskModeExiting(_ context.Context, req *pb.OnLockTaskModeExitingRequest) (*pb.OnLockTaskModeExitingResponse, error) {
+func (s *DeviceAdminReceiverServer) OnLockTaskModeExiting(ctx context.Context, req *pb.OnLockTaskModeExitingRequest) (*pb.OnLockTaskModeExitingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4913,12 +4915,12 @@ func (s *DeviceAdminReceiverServer) OnLockTaskModeExiting(_ context.Context, req
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLockTaskModeExiting(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLockTaskModeExitingResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnNetworkLogsAvailable(_ context.Context, req *pb.OnNetworkLogsAvailableRequest) (*pb.OnNetworkLogsAvailableResponse, error) {
+func (s *DeviceAdminReceiverServer) OnNetworkLogsAvailable(ctx context.Context, req *pb.OnNetworkLogsAvailableRequest) (*pb.OnNetworkLogsAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4926,12 +4928,12 @@ func (s *DeviceAdminReceiverServer) OnNetworkLogsAvailable(_ context.Context, re
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnNetworkLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnNetworkLogsAvailableResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnOperationSafetyStateChanged(_ context.Context, req *pb.OnOperationSafetyStateChangedRequest) (*pb.OnOperationSafetyStateChangedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnOperationSafetyStateChanged(ctx context.Context, req *pb.OnOperationSafetyStateChangedRequest) (*pb.OnOperationSafetyStateChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4939,12 +4941,12 @@ func (s *DeviceAdminReceiverServer) OnOperationSafetyStateChanged(_ context.Cont
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnOperationSafetyStateChanged(s.Ctx.Obj, req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnOperationSafetyStateChangedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordChanged2(_ context.Context, req *pb.OnPasswordChanged2Request) (*pb.OnPasswordChanged2Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordChanged2(ctx context.Context, req *pb.OnPasswordChanged2Request) (*pb.OnPasswordChanged2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4952,12 +4954,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordChanged2(_ context.Context, req *p
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordChanged2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordChanged2Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordChanged3_1(_ context.Context, req *pb.OnPasswordChanged3_1Request) (*pb.OnPasswordChanged3_1Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordChanged3_1(ctx context.Context, req *pb.OnPasswordChanged3_1Request) (*pb.OnPasswordChanged3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4965,12 +4967,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordChanged3_1(_ context.Context, req 
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordChanged3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordChanged3_1Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordExpiring2(_ context.Context, req *pb.OnPasswordExpiring2Request) (*pb.OnPasswordExpiring2Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordExpiring2(ctx context.Context, req *pb.OnPasswordExpiring2Request) (*pb.OnPasswordExpiring2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4978,12 +4980,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordExpiring2(_ context.Context, req *
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordExpiring2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordExpiring2Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordExpiring3_1(_ context.Context, req *pb.OnPasswordExpiring3_1Request) (*pb.OnPasswordExpiring3_1Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordExpiring3_1(ctx context.Context, req *pb.OnPasswordExpiring3_1Request) (*pb.OnPasswordExpiring3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4991,12 +4993,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordExpiring3_1(_ context.Context, req
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordExpiring3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordExpiring3_1Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordFailed2(_ context.Context, req *pb.OnPasswordFailed2Request) (*pb.OnPasswordFailed2Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordFailed2(ctx context.Context, req *pb.OnPasswordFailed2Request) (*pb.OnPasswordFailed2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5004,12 +5006,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordFailed2(_ context.Context, req *pb
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordFailed2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordFailed2Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordFailed3_1(_ context.Context, req *pb.OnPasswordFailed3_1Request) (*pb.OnPasswordFailed3_1Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordFailed3_1(ctx context.Context, req *pb.OnPasswordFailed3_1Request) (*pb.OnPasswordFailed3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5017,12 +5019,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordFailed3_1(_ context.Context, req *
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordFailed3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordFailed3_1Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordSucceeded2(_ context.Context, req *pb.OnPasswordSucceeded2Request) (*pb.OnPasswordSucceeded2Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordSucceeded2(ctx context.Context, req *pb.OnPasswordSucceeded2Request) (*pb.OnPasswordSucceeded2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5030,12 +5032,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordSucceeded2(_ context.Context, req 
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordSucceeded2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordSucceeded2Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnPasswordSucceeded3_1(_ context.Context, req *pb.OnPasswordSucceeded3_1Request) (*pb.OnPasswordSucceeded3_1Response, error) {
+func (s *DeviceAdminReceiverServer) OnPasswordSucceeded3_1(ctx context.Context, req *pb.OnPasswordSucceeded3_1Request) (*pb.OnPasswordSucceeded3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5043,12 +5045,12 @@ func (s *DeviceAdminReceiverServer) OnPasswordSucceeded3_1(_ context.Context, re
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPasswordSucceeded3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordSucceeded3_1Response{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnProfileProvisioningComplete(_ context.Context, req *pb.OnProfileProvisioningCompleteRequest) (*pb.OnProfileProvisioningCompleteResponse, error) {
+func (s *DeviceAdminReceiverServer) OnProfileProvisioningComplete(ctx context.Context, req *pb.OnProfileProvisioningCompleteRequest) (*pb.OnProfileProvisioningCompleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5056,12 +5058,12 @@ func (s *DeviceAdminReceiverServer) OnProfileProvisioningComplete(_ context.Cont
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnProfileProvisioningComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProfileProvisioningCompleteResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnReadyForUserInitialization(_ context.Context, req *pb.OnReadyForUserInitializationRequest) (*pb.OnReadyForUserInitializationResponse, error) {
+func (s *DeviceAdminReceiverServer) OnReadyForUserInitialization(ctx context.Context, req *pb.OnReadyForUserInitializationRequest) (*pb.OnReadyForUserInitializationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5069,12 +5071,12 @@ func (s *DeviceAdminReceiverServer) OnReadyForUserInitialization(_ context.Conte
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReadyForUserInitialization(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReadyForUserInitializationResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnReceive(_ context.Context, req *pb.DeviceAdminReceiverOnReceiveRequest) (*pb.OnReceiveResponse, error) {
+func (s *DeviceAdminReceiverServer) OnReceive(ctx context.Context, req *pb.DeviceAdminReceiverOnReceiveRequest) (*pb.OnReceiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5082,12 +5084,12 @@ func (s *DeviceAdminReceiverServer) OnReceive(_ context.Context, req *pb.DeviceA
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnSecurityLogsAvailable(_ context.Context, req *pb.OnSecurityLogsAvailableRequest) (*pb.OnSecurityLogsAvailableResponse, error) {
+func (s *DeviceAdminReceiverServer) OnSecurityLogsAvailable(ctx context.Context, req *pb.OnSecurityLogsAvailableRequest) (*pb.OnSecurityLogsAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5095,12 +5097,12 @@ func (s *DeviceAdminReceiverServer) OnSecurityLogsAvailable(_ context.Context, r
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnSecurityLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSecurityLogsAvailableResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnSystemUpdatePending(_ context.Context, req *pb.OnSystemUpdatePendingRequest) (*pb.OnSystemUpdatePendingResponse, error) {
+func (s *DeviceAdminReceiverServer) OnSystemUpdatePending(ctx context.Context, req *pb.OnSystemUpdatePendingRequest) (*pb.OnSystemUpdatePendingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5108,12 +5110,12 @@ func (s *DeviceAdminReceiverServer) OnSystemUpdatePending(_ context.Context, req
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnSystemUpdatePending(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSystemUpdatePendingResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnTransferAffiliatedProfileOwnershipComplete(_ context.Context, req *pb.OnTransferAffiliatedProfileOwnershipCompleteRequest) (*pb.OnTransferAffiliatedProfileOwnershipCompleteResponse, error) {
+func (s *DeviceAdminReceiverServer) OnTransferAffiliatedProfileOwnershipComplete(ctx context.Context, req *pb.OnTransferAffiliatedProfileOwnershipCompleteRequest) (*pb.OnTransferAffiliatedProfileOwnershipCompleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5121,12 +5123,12 @@ func (s *DeviceAdminReceiverServer) OnTransferAffiliatedProfileOwnershipComplete
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnTransferAffiliatedProfileOwnershipComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTransferAffiliatedProfileOwnershipCompleteResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnTransferOwnershipComplete(_ context.Context, req *pb.OnTransferOwnershipCompleteRequest) (*pb.OnTransferOwnershipCompleteResponse, error) {
+func (s *DeviceAdminReceiverServer) OnTransferOwnershipComplete(ctx context.Context, req *pb.OnTransferOwnershipCompleteRequest) (*pb.OnTransferOwnershipCompleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5134,12 +5136,12 @@ func (s *DeviceAdminReceiverServer) OnTransferOwnershipComplete(_ context.Contex
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnTransferOwnershipComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTransferOwnershipCompleteResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnUserAdded(_ context.Context, req *pb.OnUserAddedRequest) (*pb.OnUserAddedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnUserAdded(ctx context.Context, req *pb.OnUserAddedRequest) (*pb.OnUserAddedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5147,12 +5149,12 @@ func (s *DeviceAdminReceiverServer) OnUserAdded(_ context.Context, req *pb.OnUse
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUserAdded(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserAddedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnUserRemoved(_ context.Context, req *pb.OnUserRemovedRequest) (*pb.OnUserRemovedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnUserRemoved(ctx context.Context, req *pb.OnUserRemovedRequest) (*pb.OnUserRemovedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5160,12 +5162,12 @@ func (s *DeviceAdminReceiverServer) OnUserRemoved(_ context.Context, req *pb.OnU
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUserRemoved(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserRemovedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnUserStarted(_ context.Context, req *pb.OnUserStartedRequest) (*pb.OnUserStartedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnUserStarted(ctx context.Context, req *pb.OnUserStartedRequest) (*pb.OnUserStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5173,12 +5175,12 @@ func (s *DeviceAdminReceiverServer) OnUserStarted(_ context.Context, req *pb.OnU
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUserStarted(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserStartedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnUserStopped(_ context.Context, req *pb.OnUserStoppedRequest) (*pb.OnUserStoppedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnUserStopped(ctx context.Context, req *pb.OnUserStoppedRequest) (*pb.OnUserStoppedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5186,12 +5188,12 @@ func (s *DeviceAdminReceiverServer) OnUserStopped(_ context.Context, req *pb.OnU
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUserStopped(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserStoppedResponse{}, nil
 }
 
-func (s *DeviceAdminReceiverServer) OnUserSwitched(_ context.Context, req *pb.OnUserSwitchedRequest) (*pb.OnUserSwitchedResponse, error) {
+func (s *DeviceAdminReceiverServer) OnUserSwitched(ctx context.Context, req *pb.OnUserSwitchedRequest) (*pb.OnUserSwitchedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5199,7 +5201,7 @@ func (s *DeviceAdminReceiverServer) OnUserSwitched(_ context.Context, req *pb.On
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUserSwitched(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserSwitchedResponse{}, nil
 }
@@ -5211,22 +5213,22 @@ type DelegatedAdminReceiverServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DelegatedAdminReceiverServer) NewDelegatedAdminReceiver(_ context.Context, req *pb.NewDelegatedAdminReceiverRequest) (*pb.NewDelegatedAdminReceiverResponse, error) {
+func (s *DelegatedAdminReceiverServer) NewDelegatedAdminReceiver(ctx context.Context, req *pb.NewDelegatedAdminReceiverRequest) (*pb.NewDelegatedAdminReceiverResponse, error) {
 	obj, err := jnipkg.NewDelegatedAdminReceiver(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDelegatedAdminReceiverResponse{Result: handle}, nil
 }
 
-func (s *DelegatedAdminReceiverServer) OnChoosePrivateKeyAlias(_ context.Context, req *pb.OnChoosePrivateKeyAliasRequest) (*pb.OnChoosePrivateKeyAliasResponse, error) {
+func (s *DelegatedAdminReceiverServer) OnChoosePrivateKeyAlias(ctx context.Context, req *pb.OnChoosePrivateKeyAliasRequest) (*pb.OnChoosePrivateKeyAliasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5235,12 +5237,12 @@ func (s *DelegatedAdminReceiverServer) OnChoosePrivateKeyAlias(_ context.Context
 
 	result, err := mgr.OnChoosePrivateKeyAlias(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnChoosePrivateKeyAliasResponse{Result: result}, nil
 }
 
-func (s *DelegatedAdminReceiverServer) OnNetworkLogsAvailable(_ context.Context, req *pb.OnNetworkLogsAvailableRequest) (*pb.OnNetworkLogsAvailableResponse, error) {
+func (s *DelegatedAdminReceiverServer) OnNetworkLogsAvailable(ctx context.Context, req *pb.OnNetworkLogsAvailableRequest) (*pb.OnNetworkLogsAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5248,12 +5250,12 @@ func (s *DelegatedAdminReceiverServer) OnNetworkLogsAvailable(_ context.Context,
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnNetworkLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnNetworkLogsAvailableResponse{}, nil
 }
 
-func (s *DelegatedAdminReceiverServer) OnReceive(_ context.Context, req *pb.DelegatedAdminReceiverOnReceiveRequest) (*pb.OnReceiveResponse, error) {
+func (s *DelegatedAdminReceiverServer) OnReceive(ctx context.Context, req *pb.DelegatedAdminReceiverOnReceiveRequest) (*pb.OnReceiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5261,12 +5263,12 @@ func (s *DelegatedAdminReceiverServer) OnReceive(_ context.Context, req *pb.Dele
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
 }
 
-func (s *DelegatedAdminReceiverServer) OnSecurityLogsAvailable(_ context.Context, req *pb.OnSecurityLogsAvailableRequest) (*pb.OnSecurityLogsAvailableResponse, error) {
+func (s *DelegatedAdminReceiverServer) OnSecurityLogsAvailable(ctx context.Context, req *pb.OnSecurityLogsAvailableRequest) (*pb.OnSecurityLogsAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5274,7 +5276,7 @@ func (s *DelegatedAdminReceiverServer) OnSecurityLogsAvailable(_ context.Context
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnSecurityLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSecurityLogsAvailableResponse{}, nil
 }
@@ -5286,22 +5288,22 @@ type WifiSsidPolicyServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiSsidPolicyServer) NewWifiSsidPolicy(_ context.Context, req *pb.NewWifiSsidPolicyRequest) (*pb.NewWifiSsidPolicyResponse, error) {
+func (s *WifiSsidPolicyServer) NewWifiSsidPolicy(ctx context.Context, req *pb.NewWifiSsidPolicyRequest) (*pb.NewWifiSsidPolicyResponse, error) {
 	obj, err := jnipkg.NewWifiSsidPolicy(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiSsidPolicyResponse{Result: handle}, nil
 }
 
-func (s *WifiSsidPolicyServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiSsidPolicyServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5310,12 +5312,12 @@ func (s *WifiSsidPolicyServer) DescribeContents(_ context.Context, req *pb.Descr
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiSsidPolicyServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *WifiSsidPolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5324,12 +5326,12 @@ func (s *WifiSsidPolicyServer) Equals(_ context.Context, req *pb.EqualsRequest) 
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *WifiSsidPolicyServer) GetPolicyType(_ context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
+func (s *WifiSsidPolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5338,12 +5340,12 @@ func (s *WifiSsidPolicyServer) GetPolicyType(_ context.Context, req *pb.GetPolic
 
 	result, err := mgr.GetPolicyType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPolicyTypeResponse{Result: result}, nil
 }
 
-func (s *WifiSsidPolicyServer) GetSsids(_ context.Context, req *pb.GetSsidsRequest) (*pb.GetSsidsResponse, error) {
+func (s *WifiSsidPolicyServer) GetSsids(ctx context.Context, req *pb.GetSsidsRequest) (*pb.GetSsidsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5352,21 +5354,21 @@ func (s *WifiSsidPolicyServer) GetSsids(_ context.Context, req *pb.GetSsidsReque
 
 	result, err := mgr.GetSsids()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSsidsResponse{Result: handle}, nil
 }
 
-func (s *WifiSsidPolicyServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *WifiSsidPolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5375,12 +5377,12 @@ func (s *WifiSsidPolicyServer) HashCode(_ context.Context, req *pb.HashCodeReque
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *WifiSsidPolicyServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiSsidPolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5388,7 +5390,7 @@ func (s *WifiSsidPolicyServer) WriteToParcel(_ context.Context, req *pb.WriteToP
 	mgr := &jnipkg.WifiSsidPolicy{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -5400,22 +5402,22 @@ type DeviceAdminInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DeviceAdminInfoServer) NewDeviceAdminInfo(_ context.Context, req *pb.NewDeviceAdminInfoRequest) (*pb.NewDeviceAdminInfoResponse, error) {
+func (s *DeviceAdminInfoServer) NewDeviceAdminInfo(ctx context.Context, req *pb.NewDeviceAdminInfoRequest) (*pb.NewDeviceAdminInfoResponse, error) {
 	obj, err := jnipkg.NewDeviceAdminInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDeviceAdminInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *DeviceAdminInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5424,12 +5426,12 @@ func (s *DeviceAdminInfoServer) DescribeContents(_ context.Context, req *pb.Desc
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
+func (s *DeviceAdminInfoServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5437,12 +5439,12 @@ func (s *DeviceAdminInfoServer) Dump(_ context.Context, req *pb.DumpRequest) (*p
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Dump(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
-func (s *DeviceAdminInfoServer) GetActivityInfo(_ context.Context, req *pb.GetActivityInfoRequest) (*pb.GetActivityInfoResponse, error) {
+func (s *DeviceAdminInfoServer) GetActivityInfo(ctx context.Context, req *pb.GetActivityInfoRequest) (*pb.GetActivityInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5451,21 +5453,21 @@ func (s *DeviceAdminInfoServer) GetActivityInfo(_ context.Context, req *pb.GetAc
 
 	result, err := mgr.GetActivityInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActivityInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminInfoServer) GetComponent(_ context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
+func (s *DeviceAdminInfoServer) GetComponent(ctx context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5474,21 +5476,21 @@ func (s *DeviceAdminInfoServer) GetComponent(_ context.Context, req *pb.GetCompo
 
 	result, err := mgr.GetComponent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetComponentResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminInfoServer) GetHeadlessDeviceOwnerMode(_ context.Context, req *pb.GetHeadlessDeviceOwnerModeRequest) (*pb.GetHeadlessDeviceOwnerModeResponse, error) {
+func (s *DeviceAdminInfoServer) GetHeadlessDeviceOwnerMode(ctx context.Context, req *pb.GetHeadlessDeviceOwnerModeRequest) (*pb.GetHeadlessDeviceOwnerModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5497,12 +5499,12 @@ func (s *DeviceAdminInfoServer) GetHeadlessDeviceOwnerMode(_ context.Context, re
 
 	result, err := mgr.GetHeadlessDeviceOwnerMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHeadlessDeviceOwnerModeResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) GetPackageName(_ context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
+func (s *DeviceAdminInfoServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5511,12 +5513,12 @@ func (s *DeviceAdminInfoServer) GetPackageName(_ context.Context, req *pb.GetPac
 
 	result, err := mgr.GetPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPackageNameResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) GetReceiverName(_ context.Context, req *pb.GetReceiverNameRequest) (*pb.GetReceiverNameResponse, error) {
+func (s *DeviceAdminInfoServer) GetReceiverName(ctx context.Context, req *pb.GetReceiverNameRequest) (*pb.GetReceiverNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5525,12 +5527,12 @@ func (s *DeviceAdminInfoServer) GetReceiverName(_ context.Context, req *pb.GetRe
 
 	result, err := mgr.GetReceiverName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetReceiverNameResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) GetTagForPolicy(_ context.Context, req *pb.GetTagForPolicyRequest) (*pb.GetTagForPolicyResponse, error) {
+func (s *DeviceAdminInfoServer) GetTagForPolicy(ctx context.Context, req *pb.GetTagForPolicyRequest) (*pb.GetTagForPolicyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5539,12 +5541,12 @@ func (s *DeviceAdminInfoServer) GetTagForPolicy(_ context.Context, req *pb.GetTa
 
 	result, err := mgr.GetTagForPolicy(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTagForPolicyResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) IsVisible(_ context.Context, req *pb.IsVisibleRequest) (*pb.IsVisibleResponse, error) {
+func (s *DeviceAdminInfoServer) IsVisible(ctx context.Context, req *pb.IsVisibleRequest) (*pb.IsVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5553,12 +5555,12 @@ func (s *DeviceAdminInfoServer) IsVisible(_ context.Context, req *pb.IsVisibleRe
 
 	result, err := mgr.IsVisible()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsVisibleResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) LoadDescription(_ context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
+func (s *DeviceAdminInfoServer) LoadDescription(ctx context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5567,21 +5569,21 @@ func (s *DeviceAdminInfoServer) LoadDescription(_ context.Context, req *pb.LoadD
 
 	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.LoadDescriptionResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminInfoServer) LoadIcon(_ context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
+func (s *DeviceAdminInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5590,21 +5592,21 @@ func (s *DeviceAdminInfoServer) LoadIcon(_ context.Context, req *pb.LoadIconRequ
 
 	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.LoadIconResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminInfoServer) LoadLabel(_ context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
+func (s *DeviceAdminInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5613,21 +5615,21 @@ func (s *DeviceAdminInfoServer) LoadLabel(_ context.Context, req *pb.LoadLabelRe
 
 	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.LoadLabelResponse{Result: handle}, nil
 }
 
-func (s *DeviceAdminInfoServer) SupportsTransferOwnership(_ context.Context, req *pb.SupportsTransferOwnershipRequest) (*pb.SupportsTransferOwnershipResponse, error) {
+func (s *DeviceAdminInfoServer) SupportsTransferOwnership(ctx context.Context, req *pb.SupportsTransferOwnershipRequest) (*pb.SupportsTransferOwnershipResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5636,12 +5638,12 @@ func (s *DeviceAdminInfoServer) SupportsTransferOwnership(_ context.Context, req
 
 	result, err := mgr.SupportsTransferOwnership()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SupportsTransferOwnershipResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DeviceAdminInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5650,12 +5652,12 @@ func (s *DeviceAdminInfoServer) ToString(_ context.Context, req *pb.ToStringRequ
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) UsesPolicy(_ context.Context, req *pb.UsesPolicyRequest) (*pb.UsesPolicyResponse, error) {
+func (s *DeviceAdminInfoServer) UsesPolicy(ctx context.Context, req *pb.UsesPolicyRequest) (*pb.UsesPolicyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5664,12 +5666,12 @@ func (s *DeviceAdminInfoServer) UsesPolicy(_ context.Context, req *pb.UsesPolicy
 
 	result, err := mgr.UsesPolicy(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UsesPolicyResponse{Result: result}, nil
 }
 
-func (s *DeviceAdminInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *DeviceAdminInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5677,7 +5679,7 @@ func (s *DeviceAdminInfoServer) WriteToParcel(_ context.Context, req *pb.WriteTo
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

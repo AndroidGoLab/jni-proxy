@@ -4,10 +4,12 @@ package mtp
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/mtp"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/mtp"
@@ -22,22 +24,22 @@ type DeviceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DeviceServer) NewDevice(_ context.Context, req *pb.NewDeviceRequest) (*pb.NewDeviceResponse, error) {
+func (s *DeviceServer) NewDevice(ctx context.Context, req *pb.NewDeviceRequest) (*pb.NewDeviceResponse, error) {
 	obj, err := jnipkg.NewDevice(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDeviceResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *DeviceServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *DeviceServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.Close
 	mgr := &jnipkg.Device{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *DeviceServer) DeleteObject(_ context.Context, req *pb.DeleteObjectRequest) (*pb.DeleteObjectResponse, error) {
+func (s *DeviceServer) DeleteObject(ctx context.Context, req *pb.DeleteObjectRequest) (*pb.DeleteObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,12 +61,12 @@ func (s *DeviceServer) DeleteObject(_ context.Context, req *pb.DeleteObjectReque
 
 	result, err := mgr.DeleteObject(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteObjectResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) GetDeviceId(_ context.Context, req *pb.GetDeviceIdRequest) (*pb.GetDeviceIdResponse, error) {
+func (s *DeviceServer) GetDeviceId(ctx context.Context, req *pb.GetDeviceIdRequest) (*pb.GetDeviceIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,12 +75,12 @@ func (s *DeviceServer) GetDeviceId(_ context.Context, req *pb.GetDeviceIdRequest
 
 	result, err := mgr.GetDeviceId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDeviceIdResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) GetDeviceInfo(_ context.Context, req *pb.GetDeviceInfoRequest) (*pb.GetDeviceInfoResponse, error) {
+func (s *DeviceServer) GetDeviceInfo(ctx context.Context, req *pb.GetDeviceInfoRequest) (*pb.GetDeviceInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -87,21 +89,21 @@ func (s *DeviceServer) GetDeviceInfo(_ context.Context, req *pb.GetDeviceInfoReq
 
 	result, err := mgr.GetDeviceInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDeviceInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) GetDeviceName(_ context.Context, req *pb.GetDeviceNameRequest) (*pb.GetDeviceNameResponse, error) {
+func (s *DeviceServer) GetDeviceName(ctx context.Context, req *pb.GetDeviceNameRequest) (*pb.GetDeviceNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -110,12 +112,12 @@ func (s *DeviceServer) GetDeviceName(_ context.Context, req *pb.GetDeviceNameReq
 
 	result, err := mgr.GetDeviceName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDeviceNameResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) GetObject(_ context.Context, req *pb.GetObjectRequest) (*pb.GetObjectResponse, error) {
+func (s *DeviceServer) GetObject(ctx context.Context, req *pb.GetObjectRequest) (*pb.GetObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -124,21 +126,21 @@ func (s *DeviceServer) GetObject(_ context.Context, req *pb.GetObjectRequest) (*
 
 	result, err := mgr.GetObject(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetObjectResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) GetObjectHandles(_ context.Context, req *pb.GetObjectHandlesRequest) (*pb.GetObjectHandlesResponse, error) {
+func (s *DeviceServer) GetObjectHandles(ctx context.Context, req *pb.GetObjectHandlesRequest) (*pb.GetObjectHandlesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -147,21 +149,21 @@ func (s *DeviceServer) GetObjectHandles(_ context.Context, req *pb.GetObjectHand
 
 	result, err := mgr.GetObjectHandles(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetObjectHandlesResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) GetObjectInfo(_ context.Context, req *pb.GetObjectInfoRequest) (*pb.GetObjectInfoResponse, error) {
+func (s *DeviceServer) GetObjectInfo(ctx context.Context, req *pb.GetObjectInfoRequest) (*pb.GetObjectInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -170,21 +172,21 @@ func (s *DeviceServer) GetObjectInfo(_ context.Context, req *pb.GetObjectInfoReq
 
 	result, err := mgr.GetObjectInfo(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetObjectInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) GetParent(_ context.Context, req *pb.DeviceGetParentRequest) (*pb.DeviceGetParentResponse, error) {
+func (s *DeviceServer) GetParent(ctx context.Context, req *pb.DeviceGetParentRequest) (*pb.DeviceGetParentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -193,12 +195,12 @@ func (s *DeviceServer) GetParent(_ context.Context, req *pb.DeviceGetParentReque
 
 	result, err := mgr.GetParent(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeviceGetParentResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) GetPartialObject(_ context.Context, req *pb.GetPartialObjectRequest) (*pb.GetPartialObjectResponse, error) {
+func (s *DeviceServer) GetPartialObject(ctx context.Context, req *pb.GetPartialObjectRequest) (*pb.GetPartialObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -207,12 +209,12 @@ func (s *DeviceServer) GetPartialObject(_ context.Context, req *pb.GetPartialObj
 
 	result, err := mgr.GetPartialObject(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPartialObjectResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) GetPartialObject64(_ context.Context, req *pb.GetPartialObject64Request) (*pb.GetPartialObject64Response, error) {
+func (s *DeviceServer) GetPartialObject64(ctx context.Context, req *pb.GetPartialObject64Request) (*pb.GetPartialObject64Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -221,12 +223,12 @@ func (s *DeviceServer) GetPartialObject64(_ context.Context, req *pb.GetPartialO
 
 	result, err := mgr.GetPartialObject64(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPartialObject64Response{Result: result}, nil
 }
 
-func (s *DeviceServer) GetStorageId(_ context.Context, req *pb.DeviceGetStorageIdRequest) (*pb.DeviceGetStorageIdResponse, error) {
+func (s *DeviceServer) GetStorageId(ctx context.Context, req *pb.DeviceGetStorageIdRequest) (*pb.DeviceGetStorageIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -235,12 +237,12 @@ func (s *DeviceServer) GetStorageId(_ context.Context, req *pb.DeviceGetStorageI
 
 	result, err := mgr.GetStorageId(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeviceGetStorageIdResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) GetStorageIds(_ context.Context, req *pb.GetStorageIdsRequest) (*pb.GetStorageIdsResponse, error) {
+func (s *DeviceServer) GetStorageIds(ctx context.Context, req *pb.GetStorageIdsRequest) (*pb.GetStorageIdsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -249,21 +251,21 @@ func (s *DeviceServer) GetStorageIds(_ context.Context, req *pb.GetStorageIdsReq
 
 	result, err := mgr.GetStorageIds()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStorageIdsResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) GetStorageInfo(_ context.Context, req *pb.GetStorageInfoRequest) (*pb.GetStorageInfoResponse, error) {
+func (s *DeviceServer) GetStorageInfo(ctx context.Context, req *pb.GetStorageInfoRequest) (*pb.GetStorageInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -272,21 +274,21 @@ func (s *DeviceServer) GetStorageInfo(_ context.Context, req *pb.GetStorageInfoR
 
 	result, err := mgr.GetStorageInfo(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStorageInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) GetThumbnail(_ context.Context, req *pb.GetThumbnailRequest) (*pb.GetThumbnailResponse, error) {
+func (s *DeviceServer) GetThumbnail(ctx context.Context, req *pb.GetThumbnailRequest) (*pb.GetThumbnailResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -295,21 +297,21 @@ func (s *DeviceServer) GetThumbnail(_ context.Context, req *pb.GetThumbnailReque
 
 	result, err := mgr.GetThumbnail(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetThumbnailResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) ImportFile2(_ context.Context, req *pb.ImportFile2Request) (*pb.ImportFile2Response, error) {
+func (s *DeviceServer) ImportFile2(ctx context.Context, req *pb.ImportFile2Request) (*pb.ImportFile2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -318,12 +320,12 @@ func (s *DeviceServer) ImportFile2(_ context.Context, req *pb.ImportFile2Request
 
 	result, err := mgr.ImportFile2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ImportFile2Response{Result: result}, nil
 }
 
-func (s *DeviceServer) ImportFile2_1(_ context.Context, req *pb.ImportFile2_1Request) (*pb.ImportFile2_1Response, error) {
+func (s *DeviceServer) ImportFile2_1(ctx context.Context, req *pb.ImportFile2_1Request) (*pb.ImportFile2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -332,12 +334,12 @@ func (s *DeviceServer) ImportFile2_1(_ context.Context, req *pb.ImportFile2_1Req
 
 	result, err := mgr.ImportFile2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ImportFile2_1Response{Result: result}, nil
 }
 
-func (s *DeviceServer) Open(_ context.Context, req *pb.OpenRequest) (*pb.OpenResponse, error) {
+func (s *DeviceServer) Open(ctx context.Context, req *pb.OpenRequest) (*pb.OpenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -346,12 +348,12 @@ func (s *DeviceServer) Open(_ context.Context, req *pb.OpenRequest) (*pb.OpenRes
 
 	result, err := mgr.Open(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) ReadEvent(_ context.Context, req *pb.ReadEventRequest) (*pb.ReadEventResponse, error) {
+func (s *DeviceServer) ReadEvent(ctx context.Context, req *pb.ReadEventRequest) (*pb.ReadEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -360,21 +362,21 @@ func (s *DeviceServer) ReadEvent(_ context.Context, req *pb.ReadEventRequest) (*
 
 	result, err := mgr.ReadEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ReadEventResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) SendObject(_ context.Context, req *pb.SendObjectRequest) (*pb.SendObjectResponse, error) {
+func (s *DeviceServer) SendObject(ctx context.Context, req *pb.SendObjectRequest) (*pb.SendObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -383,12 +385,12 @@ func (s *DeviceServer) SendObject(_ context.Context, req *pb.SendObjectRequest) 
 
 	result, err := mgr.SendObject(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendObjectResponse{Result: result}, nil
 }
 
-func (s *DeviceServer) SendObjectInfo(_ context.Context, req *pb.SendObjectInfoRequest) (*pb.SendObjectInfoResponse, error) {
+func (s *DeviceServer) SendObjectInfo(ctx context.Context, req *pb.SendObjectInfoRequest) (*pb.SendObjectInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -397,21 +399,21 @@ func (s *DeviceServer) SendObjectInfo(_ context.Context, req *pb.SendObjectInfoR
 
 	result, err := mgr.SendObjectInfo(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SendObjectInfoResponse{Result: handle}, nil
 }
 
-func (s *DeviceServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DeviceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -420,7 +422,7 @@ func (s *DeviceServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

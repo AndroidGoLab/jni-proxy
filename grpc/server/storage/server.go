@@ -4,15 +4,15 @@ package storage
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/storage"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/storage"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,432 +22,432 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AllocateBytes2(_ context.Context, req *pb.AllocateBytes2Request) (*pb.AllocateBytes2Response, error) {
+func (s *ManagerServer) AllocateBytes2(ctx context.Context, req *pb.AllocateBytes2Request) (*pb.AllocateBytes2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AllocateBytes2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AllocateBytes2Response{}, nil
 }
 
-func (s *ManagerServer) AllocateBytes2_1(_ context.Context, req *pb.AllocateBytes2_1Request) (*pb.AllocateBytes2_1Response, error) {
+func (s *ManagerServer) AllocateBytes2_1(ctx context.Context, req *pb.AllocateBytes2_1Request) (*pb.AllocateBytes2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AllocateBytes2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AllocateBytes2_1Response{}, nil
 }
 
-func (s *ManagerServer) GetAllocatableBytes(_ context.Context, req *pb.GetAllocatableBytesRequest) (*pb.GetAllocatableBytesResponse, error) {
+func (s *ManagerServer) GetAllocatableBytes(ctx context.Context, req *pb.GetAllocatableBytesRequest) (*pb.GetAllocatableBytesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAllocatableBytes(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAllocatableBytesResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetCacheQuotaBytes(_ context.Context, req *pb.GetCacheQuotaBytesRequest) (*pb.GetCacheQuotaBytesResponse, error) {
+func (s *ManagerServer) GetCacheQuotaBytes(ctx context.Context, req *pb.GetCacheQuotaBytesRequest) (*pb.GetCacheQuotaBytesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCacheQuotaBytes(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCacheQuotaBytesResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetCacheSizeBytes(_ context.Context, req *pb.GetCacheSizeBytesRequest) (*pb.GetCacheSizeBytesResponse, error) {
+func (s *ManagerServer) GetCacheSizeBytes(ctx context.Context, req *pb.GetCacheSizeBytesRequest) (*pb.GetCacheSizeBytesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCacheSizeBytes(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCacheSizeBytesResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetManageSpaceActivityIntent(_ context.Context, req *pb.GetManageSpaceActivityIntentRequest) (*pb.GetManageSpaceActivityIntentResponse, error) {
+func (s *ManagerServer) GetManageSpaceActivityIntent(ctx context.Context, req *pb.GetManageSpaceActivityIntentRequest) (*pb.GetManageSpaceActivityIntentResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetManageSpaceActivityIntent(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetManageSpaceActivityIntentResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetMountedObbPath(_ context.Context, req *pb.GetMountedObbPathRequest) (*pb.GetMountedObbPathResponse, error) {
+func (s *ManagerServer) GetMountedObbPath(ctx context.Context, req *pb.GetMountedObbPathRequest) (*pb.GetMountedObbPathResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMountedObbPath(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMountedObbPathResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetPrimaryStorageVolume(_ context.Context, req *pb.GetPrimaryStorageVolumeRequest) (*pb.GetPrimaryStorageVolumeResponse, error) {
+func (s *ManagerServer) GetPrimaryStorageVolume(ctx context.Context, req *pb.GetPrimaryStorageVolumeRequest) (*pb.GetPrimaryStorageVolumeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPrimaryStorageVolume()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPrimaryStorageVolumeResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetRecentStorageVolumes(_ context.Context, req *pb.GetRecentStorageVolumesRequest) (*pb.GetRecentStorageVolumesResponse, error) {
+func (s *ManagerServer) GetRecentStorageVolumes(ctx context.Context, req *pb.GetRecentStorageVolumesRequest) (*pb.GetRecentStorageVolumesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetRecentStorageVolumes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRecentStorageVolumesResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetStorageVolume1(_ context.Context, req *pb.GetStorageVolume1Request) (*pb.GetStorageVolume1Response, error) {
+func (s *ManagerServer) GetStorageVolume1(ctx context.Context, req *pb.GetStorageVolume1Request) (*pb.GetStorageVolume1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStorageVolume1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStorageVolume1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetStorageVolume1_1(_ context.Context, req *pb.GetStorageVolume1_1Request) (*pb.GetStorageVolume1_1Response, error) {
+func (s *ManagerServer) GetStorageVolume1_1(ctx context.Context, req *pb.GetStorageVolume1_1Request) (*pb.GetStorageVolume1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStorageVolume1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStorageVolume1_1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetStorageVolumes(_ context.Context, req *pb.GetStorageVolumesRequest) (*pb.GetStorageVolumesResponse, error) {
+func (s *ManagerServer) GetStorageVolumes(ctx context.Context, req *pb.GetStorageVolumesRequest) (*pb.GetStorageVolumesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStorageVolumes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStorageVolumesResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetStorageVolumesIncludingSharedProfiles(_ context.Context, req *pb.GetStorageVolumesIncludingSharedProfilesRequest) (*pb.GetStorageVolumesIncludingSharedProfilesResponse, error) {
+func (s *ManagerServer) GetStorageVolumesIncludingSharedProfiles(ctx context.Context, req *pb.GetStorageVolumesIncludingSharedProfilesRequest) (*pb.GetStorageVolumesIncludingSharedProfilesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStorageVolumesIncludingSharedProfiles()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStorageVolumesIncludingSharedProfilesResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetUuidForPath(_ context.Context, req *pb.GetUuidForPathRequest) (*pb.GetUuidForPathResponse, error) {
+func (s *ManagerServer) GetUuidForPath(ctx context.Context, req *pb.GetUuidForPathRequest) (*pb.GetUuidForPathResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetUuidForPath(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUuidForPathResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) IsAllocationSupported(_ context.Context, req *pb.IsAllocationSupportedRequest) (*pb.IsAllocationSupportedResponse, error) {
+func (s *ManagerServer) IsAllocationSupported(ctx context.Context, req *pb.IsAllocationSupportedRequest) (*pb.IsAllocationSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAllocationSupported(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAllocationSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsCacheBehaviorGroup(_ context.Context, req *pb.IsCacheBehaviorGroupRequest) (*pb.IsCacheBehaviorGroupResponse, error) {
+func (s *ManagerServer) IsCacheBehaviorGroup(ctx context.Context, req *pb.IsCacheBehaviorGroupRequest) (*pb.IsCacheBehaviorGroupResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCacheBehaviorGroup(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCacheBehaviorGroupResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsCacheBehaviorTombstone(_ context.Context, req *pb.IsCacheBehaviorTombstoneRequest) (*pb.IsCacheBehaviorTombstoneResponse, error) {
+func (s *ManagerServer) IsCacheBehaviorTombstone(ctx context.Context, req *pb.IsCacheBehaviorTombstoneRequest) (*pb.IsCacheBehaviorTombstoneResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCacheBehaviorTombstone(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCacheBehaviorTombstoneResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsCheckpointSupported(_ context.Context, req *pb.IsCheckpointSupportedRequest) (*pb.IsCheckpointSupportedResponse, error) {
+func (s *ManagerServer) IsCheckpointSupported(ctx context.Context, req *pb.IsCheckpointSupportedRequest) (*pb.IsCheckpointSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCheckpointSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCheckpointSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsEncrypted(_ context.Context, req *pb.IsEncryptedRequest) (*pb.IsEncryptedResponse, error) {
+func (s *ManagerServer) IsEncrypted(ctx context.Context, req *pb.IsEncryptedRequest) (*pb.IsEncryptedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEncrypted(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEncryptedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsObbMounted(_ context.Context, req *pb.IsObbMountedRequest) (*pb.IsObbMountedResponse, error) {
+func (s *ManagerServer) IsObbMounted(ctx context.Context, req *pb.IsObbMountedRequest) (*pb.IsObbMountedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsObbMounted(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsObbMountedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) MountObb(_ context.Context, req *pb.MountObbRequest) (*pb.MountObbResponse, error) {
+func (s *ManagerServer) MountObb(ctx context.Context, req *pb.MountObbRequest) (*pb.MountObbResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.MountObb(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MountObbResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterStorageVolumeCallback(_ context.Context, req *pb.RegisterStorageVolumeCallbackRequest) (*pb.RegisterStorageVolumeCallbackResponse, error) {
+func (s *ManagerServer) RegisterStorageVolumeCallback(ctx context.Context, req *pb.RegisterStorageVolumeCallbackRequest) (*pb.RegisterStorageVolumeCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterStorageVolumeCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterStorageVolumeCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) SetCacheBehaviorGroup(_ context.Context, req *pb.SetCacheBehaviorGroupRequest) (*pb.SetCacheBehaviorGroupResponse, error) {
+func (s *ManagerServer) SetCacheBehaviorGroup(ctx context.Context, req *pb.SetCacheBehaviorGroupRequest) (*pb.SetCacheBehaviorGroupResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCacheBehaviorGroup(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCacheBehaviorGroupResponse{}, nil
 }
 
-func (s *ManagerServer) SetCacheBehaviorTombstone(_ context.Context, req *pb.SetCacheBehaviorTombstoneRequest) (*pb.SetCacheBehaviorTombstoneResponse, error) {
+func (s *ManagerServer) SetCacheBehaviorTombstone(ctx context.Context, req *pb.SetCacheBehaviorTombstoneRequest) (*pb.SetCacheBehaviorTombstoneResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetCacheBehaviorTombstone(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCacheBehaviorTombstoneResponse{}, nil
 }
 
-func (s *ManagerServer) UnmountObb(_ context.Context, req *pb.UnmountObbRequest) (*pb.UnmountObbResponse, error) {
+func (s *ManagerServer) UnmountObb(ctx context.Context, req *pb.UnmountObbRequest) (*pb.UnmountObbResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.UnmountObb(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnmountObbResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) UnregisterStorageVolumeCallback(_ context.Context, req *pb.UnregisterStorageVolumeCallbackRequest) (*pb.UnregisterStorageVolumeCallbackResponse, error) {
+func (s *ManagerServer) UnregisterStorageVolumeCallback(ctx context.Context, req *pb.UnregisterStorageVolumeCallbackRequest) (*pb.UnregisterStorageVolumeCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterStorageVolumeCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterStorageVolumeCallbackResponse{}, nil
 }

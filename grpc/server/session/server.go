@@ -4,10 +4,12 @@ package session
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/session"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/media/session"
@@ -22,190 +24,190 @@ type MediaSessionManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaSessionManagerServer) AddOnActiveSessionsChangedListener(_ context.Context, req *pb.AddOnActiveSessionsChangedListenerRequest) (*pb.AddOnActiveSessionsChangedListenerResponse, error) {
+func (s *MediaSessionManagerServer) AddOnActiveSessionsChangedListener(ctx context.Context, req *pb.AddOnActiveSessionsChangedListenerRequest) (*pb.AddOnActiveSessionsChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddOnActiveSessionsChangedListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnActiveSessionsChangedListenerResponse{}, nil
 }
 
-func (s *MediaSessionManagerServer) AddOnMediaKeyEventSessionChangedListener(_ context.Context, req *pb.AddOnMediaKeyEventSessionChangedListenerRequest) (*pb.AddOnMediaKeyEventSessionChangedListenerResponse, error) {
+func (s *MediaSessionManagerServer) AddOnMediaKeyEventSessionChangedListener(ctx context.Context, req *pb.AddOnMediaKeyEventSessionChangedListenerRequest) (*pb.AddOnMediaKeyEventSessionChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddOnMediaKeyEventSessionChangedListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnMediaKeyEventSessionChangedListenerResponse{}, nil
 }
 
-func (s *MediaSessionManagerServer) AddOnSession2TokensChangedListener(_ context.Context, req *pb.AddOnSession2TokensChangedListenerRequest) (*pb.AddOnSession2TokensChangedListenerResponse, error) {
+func (s *MediaSessionManagerServer) AddOnSession2TokensChangedListener(ctx context.Context, req *pb.AddOnSession2TokensChangedListenerRequest) (*pb.AddOnSession2TokensChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddOnSession2TokensChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnSession2TokensChangedListenerResponse{}, nil
 }
 
-func (s *MediaSessionManagerServer) GetActiveSessions(_ context.Context, req *pb.GetActiveSessionsRequest) (*pb.GetActiveSessionsResponse, error) {
+func (s *MediaSessionManagerServer) GetActiveSessions(ctx context.Context, req *pb.GetActiveSessionsRequest) (*pb.GetActiveSessionsResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetActiveSessions(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActiveSessionsResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionManagerServer) GetMediaKeyEventSession(_ context.Context, req *pb.GetMediaKeyEventSessionRequest) (*pb.GetMediaKeyEventSessionResponse, error) {
+func (s *MediaSessionManagerServer) GetMediaKeyEventSession(ctx context.Context, req *pb.GetMediaKeyEventSessionRequest) (*pb.GetMediaKeyEventSessionResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMediaKeyEventSession()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMediaKeyEventSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionManagerServer) GetMediaKeyEventSessionPackageName(_ context.Context, req *pb.GetMediaKeyEventSessionPackageNameRequest) (*pb.GetMediaKeyEventSessionPackageNameResponse, error) {
+func (s *MediaSessionManagerServer) GetMediaKeyEventSessionPackageName(ctx context.Context, req *pb.GetMediaKeyEventSessionPackageNameRequest) (*pb.GetMediaKeyEventSessionPackageNameResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMediaKeyEventSessionPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMediaKeyEventSessionPackageNameResponse{Result: result}, nil
 }
 
-func (s *MediaSessionManagerServer) GetSession2Tokens(_ context.Context, req *pb.GetSession2TokensRequest) (*pb.GetSession2TokensResponse, error) {
+func (s *MediaSessionManagerServer) GetSession2Tokens(ctx context.Context, req *pb.GetSession2TokensRequest) (*pb.GetSession2TokensResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSession2Tokens()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSession2TokensResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionManagerServer) IsTrustedForMediaControl(_ context.Context, req *pb.IsTrustedForMediaControlRequest) (*pb.IsTrustedForMediaControlResponse, error) {
+func (s *MediaSessionManagerServer) IsTrustedForMediaControl(ctx context.Context, req *pb.IsTrustedForMediaControlRequest) (*pb.IsTrustedForMediaControlResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsTrustedForMediaControl(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTrustedForMediaControlResponse{Result: result}, nil
 }
 
-func (s *MediaSessionManagerServer) NotifySession2Created(_ context.Context, req *pb.NotifySession2CreatedRequest) (*pb.NotifySession2CreatedResponse, error) {
+func (s *MediaSessionManagerServer) NotifySession2Created(ctx context.Context, req *pb.NotifySession2CreatedRequest) (*pb.NotifySession2CreatedResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.NotifySession2Created(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifySession2CreatedResponse{}, nil
 }
 
-func (s *MediaSessionManagerServer) RemoveOnActiveSessionsChangedListener(_ context.Context, req *pb.RemoveOnActiveSessionsChangedListenerRequest) (*pb.RemoveOnActiveSessionsChangedListenerResponse, error) {
+func (s *MediaSessionManagerServer) RemoveOnActiveSessionsChangedListener(ctx context.Context, req *pb.RemoveOnActiveSessionsChangedListenerRequest) (*pb.RemoveOnActiveSessionsChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveOnActiveSessionsChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnActiveSessionsChangedListenerResponse{}, nil
 }
 
-func (s *MediaSessionManagerServer) RemoveOnMediaKeyEventSessionChangedListener(_ context.Context, req *pb.RemoveOnMediaKeyEventSessionChangedListenerRequest) (*pb.RemoveOnMediaKeyEventSessionChangedListenerResponse, error) {
+func (s *MediaSessionManagerServer) RemoveOnMediaKeyEventSessionChangedListener(ctx context.Context, req *pb.RemoveOnMediaKeyEventSessionChangedListenerRequest) (*pb.RemoveOnMediaKeyEventSessionChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveOnMediaKeyEventSessionChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnMediaKeyEventSessionChangedListenerResponse{}, nil
 }
 
-func (s *MediaSessionManagerServer) RemoveOnSession2TokensChangedListener(_ context.Context, req *pb.RemoveOnSession2TokensChangedListenerRequest) (*pb.RemoveOnSession2TokensChangedListenerResponse, error) {
+func (s *MediaSessionManagerServer) RemoveOnSession2TokensChangedListener(ctx context.Context, req *pb.RemoveOnSession2TokensChangedListenerRequest) (*pb.RemoveOnSession2TokensChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewMediaSessionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveOnSession2TokensChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnSession2TokensChangedListenerResponse{}, nil
 }
@@ -217,22 +219,22 @@ type MediaSessionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaSessionServer) NewMediaSession(_ context.Context, req *pb.NewMediaSessionRequest) (*pb.NewMediaSessionResponse, error) {
+func (s *MediaSessionServer) NewMediaSession(ctx context.Context, req *pb.NewMediaSessionRequest) (*pb.NewMediaSessionResponse, error) {
 	obj, err := jnipkg.NewMediaSession(s.Ctx.VM, s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMediaSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionServer) GetController(_ context.Context, req *pb.GetControllerRequest) (*pb.GetControllerResponse, error) {
+func (s *MediaSessionServer) GetController(ctx context.Context, req *pb.GetControllerRequest) (*pb.GetControllerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -241,21 +243,21 @@ func (s *MediaSessionServer) GetController(_ context.Context, req *pb.GetControl
 
 	result, err := mgr.GetController()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetControllerResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionServer) GetCurrentControllerInfo(_ context.Context, req *pb.GetCurrentControllerInfoRequest) (*pb.GetCurrentControllerInfoResponse, error) {
+func (s *MediaSessionServer) GetCurrentControllerInfo(ctx context.Context, req *pb.GetCurrentControllerInfoRequest) (*pb.GetCurrentControllerInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -264,21 +266,21 @@ func (s *MediaSessionServer) GetCurrentControllerInfo(_ context.Context, req *pb
 
 	result, err := mgr.GetCurrentControllerInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrentControllerInfoResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionServer) GetSessionToken(_ context.Context, req *pb.GetSessionTokenRequest) (*pb.GetSessionTokenResponse, error) {
+func (s *MediaSessionServer) GetSessionToken(ctx context.Context, req *pb.GetSessionTokenRequest) (*pb.GetSessionTokenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -287,21 +289,21 @@ func (s *MediaSessionServer) GetSessionToken(_ context.Context, req *pb.GetSessi
 
 	result, err := mgr.GetSessionToken()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSessionTokenResponse{Result: handle}, nil
 }
 
-func (s *MediaSessionServer) IsActive(_ context.Context, req *pb.IsActiveRequest) (*pb.IsActiveResponse, error) {
+func (s *MediaSessionServer) IsActive(ctx context.Context, req *pb.IsActiveRequest) (*pb.IsActiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -310,12 +312,12 @@ func (s *MediaSessionServer) IsActive(_ context.Context, req *pb.IsActiveRequest
 
 	result, err := mgr.IsActive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsActiveResponse{Result: result}, nil
 }
 
-func (s *MediaSessionServer) Release(_ context.Context, req *pb.ReleaseRequest) (*pb.ReleaseResponse, error) {
+func (s *MediaSessionServer) Release(ctx context.Context, req *pb.ReleaseRequest) (*pb.ReleaseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -323,12 +325,12 @@ func (s *MediaSessionServer) Release(_ context.Context, req *pb.ReleaseRequest) 
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Release(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReleaseResponse{}, nil
 }
 
-func (s *MediaSessionServer) SendSessionEvent(_ context.Context, req *pb.SendSessionEventRequest) (*pb.SendSessionEventResponse, error) {
+func (s *MediaSessionServer) SendSessionEvent(ctx context.Context, req *pb.SendSessionEventRequest) (*pb.SendSessionEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -336,12 +338,12 @@ func (s *MediaSessionServer) SendSessionEvent(_ context.Context, req *pb.SendSes
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendSessionEvent(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendSessionEventResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetActive(_ context.Context, req *pb.SetActiveRequest) (*pb.SetActiveResponse, error) {
+func (s *MediaSessionServer) SetActive(ctx context.Context, req *pb.SetActiveRequest) (*pb.SetActiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -349,12 +351,12 @@ func (s *MediaSessionServer) SetActive(_ context.Context, req *pb.SetActiveReque
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetActive(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetActiveResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetCallback(_ context.Context, req *pb.SetCallbackRequest) (*pb.SetCallbackResponse, error) {
+func (s *MediaSessionServer) SetCallback(ctx context.Context, req *pb.SetCallbackRequest) (*pb.SetCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -362,12 +364,12 @@ func (s *MediaSessionServer) SetCallback(_ context.Context, req *pb.SetCallbackR
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCallbackResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetExtras(_ context.Context, req *pb.SetExtrasRequest) (*pb.SetExtrasResponse, error) {
+func (s *MediaSessionServer) SetExtras(ctx context.Context, req *pb.SetExtrasRequest) (*pb.SetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -375,12 +377,12 @@ func (s *MediaSessionServer) SetExtras(_ context.Context, req *pb.SetExtrasReque
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExtras(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtrasResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetFlags(_ context.Context, req *pb.SetFlagsRequest) (*pb.SetFlagsResponse, error) {
+func (s *MediaSessionServer) SetFlags(ctx context.Context, req *pb.SetFlagsRequest) (*pb.SetFlagsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -388,12 +390,12 @@ func (s *MediaSessionServer) SetFlags(_ context.Context, req *pb.SetFlagsRequest
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFlags(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFlagsResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetMediaButtonBroadcastReceiver(_ context.Context, req *pb.SetMediaButtonBroadcastReceiverRequest) (*pb.SetMediaButtonBroadcastReceiverResponse, error) {
+func (s *MediaSessionServer) SetMediaButtonBroadcastReceiver(ctx context.Context, req *pb.SetMediaButtonBroadcastReceiverRequest) (*pb.SetMediaButtonBroadcastReceiverResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -401,12 +403,12 @@ func (s *MediaSessionServer) SetMediaButtonBroadcastReceiver(_ context.Context, 
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMediaButtonBroadcastReceiver(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMediaButtonBroadcastReceiverResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetMediaButtonReceiver(_ context.Context, req *pb.SetMediaButtonReceiverRequest) (*pb.SetMediaButtonReceiverResponse, error) {
+func (s *MediaSessionServer) SetMediaButtonReceiver(ctx context.Context, req *pb.SetMediaButtonReceiverRequest) (*pb.SetMediaButtonReceiverResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -414,12 +416,12 @@ func (s *MediaSessionServer) SetMediaButtonReceiver(_ context.Context, req *pb.S
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMediaButtonReceiver(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMediaButtonReceiverResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetMetadata(_ context.Context, req *pb.SetMetadataRequest) (*pb.SetMetadataResponse, error) {
+func (s *MediaSessionServer) SetMetadata(ctx context.Context, req *pb.SetMetadataRequest) (*pb.SetMetadataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -427,12 +429,12 @@ func (s *MediaSessionServer) SetMetadata(_ context.Context, req *pb.SetMetadataR
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMetadata(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMetadataResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetPlaybackState(_ context.Context, req *pb.SetPlaybackStateRequest) (*pb.SetPlaybackStateResponse, error) {
+func (s *MediaSessionServer) SetPlaybackState(ctx context.Context, req *pb.SetPlaybackStateRequest) (*pb.SetPlaybackStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -440,12 +442,12 @@ func (s *MediaSessionServer) SetPlaybackState(_ context.Context, req *pb.SetPlay
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPlaybackState(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPlaybackStateResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetPlaybackToLocal(_ context.Context, req *pb.SetPlaybackToLocalRequest) (*pb.SetPlaybackToLocalResponse, error) {
+func (s *MediaSessionServer) SetPlaybackToLocal(ctx context.Context, req *pb.SetPlaybackToLocalRequest) (*pb.SetPlaybackToLocalResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -453,12 +455,12 @@ func (s *MediaSessionServer) SetPlaybackToLocal(_ context.Context, req *pb.SetPl
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPlaybackToLocal(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPlaybackToLocalResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetPlaybackToRemote(_ context.Context, req *pb.SetPlaybackToRemoteRequest) (*pb.SetPlaybackToRemoteResponse, error) {
+func (s *MediaSessionServer) SetPlaybackToRemote(ctx context.Context, req *pb.SetPlaybackToRemoteRequest) (*pb.SetPlaybackToRemoteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -466,12 +468,12 @@ func (s *MediaSessionServer) SetPlaybackToRemote(_ context.Context, req *pb.SetP
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPlaybackToRemote(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPlaybackToRemoteResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetQueueTitle(_ context.Context, req *pb.SetQueueTitleRequest) (*pb.SetQueueTitleResponse, error) {
+func (s *MediaSessionServer) SetQueueTitle(ctx context.Context, req *pb.SetQueueTitleRequest) (*pb.SetQueueTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -479,12 +481,12 @@ func (s *MediaSessionServer) SetQueueTitle(_ context.Context, req *pb.SetQueueTi
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetQueueTitle(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetQueueTitleResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetRatingType(_ context.Context, req *pb.SetRatingTypeRequest) (*pb.SetRatingTypeResponse, error) {
+func (s *MediaSessionServer) SetRatingType(ctx context.Context, req *pb.SetRatingTypeRequest) (*pb.SetRatingTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -492,12 +494,12 @@ func (s *MediaSessionServer) SetRatingType(_ context.Context, req *pb.SetRatingT
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRatingType(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRatingTypeResponse{}, nil
 }
 
-func (s *MediaSessionServer) SetSessionActivity(_ context.Context, req *pb.SetSessionActivityRequest) (*pb.SetSessionActivityResponse, error) {
+func (s *MediaSessionServer) SetSessionActivity(ctx context.Context, req *pb.SetSessionActivityRequest) (*pb.SetSessionActivityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -505,7 +507,7 @@ func (s *MediaSessionServer) SetSessionActivity(_ context.Context, req *pb.SetSe
 	mgr := &jnipkg.MediaSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSessionActivity(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSessionActivityResponse{}, nil
 }
@@ -517,22 +519,22 @@ type MediaControllerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaControllerServer) NewMediaController(_ context.Context, req *pb.NewMediaControllerRequest) (*pb.NewMediaControllerResponse, error) {
+func (s *MediaControllerServer) NewMediaController(ctx context.Context, req *pb.NewMediaControllerRequest) (*pb.NewMediaControllerResponse, error) {
 	obj, err := jnipkg.NewMediaController(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMediaControllerResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) AdjustVolume(_ context.Context, req *pb.AdjustVolumeRequest) (*pb.AdjustVolumeResponse, error) {
+func (s *MediaControllerServer) AdjustVolume(ctx context.Context, req *pb.AdjustVolumeRequest) (*pb.AdjustVolumeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -540,12 +542,12 @@ func (s *MediaControllerServer) AdjustVolume(_ context.Context, req *pb.AdjustVo
 	mgr := &jnipkg.MediaController{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AdjustVolume(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AdjustVolumeResponse{}, nil
 }
 
-func (s *MediaControllerServer) DispatchMediaButtonEvent(_ context.Context, req *pb.DispatchMediaButtonEventRequest) (*pb.DispatchMediaButtonEventResponse, error) {
+func (s *MediaControllerServer) DispatchMediaButtonEvent(ctx context.Context, req *pb.DispatchMediaButtonEventRequest) (*pb.DispatchMediaButtonEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -554,12 +556,12 @@ func (s *MediaControllerServer) DispatchMediaButtonEvent(_ context.Context, req 
 
 	result, err := mgr.DispatchMediaButtonEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchMediaButtonEventResponse{Result: result}, nil
 }
 
-func (s *MediaControllerServer) GetExtras(_ context.Context, req *pb.MediaControllerGetExtrasRequest) (*pb.GetExtrasResponse, error) {
+func (s *MediaControllerServer) GetExtras(ctx context.Context, req *pb.MediaControllerGetExtrasRequest) (*pb.GetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -568,21 +570,21 @@ func (s *MediaControllerServer) GetExtras(_ context.Context, req *pb.MediaContro
 
 	result, err := mgr.GetExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtrasResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetFlags(_ context.Context, req *pb.GetFlagsRequest) (*pb.GetFlagsResponse, error) {
+func (s *MediaControllerServer) GetFlags(ctx context.Context, req *pb.GetFlagsRequest) (*pb.GetFlagsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -591,12 +593,12 @@ func (s *MediaControllerServer) GetFlags(_ context.Context, req *pb.GetFlagsRequ
 
 	result, err := mgr.GetFlags()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFlagsResponse{Result: result}, nil
 }
 
-func (s *MediaControllerServer) GetMetadata(_ context.Context, req *pb.GetMetadataRequest) (*pb.GetMetadataResponse, error) {
+func (s *MediaControllerServer) GetMetadata(ctx context.Context, req *pb.GetMetadataRequest) (*pb.GetMetadataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -605,21 +607,21 @@ func (s *MediaControllerServer) GetMetadata(_ context.Context, req *pb.GetMetada
 
 	result, err := mgr.GetMetadata()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMetadataResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetPackageName(_ context.Context, req *pb.MediaControllerGetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
+func (s *MediaControllerServer) GetPackageName(ctx context.Context, req *pb.MediaControllerGetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -628,12 +630,12 @@ func (s *MediaControllerServer) GetPackageName(_ context.Context, req *pb.MediaC
 
 	result, err := mgr.GetPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPackageNameResponse{Result: result}, nil
 }
 
-func (s *MediaControllerServer) GetPlaybackInfo(_ context.Context, req *pb.GetPlaybackInfoRequest) (*pb.GetPlaybackInfoResponse, error) {
+func (s *MediaControllerServer) GetPlaybackInfo(ctx context.Context, req *pb.GetPlaybackInfoRequest) (*pb.GetPlaybackInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -642,21 +644,21 @@ func (s *MediaControllerServer) GetPlaybackInfo(_ context.Context, req *pb.GetPl
 
 	result, err := mgr.GetPlaybackInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPlaybackInfoResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetPlaybackState(_ context.Context, req *pb.GetPlaybackStateRequest) (*pb.GetPlaybackStateResponse, error) {
+func (s *MediaControllerServer) GetPlaybackState(ctx context.Context, req *pb.GetPlaybackStateRequest) (*pb.GetPlaybackStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -665,21 +667,21 @@ func (s *MediaControllerServer) GetPlaybackState(_ context.Context, req *pb.GetP
 
 	result, err := mgr.GetPlaybackState()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPlaybackStateResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetQueue(_ context.Context, req *pb.GetQueueRequest) (*pb.GetQueueResponse, error) {
+func (s *MediaControllerServer) GetQueue(ctx context.Context, req *pb.GetQueueRequest) (*pb.GetQueueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -688,21 +690,21 @@ func (s *MediaControllerServer) GetQueue(_ context.Context, req *pb.GetQueueRequ
 
 	result, err := mgr.GetQueue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetQueueResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetQueueTitle(_ context.Context, req *pb.GetQueueTitleRequest) (*pb.GetQueueTitleResponse, error) {
+func (s *MediaControllerServer) GetQueueTitle(ctx context.Context, req *pb.GetQueueTitleRequest) (*pb.GetQueueTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -711,21 +713,21 @@ func (s *MediaControllerServer) GetQueueTitle(_ context.Context, req *pb.GetQueu
 
 	result, err := mgr.GetQueueTitle()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetQueueTitleResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetRatingType(_ context.Context, req *pb.GetRatingTypeRequest) (*pb.GetRatingTypeResponse, error) {
+func (s *MediaControllerServer) GetRatingType(ctx context.Context, req *pb.GetRatingTypeRequest) (*pb.GetRatingTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -734,12 +736,12 @@ func (s *MediaControllerServer) GetRatingType(_ context.Context, req *pb.GetRati
 
 	result, err := mgr.GetRatingType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRatingTypeResponse{Result: result}, nil
 }
 
-func (s *MediaControllerServer) GetSessionActivity(_ context.Context, req *pb.GetSessionActivityRequest) (*pb.GetSessionActivityResponse, error) {
+func (s *MediaControllerServer) GetSessionActivity(ctx context.Context, req *pb.GetSessionActivityRequest) (*pb.GetSessionActivityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -748,21 +750,21 @@ func (s *MediaControllerServer) GetSessionActivity(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetSessionActivity()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSessionActivityResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetSessionInfo(_ context.Context, req *pb.GetSessionInfoRequest) (*pb.GetSessionInfoResponse, error) {
+func (s *MediaControllerServer) GetSessionInfo(ctx context.Context, req *pb.GetSessionInfoRequest) (*pb.GetSessionInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -771,21 +773,21 @@ func (s *MediaControllerServer) GetSessionInfo(_ context.Context, req *pb.GetSes
 
 	result, err := mgr.GetSessionInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSessionInfoResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetSessionToken(_ context.Context, req *pb.GetSessionTokenRequest) (*pb.GetSessionTokenResponse, error) {
+func (s *MediaControllerServer) GetSessionToken(ctx context.Context, req *pb.GetSessionTokenRequest) (*pb.GetSessionTokenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -794,21 +796,21 @@ func (s *MediaControllerServer) GetSessionToken(_ context.Context, req *pb.GetSe
 
 	result, err := mgr.GetSessionToken()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSessionTokenResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) GetTag(_ context.Context, req *pb.GetTagRequest) (*pb.GetTagResponse, error) {
+func (s *MediaControllerServer) GetTag(ctx context.Context, req *pb.GetTagRequest) (*pb.GetTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -817,12 +819,12 @@ func (s *MediaControllerServer) GetTag(_ context.Context, req *pb.GetTagRequest)
 
 	result, err := mgr.GetTag()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTagResponse{Result: result}, nil
 }
 
-func (s *MediaControllerServer) GetTransportControls(_ context.Context, req *pb.GetTransportControlsRequest) (*pb.GetTransportControlsResponse, error) {
+func (s *MediaControllerServer) GetTransportControls(ctx context.Context, req *pb.GetTransportControlsRequest) (*pb.GetTransportControlsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -831,21 +833,21 @@ func (s *MediaControllerServer) GetTransportControls(_ context.Context, req *pb.
 
 	result, err := mgr.GetTransportControls()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTransportControlsResponse{Result: handle}, nil
 }
 
-func (s *MediaControllerServer) RegisterCallback(_ context.Context, req *pb.RegisterCallbackRequest) (*pb.RegisterCallbackResponse, error) {
+func (s *MediaControllerServer) RegisterCallback(ctx context.Context, req *pb.RegisterCallbackRequest) (*pb.RegisterCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -853,12 +855,12 @@ func (s *MediaControllerServer) RegisterCallback(_ context.Context, req *pb.Regi
 	mgr := &jnipkg.MediaController{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RegisterCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterCallbackResponse{}, nil
 }
 
-func (s *MediaControllerServer) SendCommand(_ context.Context, req *pb.SendCommandRequest) (*pb.SendCommandResponse, error) {
+func (s *MediaControllerServer) SendCommand(ctx context.Context, req *pb.SendCommandRequest) (*pb.SendCommandResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -866,12 +868,12 @@ func (s *MediaControllerServer) SendCommand(_ context.Context, req *pb.SendComma
 	mgr := &jnipkg.MediaController{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendCommand(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendCommandResponse{}, nil
 }
 
-func (s *MediaControllerServer) SetVolumeTo(_ context.Context, req *pb.SetVolumeToRequest) (*pb.SetVolumeToResponse, error) {
+func (s *MediaControllerServer) SetVolumeTo(ctx context.Context, req *pb.SetVolumeToRequest) (*pb.SetVolumeToResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -879,12 +881,12 @@ func (s *MediaControllerServer) SetVolumeTo(_ context.Context, req *pb.SetVolume
 	mgr := &jnipkg.MediaController{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetVolumeTo(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVolumeToResponse{}, nil
 }
 
-func (s *MediaControllerServer) UnregisterCallback(_ context.Context, req *pb.UnregisterCallbackRequest) (*pb.UnregisterCallbackResponse, error) {
+func (s *MediaControllerServer) UnregisterCallback(ctx context.Context, req *pb.UnregisterCallbackRequest) (*pb.UnregisterCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -892,7 +894,7 @@ func (s *MediaControllerServer) UnregisterCallback(_ context.Context, req *pb.Un
 	mgr := &jnipkg.MediaController{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UnregisterCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCallbackResponse{}, nil
 }

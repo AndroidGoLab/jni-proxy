@@ -4,10 +4,12 @@ package appfunctions
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appfunctions"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/appfunctions"
@@ -22,22 +24,22 @@ type AppFunctionExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppFunctionExceptionServer) NewAppFunctionException(_ context.Context, req *pb.NewAppFunctionExceptionRequest) (*pb.NewAppFunctionExceptionResponse, error) {
+func (s *AppFunctionExceptionServer) NewAppFunctionException(ctx context.Context, req *pb.NewAppFunctionExceptionRequest) (*pb.NewAppFunctionExceptionResponse, error) {
 	obj, err := jnipkg.NewAppFunctionException(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppFunctionExceptionResponse{Result: handle}, nil
 }
 
-func (s *AppFunctionExceptionServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AppFunctionExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AppFunctionExceptionServer) DescribeContents(_ context.Context, req *pb
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AppFunctionExceptionServer) GetErrorCategory(_ context.Context, req *pb.GetErrorCategoryRequest) (*pb.GetErrorCategoryResponse, error) {
+func (s *AppFunctionExceptionServer) GetErrorCategory(ctx context.Context, req *pb.GetErrorCategoryRequest) (*pb.GetErrorCategoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *AppFunctionExceptionServer) GetErrorCategory(_ context.Context, req *pb
 
 	result, err := mgr.GetErrorCategory()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorCategoryResponse{Result: result}, nil
 }
 
-func (s *AppFunctionExceptionServer) GetErrorCode(_ context.Context, req *pb.GetErrorCodeRequest) (*pb.GetErrorCodeResponse, error) {
+func (s *AppFunctionExceptionServer) GetErrorCode(ctx context.Context, req *pb.GetErrorCodeRequest) (*pb.GetErrorCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *AppFunctionExceptionServer) GetErrorCode(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetErrorCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorCodeResponse{Result: result}, nil
 }
 
-func (s *AppFunctionExceptionServer) GetErrorMessage(_ context.Context, req *pb.GetErrorMessageRequest) (*pb.GetErrorMessageResponse, error) {
+func (s *AppFunctionExceptionServer) GetErrorMessage(ctx context.Context, req *pb.GetErrorMessageRequest) (*pb.GetErrorMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *AppFunctionExceptionServer) GetErrorMessage(_ context.Context, req *pb.
 
 	result, err := mgr.GetErrorMessage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorMessageResponse{Result: result}, nil
 }
 
-func (s *AppFunctionExceptionServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
+func (s *AppFunctionExceptionServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,21 +104,21 @@ func (s *AppFunctionExceptionServer) GetExtras(_ context.Context, req *pb.GetExt
 
 	result, err := mgr.GetExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtrasResponse{Result: handle}, nil
 }
 
-func (s *AppFunctionExceptionServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AppFunctionExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -124,7 +126,7 @@ func (s *AppFunctionExceptionServer) WriteToParcel(_ context.Context, req *pb.Wr
 	mgr := &jnipkg.AppFunctionException{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -136,22 +138,22 @@ type ExecuteAppFunctionResponseServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ExecuteAppFunctionResponseServer) NewExecuteAppFunctionResponse(_ context.Context, req *pb.NewExecuteAppFunctionResponseRequest) (*pb.NewExecuteAppFunctionResponseResponse, error) {
+func (s *ExecuteAppFunctionResponseServer) NewExecuteAppFunctionResponse(ctx context.Context, req *pb.NewExecuteAppFunctionResponseRequest) (*pb.NewExecuteAppFunctionResponseResponse, error) {
 	obj, err := jnipkg.NewExecuteAppFunctionResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewExecuteAppFunctionResponseResponse{Result: handle}, nil
 }
 
-func (s *ExecuteAppFunctionResponseServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ExecuteAppFunctionResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -160,12 +162,12 @@ func (s *ExecuteAppFunctionResponseServer) DescribeContents(_ context.Context, r
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ExecuteAppFunctionResponseServer) GetExtras(_ context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
+func (s *ExecuteAppFunctionResponseServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -174,21 +176,21 @@ func (s *ExecuteAppFunctionResponseServer) GetExtras(_ context.Context, req *pb.
 
 	result, err := mgr.GetExtras()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtrasResponse{Result: handle}, nil
 }
 
-func (s *ExecuteAppFunctionResponseServer) GetResultDocument(_ context.Context, req *pb.GetResultDocumentRequest) (*pb.GetResultDocumentResponse, error) {
+func (s *ExecuteAppFunctionResponseServer) GetResultDocument(ctx context.Context, req *pb.GetResultDocumentRequest) (*pb.GetResultDocumentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -197,21 +199,21 @@ func (s *ExecuteAppFunctionResponseServer) GetResultDocument(_ context.Context, 
 
 	result, err := mgr.GetResultDocument()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetResultDocumentResponse{Result: handle}, nil
 }
 
-func (s *ExecuteAppFunctionResponseServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ExecuteAppFunctionResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -219,7 +221,7 @@ func (s *ExecuteAppFunctionResponseServer) WriteToParcel(_ context.Context, req 
 	mgr := &jnipkg.ExecuteAppFunctionResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

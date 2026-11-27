@@ -4,10 +4,12 @@ package webkit
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/webkit"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/webkit"
@@ -22,22 +24,22 @@ type WebViewServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WebViewServer) NewWebView(_ context.Context, req *pb.NewWebViewRequest) (*pb.NewWebViewResponse, error) {
+func (s *WebViewServer) NewWebView(ctx context.Context, req *pb.NewWebViewRequest) (*pb.NewWebViewResponse, error) {
 	obj, err := jnipkg.NewWebView(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWebViewResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) AddJavascriptInterface(_ context.Context, req *pb.AddJavascriptInterfaceRequest) (*pb.AddJavascriptInterfaceResponse, error) {
+func (s *WebViewServer) AddJavascriptInterface(ctx context.Context, req *pb.AddJavascriptInterfaceRequest) (*pb.AddJavascriptInterfaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *WebViewServer) AddJavascriptInterface(_ context.Context, req *pb.AddJav
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddJavascriptInterface(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddJavascriptInterfaceResponse{}, nil
 }
 
-func (s *WebViewServer) CanGoBack(_ context.Context, req *pb.CanGoBackRequest) (*pb.CanGoBackResponse, error) {
+func (s *WebViewServer) CanGoBack(ctx context.Context, req *pb.CanGoBackRequest) (*pb.CanGoBackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,12 +61,12 @@ func (s *WebViewServer) CanGoBack(_ context.Context, req *pb.CanGoBackRequest) (
 
 	result, err := mgr.CanGoBack()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanGoBackResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) CanGoBackOrForward(_ context.Context, req *pb.CanGoBackOrForwardRequest) (*pb.CanGoBackOrForwardResponse, error) {
+func (s *WebViewServer) CanGoBackOrForward(ctx context.Context, req *pb.CanGoBackOrForwardRequest) (*pb.CanGoBackOrForwardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,12 +75,12 @@ func (s *WebViewServer) CanGoBackOrForward(_ context.Context, req *pb.CanGoBackO
 
 	result, err := mgr.CanGoBackOrForward(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanGoBackOrForwardResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) CanGoForward(_ context.Context, req *pb.CanGoForwardRequest) (*pb.CanGoForwardResponse, error) {
+func (s *WebViewServer) CanGoForward(ctx context.Context, req *pb.CanGoForwardRequest) (*pb.CanGoForwardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -87,12 +89,12 @@ func (s *WebViewServer) CanGoForward(_ context.Context, req *pb.CanGoForwardRequ
 
 	result, err := mgr.CanGoForward()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanGoForwardResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) CanZoomIn(_ context.Context, req *pb.CanZoomInRequest) (*pb.CanZoomInResponse, error) {
+func (s *WebViewServer) CanZoomIn(ctx context.Context, req *pb.CanZoomInRequest) (*pb.CanZoomInResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -101,12 +103,12 @@ func (s *WebViewServer) CanZoomIn(_ context.Context, req *pb.CanZoomInRequest) (
 
 	result, err := mgr.CanZoomIn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanZoomInResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) CanZoomOut(_ context.Context, req *pb.CanZoomOutRequest) (*pb.CanZoomOutResponse, error) {
+func (s *WebViewServer) CanZoomOut(ctx context.Context, req *pb.CanZoomOutRequest) (*pb.CanZoomOutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -115,12 +117,12 @@ func (s *WebViewServer) CanZoomOut(_ context.Context, req *pb.CanZoomOutRequest)
 
 	result, err := mgr.CanZoomOut()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanZoomOutResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) CapturePicture(_ context.Context, req *pb.CapturePictureRequest) (*pb.CapturePictureResponse, error) {
+func (s *WebViewServer) CapturePicture(ctx context.Context, req *pb.CapturePictureRequest) (*pb.CapturePictureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -129,21 +131,21 @@ func (s *WebViewServer) CapturePicture(_ context.Context, req *pb.CapturePicture
 
 	result, err := mgr.CapturePicture()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CapturePictureResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) ClearCache(_ context.Context, req *pb.ClearCacheRequest) (*pb.ClearCacheResponse, error) {
+func (s *WebViewServer) ClearCache(ctx context.Context, req *pb.ClearCacheRequest) (*pb.ClearCacheResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -151,12 +153,12 @@ func (s *WebViewServer) ClearCache(_ context.Context, req *pb.ClearCacheRequest)
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearCache(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearCacheResponse{}, nil
 }
 
-func (s *WebViewServer) ClearFormData(_ context.Context, req *pb.ClearFormDataRequest) (*pb.ClearFormDataResponse, error) {
+func (s *WebViewServer) ClearFormData(ctx context.Context, req *pb.ClearFormDataRequest) (*pb.ClearFormDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -164,12 +166,12 @@ func (s *WebViewServer) ClearFormData(_ context.Context, req *pb.ClearFormDataRe
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearFormData(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearFormDataResponse{}, nil
 }
 
-func (s *WebViewServer) ClearHistory(_ context.Context, req *pb.ClearHistoryRequest) (*pb.ClearHistoryResponse, error) {
+func (s *WebViewServer) ClearHistory(ctx context.Context, req *pb.ClearHistoryRequest) (*pb.ClearHistoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -177,12 +179,12 @@ func (s *WebViewServer) ClearHistory(_ context.Context, req *pb.ClearHistoryRequ
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearHistory(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearHistoryResponse{}, nil
 }
 
-func (s *WebViewServer) ClearMatches(_ context.Context, req *pb.ClearMatchesRequest) (*pb.ClearMatchesResponse, error) {
+func (s *WebViewServer) ClearMatches(ctx context.Context, req *pb.ClearMatchesRequest) (*pb.ClearMatchesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -190,12 +192,12 @@ func (s *WebViewServer) ClearMatches(_ context.Context, req *pb.ClearMatchesRequ
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearMatches(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearMatchesResponse{}, nil
 }
 
-func (s *WebViewServer) ClearSslPreferences(_ context.Context, req *pb.ClearSslPreferencesRequest) (*pb.ClearSslPreferencesResponse, error) {
+func (s *WebViewServer) ClearSslPreferences(ctx context.Context, req *pb.ClearSslPreferencesRequest) (*pb.ClearSslPreferencesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,12 +205,12 @@ func (s *WebViewServer) ClearSslPreferences(_ context.Context, req *pb.ClearSslP
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearSslPreferences(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearSslPreferencesResponse{}, nil
 }
 
-func (s *WebViewServer) ClearView(_ context.Context, req *pb.ClearViewRequest) (*pb.ClearViewResponse, error) {
+func (s *WebViewServer) ClearView(ctx context.Context, req *pb.ClearViewRequest) (*pb.ClearViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -216,12 +218,12 @@ func (s *WebViewServer) ClearView(_ context.Context, req *pb.ClearViewRequest) (
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearView(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearViewResponse{}, nil
 }
 
-func (s *WebViewServer) ComputeScroll(_ context.Context, req *pb.ComputeScrollRequest) (*pb.ComputeScrollResponse, error) {
+func (s *WebViewServer) ComputeScroll(ctx context.Context, req *pb.ComputeScrollRequest) (*pb.ComputeScrollResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -229,12 +231,12 @@ func (s *WebViewServer) ComputeScroll(_ context.Context, req *pb.ComputeScrollRe
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ComputeScroll(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComputeScrollResponse{}, nil
 }
 
-func (s *WebViewServer) CopyBackForwardList(_ context.Context, req *pb.CopyBackForwardListRequest) (*pb.CopyBackForwardListResponse, error) {
+func (s *WebViewServer) CopyBackForwardList(ctx context.Context, req *pb.CopyBackForwardListRequest) (*pb.CopyBackForwardListResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -243,21 +245,21 @@ func (s *WebViewServer) CopyBackForwardList(_ context.Context, req *pb.CopyBackF
 
 	result, err := mgr.CopyBackForwardList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CopyBackForwardListResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) CreatePrintDocumentAdapter0(_ context.Context, req *pb.CreatePrintDocumentAdapter0Request) (*pb.CreatePrintDocumentAdapter0Response, error) {
+func (s *WebViewServer) CreatePrintDocumentAdapter0(ctx context.Context, req *pb.CreatePrintDocumentAdapter0Request) (*pb.CreatePrintDocumentAdapter0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -266,21 +268,21 @@ func (s *WebViewServer) CreatePrintDocumentAdapter0(_ context.Context, req *pb.C
 
 	result, err := mgr.CreatePrintDocumentAdapter0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreatePrintDocumentAdapter0Response{Result: handle}, nil
 }
 
-func (s *WebViewServer) CreatePrintDocumentAdapter1_1(_ context.Context, req *pb.CreatePrintDocumentAdapter1_1Request) (*pb.CreatePrintDocumentAdapter1_1Response, error) {
+func (s *WebViewServer) CreatePrintDocumentAdapter1_1(ctx context.Context, req *pb.CreatePrintDocumentAdapter1_1Request) (*pb.CreatePrintDocumentAdapter1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -289,21 +291,21 @@ func (s *WebViewServer) CreatePrintDocumentAdapter1_1(_ context.Context, req *pb
 
 	result, err := mgr.CreatePrintDocumentAdapter1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreatePrintDocumentAdapter1_1Response{Result: handle}, nil
 }
 
-func (s *WebViewServer) CreateWebMessageChannel(_ context.Context, req *pb.CreateWebMessageChannelRequest) (*pb.CreateWebMessageChannelResponse, error) {
+func (s *WebViewServer) CreateWebMessageChannel(ctx context.Context, req *pb.CreateWebMessageChannelRequest) (*pb.CreateWebMessageChannelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -312,21 +314,21 @@ func (s *WebViewServer) CreateWebMessageChannel(_ context.Context, req *pb.Creat
 
 	result, err := mgr.CreateWebMessageChannel()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateWebMessageChannelResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) Destroy(_ context.Context, req *pb.DestroyRequest) (*pb.DestroyResponse, error) {
+func (s *WebViewServer) Destroy(ctx context.Context, req *pb.DestroyRequest) (*pb.DestroyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -334,12 +336,12 @@ func (s *WebViewServer) Destroy(_ context.Context, req *pb.DestroyRequest) (*pb.
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Destroy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DestroyResponse{}, nil
 }
 
-func (s *WebViewServer) DispatchKeyEvent(_ context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
+func (s *WebViewServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -348,12 +350,12 @@ func (s *WebViewServer) DispatchKeyEvent(_ context.Context, req *pb.DispatchKeyE
 
 	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchKeyEventResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) DocumentHasImages(_ context.Context, req *pb.DocumentHasImagesRequest) (*pb.DocumentHasImagesResponse, error) {
+func (s *WebViewServer) DocumentHasImages(ctx context.Context, req *pb.DocumentHasImagesRequest) (*pb.DocumentHasImagesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -361,12 +363,12 @@ func (s *WebViewServer) DocumentHasImages(_ context.Context, req *pb.DocumentHas
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DocumentHasImages(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DocumentHasImagesResponse{}, nil
 }
 
-func (s *WebViewServer) FindAll(_ context.Context, req *pb.FindAllRequest) (*pb.FindAllResponse, error) {
+func (s *WebViewServer) FindAll(ctx context.Context, req *pb.FindAllRequest) (*pb.FindAllResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -375,12 +377,12 @@ func (s *WebViewServer) FindAll(_ context.Context, req *pb.FindAllRequest) (*pb.
 
 	result, err := mgr.FindAll(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindAllResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) FindAllAsync(_ context.Context, req *pb.FindAllAsyncRequest) (*pb.FindAllAsyncResponse, error) {
+func (s *WebViewServer) FindAllAsync(ctx context.Context, req *pb.FindAllAsyncRequest) (*pb.FindAllAsyncResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -388,12 +390,12 @@ func (s *WebViewServer) FindAllAsync(_ context.Context, req *pb.FindAllAsyncRequ
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FindAllAsync(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindAllAsyncResponse{}, nil
 }
 
-func (s *WebViewServer) FindFocus(_ context.Context, req *pb.FindFocusRequest) (*pb.FindFocusResponse, error) {
+func (s *WebViewServer) FindFocus(ctx context.Context, req *pb.FindFocusRequest) (*pb.FindFocusResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -402,21 +404,21 @@ func (s *WebViewServer) FindFocus(_ context.Context, req *pb.FindFocusRequest) (
 
 	result, err := mgr.FindFocus()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.FindFocusResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) FindNext(_ context.Context, req *pb.FindNextRequest) (*pb.FindNextResponse, error) {
+func (s *WebViewServer) FindNext(ctx context.Context, req *pb.FindNextRequest) (*pb.FindNextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -424,12 +426,12 @@ func (s *WebViewServer) FindNext(_ context.Context, req *pb.FindNextRequest) (*p
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FindNext(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindNextResponse{}, nil
 }
 
-func (s *WebViewServer) FlingScroll(_ context.Context, req *pb.FlingScrollRequest) (*pb.FlingScrollResponse, error) {
+func (s *WebViewServer) FlingScroll(ctx context.Context, req *pb.FlingScrollRequest) (*pb.FlingScrollResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -437,12 +439,12 @@ func (s *WebViewServer) FlingScroll(_ context.Context, req *pb.FlingScrollReques
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FlingScroll(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FlingScrollResponse{}, nil
 }
 
-func (s *WebViewServer) FreeMemory(_ context.Context, req *pb.FreeMemoryRequest) (*pb.FreeMemoryResponse, error) {
+func (s *WebViewServer) FreeMemory(ctx context.Context, req *pb.FreeMemoryRequest) (*pb.FreeMemoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -450,12 +452,12 @@ func (s *WebViewServer) FreeMemory(_ context.Context, req *pb.FreeMemoryRequest)
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FreeMemory(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FreeMemoryResponse{}, nil
 }
 
-func (s *WebViewServer) GetAccessibilityClassName(_ context.Context, req *pb.GetAccessibilityClassNameRequest) (*pb.GetAccessibilityClassNameResponse, error) {
+func (s *WebViewServer) GetAccessibilityClassName(ctx context.Context, req *pb.GetAccessibilityClassNameRequest) (*pb.GetAccessibilityClassNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -464,21 +466,21 @@ func (s *WebViewServer) GetAccessibilityClassName(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetAccessibilityClassName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccessibilityClassNameResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetAccessibilityNodeProvider(_ context.Context, req *pb.GetAccessibilityNodeProviderRequest) (*pb.GetAccessibilityNodeProviderResponse, error) {
+func (s *WebViewServer) GetAccessibilityNodeProvider(ctx context.Context, req *pb.GetAccessibilityNodeProviderRequest) (*pb.GetAccessibilityNodeProviderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -487,21 +489,21 @@ func (s *WebViewServer) GetAccessibilityNodeProvider(_ context.Context, req *pb.
 
 	result, err := mgr.GetAccessibilityNodeProvider()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccessibilityNodeProviderResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetCertificate(_ context.Context, req *pb.GetCertificateRequest) (*pb.GetCertificateResponse, error) {
+func (s *WebViewServer) GetCertificate(ctx context.Context, req *pb.GetCertificateRequest) (*pb.GetCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -510,21 +512,21 @@ func (s *WebViewServer) GetCertificate(_ context.Context, req *pb.GetCertificate
 
 	result, err := mgr.GetCertificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCertificateResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetContentHeight(_ context.Context, req *pb.GetContentHeightRequest) (*pb.GetContentHeightResponse, error) {
+func (s *WebViewServer) GetContentHeight(ctx context.Context, req *pb.GetContentHeightRequest) (*pb.GetContentHeightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -533,12 +535,12 @@ func (s *WebViewServer) GetContentHeight(_ context.Context, req *pb.GetContentHe
 
 	result, err := mgr.GetContentHeight()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetContentHeightResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetFavicon(_ context.Context, req *pb.GetFaviconRequest) (*pb.GetFaviconResponse, error) {
+func (s *WebViewServer) GetFavicon(ctx context.Context, req *pb.GetFaviconRequest) (*pb.GetFaviconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -547,21 +549,21 @@ func (s *WebViewServer) GetFavicon(_ context.Context, req *pb.GetFaviconRequest)
 
 	result, err := mgr.GetFavicon()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFaviconResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetHandler(_ context.Context, req *pb.GetHandlerRequest) (*pb.GetHandlerResponse, error) {
+func (s *WebViewServer) GetHandler(ctx context.Context, req *pb.GetHandlerRequest) (*pb.GetHandlerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -570,21 +572,21 @@ func (s *WebViewServer) GetHandler(_ context.Context, req *pb.GetHandlerRequest)
 
 	result, err := mgr.GetHandler()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHandlerResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetHitTestResult(_ context.Context, req *pb.GetHitTestResultRequest) (*pb.GetHitTestResultResponse, error) {
+func (s *WebViewServer) GetHitTestResult(ctx context.Context, req *pb.GetHitTestResultRequest) (*pb.GetHitTestResultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -593,21 +595,21 @@ func (s *WebViewServer) GetHitTestResult(_ context.Context, req *pb.GetHitTestRe
 
 	result, err := mgr.GetHitTestResult()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHitTestResultResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetHttpAuthUsernamePassword(_ context.Context, req *pb.GetHttpAuthUsernamePasswordRequest) (*pb.GetHttpAuthUsernamePasswordResponse, error) {
+func (s *WebViewServer) GetHttpAuthUsernamePassword(ctx context.Context, req *pb.GetHttpAuthUsernamePasswordRequest) (*pb.GetHttpAuthUsernamePasswordResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -616,21 +618,21 @@ func (s *WebViewServer) GetHttpAuthUsernamePassword(_ context.Context, req *pb.G
 
 	result, err := mgr.GetHttpAuthUsernamePassword(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHttpAuthUsernamePasswordResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetOriginalUrl(_ context.Context, req *pb.GetOriginalUrlRequest) (*pb.GetOriginalUrlResponse, error) {
+func (s *WebViewServer) GetOriginalUrl(ctx context.Context, req *pb.GetOriginalUrlRequest) (*pb.GetOriginalUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -639,12 +641,12 @@ func (s *WebViewServer) GetOriginalUrl(_ context.Context, req *pb.GetOriginalUrl
 
 	result, err := mgr.GetOriginalUrl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOriginalUrlResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetProgress(_ context.Context, req *pb.GetProgressRequest) (*pb.GetProgressResponse, error) {
+func (s *WebViewServer) GetProgress(ctx context.Context, req *pb.GetProgressRequest) (*pb.GetProgressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -653,12 +655,12 @@ func (s *WebViewServer) GetProgress(_ context.Context, req *pb.GetProgressReques
 
 	result, err := mgr.GetProgress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetProgressResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetRendererPriorityWaivedWhenNotVisible(_ context.Context, req *pb.GetRendererPriorityWaivedWhenNotVisibleRequest) (*pb.GetRendererPriorityWaivedWhenNotVisibleResponse, error) {
+func (s *WebViewServer) GetRendererPriorityWaivedWhenNotVisible(ctx context.Context, req *pb.GetRendererPriorityWaivedWhenNotVisibleRequest) (*pb.GetRendererPriorityWaivedWhenNotVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -667,12 +669,12 @@ func (s *WebViewServer) GetRendererPriorityWaivedWhenNotVisible(_ context.Contex
 
 	result, err := mgr.GetRendererPriorityWaivedWhenNotVisible()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRendererPriorityWaivedWhenNotVisibleResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetRendererRequestedPriority(_ context.Context, req *pb.GetRendererRequestedPriorityRequest) (*pb.GetRendererRequestedPriorityResponse, error) {
+func (s *WebViewServer) GetRendererRequestedPriority(ctx context.Context, req *pb.GetRendererRequestedPriorityRequest) (*pb.GetRendererRequestedPriorityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -681,12 +683,12 @@ func (s *WebViewServer) GetRendererRequestedPriority(_ context.Context, req *pb.
 
 	result, err := mgr.GetRendererRequestedPriority()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRendererRequestedPriorityResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetScale(_ context.Context, req *pb.GetScaleRequest) (*pb.GetScaleResponse, error) {
+func (s *WebViewServer) GetScale(ctx context.Context, req *pb.GetScaleRequest) (*pb.GetScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -695,12 +697,12 @@ func (s *WebViewServer) GetScale(_ context.Context, req *pb.GetScaleRequest) (*p
 
 	result, err := mgr.GetScale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetScaleResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetSettings(_ context.Context, req *pb.GetSettingsRequest) (*pb.GetSettingsResponse, error) {
+func (s *WebViewServer) GetSettings(ctx context.Context, req *pb.GetSettingsRequest) (*pb.GetSettingsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -709,21 +711,21 @@ func (s *WebViewServer) GetSettings(_ context.Context, req *pb.GetSettingsReques
 
 	result, err := mgr.GetSettings()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSettingsResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetTextClassifier(_ context.Context, req *pb.GetTextClassifierRequest) (*pb.GetTextClassifierResponse, error) {
+func (s *WebViewServer) GetTextClassifier(ctx context.Context, req *pb.GetTextClassifierRequest) (*pb.GetTextClassifierResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -732,21 +734,21 @@ func (s *WebViewServer) GetTextClassifier(_ context.Context, req *pb.GetTextClas
 
 	result, err := mgr.GetTextClassifier()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTextClassifierResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetTitle(_ context.Context, req *pb.GetTitleRequest) (*pb.GetTitleResponse, error) {
+func (s *WebViewServer) GetTitle(ctx context.Context, req *pb.GetTitleRequest) (*pb.GetTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -755,12 +757,12 @@ func (s *WebViewServer) GetTitle(_ context.Context, req *pb.GetTitleRequest) (*p
 
 	result, err := mgr.GetTitle()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTitleResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetUrl(_ context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
+func (s *WebViewServer) GetUrl(ctx context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -769,12 +771,12 @@ func (s *WebViewServer) GetUrl(_ context.Context, req *pb.GetUrlRequest) (*pb.Ge
 
 	result, err := mgr.GetUrl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUrlResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetWebChromeClient(_ context.Context, req *pb.GetWebChromeClientRequest) (*pb.GetWebChromeClientResponse, error) {
+func (s *WebViewServer) GetWebChromeClient(ctx context.Context, req *pb.GetWebChromeClientRequest) (*pb.GetWebChromeClientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -783,21 +785,21 @@ func (s *WebViewServer) GetWebChromeClient(_ context.Context, req *pb.GetWebChro
 
 	result, err := mgr.GetWebChromeClient()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebChromeClientResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetWebViewClient(_ context.Context, req *pb.GetWebViewClientRequest) (*pb.GetWebViewClientResponse, error) {
+func (s *WebViewServer) GetWebViewClient(ctx context.Context, req *pb.GetWebViewClientRequest) (*pb.GetWebViewClientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -806,21 +808,21 @@ func (s *WebViewServer) GetWebViewClient(_ context.Context, req *pb.GetWebViewCl
 
 	result, err := mgr.GetWebViewClient()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebViewClientResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetWebViewLooper(_ context.Context, req *pb.GetWebViewLooperRequest) (*pb.GetWebViewLooperResponse, error) {
+func (s *WebViewServer) GetWebViewLooper(ctx context.Context, req *pb.GetWebViewLooperRequest) (*pb.GetWebViewLooperResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -829,21 +831,21 @@ func (s *WebViewServer) GetWebViewLooper(_ context.Context, req *pb.GetWebViewLo
 
 	result, err := mgr.GetWebViewLooper()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebViewLooperResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetWebViewRenderProcess(_ context.Context, req *pb.GetWebViewRenderProcessRequest) (*pb.GetWebViewRenderProcessResponse, error) {
+func (s *WebViewServer) GetWebViewRenderProcess(ctx context.Context, req *pb.GetWebViewRenderProcessRequest) (*pb.GetWebViewRenderProcessResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -852,21 +854,21 @@ func (s *WebViewServer) GetWebViewRenderProcess(_ context.Context, req *pb.GetWe
 
 	result, err := mgr.GetWebViewRenderProcess()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebViewRenderProcessResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetWebViewRenderProcessClient(_ context.Context, req *pb.GetWebViewRenderProcessClientRequest) (*pb.GetWebViewRenderProcessClientResponse, error) {
+func (s *WebViewServer) GetWebViewRenderProcessClient(ctx context.Context, req *pb.GetWebViewRenderProcessClientRequest) (*pb.GetWebViewRenderProcessClientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -875,21 +877,21 @@ func (s *WebViewServer) GetWebViewRenderProcessClient(_ context.Context, req *pb
 
 	result, err := mgr.GetWebViewRenderProcessClient()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebViewRenderProcessClientResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GoBack(_ context.Context, req *pb.GoBackRequest) (*pb.GoBackResponse, error) {
+func (s *WebViewServer) GoBack(ctx context.Context, req *pb.GoBackRequest) (*pb.GoBackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -897,12 +899,12 @@ func (s *WebViewServer) GoBack(_ context.Context, req *pb.GoBackRequest) (*pb.Go
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.GoBack(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GoBackResponse{}, nil
 }
 
-func (s *WebViewServer) GoBackOrForward(_ context.Context, req *pb.GoBackOrForwardRequest) (*pb.GoBackOrForwardResponse, error) {
+func (s *WebViewServer) GoBackOrForward(ctx context.Context, req *pb.GoBackOrForwardRequest) (*pb.GoBackOrForwardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -910,12 +912,12 @@ func (s *WebViewServer) GoBackOrForward(_ context.Context, req *pb.GoBackOrForwa
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.GoBackOrForward(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GoBackOrForwardResponse{}, nil
 }
 
-func (s *WebViewServer) GoForward(_ context.Context, req *pb.GoForwardRequest) (*pb.GoForwardResponse, error) {
+func (s *WebViewServer) GoForward(ctx context.Context, req *pb.GoForwardRequest) (*pb.GoForwardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -923,12 +925,12 @@ func (s *WebViewServer) GoForward(_ context.Context, req *pb.GoForwardRequest) (
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.GoForward(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GoForwardResponse{}, nil
 }
 
-func (s *WebViewServer) InvokeZoomPicker(_ context.Context, req *pb.InvokeZoomPickerRequest) (*pb.InvokeZoomPickerResponse, error) {
+func (s *WebViewServer) InvokeZoomPicker(ctx context.Context, req *pb.InvokeZoomPickerRequest) (*pb.InvokeZoomPickerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -936,12 +938,12 @@ func (s *WebViewServer) InvokeZoomPicker(_ context.Context, req *pb.InvokeZoomPi
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.InvokeZoomPicker(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InvokeZoomPickerResponse{}, nil
 }
 
-func (s *WebViewServer) IsPrivateBrowsingEnabled(_ context.Context, req *pb.IsPrivateBrowsingEnabledRequest) (*pb.IsPrivateBrowsingEnabledResponse, error) {
+func (s *WebViewServer) IsPrivateBrowsingEnabled(ctx context.Context, req *pb.IsPrivateBrowsingEnabledRequest) (*pb.IsPrivateBrowsingEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -950,12 +952,12 @@ func (s *WebViewServer) IsPrivateBrowsingEnabled(_ context.Context, req *pb.IsPr
 
 	result, err := mgr.IsPrivateBrowsingEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPrivateBrowsingEnabledResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) IsVisibleToUserForAutofill(_ context.Context, req *pb.IsVisibleToUserForAutofillRequest) (*pb.IsVisibleToUserForAutofillResponse, error) {
+func (s *WebViewServer) IsVisibleToUserForAutofill(ctx context.Context, req *pb.IsVisibleToUserForAutofillRequest) (*pb.IsVisibleToUserForAutofillResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -964,12 +966,12 @@ func (s *WebViewServer) IsVisibleToUserForAutofill(_ context.Context, req *pb.Is
 
 	result, err := mgr.IsVisibleToUserForAutofill(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsVisibleToUserForAutofillResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) LoadData(_ context.Context, req *pb.LoadDataRequest) (*pb.LoadDataResponse, error) {
+func (s *WebViewServer) LoadData(ctx context.Context, req *pb.LoadDataRequest) (*pb.LoadDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -977,12 +979,12 @@ func (s *WebViewServer) LoadData(_ context.Context, req *pb.LoadDataRequest) (*p
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadData(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadDataResponse{}, nil
 }
 
-func (s *WebViewServer) LoadDataWithBaseURL(_ context.Context, req *pb.LoadDataWithBaseURLRequest) (*pb.LoadDataWithBaseURLResponse, error) {
+func (s *WebViewServer) LoadDataWithBaseURL(ctx context.Context, req *pb.LoadDataWithBaseURLRequest) (*pb.LoadDataWithBaseURLResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -990,12 +992,12 @@ func (s *WebViewServer) LoadDataWithBaseURL(_ context.Context, req *pb.LoadDataW
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadDataWithBaseURL(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadDataWithBaseURLResponse{}, nil
 }
 
-func (s *WebViewServer) LoadUrl(_ context.Context, req *pb.LoadUrlRequest) (*pb.LoadUrlResponse, error) {
+func (s *WebViewServer) LoadUrl(ctx context.Context, req *pb.LoadUrlRequest) (*pb.LoadUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1003,12 +1005,12 @@ func (s *WebViewServer) LoadUrl(_ context.Context, req *pb.LoadUrlRequest) (*pb.
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.LoadUrl(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadUrlResponse{}, nil
 }
 
-func (s *WebViewServer) OnApplyWindowInsets(_ context.Context, req *pb.OnApplyWindowInsetsRequest) (*pb.OnApplyWindowInsetsResponse, error) {
+func (s *WebViewServer) OnApplyWindowInsets(ctx context.Context, req *pb.OnApplyWindowInsetsRequest) (*pb.OnApplyWindowInsetsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1017,21 +1019,21 @@ func (s *WebViewServer) OnApplyWindowInsets(_ context.Context, req *pb.OnApplyWi
 
 	result, err := mgr.OnApplyWindowInsets(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnApplyWindowInsetsResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) OnCheckIsTextEditor(_ context.Context, req *pb.OnCheckIsTextEditorRequest) (*pb.OnCheckIsTextEditorResponse, error) {
+func (s *WebViewServer) OnCheckIsTextEditor(ctx context.Context, req *pb.OnCheckIsTextEditorRequest) (*pb.OnCheckIsTextEditorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1040,12 +1042,12 @@ func (s *WebViewServer) OnCheckIsTextEditor(_ context.Context, req *pb.OnCheckIs
 
 	result, err := mgr.OnCheckIsTextEditor()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCheckIsTextEditorResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnChildViewAdded(_ context.Context, req *pb.OnChildViewAddedRequest) (*pb.OnChildViewAddedResponse, error) {
+func (s *WebViewServer) OnChildViewAdded(ctx context.Context, req *pb.OnChildViewAddedRequest) (*pb.OnChildViewAddedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1053,12 +1055,12 @@ func (s *WebViewServer) OnChildViewAdded(_ context.Context, req *pb.OnChildViewA
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnChildViewAdded(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnChildViewAddedResponse{}, nil
 }
 
-func (s *WebViewServer) OnChildViewRemoved(_ context.Context, req *pb.OnChildViewRemovedRequest) (*pb.OnChildViewRemovedResponse, error) {
+func (s *WebViewServer) OnChildViewRemoved(ctx context.Context, req *pb.OnChildViewRemovedRequest) (*pb.OnChildViewRemovedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1066,12 +1068,12 @@ func (s *WebViewServer) OnChildViewRemoved(_ context.Context, req *pb.OnChildVie
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnChildViewRemoved(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnChildViewRemovedResponse{}, nil
 }
 
-func (s *WebViewServer) OnCreateInputConnection(_ context.Context, req *pb.OnCreateInputConnectionRequest) (*pb.OnCreateInputConnectionResponse, error) {
+func (s *WebViewServer) OnCreateInputConnection(ctx context.Context, req *pb.OnCreateInputConnectionRequest) (*pb.OnCreateInputConnectionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1080,21 +1082,21 @@ func (s *WebViewServer) OnCreateInputConnection(_ context.Context, req *pb.OnCre
 
 	result, err := mgr.OnCreateInputConnection(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateInputConnectionResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) OnDragEvent(_ context.Context, req *pb.OnDragEventRequest) (*pb.OnDragEventResponse, error) {
+func (s *WebViewServer) OnDragEvent(ctx context.Context, req *pb.OnDragEventRequest) (*pb.OnDragEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1103,12 +1105,12 @@ func (s *WebViewServer) OnDragEvent(_ context.Context, req *pb.OnDragEventReques
 
 	result, err := mgr.OnDragEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDragEventResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnFinishTemporaryDetach(_ context.Context, req *pb.OnFinishTemporaryDetachRequest) (*pb.OnFinishTemporaryDetachResponse, error) {
+func (s *WebViewServer) OnFinishTemporaryDetach(ctx context.Context, req *pb.OnFinishTemporaryDetachRequest) (*pb.OnFinishTemporaryDetachResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1116,12 +1118,12 @@ func (s *WebViewServer) OnFinishTemporaryDetach(_ context.Context, req *pb.OnFin
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnFinishTemporaryDetach(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnFinishTemporaryDetachResponse{}, nil
 }
 
-func (s *WebViewServer) OnGenericMotionEvent(_ context.Context, req *pb.OnGenericMotionEventRequest) (*pb.OnGenericMotionEventResponse, error) {
+func (s *WebViewServer) OnGenericMotionEvent(ctx context.Context, req *pb.OnGenericMotionEventRequest) (*pb.OnGenericMotionEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1130,12 +1132,12 @@ func (s *WebViewServer) OnGenericMotionEvent(_ context.Context, req *pb.OnGeneri
 
 	result, err := mgr.OnGenericMotionEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnGenericMotionEventResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnGlobalFocusChanged(_ context.Context, req *pb.OnGlobalFocusChangedRequest) (*pb.OnGlobalFocusChangedResponse, error) {
+func (s *WebViewServer) OnGlobalFocusChanged(ctx context.Context, req *pb.OnGlobalFocusChangedRequest) (*pb.OnGlobalFocusChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1143,12 +1145,12 @@ func (s *WebViewServer) OnGlobalFocusChanged(_ context.Context, req *pb.OnGlobal
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnGlobalFocusChanged(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnGlobalFocusChangedResponse{}, nil
 }
 
-func (s *WebViewServer) OnHoverEvent(_ context.Context, req *pb.OnHoverEventRequest) (*pb.OnHoverEventResponse, error) {
+func (s *WebViewServer) OnHoverEvent(ctx context.Context, req *pb.OnHoverEventRequest) (*pb.OnHoverEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1157,12 +1159,12 @@ func (s *WebViewServer) OnHoverEvent(_ context.Context, req *pb.OnHoverEventRequ
 
 	result, err := mgr.OnHoverEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHoverEventResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnKeyDown(_ context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
+func (s *WebViewServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1171,12 +1173,12 @@ func (s *WebViewServer) OnKeyDown(_ context.Context, req *pb.OnKeyDownRequest) (
 
 	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyDownResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnKeyMultiple(_ context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
+func (s *WebViewServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1185,12 +1187,12 @@ func (s *WebViewServer) OnKeyMultiple(_ context.Context, req *pb.OnKeyMultipleRe
 
 	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyMultipleResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnKeyUp(_ context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
+func (s *WebViewServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1199,12 +1201,12 @@ func (s *WebViewServer) OnKeyUp(_ context.Context, req *pb.OnKeyUpRequest) (*pb.
 
 	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyUpResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnPause(_ context.Context, req *pb.OnPauseRequest) (*pb.OnPauseResponse, error) {
+func (s *WebViewServer) OnPause(ctx context.Context, req *pb.OnPauseRequest) (*pb.OnPauseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1212,12 +1214,12 @@ func (s *WebViewServer) OnPause(_ context.Context, req *pb.OnPauseRequest) (*pb.
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPause(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPauseResponse{}, nil
 }
 
-func (s *WebViewServer) OnProvideAutofillVirtualStructure(_ context.Context, req *pb.OnProvideAutofillVirtualStructureRequest) (*pb.OnProvideAutofillVirtualStructureResponse, error) {
+func (s *WebViewServer) OnProvideAutofillVirtualStructure(ctx context.Context, req *pb.OnProvideAutofillVirtualStructureRequest) (*pb.OnProvideAutofillVirtualStructureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1225,12 +1227,12 @@ func (s *WebViewServer) OnProvideAutofillVirtualStructure(_ context.Context, req
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnProvideAutofillVirtualStructure(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProvideAutofillVirtualStructureResponse{}, nil
 }
 
-func (s *WebViewServer) OnProvideContentCaptureStructure(_ context.Context, req *pb.OnProvideContentCaptureStructureRequest) (*pb.OnProvideContentCaptureStructureResponse, error) {
+func (s *WebViewServer) OnProvideContentCaptureStructure(ctx context.Context, req *pb.OnProvideContentCaptureStructureRequest) (*pb.OnProvideContentCaptureStructureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1238,12 +1240,12 @@ func (s *WebViewServer) OnProvideContentCaptureStructure(_ context.Context, req 
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnProvideContentCaptureStructure(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProvideContentCaptureStructureResponse{}, nil
 }
 
-func (s *WebViewServer) OnProvideVirtualStructure(_ context.Context, req *pb.OnProvideVirtualStructureRequest) (*pb.OnProvideVirtualStructureResponse, error) {
+func (s *WebViewServer) OnProvideVirtualStructure(ctx context.Context, req *pb.OnProvideVirtualStructureRequest) (*pb.OnProvideVirtualStructureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1251,12 +1253,12 @@ func (s *WebViewServer) OnProvideVirtualStructure(_ context.Context, req *pb.OnP
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnProvideVirtualStructure(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProvideVirtualStructureResponse{}, nil
 }
 
-func (s *WebViewServer) OnResolvePointerIcon(_ context.Context, req *pb.OnResolvePointerIconRequest) (*pb.OnResolvePointerIconResponse, error) {
+func (s *WebViewServer) OnResolvePointerIcon(ctx context.Context, req *pb.OnResolvePointerIconRequest) (*pb.OnResolvePointerIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1265,21 +1267,21 @@ func (s *WebViewServer) OnResolvePointerIcon(_ context.Context, req *pb.OnResolv
 
 	result, err := mgr.OnResolvePointerIcon(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnResolvePointerIconResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) OnResume(_ context.Context, req *pb.OnResumeRequest) (*pb.OnResumeResponse, error) {
+func (s *WebViewServer) OnResume(ctx context.Context, req *pb.OnResumeRequest) (*pb.OnResumeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1287,12 +1289,12 @@ func (s *WebViewServer) OnResume(_ context.Context, req *pb.OnResumeRequest) (*p
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnResume(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnResumeResponse{}, nil
 }
 
-func (s *WebViewServer) OnStartTemporaryDetach(_ context.Context, req *pb.OnStartTemporaryDetachRequest) (*pb.OnStartTemporaryDetachResponse, error) {
+func (s *WebViewServer) OnStartTemporaryDetach(ctx context.Context, req *pb.OnStartTemporaryDetachRequest) (*pb.OnStartTemporaryDetachResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1300,12 +1302,12 @@ func (s *WebViewServer) OnStartTemporaryDetach(_ context.Context, req *pb.OnStar
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStartTemporaryDetach(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartTemporaryDetachResponse{}, nil
 }
 
-func (s *WebViewServer) OnTouchEvent(_ context.Context, req *pb.OnTouchEventRequest) (*pb.OnTouchEventResponse, error) {
+func (s *WebViewServer) OnTouchEvent(ctx context.Context, req *pb.OnTouchEventRequest) (*pb.OnTouchEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1314,12 +1316,12 @@ func (s *WebViewServer) OnTouchEvent(_ context.Context, req *pb.OnTouchEventRequ
 
 	result, err := mgr.OnTouchEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTouchEventResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnTrackballEvent(_ context.Context, req *pb.OnTrackballEventRequest) (*pb.OnTrackballEventResponse, error) {
+func (s *WebViewServer) OnTrackballEvent(ctx context.Context, req *pb.OnTrackballEventRequest) (*pb.OnTrackballEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1328,12 +1330,12 @@ func (s *WebViewServer) OnTrackballEvent(_ context.Context, req *pb.OnTrackballE
 
 	result, err := mgr.OnTrackballEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTrackballEventResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OnWindowFocusChanged(_ context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
+func (s *WebViewServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1341,12 +1343,12 @@ func (s *WebViewServer) OnWindowFocusChanged(_ context.Context, req *pb.OnWindow
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWindowFocusChanged(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowFocusChangedResponse{}, nil
 }
 
-func (s *WebViewServer) OverlayHorizontalScrollbar(_ context.Context, req *pb.OverlayHorizontalScrollbarRequest) (*pb.OverlayHorizontalScrollbarResponse, error) {
+func (s *WebViewServer) OverlayHorizontalScrollbar(ctx context.Context, req *pb.OverlayHorizontalScrollbarRequest) (*pb.OverlayHorizontalScrollbarResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1355,12 +1357,12 @@ func (s *WebViewServer) OverlayHorizontalScrollbar(_ context.Context, req *pb.Ov
 
 	result, err := mgr.OverlayHorizontalScrollbar()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OverlayHorizontalScrollbarResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) OverlayVerticalScrollbar(_ context.Context, req *pb.OverlayVerticalScrollbarRequest) (*pb.OverlayVerticalScrollbarResponse, error) {
+func (s *WebViewServer) OverlayVerticalScrollbar(ctx context.Context, req *pb.OverlayVerticalScrollbarRequest) (*pb.OverlayVerticalScrollbarResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1369,12 +1371,12 @@ func (s *WebViewServer) OverlayVerticalScrollbar(_ context.Context, req *pb.Over
 
 	result, err := mgr.OverlayVerticalScrollbar()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OverlayVerticalScrollbarResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) PageDown(_ context.Context, req *pb.PageDownRequest) (*pb.PageDownResponse, error) {
+func (s *WebViewServer) PageDown(ctx context.Context, req *pb.PageDownRequest) (*pb.PageDownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1383,12 +1385,12 @@ func (s *WebViewServer) PageDown(_ context.Context, req *pb.PageDownRequest) (*p
 
 	result, err := mgr.PageDown(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PageDownResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) PageUp(_ context.Context, req *pb.PageUpRequest) (*pb.PageUpResponse, error) {
+func (s *WebViewServer) PageUp(ctx context.Context, req *pb.PageUpRequest) (*pb.PageUpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1397,12 +1399,12 @@ func (s *WebViewServer) PageUp(_ context.Context, req *pb.PageUpRequest) (*pb.Pa
 
 	result, err := mgr.PageUp(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PageUpResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) PauseTimers(_ context.Context, req *pb.PauseTimersRequest) (*pb.PauseTimersResponse, error) {
+func (s *WebViewServer) PauseTimers(ctx context.Context, req *pb.PauseTimersRequest) (*pb.PauseTimersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1410,12 +1412,12 @@ func (s *WebViewServer) PauseTimers(_ context.Context, req *pb.PauseTimersReques
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.PauseTimers(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PauseTimersResponse{}, nil
 }
 
-func (s *WebViewServer) PerformLongClick(_ context.Context, req *pb.PerformLongClickRequest) (*pb.PerformLongClickResponse, error) {
+func (s *WebViewServer) PerformLongClick(ctx context.Context, req *pb.PerformLongClickRequest) (*pb.PerformLongClickResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1424,12 +1426,12 @@ func (s *WebViewServer) PerformLongClick(_ context.Context, req *pb.PerformLongC
 
 	result, err := mgr.PerformLongClick()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PerformLongClickResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) PostUrl(_ context.Context, req *pb.PostUrlRequest) (*pb.PostUrlResponse, error) {
+func (s *WebViewServer) PostUrl(ctx context.Context, req *pb.PostUrlRequest) (*pb.PostUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1437,12 +1439,12 @@ func (s *WebViewServer) PostUrl(_ context.Context, req *pb.PostUrlRequest) (*pb.
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.PostUrl(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PostUrlResponse{}, nil
 }
 
-func (s *WebViewServer) PostVisualStateCallback(_ context.Context, req *pb.PostVisualStateCallbackRequest) (*pb.PostVisualStateCallbackResponse, error) {
+func (s *WebViewServer) PostVisualStateCallback(ctx context.Context, req *pb.PostVisualStateCallbackRequest) (*pb.PostVisualStateCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1450,12 +1452,12 @@ func (s *WebViewServer) PostVisualStateCallback(_ context.Context, req *pb.PostV
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.PostVisualStateCallback(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PostVisualStateCallbackResponse{}, nil
 }
 
-func (s *WebViewServer) PostWebMessage(_ context.Context, req *pb.PostWebMessageRequest) (*pb.PostWebMessageResponse, error) {
+func (s *WebViewServer) PostWebMessage(ctx context.Context, req *pb.PostWebMessageRequest) (*pb.PostWebMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1463,12 +1465,12 @@ func (s *WebViewServer) PostWebMessage(_ context.Context, req *pb.PostWebMessage
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.PostWebMessage(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PostWebMessageResponse{}, nil
 }
 
-func (s *WebViewServer) Reload(_ context.Context, req *pb.ReloadRequest) (*pb.ReloadResponse, error) {
+func (s *WebViewServer) Reload(ctx context.Context, req *pb.ReloadRequest) (*pb.ReloadResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1476,12 +1478,12 @@ func (s *WebViewServer) Reload(_ context.Context, req *pb.ReloadRequest) (*pb.Re
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reload(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReloadResponse{}, nil
 }
 
-func (s *WebViewServer) RemoveJavascriptInterface(_ context.Context, req *pb.RemoveJavascriptInterfaceRequest) (*pb.RemoveJavascriptInterfaceResponse, error) {
+func (s *WebViewServer) RemoveJavascriptInterface(ctx context.Context, req *pb.RemoveJavascriptInterfaceRequest) (*pb.RemoveJavascriptInterfaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1489,12 +1491,12 @@ func (s *WebViewServer) RemoveJavascriptInterface(_ context.Context, req *pb.Rem
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveJavascriptInterface(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveJavascriptInterfaceResponse{}, nil
 }
 
-func (s *WebViewServer) RequestChildRectangleOnScreen(_ context.Context, req *pb.RequestChildRectangleOnScreenRequest) (*pb.RequestChildRectangleOnScreenResponse, error) {
+func (s *WebViewServer) RequestChildRectangleOnScreen(ctx context.Context, req *pb.RequestChildRectangleOnScreenRequest) (*pb.RequestChildRectangleOnScreenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1503,12 +1505,12 @@ func (s *WebViewServer) RequestChildRectangleOnScreen(_ context.Context, req *pb
 
 	result, err := mgr.RequestChildRectangleOnScreen(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestChildRectangleOnScreenResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) RequestFocus(_ context.Context, req *pb.RequestFocusRequest) (*pb.RequestFocusResponse, error) {
+func (s *WebViewServer) RequestFocus(ctx context.Context, req *pb.RequestFocusRequest) (*pb.RequestFocusResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1517,12 +1519,12 @@ func (s *WebViewServer) RequestFocus(_ context.Context, req *pb.RequestFocusRequ
 
 	result, err := mgr.RequestFocus(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestFocusResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) RequestFocusNodeHref(_ context.Context, req *pb.RequestFocusNodeHrefRequest) (*pb.RequestFocusNodeHrefResponse, error) {
+func (s *WebViewServer) RequestFocusNodeHref(ctx context.Context, req *pb.RequestFocusNodeHrefRequest) (*pb.RequestFocusNodeHrefResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1530,12 +1532,12 @@ func (s *WebViewServer) RequestFocusNodeHref(_ context.Context, req *pb.RequestF
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RequestFocusNodeHref(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestFocusNodeHrefResponse{}, nil
 }
 
-func (s *WebViewServer) RequestImageRef(_ context.Context, req *pb.RequestImageRefRequest) (*pb.RequestImageRefResponse, error) {
+func (s *WebViewServer) RequestImageRef(ctx context.Context, req *pb.RequestImageRefRequest) (*pb.RequestImageRefResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1543,12 +1545,12 @@ func (s *WebViewServer) RequestImageRef(_ context.Context, req *pb.RequestImageR
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RequestImageRef(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestImageRefResponse{}, nil
 }
 
-func (s *WebViewServer) RestoreState(_ context.Context, req *pb.RestoreStateRequest) (*pb.RestoreStateResponse, error) {
+func (s *WebViewServer) RestoreState(ctx context.Context, req *pb.RestoreStateRequest) (*pb.RestoreStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1557,21 +1559,21 @@ func (s *WebViewServer) RestoreState(_ context.Context, req *pb.RestoreStateRequ
 
 	result, err := mgr.RestoreState(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RestoreStateResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) ResumeTimers(_ context.Context, req *pb.ResumeTimersRequest) (*pb.ResumeTimersResponse, error) {
+func (s *WebViewServer) ResumeTimers(ctx context.Context, req *pb.ResumeTimersRequest) (*pb.ResumeTimersResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1579,12 +1581,12 @@ func (s *WebViewServer) ResumeTimers(_ context.Context, req *pb.ResumeTimersRequ
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ResumeTimers(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResumeTimersResponse{}, nil
 }
 
-func (s *WebViewServer) SavePassword(_ context.Context, req *pb.SavePasswordRequest) (*pb.SavePasswordResponse, error) {
+func (s *WebViewServer) SavePassword(ctx context.Context, req *pb.SavePasswordRequest) (*pb.SavePasswordResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1592,12 +1594,12 @@ func (s *WebViewServer) SavePassword(_ context.Context, req *pb.SavePasswordRequ
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SavePassword(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SavePasswordResponse{}, nil
 }
 
-func (s *WebViewServer) SaveState(_ context.Context, req *pb.SaveStateRequest) (*pb.SaveStateResponse, error) {
+func (s *WebViewServer) SaveState(ctx context.Context, req *pb.SaveStateRequest) (*pb.SaveStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1606,21 +1608,21 @@ func (s *WebViewServer) SaveState(_ context.Context, req *pb.SaveStateRequest) (
 
 	result, err := mgr.SaveState(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SaveStateResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) SaveWebArchive(_ context.Context, req *pb.SaveWebArchiveRequest) (*pb.SaveWebArchiveResponse, error) {
+func (s *WebViewServer) SaveWebArchive(ctx context.Context, req *pb.SaveWebArchiveRequest) (*pb.SaveWebArchiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1628,12 +1630,12 @@ func (s *WebViewServer) SaveWebArchive(_ context.Context, req *pb.SaveWebArchive
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SaveWebArchive(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SaveWebArchiveResponse{}, nil
 }
 
-func (s *WebViewServer) SetBackgroundColor(_ context.Context, req *pb.SetBackgroundColorRequest) (*pb.SetBackgroundColorResponse, error) {
+func (s *WebViewServer) SetBackgroundColor(ctx context.Context, req *pb.SetBackgroundColorRequest) (*pb.SetBackgroundColorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1641,12 +1643,12 @@ func (s *WebViewServer) SetBackgroundColor(_ context.Context, req *pb.SetBackgro
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetBackgroundColor(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBackgroundColorResponse{}, nil
 }
 
-func (s *WebViewServer) SetCertificate(_ context.Context, req *pb.SetCertificateRequest) (*pb.SetCertificateResponse, error) {
+func (s *WebViewServer) SetCertificate(ctx context.Context, req *pb.SetCertificateRequest) (*pb.SetCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1654,12 +1656,12 @@ func (s *WebViewServer) SetCertificate(_ context.Context, req *pb.SetCertificate
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCertificate(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCertificateResponse{}, nil
 }
 
-func (s *WebViewServer) SetDownloadListener(_ context.Context, req *pb.SetDownloadListenerRequest) (*pb.SetDownloadListenerResponse, error) {
+func (s *WebViewServer) SetDownloadListener(ctx context.Context, req *pb.SetDownloadListenerRequest) (*pb.SetDownloadListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1667,12 +1669,12 @@ func (s *WebViewServer) SetDownloadListener(_ context.Context, req *pb.SetDownlo
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDownloadListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDownloadListenerResponse{}, nil
 }
 
-func (s *WebViewServer) SetFindListener(_ context.Context, req *pb.SetFindListenerRequest) (*pb.SetFindListenerResponse, error) {
+func (s *WebViewServer) SetFindListener(ctx context.Context, req *pb.SetFindListenerRequest) (*pb.SetFindListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1680,12 +1682,12 @@ func (s *WebViewServer) SetFindListener(_ context.Context, req *pb.SetFindListen
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFindListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFindListenerResponse{}, nil
 }
 
-func (s *WebViewServer) SetHorizontalScrollbarOverlay(_ context.Context, req *pb.SetHorizontalScrollbarOverlayRequest) (*pb.SetHorizontalScrollbarOverlayResponse, error) {
+func (s *WebViewServer) SetHorizontalScrollbarOverlay(ctx context.Context, req *pb.SetHorizontalScrollbarOverlayRequest) (*pb.SetHorizontalScrollbarOverlayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1693,12 +1695,12 @@ func (s *WebViewServer) SetHorizontalScrollbarOverlay(_ context.Context, req *pb
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetHorizontalScrollbarOverlay(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHorizontalScrollbarOverlayResponse{}, nil
 }
 
-func (s *WebViewServer) SetHttpAuthUsernamePassword(_ context.Context, req *pb.SetHttpAuthUsernamePasswordRequest) (*pb.SetHttpAuthUsernamePasswordResponse, error) {
+func (s *WebViewServer) SetHttpAuthUsernamePassword(ctx context.Context, req *pb.SetHttpAuthUsernamePasswordRequest) (*pb.SetHttpAuthUsernamePasswordResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1706,12 +1708,12 @@ func (s *WebViewServer) SetHttpAuthUsernamePassword(_ context.Context, req *pb.S
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetHttpAuthUsernamePassword(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHttpAuthUsernamePasswordResponse{}, nil
 }
 
-func (s *WebViewServer) SetInitialScale(_ context.Context, req *pb.SetInitialScaleRequest) (*pb.SetInitialScaleResponse, error) {
+func (s *WebViewServer) SetInitialScale(ctx context.Context, req *pb.SetInitialScaleRequest) (*pb.SetInitialScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1719,12 +1721,12 @@ func (s *WebViewServer) SetInitialScale(_ context.Context, req *pb.SetInitialSca
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetInitialScale(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInitialScaleResponse{}, nil
 }
 
-func (s *WebViewServer) SetLayerType(_ context.Context, req *pb.SetLayerTypeRequest) (*pb.SetLayerTypeResponse, error) {
+func (s *WebViewServer) SetLayerType(ctx context.Context, req *pb.SetLayerTypeRequest) (*pb.SetLayerTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1732,12 +1734,12 @@ func (s *WebViewServer) SetLayerType(_ context.Context, req *pb.SetLayerTypeRequ
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLayerType(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLayerTypeResponse{}, nil
 }
 
-func (s *WebViewServer) SetLayoutParams(_ context.Context, req *pb.SetLayoutParamsRequest) (*pb.SetLayoutParamsResponse, error) {
+func (s *WebViewServer) SetLayoutParams(ctx context.Context, req *pb.SetLayoutParamsRequest) (*pb.SetLayoutParamsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1745,12 +1747,12 @@ func (s *WebViewServer) SetLayoutParams(_ context.Context, req *pb.SetLayoutPara
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLayoutParams(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLayoutParamsResponse{}, nil
 }
 
-func (s *WebViewServer) SetMapTrackballToArrowKeys(_ context.Context, req *pb.SetMapTrackballToArrowKeysRequest) (*pb.SetMapTrackballToArrowKeysResponse, error) {
+func (s *WebViewServer) SetMapTrackballToArrowKeys(ctx context.Context, req *pb.SetMapTrackballToArrowKeysRequest) (*pb.SetMapTrackballToArrowKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1758,12 +1760,12 @@ func (s *WebViewServer) SetMapTrackballToArrowKeys(_ context.Context, req *pb.Se
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMapTrackballToArrowKeys(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMapTrackballToArrowKeysResponse{}, nil
 }
 
-func (s *WebViewServer) SetNetworkAvailable(_ context.Context, req *pb.SetNetworkAvailableRequest) (*pb.SetNetworkAvailableResponse, error) {
+func (s *WebViewServer) SetNetworkAvailable(ctx context.Context, req *pb.SetNetworkAvailableRequest) (*pb.SetNetworkAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1771,12 +1773,12 @@ func (s *WebViewServer) SetNetworkAvailable(_ context.Context, req *pb.SetNetwor
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetNetworkAvailable(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNetworkAvailableResponse{}, nil
 }
 
-func (s *WebViewServer) SetOverScrollMode(_ context.Context, req *pb.SetOverScrollModeRequest) (*pb.SetOverScrollModeResponse, error) {
+func (s *WebViewServer) SetOverScrollMode(ctx context.Context, req *pb.SetOverScrollModeRequest) (*pb.SetOverScrollModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1784,12 +1786,12 @@ func (s *WebViewServer) SetOverScrollMode(_ context.Context, req *pb.SetOverScro
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOverScrollMode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOverScrollModeResponse{}, nil
 }
 
-func (s *WebViewServer) SetPictureListener(_ context.Context, req *pb.SetPictureListenerRequest) (*pb.SetPictureListenerResponse, error) {
+func (s *WebViewServer) SetPictureListener(ctx context.Context, req *pb.SetPictureListenerRequest) (*pb.SetPictureListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1797,12 +1799,12 @@ func (s *WebViewServer) SetPictureListener(_ context.Context, req *pb.SetPicture
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPictureListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPictureListenerResponse{}, nil
 }
 
-func (s *WebViewServer) SetRendererPriorityPolicy(_ context.Context, req *pb.SetRendererPriorityPolicyRequest) (*pb.SetRendererPriorityPolicyResponse, error) {
+func (s *WebViewServer) SetRendererPriorityPolicy(ctx context.Context, req *pb.SetRendererPriorityPolicyRequest) (*pb.SetRendererPriorityPolicyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1810,12 +1812,12 @@ func (s *WebViewServer) SetRendererPriorityPolicy(_ context.Context, req *pb.Set
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRendererPriorityPolicy(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRendererPriorityPolicyResponse{}, nil
 }
 
-func (s *WebViewServer) SetScrollBarStyle(_ context.Context, req *pb.SetScrollBarStyleRequest) (*pb.SetScrollBarStyleResponse, error) {
+func (s *WebViewServer) SetScrollBarStyle(ctx context.Context, req *pb.SetScrollBarStyleRequest) (*pb.SetScrollBarStyleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1823,12 +1825,12 @@ func (s *WebViewServer) SetScrollBarStyle(_ context.Context, req *pb.SetScrollBa
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetScrollBarStyle(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetScrollBarStyleResponse{}, nil
 }
 
-func (s *WebViewServer) SetTextClassifier(_ context.Context, req *pb.SetTextClassifierRequest) (*pb.SetTextClassifierResponse, error) {
+func (s *WebViewServer) SetTextClassifier(ctx context.Context, req *pb.SetTextClassifierRequest) (*pb.SetTextClassifierResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1836,12 +1838,12 @@ func (s *WebViewServer) SetTextClassifier(_ context.Context, req *pb.SetTextClas
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTextClassifier(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTextClassifierResponse{}, nil
 }
 
-func (s *WebViewServer) SetVerticalScrollbarOverlay(_ context.Context, req *pb.SetVerticalScrollbarOverlayRequest) (*pb.SetVerticalScrollbarOverlayResponse, error) {
+func (s *WebViewServer) SetVerticalScrollbarOverlay(ctx context.Context, req *pb.SetVerticalScrollbarOverlayRequest) (*pb.SetVerticalScrollbarOverlayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1849,12 +1851,12 @@ func (s *WebViewServer) SetVerticalScrollbarOverlay(_ context.Context, req *pb.S
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetVerticalScrollbarOverlay(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVerticalScrollbarOverlayResponse{}, nil
 }
 
-func (s *WebViewServer) SetWebChromeClient(_ context.Context, req *pb.SetWebChromeClientRequest) (*pb.SetWebChromeClientResponse, error) {
+func (s *WebViewServer) SetWebChromeClient(ctx context.Context, req *pb.SetWebChromeClientRequest) (*pb.SetWebChromeClientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1862,12 +1864,12 @@ func (s *WebViewServer) SetWebChromeClient(_ context.Context, req *pb.SetWebChro
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWebChromeClient(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWebChromeClientResponse{}, nil
 }
 
-func (s *WebViewServer) SetWebViewClient(_ context.Context, req *pb.SetWebViewClientRequest) (*pb.SetWebViewClientResponse, error) {
+func (s *WebViewServer) SetWebViewClient(ctx context.Context, req *pb.SetWebViewClientRequest) (*pb.SetWebViewClientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1875,12 +1877,12 @@ func (s *WebViewServer) SetWebViewClient(_ context.Context, req *pb.SetWebViewCl
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWebViewClient(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWebViewClientResponse{}, nil
 }
 
-func (s *WebViewServer) SetWebViewRenderProcessClient1(_ context.Context, req *pb.SetWebViewRenderProcessClient1Request) (*pb.SetWebViewRenderProcessClient1Response, error) {
+func (s *WebViewServer) SetWebViewRenderProcessClient1(ctx context.Context, req *pb.SetWebViewRenderProcessClient1Request) (*pb.SetWebViewRenderProcessClient1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1888,12 +1890,12 @@ func (s *WebViewServer) SetWebViewRenderProcessClient1(_ context.Context, req *p
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWebViewRenderProcessClient1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWebViewRenderProcessClient1Response{}, nil
 }
 
-func (s *WebViewServer) SetWebViewRenderProcessClient2_1(_ context.Context, req *pb.SetWebViewRenderProcessClient2_1Request) (*pb.SetWebViewRenderProcessClient2_1Response, error) {
+func (s *WebViewServer) SetWebViewRenderProcessClient2_1(ctx context.Context, req *pb.SetWebViewRenderProcessClient2_1Request) (*pb.SetWebViewRenderProcessClient2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1901,12 +1903,12 @@ func (s *WebViewServer) SetWebViewRenderProcessClient2_1(_ context.Context, req 
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWebViewRenderProcessClient2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWebViewRenderProcessClient2_1Response{}, nil
 }
 
-func (s *WebViewServer) ShouldDelayChildPressedState(_ context.Context, req *pb.ShouldDelayChildPressedStateRequest) (*pb.ShouldDelayChildPressedStateResponse, error) {
+func (s *WebViewServer) ShouldDelayChildPressedState(ctx context.Context, req *pb.ShouldDelayChildPressedStateRequest) (*pb.ShouldDelayChildPressedStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1915,12 +1917,12 @@ func (s *WebViewServer) ShouldDelayChildPressedState(_ context.Context, req *pb.
 
 	result, err := mgr.ShouldDelayChildPressedState()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldDelayChildPressedStateResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) ShowFindDialog(_ context.Context, req *pb.ShowFindDialogRequest) (*pb.ShowFindDialogResponse, error) {
+func (s *WebViewServer) ShowFindDialog(ctx context.Context, req *pb.ShowFindDialogRequest) (*pb.ShowFindDialogResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1929,12 +1931,12 @@ func (s *WebViewServer) ShowFindDialog(_ context.Context, req *pb.ShowFindDialog
 
 	result, err := mgr.ShowFindDialog(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowFindDialogResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) StopLoading(_ context.Context, req *pb.StopLoadingRequest) (*pb.StopLoadingResponse, error) {
+func (s *WebViewServer) StopLoading(ctx context.Context, req *pb.StopLoadingRequest) (*pb.StopLoadingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1942,12 +1944,12 @@ func (s *WebViewServer) StopLoading(_ context.Context, req *pb.StopLoadingReques
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StopLoading(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopLoadingResponse{}, nil
 }
 
-func (s *WebViewServer) ZoomBy(_ context.Context, req *pb.ZoomByRequest) (*pb.ZoomByResponse, error) {
+func (s *WebViewServer) ZoomBy(ctx context.Context, req *pb.ZoomByRequest) (*pb.ZoomByResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1955,12 +1957,12 @@ func (s *WebViewServer) ZoomBy(_ context.Context, req *pb.ZoomByRequest) (*pb.Zo
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ZoomBy(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ZoomByResponse{}, nil
 }
 
-func (s *WebViewServer) ZoomIn(_ context.Context, req *pb.ZoomInRequest) (*pb.ZoomInResponse, error) {
+func (s *WebViewServer) ZoomIn(ctx context.Context, req *pb.ZoomInRequest) (*pb.ZoomInResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1969,12 +1971,12 @@ func (s *WebViewServer) ZoomIn(_ context.Context, req *pb.ZoomInRequest) (*pb.Zo
 
 	result, err := mgr.ZoomIn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ZoomInResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) ZoomOut(_ context.Context, req *pb.ZoomOutRequest) (*pb.ZoomOutResponse, error) {
+func (s *WebViewServer) ZoomOut(ctx context.Context, req *pb.ZoomOutRequest) (*pb.ZoomOutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1983,12 +1985,12 @@ func (s *WebViewServer) ZoomOut(_ context.Context, req *pb.ZoomOutRequest) (*pb.
 
 	result, err := mgr.ZoomOut()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ZoomOutResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) ClearClientCertPreferences(_ context.Context, req *pb.ClearClientCertPreferencesRequest) (*pb.ClearClientCertPreferencesResponse, error) {
+func (s *WebViewServer) ClearClientCertPreferences(ctx context.Context, req *pb.ClearClientCertPreferencesRequest) (*pb.ClearClientCertPreferencesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1996,12 +1998,12 @@ func (s *WebViewServer) ClearClientCertPreferences(_ context.Context, req *pb.Cl
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearClientCertPreferences(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearClientCertPreferencesResponse{}, nil
 }
 
-func (s *WebViewServer) DisableWebView(_ context.Context, req *pb.DisableWebViewRequest) (*pb.DisableWebViewResponse, error) {
+func (s *WebViewServer) DisableWebView(ctx context.Context, req *pb.DisableWebViewRequest) (*pb.DisableWebViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2009,12 +2011,12 @@ func (s *WebViewServer) DisableWebView(_ context.Context, req *pb.DisableWebView
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DisableWebView(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisableWebViewResponse{}, nil
 }
 
-func (s *WebViewServer) EnableSlowWholeDocumentDraw(_ context.Context, req *pb.EnableSlowWholeDocumentDrawRequest) (*pb.EnableSlowWholeDocumentDrawResponse, error) {
+func (s *WebViewServer) EnableSlowWholeDocumentDraw(ctx context.Context, req *pb.EnableSlowWholeDocumentDrawRequest) (*pb.EnableSlowWholeDocumentDrawResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2022,12 +2024,12 @@ func (s *WebViewServer) EnableSlowWholeDocumentDraw(_ context.Context, req *pb.E
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EnableSlowWholeDocumentDraw(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableSlowWholeDocumentDrawResponse{}, nil
 }
 
-func (s *WebViewServer) FindAddress(_ context.Context, req *pb.FindAddressRequest) (*pb.FindAddressResponse, error) {
+func (s *WebViewServer) FindAddress(ctx context.Context, req *pb.FindAddressRequest) (*pb.FindAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2036,12 +2038,12 @@ func (s *WebViewServer) FindAddress(_ context.Context, req *pb.FindAddressReques
 
 	result, err := mgr.FindAddress(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindAddressResponse{Result: result}, nil
 }
 
-func (s *WebViewServer) GetCurrentWebViewPackage(_ context.Context, req *pb.GetCurrentWebViewPackageRequest) (*pb.GetCurrentWebViewPackageResponse, error) {
+func (s *WebViewServer) GetCurrentWebViewPackage(ctx context.Context, req *pb.GetCurrentWebViewPackageRequest) (*pb.GetCurrentWebViewPackageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2050,21 +2052,21 @@ func (s *WebViewServer) GetCurrentWebViewPackage(_ context.Context, req *pb.GetC
 
 	result, err := mgr.GetCurrentWebViewPackage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrentWebViewPackageResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetSafeBrowsingPrivacyPolicyUrl(_ context.Context, req *pb.GetSafeBrowsingPrivacyPolicyUrlRequest) (*pb.GetSafeBrowsingPrivacyPolicyUrlResponse, error) {
+func (s *WebViewServer) GetSafeBrowsingPrivacyPolicyUrl(ctx context.Context, req *pb.GetSafeBrowsingPrivacyPolicyUrlRequest) (*pb.GetSafeBrowsingPrivacyPolicyUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2073,21 +2075,21 @@ func (s *WebViewServer) GetSafeBrowsingPrivacyPolicyUrl(_ context.Context, req *
 
 	result, err := mgr.GetSafeBrowsingPrivacyPolicyUrl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSafeBrowsingPrivacyPolicyUrlResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) GetWebViewClassLoader(_ context.Context, req *pb.GetWebViewClassLoaderRequest) (*pb.GetWebViewClassLoaderResponse, error) {
+func (s *WebViewServer) GetWebViewClassLoader(ctx context.Context, req *pb.GetWebViewClassLoaderRequest) (*pb.GetWebViewClassLoaderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2096,21 +2098,21 @@ func (s *WebViewServer) GetWebViewClassLoader(_ context.Context, req *pb.GetWebV
 
 	result, err := mgr.GetWebViewClassLoader()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebViewClassLoaderResponse{Result: handle}, nil
 }
 
-func (s *WebViewServer) SetDataDirectorySuffix(_ context.Context, req *pb.SetDataDirectorySuffixRequest) (*pb.SetDataDirectorySuffixResponse, error) {
+func (s *WebViewServer) SetDataDirectorySuffix(ctx context.Context, req *pb.SetDataDirectorySuffixRequest) (*pb.SetDataDirectorySuffixResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2118,12 +2120,12 @@ func (s *WebViewServer) SetDataDirectorySuffix(_ context.Context, req *pb.SetDat
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDataDirectorySuffix(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDataDirectorySuffixResponse{}, nil
 }
 
-func (s *WebViewServer) SetWebContentsDebuggingEnabled(_ context.Context, req *pb.SetWebContentsDebuggingEnabledRequest) (*pb.SetWebContentsDebuggingEnabledResponse, error) {
+func (s *WebViewServer) SetWebContentsDebuggingEnabled(ctx context.Context, req *pb.SetWebContentsDebuggingEnabledRequest) (*pb.SetWebContentsDebuggingEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2131,7 +2133,7 @@ func (s *WebViewServer) SetWebContentsDebuggingEnabled(_ context.Context, req *p
 	mgr := &jnipkg.WebView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetWebContentsDebuggingEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWebContentsDebuggingEnabledResponse{}, nil
 }
@@ -2143,22 +2145,22 @@ type WebViewClientServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WebViewClientServer) NewWebViewClient(_ context.Context, req *pb.NewWebViewClientRequest) (*pb.NewWebViewClientResponse, error) {
+func (s *WebViewClientServer) NewWebViewClient(ctx context.Context, req *pb.NewWebViewClientRequest) (*pb.NewWebViewClientResponse, error) {
 	obj, err := jnipkg.NewWebViewClient(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWebViewClientResponse{Result: handle}, nil
 }
 
-func (s *WebViewClientServer) DoUpdateVisitedHistory(_ context.Context, req *pb.DoUpdateVisitedHistoryRequest) (*pb.DoUpdateVisitedHistoryResponse, error) {
+func (s *WebViewClientServer) DoUpdateVisitedHistory(ctx context.Context, req *pb.DoUpdateVisitedHistoryRequest) (*pb.DoUpdateVisitedHistoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2166,12 +2168,12 @@ func (s *WebViewClientServer) DoUpdateVisitedHistory(_ context.Context, req *pb.
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DoUpdateVisitedHistory(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DoUpdateVisitedHistoryResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnFormResubmission(_ context.Context, req *pb.OnFormResubmissionRequest) (*pb.OnFormResubmissionResponse, error) {
+func (s *WebViewClientServer) OnFormResubmission(ctx context.Context, req *pb.OnFormResubmissionRequest) (*pb.OnFormResubmissionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2179,12 +2181,12 @@ func (s *WebViewClientServer) OnFormResubmission(_ context.Context, req *pb.OnFo
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnFormResubmission(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnFormResubmissionResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnLoadResource(_ context.Context, req *pb.OnLoadResourceRequest) (*pb.OnLoadResourceResponse, error) {
+func (s *WebViewClientServer) OnLoadResource(ctx context.Context, req *pb.OnLoadResourceRequest) (*pb.OnLoadResourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2192,12 +2194,12 @@ func (s *WebViewClientServer) OnLoadResource(_ context.Context, req *pb.OnLoadRe
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLoadResource(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLoadResourceResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnPageCommitVisible(_ context.Context, req *pb.OnPageCommitVisibleRequest) (*pb.OnPageCommitVisibleResponse, error) {
+func (s *WebViewClientServer) OnPageCommitVisible(ctx context.Context, req *pb.OnPageCommitVisibleRequest) (*pb.OnPageCommitVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2205,12 +2207,12 @@ func (s *WebViewClientServer) OnPageCommitVisible(_ context.Context, req *pb.OnP
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPageCommitVisible(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPageCommitVisibleResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnPageFinished(_ context.Context, req *pb.OnPageFinishedRequest) (*pb.OnPageFinishedResponse, error) {
+func (s *WebViewClientServer) OnPageFinished(ctx context.Context, req *pb.OnPageFinishedRequest) (*pb.OnPageFinishedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2218,12 +2220,12 @@ func (s *WebViewClientServer) OnPageFinished(_ context.Context, req *pb.OnPageFi
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPageFinished(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPageFinishedResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnPageStarted(_ context.Context, req *pb.OnPageStartedRequest) (*pb.OnPageStartedResponse, error) {
+func (s *WebViewClientServer) OnPageStarted(ctx context.Context, req *pb.OnPageStartedRequest) (*pb.OnPageStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2231,12 +2233,12 @@ func (s *WebViewClientServer) OnPageStarted(_ context.Context, req *pb.OnPageSta
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPageStarted(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPageStartedResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnReceivedClientCertRequest(_ context.Context, req *pb.OnReceivedClientCertRequestRequest) (*pb.OnReceivedClientCertRequestResponse, error) {
+func (s *WebViewClientServer) OnReceivedClientCertRequest(ctx context.Context, req *pb.OnReceivedClientCertRequestRequest) (*pb.OnReceivedClientCertRequestResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2244,12 +2246,12 @@ func (s *WebViewClientServer) OnReceivedClientCertRequest(_ context.Context, req
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedClientCertRequest(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedClientCertRequestResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnReceivedError3(_ context.Context, req *pb.OnReceivedError3Request) (*pb.OnReceivedError3Response, error) {
+func (s *WebViewClientServer) OnReceivedError3(ctx context.Context, req *pb.OnReceivedError3Request) (*pb.OnReceivedError3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2257,12 +2259,12 @@ func (s *WebViewClientServer) OnReceivedError3(_ context.Context, req *pb.OnRece
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedError3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedError3Response{}, nil
 }
 
-func (s *WebViewClientServer) OnReceivedError4_1(_ context.Context, req *pb.OnReceivedError4_1Request) (*pb.OnReceivedError4_1Response, error) {
+func (s *WebViewClientServer) OnReceivedError4_1(ctx context.Context, req *pb.OnReceivedError4_1Request) (*pb.OnReceivedError4_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2270,12 +2272,12 @@ func (s *WebViewClientServer) OnReceivedError4_1(_ context.Context, req *pb.OnRe
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedError4_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedError4_1Response{}, nil
 }
 
-func (s *WebViewClientServer) OnReceivedHttpError(_ context.Context, req *pb.OnReceivedHttpErrorRequest) (*pb.OnReceivedHttpErrorResponse, error) {
+func (s *WebViewClientServer) OnReceivedHttpError(ctx context.Context, req *pb.OnReceivedHttpErrorRequest) (*pb.OnReceivedHttpErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2283,12 +2285,12 @@ func (s *WebViewClientServer) OnReceivedHttpError(_ context.Context, req *pb.OnR
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedHttpError(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedHttpErrorResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnReceivedLoginRequest(_ context.Context, req *pb.OnReceivedLoginRequestRequest) (*pb.OnReceivedLoginRequestResponse, error) {
+func (s *WebViewClientServer) OnReceivedLoginRequest(ctx context.Context, req *pb.OnReceivedLoginRequestRequest) (*pb.OnReceivedLoginRequestResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2296,12 +2298,12 @@ func (s *WebViewClientServer) OnReceivedLoginRequest(_ context.Context, req *pb.
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedLoginRequest(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedLoginRequestResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnRenderProcessGone(_ context.Context, req *pb.OnRenderProcessGoneRequest) (*pb.OnRenderProcessGoneResponse, error) {
+func (s *WebViewClientServer) OnRenderProcessGone(ctx context.Context, req *pb.OnRenderProcessGoneRequest) (*pb.OnRenderProcessGoneResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2310,12 +2312,12 @@ func (s *WebViewClientServer) OnRenderProcessGone(_ context.Context, req *pb.OnR
 
 	result, err := mgr.OnRenderProcessGone(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRenderProcessGoneResponse{Result: result}, nil
 }
 
-func (s *WebViewClientServer) OnSafeBrowsingHit(_ context.Context, req *pb.OnSafeBrowsingHitRequest) (*pb.OnSafeBrowsingHitResponse, error) {
+func (s *WebViewClientServer) OnSafeBrowsingHit(ctx context.Context, req *pb.OnSafeBrowsingHitRequest) (*pb.OnSafeBrowsingHitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2323,12 +2325,12 @@ func (s *WebViewClientServer) OnSafeBrowsingHit(_ context.Context, req *pb.OnSaf
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnSafeBrowsingHit(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSafeBrowsingHitResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnScaleChanged(_ context.Context, req *pb.OnScaleChangedRequest) (*pb.OnScaleChangedResponse, error) {
+func (s *WebViewClientServer) OnScaleChanged(ctx context.Context, req *pb.OnScaleChangedRequest) (*pb.OnScaleChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2336,12 +2338,12 @@ func (s *WebViewClientServer) OnScaleChanged(_ context.Context, req *pb.OnScaleC
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnScaleChanged(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnScaleChangedResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnTooManyRedirects(_ context.Context, req *pb.OnTooManyRedirectsRequest) (*pb.OnTooManyRedirectsResponse, error) {
+func (s *WebViewClientServer) OnTooManyRedirects(ctx context.Context, req *pb.OnTooManyRedirectsRequest) (*pb.OnTooManyRedirectsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2349,12 +2351,12 @@ func (s *WebViewClientServer) OnTooManyRedirects(_ context.Context, req *pb.OnTo
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnTooManyRedirects(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTooManyRedirectsResponse{}, nil
 }
 
-func (s *WebViewClientServer) OnUnhandledKeyEvent(_ context.Context, req *pb.OnUnhandledKeyEventRequest) (*pb.OnUnhandledKeyEventResponse, error) {
+func (s *WebViewClientServer) OnUnhandledKeyEvent(ctx context.Context, req *pb.OnUnhandledKeyEventRequest) (*pb.OnUnhandledKeyEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2362,12 +2364,12 @@ func (s *WebViewClientServer) OnUnhandledKeyEvent(_ context.Context, req *pb.OnU
 	mgr := &jnipkg.WebViewClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUnhandledKeyEvent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUnhandledKeyEventResponse{}, nil
 }
 
-func (s *WebViewClientServer) ShouldInterceptRequest2(_ context.Context, req *pb.ShouldInterceptRequest2Request) (*pb.ShouldInterceptRequest2Response, error) {
+func (s *WebViewClientServer) ShouldInterceptRequest2(ctx context.Context, req *pb.ShouldInterceptRequest2Request) (*pb.ShouldInterceptRequest2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2376,21 +2378,21 @@ func (s *WebViewClientServer) ShouldInterceptRequest2(_ context.Context, req *pb
 
 	result, err := mgr.ShouldInterceptRequest2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ShouldInterceptRequest2Response{Result: handle}, nil
 }
 
-func (s *WebViewClientServer) ShouldInterceptRequest2_1(_ context.Context, req *pb.ShouldInterceptRequest2_1Request) (*pb.ShouldInterceptRequest2_1Response, error) {
+func (s *WebViewClientServer) ShouldInterceptRequest2_1(ctx context.Context, req *pb.ShouldInterceptRequest2_1Request) (*pb.ShouldInterceptRequest2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2399,21 +2401,21 @@ func (s *WebViewClientServer) ShouldInterceptRequest2_1(_ context.Context, req *
 
 	result, err := mgr.ShouldInterceptRequest2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ShouldInterceptRequest2_1Response{Result: handle}, nil
 }
 
-func (s *WebViewClientServer) ShouldOverrideKeyEvent(_ context.Context, req *pb.ShouldOverrideKeyEventRequest) (*pb.ShouldOverrideKeyEventResponse, error) {
+func (s *WebViewClientServer) ShouldOverrideKeyEvent(ctx context.Context, req *pb.ShouldOverrideKeyEventRequest) (*pb.ShouldOverrideKeyEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2422,12 +2424,12 @@ func (s *WebViewClientServer) ShouldOverrideKeyEvent(_ context.Context, req *pb.
 
 	result, err := mgr.ShouldOverrideKeyEvent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldOverrideKeyEventResponse{Result: result}, nil
 }
 
-func (s *WebViewClientServer) ShouldOverrideUrlLoading2(_ context.Context, req *pb.ShouldOverrideUrlLoading2Request) (*pb.ShouldOverrideUrlLoading2Response, error) {
+func (s *WebViewClientServer) ShouldOverrideUrlLoading2(ctx context.Context, req *pb.ShouldOverrideUrlLoading2Request) (*pb.ShouldOverrideUrlLoading2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2436,12 +2438,12 @@ func (s *WebViewClientServer) ShouldOverrideUrlLoading2(_ context.Context, req *
 
 	result, err := mgr.ShouldOverrideUrlLoading2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldOverrideUrlLoading2Response{Result: result}, nil
 }
 
-func (s *WebViewClientServer) ShouldOverrideUrlLoading2_1(_ context.Context, req *pb.ShouldOverrideUrlLoading2_1Request) (*pb.ShouldOverrideUrlLoading2_1Response, error) {
+func (s *WebViewClientServer) ShouldOverrideUrlLoading2_1(ctx context.Context, req *pb.ShouldOverrideUrlLoading2_1Request) (*pb.ShouldOverrideUrlLoading2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2450,7 +2452,7 @@ func (s *WebViewClientServer) ShouldOverrideUrlLoading2_1(_ context.Context, req
 
 	result, err := mgr.ShouldOverrideUrlLoading2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldOverrideUrlLoading2_1Response{Result: result}, nil
 }
@@ -2462,22 +2464,22 @@ type URLUtilServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *URLUtilServer) NewURLUtil(_ context.Context, req *pb.NewURLUtilRequest) (*pb.NewURLUtilResponse, error) {
+func (s *URLUtilServer) NewURLUtil(ctx context.Context, req *pb.NewURLUtilRequest) (*pb.NewURLUtilResponse, error) {
 	obj, err := jnipkg.NewURLUtil(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewURLUtilResponse{Result: handle}, nil
 }
 
-func (s *URLUtilServer) ComposeSearchUrl(_ context.Context, req *pb.ComposeSearchUrlRequest) (*pb.ComposeSearchUrlResponse, error) {
+func (s *URLUtilServer) ComposeSearchUrl(ctx context.Context, req *pb.ComposeSearchUrlRequest) (*pb.ComposeSearchUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2486,12 +2488,12 @@ func (s *URLUtilServer) ComposeSearchUrl(_ context.Context, req *pb.ComposeSearc
 
 	result, err := mgr.ComposeSearchUrl(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComposeSearchUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) Decode(_ context.Context, req *pb.DecodeRequest) (*pb.DecodeResponse, error) {
+func (s *URLUtilServer) Decode(ctx context.Context, req *pb.DecodeRequest) (*pb.DecodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2500,21 +2502,21 @@ func (s *URLUtilServer) Decode(_ context.Context, req *pb.DecodeRequest) (*pb.De
 
 	result, err := mgr.Decode(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.DecodeResponse{Result: handle}, nil
 }
 
-func (s *URLUtilServer) GuessFileName(_ context.Context, req *pb.GuessFileNameRequest) (*pb.GuessFileNameResponse, error) {
+func (s *URLUtilServer) GuessFileName(ctx context.Context, req *pb.GuessFileNameRequest) (*pb.GuessFileNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2523,12 +2525,12 @@ func (s *URLUtilServer) GuessFileName(_ context.Context, req *pb.GuessFileNameRe
 
 	result, err := mgr.GuessFileName(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GuessFileNameResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) GuessUrl(_ context.Context, req *pb.GuessUrlRequest) (*pb.GuessUrlResponse, error) {
+func (s *URLUtilServer) GuessUrl(ctx context.Context, req *pb.GuessUrlRequest) (*pb.GuessUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2537,12 +2539,12 @@ func (s *URLUtilServer) GuessUrl(_ context.Context, req *pb.GuessUrlRequest) (*p
 
 	result, err := mgr.GuessUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GuessUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsAboutUrl(_ context.Context, req *pb.IsAboutUrlRequest) (*pb.IsAboutUrlResponse, error) {
+func (s *URLUtilServer) IsAboutUrl(ctx context.Context, req *pb.IsAboutUrlRequest) (*pb.IsAboutUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2551,12 +2553,12 @@ func (s *URLUtilServer) IsAboutUrl(_ context.Context, req *pb.IsAboutUrlRequest)
 
 	result, err := mgr.IsAboutUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAboutUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsAssetUrl(_ context.Context, req *pb.IsAssetUrlRequest) (*pb.IsAssetUrlResponse, error) {
+func (s *URLUtilServer) IsAssetUrl(ctx context.Context, req *pb.IsAssetUrlRequest) (*pb.IsAssetUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2565,12 +2567,12 @@ func (s *URLUtilServer) IsAssetUrl(_ context.Context, req *pb.IsAssetUrlRequest)
 
 	result, err := mgr.IsAssetUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAssetUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsContentUrl(_ context.Context, req *pb.IsContentUrlRequest) (*pb.IsContentUrlResponse, error) {
+func (s *URLUtilServer) IsContentUrl(ctx context.Context, req *pb.IsContentUrlRequest) (*pb.IsContentUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2579,12 +2581,12 @@ func (s *URLUtilServer) IsContentUrl(_ context.Context, req *pb.IsContentUrlRequ
 
 	result, err := mgr.IsContentUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsContentUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsCookielessProxyUrl(_ context.Context, req *pb.IsCookielessProxyUrlRequest) (*pb.IsCookielessProxyUrlResponse, error) {
+func (s *URLUtilServer) IsCookielessProxyUrl(ctx context.Context, req *pb.IsCookielessProxyUrlRequest) (*pb.IsCookielessProxyUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2593,12 +2595,12 @@ func (s *URLUtilServer) IsCookielessProxyUrl(_ context.Context, req *pb.IsCookie
 
 	result, err := mgr.IsCookielessProxyUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCookielessProxyUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsDataUrl(_ context.Context, req *pb.IsDataUrlRequest) (*pb.IsDataUrlResponse, error) {
+func (s *URLUtilServer) IsDataUrl(ctx context.Context, req *pb.IsDataUrlRequest) (*pb.IsDataUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2607,12 +2609,12 @@ func (s *URLUtilServer) IsDataUrl(_ context.Context, req *pb.IsDataUrlRequest) (
 
 	result, err := mgr.IsDataUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDataUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsFileUrl(_ context.Context, req *pb.IsFileUrlRequest) (*pb.IsFileUrlResponse, error) {
+func (s *URLUtilServer) IsFileUrl(ctx context.Context, req *pb.IsFileUrlRequest) (*pb.IsFileUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2621,12 +2623,12 @@ func (s *URLUtilServer) IsFileUrl(_ context.Context, req *pb.IsFileUrlRequest) (
 
 	result, err := mgr.IsFileUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFileUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsHttpUrl(_ context.Context, req *pb.IsHttpUrlRequest) (*pb.IsHttpUrlResponse, error) {
+func (s *URLUtilServer) IsHttpUrl(ctx context.Context, req *pb.IsHttpUrlRequest) (*pb.IsHttpUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2635,12 +2637,12 @@ func (s *URLUtilServer) IsHttpUrl(_ context.Context, req *pb.IsHttpUrlRequest) (
 
 	result, err := mgr.IsHttpUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsHttpUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsHttpsUrl(_ context.Context, req *pb.IsHttpsUrlRequest) (*pb.IsHttpsUrlResponse, error) {
+func (s *URLUtilServer) IsHttpsUrl(ctx context.Context, req *pb.IsHttpsUrlRequest) (*pb.IsHttpsUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2649,12 +2651,12 @@ func (s *URLUtilServer) IsHttpsUrl(_ context.Context, req *pb.IsHttpsUrlRequest)
 
 	result, err := mgr.IsHttpsUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsHttpsUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsJavaScriptUrl(_ context.Context, req *pb.IsJavaScriptUrlRequest) (*pb.IsJavaScriptUrlResponse, error) {
+func (s *URLUtilServer) IsJavaScriptUrl(ctx context.Context, req *pb.IsJavaScriptUrlRequest) (*pb.IsJavaScriptUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2663,12 +2665,12 @@ func (s *URLUtilServer) IsJavaScriptUrl(_ context.Context, req *pb.IsJavaScriptU
 
 	result, err := mgr.IsJavaScriptUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsJavaScriptUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsNetworkUrl(_ context.Context, req *pb.IsNetworkUrlRequest) (*pb.IsNetworkUrlResponse, error) {
+func (s *URLUtilServer) IsNetworkUrl(ctx context.Context, req *pb.IsNetworkUrlRequest) (*pb.IsNetworkUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2677,12 +2679,12 @@ func (s *URLUtilServer) IsNetworkUrl(_ context.Context, req *pb.IsNetworkUrlRequ
 
 	result, err := mgr.IsNetworkUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNetworkUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) IsValidUrl(_ context.Context, req *pb.IsValidUrlRequest) (*pb.IsValidUrlResponse, error) {
+func (s *URLUtilServer) IsValidUrl(ctx context.Context, req *pb.IsValidUrlRequest) (*pb.IsValidUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2691,12 +2693,12 @@ func (s *URLUtilServer) IsValidUrl(_ context.Context, req *pb.IsValidUrlRequest)
 
 	result, err := mgr.IsValidUrl(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsValidUrlResponse{Result: result}, nil
 }
 
-func (s *URLUtilServer) StripAnchor(_ context.Context, req *pb.StripAnchorRequest) (*pb.StripAnchorResponse, error) {
+func (s *URLUtilServer) StripAnchor(ctx context.Context, req *pb.StripAnchorRequest) (*pb.StripAnchorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2705,7 +2707,7 @@ func (s *URLUtilServer) StripAnchor(_ context.Context, req *pb.StripAnchorReques
 
 	result, err := mgr.StripAnchor(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StripAnchorResponse{Result: result}, nil
 }
@@ -2717,22 +2719,22 @@ type WebChromeClientServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WebChromeClientServer) NewWebChromeClient(_ context.Context, req *pb.NewWebChromeClientRequest) (*pb.NewWebChromeClientResponse, error) {
+func (s *WebChromeClientServer) NewWebChromeClient(ctx context.Context, req *pb.NewWebChromeClientRequest) (*pb.NewWebChromeClientResponse, error) {
 	obj, err := jnipkg.NewWebChromeClient(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWebChromeClientResponse{Result: handle}, nil
 }
 
-func (s *WebChromeClientServer) GetDefaultVideoPoster(_ context.Context, req *pb.GetDefaultVideoPosterRequest) (*pb.GetDefaultVideoPosterResponse, error) {
+func (s *WebChromeClientServer) GetDefaultVideoPoster(ctx context.Context, req *pb.GetDefaultVideoPosterRequest) (*pb.GetDefaultVideoPosterResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2741,21 +2743,21 @@ func (s *WebChromeClientServer) GetDefaultVideoPoster(_ context.Context, req *pb
 
 	result, err := mgr.GetDefaultVideoPoster()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultVideoPosterResponse{Result: handle}, nil
 }
 
-func (s *WebChromeClientServer) GetVideoLoadingProgressView(_ context.Context, req *pb.GetVideoLoadingProgressViewRequest) (*pb.GetVideoLoadingProgressViewResponse, error) {
+func (s *WebChromeClientServer) GetVideoLoadingProgressView(ctx context.Context, req *pb.GetVideoLoadingProgressViewRequest) (*pb.GetVideoLoadingProgressViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2764,21 +2766,21 @@ func (s *WebChromeClientServer) GetVideoLoadingProgressView(_ context.Context, r
 
 	result, err := mgr.GetVideoLoadingProgressView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetVideoLoadingProgressViewResponse{Result: handle}, nil
 }
 
-func (s *WebChromeClientServer) OnCloseWindow(_ context.Context, req *pb.OnCloseWindowRequest) (*pb.OnCloseWindowResponse, error) {
+func (s *WebChromeClientServer) OnCloseWindow(ctx context.Context, req *pb.OnCloseWindowRequest) (*pb.OnCloseWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2786,12 +2788,12 @@ func (s *WebChromeClientServer) OnCloseWindow(_ context.Context, req *pb.OnClose
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCloseWindow(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCloseWindowResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnConsoleMessage1(_ context.Context, req *pb.OnConsoleMessage1Request) (*pb.OnConsoleMessage1Response, error) {
+func (s *WebChromeClientServer) OnConsoleMessage1(ctx context.Context, req *pb.OnConsoleMessage1Request) (*pb.OnConsoleMessage1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2800,12 +2802,12 @@ func (s *WebChromeClientServer) OnConsoleMessage1(_ context.Context, req *pb.OnC
 
 	result, err := mgr.OnConsoleMessage1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConsoleMessage1Response{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnConsoleMessage3_1(_ context.Context, req *pb.OnConsoleMessage3_1Request) (*pb.OnConsoleMessage3_1Response, error) {
+func (s *WebChromeClientServer) OnConsoleMessage3_1(ctx context.Context, req *pb.OnConsoleMessage3_1Request) (*pb.OnConsoleMessage3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2813,12 +2815,12 @@ func (s *WebChromeClientServer) OnConsoleMessage3_1(_ context.Context, req *pb.O
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnConsoleMessage3_1(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConsoleMessage3_1Response{}, nil
 }
 
-func (s *WebChromeClientServer) OnCreateWindow(_ context.Context, req *pb.OnCreateWindowRequest) (*pb.OnCreateWindowResponse, error) {
+func (s *WebChromeClientServer) OnCreateWindow(ctx context.Context, req *pb.OnCreateWindowRequest) (*pb.OnCreateWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2827,12 +2829,12 @@ func (s *WebChromeClientServer) OnCreateWindow(_ context.Context, req *pb.OnCrea
 
 	result, err := mgr.OnCreateWindow(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateWindowResponse{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnExceededDatabaseQuota(_ context.Context, req *pb.OnExceededDatabaseQuotaRequest) (*pb.OnExceededDatabaseQuotaResponse, error) {
+func (s *WebChromeClientServer) OnExceededDatabaseQuota(ctx context.Context, req *pb.OnExceededDatabaseQuotaRequest) (*pb.OnExceededDatabaseQuotaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2840,12 +2842,12 @@ func (s *WebChromeClientServer) OnExceededDatabaseQuota(_ context.Context, req *
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnExceededDatabaseQuota(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnExceededDatabaseQuotaResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnGeolocationPermissionsHidePrompt(_ context.Context, req *pb.OnGeolocationPermissionsHidePromptRequest) (*pb.OnGeolocationPermissionsHidePromptResponse, error) {
+func (s *WebChromeClientServer) OnGeolocationPermissionsHidePrompt(ctx context.Context, req *pb.OnGeolocationPermissionsHidePromptRequest) (*pb.OnGeolocationPermissionsHidePromptResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2853,12 +2855,12 @@ func (s *WebChromeClientServer) OnGeolocationPermissionsHidePrompt(_ context.Con
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnGeolocationPermissionsHidePrompt(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnGeolocationPermissionsHidePromptResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnGeolocationPermissionsShowPrompt(_ context.Context, req *pb.OnGeolocationPermissionsShowPromptRequest) (*pb.OnGeolocationPermissionsShowPromptResponse, error) {
+func (s *WebChromeClientServer) OnGeolocationPermissionsShowPrompt(ctx context.Context, req *pb.OnGeolocationPermissionsShowPromptRequest) (*pb.OnGeolocationPermissionsShowPromptResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2866,12 +2868,12 @@ func (s *WebChromeClientServer) OnGeolocationPermissionsShowPrompt(_ context.Con
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnGeolocationPermissionsShowPrompt(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnGeolocationPermissionsShowPromptResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnHideCustomView(_ context.Context, req *pb.OnHideCustomViewRequest) (*pb.OnHideCustomViewResponse, error) {
+func (s *WebChromeClientServer) OnHideCustomView(ctx context.Context, req *pb.OnHideCustomViewRequest) (*pb.OnHideCustomViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2879,12 +2881,12 @@ func (s *WebChromeClientServer) OnHideCustomView(_ context.Context, req *pb.OnHi
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnHideCustomView(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHideCustomViewResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnJsAlert(_ context.Context, req *pb.OnJsAlertRequest) (*pb.OnJsAlertResponse, error) {
+func (s *WebChromeClientServer) OnJsAlert(ctx context.Context, req *pb.OnJsAlertRequest) (*pb.OnJsAlertResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2893,12 +2895,12 @@ func (s *WebChromeClientServer) OnJsAlert(_ context.Context, req *pb.OnJsAlertRe
 
 	result, err := mgr.OnJsAlert(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnJsAlertResponse{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnJsBeforeUnload(_ context.Context, req *pb.OnJsBeforeUnloadRequest) (*pb.OnJsBeforeUnloadResponse, error) {
+func (s *WebChromeClientServer) OnJsBeforeUnload(ctx context.Context, req *pb.OnJsBeforeUnloadRequest) (*pb.OnJsBeforeUnloadResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2907,12 +2909,12 @@ func (s *WebChromeClientServer) OnJsBeforeUnload(_ context.Context, req *pb.OnJs
 
 	result, err := mgr.OnJsBeforeUnload(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnJsBeforeUnloadResponse{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnJsConfirm(_ context.Context, req *pb.OnJsConfirmRequest) (*pb.OnJsConfirmResponse, error) {
+func (s *WebChromeClientServer) OnJsConfirm(ctx context.Context, req *pb.OnJsConfirmRequest) (*pb.OnJsConfirmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2921,12 +2923,12 @@ func (s *WebChromeClientServer) OnJsConfirm(_ context.Context, req *pb.OnJsConfi
 
 	result, err := mgr.OnJsConfirm(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnJsConfirmResponse{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnJsPrompt(_ context.Context, req *pb.OnJsPromptRequest) (*pb.OnJsPromptResponse, error) {
+func (s *WebChromeClientServer) OnJsPrompt(ctx context.Context, req *pb.OnJsPromptRequest) (*pb.OnJsPromptResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2935,12 +2937,12 @@ func (s *WebChromeClientServer) OnJsPrompt(_ context.Context, req *pb.OnJsPrompt
 
 	result, err := mgr.OnJsPrompt(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnJsPromptResponse{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnJsTimeout(_ context.Context, req *pb.OnJsTimeoutRequest) (*pb.OnJsTimeoutResponse, error) {
+func (s *WebChromeClientServer) OnJsTimeout(ctx context.Context, req *pb.OnJsTimeoutRequest) (*pb.OnJsTimeoutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2949,12 +2951,12 @@ func (s *WebChromeClientServer) OnJsTimeout(_ context.Context, req *pb.OnJsTimeo
 
 	result, err := mgr.OnJsTimeout()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnJsTimeoutResponse{Result: result}, nil
 }
 
-func (s *WebChromeClientServer) OnPermissionRequest(_ context.Context, req *pb.OnPermissionRequestRequest) (*pb.OnPermissionRequestResponse, error) {
+func (s *WebChromeClientServer) OnPermissionRequest(ctx context.Context, req *pb.OnPermissionRequestRequest) (*pb.OnPermissionRequestResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2962,12 +2964,12 @@ func (s *WebChromeClientServer) OnPermissionRequest(_ context.Context, req *pb.O
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPermissionRequest(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPermissionRequestResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnPermissionRequestCanceled(_ context.Context, req *pb.OnPermissionRequestCanceledRequest) (*pb.OnPermissionRequestCanceledResponse, error) {
+func (s *WebChromeClientServer) OnPermissionRequestCanceled(ctx context.Context, req *pb.OnPermissionRequestCanceledRequest) (*pb.OnPermissionRequestCanceledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2975,12 +2977,12 @@ func (s *WebChromeClientServer) OnPermissionRequestCanceled(_ context.Context, r
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPermissionRequestCanceled(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPermissionRequestCanceledResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnProgressChanged(_ context.Context, req *pb.OnProgressChangedRequest) (*pb.OnProgressChangedResponse, error) {
+func (s *WebChromeClientServer) OnProgressChanged(ctx context.Context, req *pb.OnProgressChangedRequest) (*pb.OnProgressChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2988,12 +2990,12 @@ func (s *WebChromeClientServer) OnProgressChanged(_ context.Context, req *pb.OnP
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnProgressChanged(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProgressChangedResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnReceivedIcon(_ context.Context, req *pb.OnReceivedIconRequest) (*pb.OnReceivedIconResponse, error) {
+func (s *WebChromeClientServer) OnReceivedIcon(ctx context.Context, req *pb.OnReceivedIconRequest) (*pb.OnReceivedIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3001,12 +3003,12 @@ func (s *WebChromeClientServer) OnReceivedIcon(_ context.Context, req *pb.OnRece
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedIcon(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedIconResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnReceivedTitle(_ context.Context, req *pb.OnReceivedTitleRequest) (*pb.OnReceivedTitleResponse, error) {
+func (s *WebChromeClientServer) OnReceivedTitle(ctx context.Context, req *pb.OnReceivedTitleRequest) (*pb.OnReceivedTitleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3014,12 +3016,12 @@ func (s *WebChromeClientServer) OnReceivedTitle(_ context.Context, req *pb.OnRec
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedTitle(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedTitleResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnReceivedTouchIconUrl(_ context.Context, req *pb.OnReceivedTouchIconUrlRequest) (*pb.OnReceivedTouchIconUrlResponse, error) {
+func (s *WebChromeClientServer) OnReceivedTouchIconUrl(ctx context.Context, req *pb.OnReceivedTouchIconUrlRequest) (*pb.OnReceivedTouchIconUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3027,12 +3029,12 @@ func (s *WebChromeClientServer) OnReceivedTouchIconUrl(_ context.Context, req *p
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceivedTouchIconUrl(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceivedTouchIconUrlResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnRequestFocus(_ context.Context, req *pb.OnRequestFocusRequest) (*pb.OnRequestFocusResponse, error) {
+func (s *WebChromeClientServer) OnRequestFocus(ctx context.Context, req *pb.OnRequestFocusRequest) (*pb.OnRequestFocusResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3040,12 +3042,12 @@ func (s *WebChromeClientServer) OnRequestFocus(_ context.Context, req *pb.OnRequ
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestFocus(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestFocusResponse{}, nil
 }
 
-func (s *WebChromeClientServer) OnShowCustomView2(_ context.Context, req *pb.OnShowCustomView2Request) (*pb.OnShowCustomView2Response, error) {
+func (s *WebChromeClientServer) OnShowCustomView2(ctx context.Context, req *pb.OnShowCustomView2Request) (*pb.OnShowCustomView2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3053,12 +3055,12 @@ func (s *WebChromeClientServer) OnShowCustomView2(_ context.Context, req *pb.OnS
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnShowCustomView2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShowCustomView2Response{}, nil
 }
 
-func (s *WebChromeClientServer) OnShowCustomView3_1(_ context.Context, req *pb.OnShowCustomView3_1Request) (*pb.OnShowCustomView3_1Response, error) {
+func (s *WebChromeClientServer) OnShowCustomView3_1(ctx context.Context, req *pb.OnShowCustomView3_1Request) (*pb.OnShowCustomView3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3066,7 +3068,7 @@ func (s *WebChromeClientServer) OnShowCustomView3_1(_ context.Context, req *pb.O
 	mgr := &jnipkg.WebChromeClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnShowCustomView3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShowCustomView3_1Response{}, nil
 }
@@ -3078,22 +3080,22 @@ type DateSorterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DateSorterServer) NewDateSorter(_ context.Context, req *pb.NewDateSorterRequest) (*pb.NewDateSorterResponse, error) {
+func (s *DateSorterServer) NewDateSorter(ctx context.Context, req *pb.NewDateSorterRequest) (*pb.NewDateSorterResponse, error) {
 	obj, err := jnipkg.NewDateSorter(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDateSorterResponse{Result: handle}, nil
 }
 
-func (s *DateSorterServer) GetBoundary(_ context.Context, req *pb.GetBoundaryRequest) (*pb.GetBoundaryResponse, error) {
+func (s *DateSorterServer) GetBoundary(ctx context.Context, req *pb.GetBoundaryRequest) (*pb.GetBoundaryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3102,12 +3104,12 @@ func (s *DateSorterServer) GetBoundary(_ context.Context, req *pb.GetBoundaryReq
 
 	result, err := mgr.GetBoundary(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBoundaryResponse{Result: result}, nil
 }
 
-func (s *DateSorterServer) GetIndex(_ context.Context, req *pb.GetIndexRequest) (*pb.GetIndexResponse, error) {
+func (s *DateSorterServer) GetIndex(ctx context.Context, req *pb.GetIndexRequest) (*pb.GetIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3116,12 +3118,12 @@ func (s *DateSorterServer) GetIndex(_ context.Context, req *pb.GetIndexRequest) 
 
 	result, err := mgr.GetIndex(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIndexResponse{Result: result}, nil
 }
 
-func (s *DateSorterServer) GetLabel(_ context.Context, req *pb.GetLabelRequest) (*pb.GetLabelResponse, error) {
+func (s *DateSorterServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest) (*pb.GetLabelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3130,7 +3132,7 @@ func (s *DateSorterServer) GetLabel(_ context.Context, req *pb.GetLabelRequest) 
 
 	result, err := mgr.GetLabel(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLabelResponse{Result: result}, nil
 }
@@ -3142,22 +3144,22 @@ type WebResourceResponseServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WebResourceResponseServer) NewWebResourceResponse(_ context.Context, req *pb.NewWebResourceResponseRequest) (*pb.NewWebResourceResponseResponse, error) {
+func (s *WebResourceResponseServer) NewWebResourceResponse(ctx context.Context, req *pb.NewWebResourceResponseRequest) (*pb.NewWebResourceResponseResponse, error) {
 	obj, err := jnipkg.NewWebResourceResponse(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()), s.Handles.Get(req.GetArg5()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWebResourceResponseResponse{Result: handle}, nil
 }
 
-func (s *WebResourceResponseServer) GetData(_ context.Context, req *pb.GetDataRequest) (*pb.GetDataResponse, error) {
+func (s *WebResourceResponseServer) GetData(ctx context.Context, req *pb.GetDataRequest) (*pb.GetDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3166,21 +3168,21 @@ func (s *WebResourceResponseServer) GetData(_ context.Context, req *pb.GetDataRe
 
 	result, err := mgr.GetData()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDataResponse{Result: handle}, nil
 }
 
-func (s *WebResourceResponseServer) GetEncoding(_ context.Context, req *pb.GetEncodingRequest) (*pb.GetEncodingResponse, error) {
+func (s *WebResourceResponseServer) GetEncoding(ctx context.Context, req *pb.GetEncodingRequest) (*pb.GetEncodingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3189,12 +3191,12 @@ func (s *WebResourceResponseServer) GetEncoding(_ context.Context, req *pb.GetEn
 
 	result, err := mgr.GetEncoding()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEncodingResponse{Result: result}, nil
 }
 
-func (s *WebResourceResponseServer) GetMimeType(_ context.Context, req *pb.GetMimeTypeRequest) (*pb.GetMimeTypeResponse, error) {
+func (s *WebResourceResponseServer) GetMimeType(ctx context.Context, req *pb.GetMimeTypeRequest) (*pb.GetMimeTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3203,12 +3205,12 @@ func (s *WebResourceResponseServer) GetMimeType(_ context.Context, req *pb.GetMi
 
 	result, err := mgr.GetMimeType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMimeTypeResponse{Result: result}, nil
 }
 
-func (s *WebResourceResponseServer) GetReasonPhrase(_ context.Context, req *pb.GetReasonPhraseRequest) (*pb.GetReasonPhraseResponse, error) {
+func (s *WebResourceResponseServer) GetReasonPhrase(ctx context.Context, req *pb.GetReasonPhraseRequest) (*pb.GetReasonPhraseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3217,12 +3219,12 @@ func (s *WebResourceResponseServer) GetReasonPhrase(_ context.Context, req *pb.G
 
 	result, err := mgr.GetReasonPhrase()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetReasonPhraseResponse{Result: result}, nil
 }
 
-func (s *WebResourceResponseServer) GetStatusCode(_ context.Context, req *pb.GetStatusCodeRequest) (*pb.GetStatusCodeResponse, error) {
+func (s *WebResourceResponseServer) GetStatusCode(ctx context.Context, req *pb.GetStatusCodeRequest) (*pb.GetStatusCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3231,12 +3233,12 @@ func (s *WebResourceResponseServer) GetStatusCode(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetStatusCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStatusCodeResponse{Result: result}, nil
 }
 
-func (s *WebResourceResponseServer) SetData(_ context.Context, req *pb.SetDataRequest) (*pb.SetDataResponse, error) {
+func (s *WebResourceResponseServer) SetData(ctx context.Context, req *pb.SetDataRequest) (*pb.SetDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3244,12 +3246,12 @@ func (s *WebResourceResponseServer) SetData(_ context.Context, req *pb.SetDataRe
 	mgr := &jnipkg.WebResourceResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetData(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDataResponse{}, nil
 }
 
-func (s *WebResourceResponseServer) SetEncoding(_ context.Context, req *pb.SetEncodingRequest) (*pb.SetEncodingResponse, error) {
+func (s *WebResourceResponseServer) SetEncoding(ctx context.Context, req *pb.SetEncodingRequest) (*pb.SetEncodingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3257,12 +3259,12 @@ func (s *WebResourceResponseServer) SetEncoding(_ context.Context, req *pb.SetEn
 	mgr := &jnipkg.WebResourceResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEncoding(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEncodingResponse{}, nil
 }
 
-func (s *WebResourceResponseServer) SetMimeType(_ context.Context, req *pb.SetMimeTypeRequest) (*pb.SetMimeTypeResponse, error) {
+func (s *WebResourceResponseServer) SetMimeType(ctx context.Context, req *pb.SetMimeTypeRequest) (*pb.SetMimeTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3270,12 +3272,12 @@ func (s *WebResourceResponseServer) SetMimeType(_ context.Context, req *pb.SetMi
 	mgr := &jnipkg.WebResourceResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMimeType(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMimeTypeResponse{}, nil
 }
 
-func (s *WebResourceResponseServer) SetStatusCodeAndReasonPhrase(_ context.Context, req *pb.SetStatusCodeAndReasonPhraseRequest) (*pb.SetStatusCodeAndReasonPhraseResponse, error) {
+func (s *WebResourceResponseServer) SetStatusCodeAndReasonPhrase(ctx context.Context, req *pb.SetStatusCodeAndReasonPhraseRequest) (*pb.SetStatusCodeAndReasonPhraseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3283,7 +3285,7 @@ func (s *WebResourceResponseServer) SetStatusCodeAndReasonPhrase(_ context.Conte
 	mgr := &jnipkg.WebResourceResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetStatusCodeAndReasonPhrase(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStatusCodeAndReasonPhraseResponse{}, nil
 }
@@ -3295,22 +3297,22 @@ type ConsoleMessageServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ConsoleMessageServer) NewConsoleMessage(_ context.Context, req *pb.NewConsoleMessageRequest) (*pb.NewConsoleMessageResponse, error) {
+func (s *ConsoleMessageServer) NewConsoleMessage(ctx context.Context, req *pb.NewConsoleMessageRequest) (*pb.NewConsoleMessageResponse, error) {
 	obj, err := jnipkg.NewConsoleMessage(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewConsoleMessageResponse{Result: handle}, nil
 }
 
-func (s *ConsoleMessageServer) LineNumber(_ context.Context, req *pb.LineNumberRequest) (*pb.LineNumberResponse, error) {
+func (s *ConsoleMessageServer) LineNumber(ctx context.Context, req *pb.LineNumberRequest) (*pb.LineNumberResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3319,12 +3321,12 @@ func (s *ConsoleMessageServer) LineNumber(_ context.Context, req *pb.LineNumberR
 
 	result, err := mgr.LineNumber()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LineNumberResponse{Result: result}, nil
 }
 
-func (s *ConsoleMessageServer) Message(_ context.Context, req *pb.MessageRequest) (*pb.MessageResponse, error) {
+func (s *ConsoleMessageServer) Message(ctx context.Context, req *pb.MessageRequest) (*pb.MessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3333,12 +3335,12 @@ func (s *ConsoleMessageServer) Message(_ context.Context, req *pb.MessageRequest
 
 	result, err := mgr.Message()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MessageResponse{Result: result}, nil
 }
 
-func (s *ConsoleMessageServer) MessageLevel(_ context.Context, req *pb.MessageLevelRequest) (*pb.MessageLevelResponse, error) {
+func (s *ConsoleMessageServer) MessageLevel(ctx context.Context, req *pb.MessageLevelRequest) (*pb.MessageLevelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3347,21 +3349,21 @@ func (s *ConsoleMessageServer) MessageLevel(_ context.Context, req *pb.MessageLe
 
 	result, err := mgr.MessageLevel()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.MessageLevelResponse{Result: handle}, nil
 }
 
-func (s *ConsoleMessageServer) SourceId(_ context.Context, req *pb.SourceIdRequest) (*pb.SourceIdResponse, error) {
+func (s *ConsoleMessageServer) SourceId(ctx context.Context, req *pb.SourceIdRequest) (*pb.SourceIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3370,7 +3372,7 @@ func (s *ConsoleMessageServer) SourceId(_ context.Context, req *pb.SourceIdReque
 
 	result, err := mgr.SourceId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SourceIdResponse{Result: result}, nil
 }
@@ -3382,22 +3384,22 @@ type WebMessageServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WebMessageServer) NewWebMessage(_ context.Context, req *pb.NewWebMessageRequest) (*pb.NewWebMessageResponse, error) {
+func (s *WebMessageServer) NewWebMessage(ctx context.Context, req *pb.NewWebMessageRequest) (*pb.NewWebMessageResponse, error) {
 	obj, err := jnipkg.NewWebMessage(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWebMessageResponse{Result: handle}, nil
 }
 
-func (s *WebMessageServer) GetData(_ context.Context, req *pb.GetDataRequest) (*pb.WebMessageGetDataResponse, error) {
+func (s *WebMessageServer) GetData(ctx context.Context, req *pb.GetDataRequest) (*pb.WebMessageGetDataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3406,12 +3408,12 @@ func (s *WebMessageServer) GetData(_ context.Context, req *pb.GetDataRequest) (*
 
 	result, err := mgr.GetData()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WebMessageGetDataResponse{Result: result}, nil
 }
 
-func (s *WebMessageServer) GetPorts(_ context.Context, req *pb.GetPortsRequest) (*pb.GetPortsResponse, error) {
+func (s *WebMessageServer) GetPorts(ctx context.Context, req *pb.GetPortsRequest) (*pb.GetPortsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3420,15 +3422,15 @@ func (s *WebMessageServer) GetPorts(_ context.Context, req *pb.GetPortsRequest) 
 
 	result, err := mgr.GetPorts()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPortsResponse{Result: handle}, nil
@@ -3441,22 +3443,22 @@ type WebViewFragmentServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WebViewFragmentServer) NewWebViewFragment(_ context.Context, req *pb.NewWebViewFragmentRequest) (*pb.NewWebViewFragmentResponse, error) {
+func (s *WebViewFragmentServer) NewWebViewFragment(ctx context.Context, req *pb.NewWebViewFragmentRequest) (*pb.NewWebViewFragmentResponse, error) {
 	obj, err := jnipkg.NewWebViewFragment(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWebViewFragmentResponse{Result: handle}, nil
 }
 
-func (s *WebViewFragmentServer) GetWebView(_ context.Context, req *pb.GetWebViewRequest) (*pb.GetWebViewResponse, error) {
+func (s *WebViewFragmentServer) GetWebView(ctx context.Context, req *pb.GetWebViewRequest) (*pb.GetWebViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3465,21 +3467,21 @@ func (s *WebViewFragmentServer) GetWebView(_ context.Context, req *pb.GetWebView
 
 	result, err := mgr.GetWebView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWebViewResponse{Result: handle}, nil
 }
 
-func (s *WebViewFragmentServer) OnCreateView(_ context.Context, req *pb.OnCreateViewRequest) (*pb.OnCreateViewResponse, error) {
+func (s *WebViewFragmentServer) OnCreateView(ctx context.Context, req *pb.OnCreateViewRequest) (*pb.OnCreateViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3488,21 +3490,21 @@ func (s *WebViewFragmentServer) OnCreateView(_ context.Context, req *pb.OnCreate
 
 	result, err := mgr.OnCreateView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateViewResponse{Result: handle}, nil
 }
 
-func (s *WebViewFragmentServer) OnDestroy(_ context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
+func (s *WebViewFragmentServer) OnDestroy(ctx context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3510,12 +3512,12 @@ func (s *WebViewFragmentServer) OnDestroy(_ context.Context, req *pb.OnDestroyRe
 	mgr := &jnipkg.WebViewFragment{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDestroy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDestroyResponse{}, nil
 }
 
-func (s *WebViewFragmentServer) OnDestroyView(_ context.Context, req *pb.OnDestroyViewRequest) (*pb.OnDestroyViewResponse, error) {
+func (s *WebViewFragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDestroyViewRequest) (*pb.OnDestroyViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3523,12 +3525,12 @@ func (s *WebViewFragmentServer) OnDestroyView(_ context.Context, req *pb.OnDestr
 	mgr := &jnipkg.WebViewFragment{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDestroyView(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDestroyViewResponse{}, nil
 }
 
-func (s *WebViewFragmentServer) OnPause(_ context.Context, req *pb.OnPauseRequest) (*pb.OnPauseResponse, error) {
+func (s *WebViewFragmentServer) OnPause(ctx context.Context, req *pb.OnPauseRequest) (*pb.OnPauseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3536,12 +3538,12 @@ func (s *WebViewFragmentServer) OnPause(_ context.Context, req *pb.OnPauseReques
 	mgr := &jnipkg.WebViewFragment{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPause(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPauseResponse{}, nil
 }
 
-func (s *WebViewFragmentServer) OnResume(_ context.Context, req *pb.OnResumeRequest) (*pb.OnResumeResponse, error) {
+func (s *WebViewFragmentServer) OnResume(ctx context.Context, req *pb.OnResumeRequest) (*pb.OnResumeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3549,7 +3551,7 @@ func (s *WebViewFragmentServer) OnResume(_ context.Context, req *pb.OnResumeRequ
 	mgr := &jnipkg.WebViewFragment{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnResume(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnResumeResponse{}, nil
 }
@@ -3561,22 +3563,22 @@ type ServiceWorkerClientServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ServiceWorkerClientServer) NewServiceWorkerClient(_ context.Context, req *pb.NewServiceWorkerClientRequest) (*pb.NewServiceWorkerClientResponse, error) {
+func (s *ServiceWorkerClientServer) NewServiceWorkerClient(ctx context.Context, req *pb.NewServiceWorkerClientRequest) (*pb.NewServiceWorkerClientResponse, error) {
 	obj, err := jnipkg.NewServiceWorkerClient(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewServiceWorkerClientResponse{Result: handle}, nil
 }
 
-func (s *ServiceWorkerClientServer) ShouldInterceptRequest(_ context.Context, req *pb.ShouldInterceptRequestRequest) (*pb.ShouldInterceptRequestResponse, error) {
+func (s *ServiceWorkerClientServer) ShouldInterceptRequest(ctx context.Context, req *pb.ShouldInterceptRequestRequest) (*pb.ShouldInterceptRequestResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3585,15 +3587,15 @@ func (s *ServiceWorkerClientServer) ShouldInterceptRequest(_ context.Context, re
 
 	result, err := mgr.ShouldInterceptRequest(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ShouldInterceptRequestResponse{Result: handle}, nil

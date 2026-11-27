@@ -4,10 +4,12 @@ package flagging
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/flagging"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/flagging"
@@ -22,22 +24,22 @@ type AconfigStorageReadExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AconfigStorageReadExceptionServer) NewAconfigStorageReadException(_ context.Context, req *pb.NewAconfigStorageReadExceptionRequest) (*pb.NewAconfigStorageReadExceptionResponse, error) {
+func (s *AconfigStorageReadExceptionServer) NewAconfigStorageReadException(ctx context.Context, req *pb.NewAconfigStorageReadExceptionRequest) (*pb.NewAconfigStorageReadExceptionResponse, error) {
 	obj, err := jnipkg.NewAconfigStorageReadException(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAconfigStorageReadExceptionResponse{Result: handle}, nil
 }
 
-func (s *AconfigStorageReadExceptionServer) GetErrorCode(_ context.Context, req *pb.GetErrorCodeRequest) (*pb.GetErrorCodeResponse, error) {
+func (s *AconfigStorageReadExceptionServer) GetErrorCode(ctx context.Context, req *pb.GetErrorCodeRequest) (*pb.GetErrorCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AconfigStorageReadExceptionServer) GetErrorCode(_ context.Context, req 
 
 	result, err := mgr.GetErrorCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorCodeResponse{Result: result}, nil
 }
 
-func (s *AconfigStorageReadExceptionServer) GetMessage(_ context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
+func (s *AconfigStorageReadExceptionServer) GetMessage(ctx context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,7 +62,7 @@ func (s *AconfigStorageReadExceptionServer) GetMessage(_ context.Context, req *p
 
 	result, err := mgr.GetMessage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMessageResponse{Result: result}, nil
 }

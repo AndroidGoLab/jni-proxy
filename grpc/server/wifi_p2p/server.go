@@ -4,10 +4,12 @@ package wifi_p2p
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/wifi_p2p"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/wifi/p2p"
@@ -22,22 +24,22 @@ type WifiP2pConfigServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pConfigServer) NewWifiP2pConfig(_ context.Context, req *pb.NewWifiP2PConfigRequest) (*pb.NewWifiP2PConfigResponse, error) {
+func (s *WifiP2pConfigServer) NewWifiP2pConfig(ctx context.Context, req *pb.NewWifiP2PConfigRequest) (*pb.NewWifiP2PConfigResponse, error) {
 	obj, err := jnipkg.NewWifiP2pConfig(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PConfigResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pConfigServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *WifiP2pConfigServer) DescribeContents(_ context.Context, req *pb.Descri
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetGroupClientIpProvisioningMode(_ context.Context, req *pb.GetGroupClientIpProvisioningModeRequest) (*pb.GetGroupClientIpProvisioningModeResponse, error) {
+func (s *WifiP2pConfigServer) GetGroupClientIpProvisioningMode(ctx context.Context, req *pb.GetGroupClientIpProvisioningModeRequest) (*pb.GetGroupClientIpProvisioningModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *WifiP2pConfigServer) GetGroupClientIpProvisioningMode(_ context.Context
 
 	result, err := mgr.GetGroupClientIpProvisioningMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGroupClientIpProvisioningModeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetGroupOwnerBand(_ context.Context, req *pb.GetGroupOwnerBandRequest) (*pb.GetGroupOwnerBandResponse, error) {
+func (s *WifiP2pConfigServer) GetGroupOwnerBand(ctx context.Context, req *pb.GetGroupOwnerBandRequest) (*pb.GetGroupOwnerBandResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *WifiP2pConfigServer) GetGroupOwnerBand(_ context.Context, req *pb.GetGr
 
 	result, err := mgr.GetGroupOwnerBand()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGroupOwnerBandResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetGroupOwnerVersion(_ context.Context, req *pb.GetGroupOwnerVersionRequest) (*pb.GetGroupOwnerVersionResponse, error) {
+func (s *WifiP2pConfigServer) GetGroupOwnerVersion(ctx context.Context, req *pb.GetGroupOwnerVersionRequest) (*pb.GetGroupOwnerVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *WifiP2pConfigServer) GetGroupOwnerVersion(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetGroupOwnerVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGroupOwnerVersionResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetNetworkId(_ context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
+func (s *WifiP2pConfigServer) GetNetworkId(ctx context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,12 +104,12 @@ func (s *WifiP2pConfigServer) GetNetworkId(_ context.Context, req *pb.GetNetwork
 
 	result, err := mgr.GetNetworkId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNetworkIdResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetNetworkName(_ context.Context, req *pb.GetNetworkNameRequest) (*pb.GetNetworkNameResponse, error) {
+func (s *WifiP2pConfigServer) GetNetworkName(ctx context.Context, req *pb.GetNetworkNameRequest) (*pb.GetNetworkNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -116,12 +118,12 @@ func (s *WifiP2pConfigServer) GetNetworkName(_ context.Context, req *pb.GetNetwo
 
 	result, err := mgr.GetNetworkName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNetworkNameResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetPairingBootstrappingConfig(_ context.Context, req *pb.GetPairingBootstrappingConfigRequest) (*pb.GetPairingBootstrappingConfigResponse, error) {
+func (s *WifiP2pConfigServer) GetPairingBootstrappingConfig(ctx context.Context, req *pb.GetPairingBootstrappingConfigRequest) (*pb.GetPairingBootstrappingConfigResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -130,21 +132,21 @@ func (s *WifiP2pConfigServer) GetPairingBootstrappingConfig(_ context.Context, r
 
 	result, err := mgr.GetPairingBootstrappingConfig()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPairingBootstrappingConfigResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pConfigServer) GetPassphrase(_ context.Context, req *pb.GetPassphraseRequest) (*pb.GetPassphraseResponse, error) {
+func (s *WifiP2pConfigServer) GetPassphrase(ctx context.Context, req *pb.GetPassphraseRequest) (*pb.GetPassphraseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -153,12 +155,12 @@ func (s *WifiP2pConfigServer) GetPassphrase(_ context.Context, req *pb.GetPassph
 
 	result, err := mgr.GetPassphrase()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPassphraseResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) GetPccModeConnectionType(_ context.Context, req *pb.GetPccModeConnectionTypeRequest) (*pb.GetPccModeConnectionTypeResponse, error) {
+func (s *WifiP2pConfigServer) GetPccModeConnectionType(ctx context.Context, req *pb.GetPccModeConnectionTypeRequest) (*pb.GetPccModeConnectionTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -167,12 +169,12 @@ func (s *WifiP2pConfigServer) GetPccModeConnectionType(_ context.Context, req *p
 
 	result, err := mgr.GetPccModeConnectionType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPccModeConnectionTypeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) IsAuthorizeConnectionFromPeerEnabled(_ context.Context, req *pb.IsAuthorizeConnectionFromPeerEnabledRequest) (*pb.IsAuthorizeConnectionFromPeerEnabledResponse, error) {
+func (s *WifiP2pConfigServer) IsAuthorizeConnectionFromPeerEnabled(ctx context.Context, req *pb.IsAuthorizeConnectionFromPeerEnabledRequest) (*pb.IsAuthorizeConnectionFromPeerEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -181,12 +183,12 @@ func (s *WifiP2pConfigServer) IsAuthorizeConnectionFromPeerEnabled(_ context.Con
 
 	result, err := mgr.IsAuthorizeConnectionFromPeerEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAuthorizeConnectionFromPeerEnabledResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) SetGroupOwnerVersion(_ context.Context, req *pb.SetGroupOwnerVersionRequest) (*pb.SetGroupOwnerVersionResponse, error) {
+func (s *WifiP2pConfigServer) SetGroupOwnerVersion(ctx context.Context, req *pb.SetGroupOwnerVersionRequest) (*pb.SetGroupOwnerVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -194,12 +196,12 @@ func (s *WifiP2pConfigServer) SetGroupOwnerVersion(_ context.Context, req *pb.Se
 	mgr := &jnipkg.WifiP2pConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetGroupOwnerVersion(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGroupOwnerVersionResponse{}, nil
 }
 
-func (s *WifiP2pConfigServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pConfigServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -208,12 +210,12 @@ func (s *WifiP2pConfigServer) ToString(_ context.Context, req *pb.ToStringReques
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pConfigServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -221,7 +223,7 @@ func (s *WifiP2pConfigServer) WriteToParcel(_ context.Context, req *pb.WriteToPa
 	mgr := &jnipkg.WifiP2pConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -233,22 +235,22 @@ type WifiP2pPairingBootstrappingConfigServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pPairingBootstrappingConfigServer) NewWifiP2pPairingBootstrappingConfig(_ context.Context, req *pb.NewWifiP2PPairingBootstrappingConfigRequest) (*pb.NewWifiP2PPairingBootstrappingConfigResponse, error) {
+func (s *WifiP2pPairingBootstrappingConfigServer) NewWifiP2pPairingBootstrappingConfig(ctx context.Context, req *pb.NewWifiP2PPairingBootstrappingConfigRequest) (*pb.NewWifiP2PPairingBootstrappingConfigResponse, error) {
 	obj, err := jnipkg.NewWifiP2pPairingBootstrappingConfig(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PPairingBootstrappingConfigResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pPairingBootstrappingConfigServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pPairingBootstrappingConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -257,12 +259,12 @@ func (s *WifiP2pPairingBootstrappingConfigServer) DescribeContents(_ context.Con
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pPairingBootstrappingConfigServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pPairingBootstrappingConfigServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -271,12 +273,12 @@ func (s *WifiP2pPairingBootstrappingConfigServer) ToString(_ context.Context, re
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pPairingBootstrappingConfigServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pPairingBootstrappingConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -284,7 +286,7 @@ func (s *WifiP2pPairingBootstrappingConfigServer) WriteToParcel(_ context.Contex
 	mgr := &jnipkg.WifiP2pPairingBootstrappingConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -296,22 +298,22 @@ type WifiP2pDeviceListServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pDeviceListServer) NewWifiP2pDeviceList(_ context.Context, req *pb.NewWifiP2PDeviceListRequest) (*pb.NewWifiP2PDeviceListResponse, error) {
+func (s *WifiP2pDeviceListServer) NewWifiP2pDeviceList(ctx context.Context, req *pb.NewWifiP2PDeviceListRequest) (*pb.NewWifiP2PDeviceListResponse, error) {
 	obj, err := jnipkg.NewWifiP2pDeviceList(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PDeviceListResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceListServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pDeviceListServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -320,12 +322,12 @@ func (s *WifiP2pDeviceListServer) DescribeContents(_ context.Context, req *pb.De
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceListServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
+func (s *WifiP2pDeviceListServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -334,21 +336,21 @@ func (s *WifiP2pDeviceListServer) Get(_ context.Context, req *pb.GetRequest) (*p
 
 	result, err := mgr.Get(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceListServer) GetDeviceList(_ context.Context, req *pb.GetDeviceListRequest) (*pb.GetDeviceListResponse, error) {
+func (s *WifiP2pDeviceListServer) GetDeviceList(ctx context.Context, req *pb.GetDeviceListRequest) (*pb.GetDeviceListResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -357,21 +359,21 @@ func (s *WifiP2pDeviceListServer) GetDeviceList(_ context.Context, req *pb.GetDe
 
 	result, err := mgr.GetDeviceList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDeviceListResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceListServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pDeviceListServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -380,12 +382,12 @@ func (s *WifiP2pDeviceListServer) ToString(_ context.Context, req *pb.ToStringRe
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceListServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pDeviceListServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -393,7 +395,7 @@ func (s *WifiP2pDeviceListServer) WriteToParcel(_ context.Context, req *pb.Write
 	mgr := &jnipkg.WifiP2pDeviceList{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -405,22 +407,22 @@ type WifiP2pDeviceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pDeviceServer) NewWifiP2pDevice(_ context.Context, req *pb.NewWifiP2PDeviceRequest) (*pb.NewWifiP2PDeviceResponse, error) {
+func (s *WifiP2pDeviceServer) NewWifiP2pDevice(ctx context.Context, req *pb.NewWifiP2PDeviceRequest) (*pb.NewWifiP2PDeviceResponse, error) {
 	obj, err := jnipkg.NewWifiP2pDevice(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PDeviceResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pDeviceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -429,12 +431,12 @@ func (s *WifiP2pDeviceServer) DescribeContents(_ context.Context, req *pb.Descri
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *WifiP2pDeviceServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -443,12 +445,12 @@ func (s *WifiP2pDeviceServer) Equals(_ context.Context, req *pb.EqualsRequest) (
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) GetIpAddress(_ context.Context, req *pb.GetIpAddressRequest) (*pb.GetIpAddressResponse, error) {
+func (s *WifiP2pDeviceServer) GetIpAddress(ctx context.Context, req *pb.GetIpAddressRequest) (*pb.GetIpAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -457,21 +459,21 @@ func (s *WifiP2pDeviceServer) GetIpAddress(_ context.Context, req *pb.GetIpAddre
 
 	result, err := mgr.GetIpAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIpAddressResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceServer) GetVendorElements(_ context.Context, req *pb.GetVendorElementsRequest) (*pb.GetVendorElementsResponse, error) {
+func (s *WifiP2pDeviceServer) GetVendorElements(ctx context.Context, req *pb.GetVendorElementsRequest) (*pb.GetVendorElementsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -480,21 +482,21 @@ func (s *WifiP2pDeviceServer) GetVendorElements(_ context.Context, req *pb.GetVe
 
 	result, err := mgr.GetVendorElements()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetVendorElementsResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceServer) GetWfdInfo(_ context.Context, req *pb.GetWfdInfoRequest) (*pb.GetWfdInfoResponse, error) {
+func (s *WifiP2pDeviceServer) GetWfdInfo(ctx context.Context, req *pb.GetWfdInfoRequest) (*pb.GetWfdInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -503,21 +505,21 @@ func (s *WifiP2pDeviceServer) GetWfdInfo(_ context.Context, req *pb.GetWfdInfoRe
 
 	result, err := mgr.GetWfdInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWfdInfoResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDeviceServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *WifiP2pDeviceServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -526,12 +528,12 @@ func (s *WifiP2pDeviceServer) HashCode(_ context.Context, req *pb.HashCodeReques
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsGroupOwner(_ context.Context, req *pb.IsGroupOwnerRequest) (*pb.IsGroupOwnerResponse, error) {
+func (s *WifiP2pDeviceServer) IsGroupOwner(ctx context.Context, req *pb.IsGroupOwnerRequest) (*pb.IsGroupOwnerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -540,12 +542,12 @@ func (s *WifiP2pDeviceServer) IsGroupOwner(_ context.Context, req *pb.IsGroupOwn
 
 	result, err := mgr.IsGroupOwner()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsGroupOwnerResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsOpportunisticBootstrappingMethodSupported(_ context.Context, req *pb.IsOpportunisticBootstrappingMethodSupportedRequest) (*pb.IsOpportunisticBootstrappingMethodSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) IsOpportunisticBootstrappingMethodSupported(ctx context.Context, req *pb.IsOpportunisticBootstrappingMethodSupportedRequest) (*pb.IsOpportunisticBootstrappingMethodSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -554,12 +556,12 @@ func (s *WifiP2pDeviceServer) IsOpportunisticBootstrappingMethodSupported(_ cont
 
 	result, err := mgr.IsOpportunisticBootstrappingMethodSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsOpportunisticBootstrappingMethodSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsPassphraseDisplayBootstrappingMethodSupported(_ context.Context, req *pb.IsPassphraseDisplayBootstrappingMethodSupportedRequest) (*pb.IsPassphraseDisplayBootstrappingMethodSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) IsPassphraseDisplayBootstrappingMethodSupported(ctx context.Context, req *pb.IsPassphraseDisplayBootstrappingMethodSupportedRequest) (*pb.IsPassphraseDisplayBootstrappingMethodSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -568,12 +570,12 @@ func (s *WifiP2pDeviceServer) IsPassphraseDisplayBootstrappingMethodSupported(_ 
 
 	result, err := mgr.IsPassphraseDisplayBootstrappingMethodSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPassphraseDisplayBootstrappingMethodSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsPassphraseKeypadBootstrappingMethodSupported(_ context.Context, req *pb.IsPassphraseKeypadBootstrappingMethodSupportedRequest) (*pb.IsPassphraseKeypadBootstrappingMethodSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) IsPassphraseKeypadBootstrappingMethodSupported(ctx context.Context, req *pb.IsPassphraseKeypadBootstrappingMethodSupportedRequest) (*pb.IsPassphraseKeypadBootstrappingMethodSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -582,12 +584,12 @@ func (s *WifiP2pDeviceServer) IsPassphraseKeypadBootstrappingMethodSupported(_ c
 
 	result, err := mgr.IsPassphraseKeypadBootstrappingMethodSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPassphraseKeypadBootstrappingMethodSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsPinCodeDisplayBootstrappingMethodSupported(_ context.Context, req *pb.IsPinCodeDisplayBootstrappingMethodSupportedRequest) (*pb.IsPinCodeDisplayBootstrappingMethodSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) IsPinCodeDisplayBootstrappingMethodSupported(ctx context.Context, req *pb.IsPinCodeDisplayBootstrappingMethodSupportedRequest) (*pb.IsPinCodeDisplayBootstrappingMethodSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -596,12 +598,12 @@ func (s *WifiP2pDeviceServer) IsPinCodeDisplayBootstrappingMethodSupported(_ con
 
 	result, err := mgr.IsPinCodeDisplayBootstrappingMethodSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPinCodeDisplayBootstrappingMethodSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsPinCodeKeypadBootstrappingMethodSupported(_ context.Context, req *pb.IsPinCodeKeypadBootstrappingMethodSupportedRequest) (*pb.IsPinCodeKeypadBootstrappingMethodSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) IsPinCodeKeypadBootstrappingMethodSupported(ctx context.Context, req *pb.IsPinCodeKeypadBootstrappingMethodSupportedRequest) (*pb.IsPinCodeKeypadBootstrappingMethodSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -610,12 +612,12 @@ func (s *WifiP2pDeviceServer) IsPinCodeKeypadBootstrappingMethodSupported(_ cont
 
 	result, err := mgr.IsPinCodeKeypadBootstrappingMethodSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPinCodeKeypadBootstrappingMethodSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) IsServiceDiscoveryCapable(_ context.Context, req *pb.IsServiceDiscoveryCapableRequest) (*pb.IsServiceDiscoveryCapableResponse, error) {
+func (s *WifiP2pDeviceServer) IsServiceDiscoveryCapable(ctx context.Context, req *pb.IsServiceDiscoveryCapableRequest) (*pb.IsServiceDiscoveryCapableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -624,12 +626,12 @@ func (s *WifiP2pDeviceServer) IsServiceDiscoveryCapable(_ context.Context, req *
 
 	result, err := mgr.IsServiceDiscoveryCapable()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsServiceDiscoveryCapableResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pDeviceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -638,12 +640,12 @@ func (s *WifiP2pDeviceServer) ToString(_ context.Context, req *pb.ToStringReques
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) Update(_ context.Context, req *pb.UpdateRequest) (*pb.UpdateResponse, error) {
+func (s *WifiP2pDeviceServer) Update(ctx context.Context, req *pb.UpdateRequest) (*pb.UpdateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -651,12 +653,12 @@ func (s *WifiP2pDeviceServer) Update(_ context.Context, req *pb.UpdateRequest) (
 	mgr := &jnipkg.WifiP2pDevice{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Update(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateResponse{}, nil
 }
 
-func (s *WifiP2pDeviceServer) WpsDisplaySupported(_ context.Context, req *pb.WpsDisplaySupportedRequest) (*pb.WpsDisplaySupportedResponse, error) {
+func (s *WifiP2pDeviceServer) WpsDisplaySupported(ctx context.Context, req *pb.WpsDisplaySupportedRequest) (*pb.WpsDisplaySupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -665,12 +667,12 @@ func (s *WifiP2pDeviceServer) WpsDisplaySupported(_ context.Context, req *pb.Wps
 
 	result, err := mgr.WpsDisplaySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WpsDisplaySupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) WpsKeypadSupported(_ context.Context, req *pb.WpsKeypadSupportedRequest) (*pb.WpsKeypadSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) WpsKeypadSupported(ctx context.Context, req *pb.WpsKeypadSupportedRequest) (*pb.WpsKeypadSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -679,12 +681,12 @@ func (s *WifiP2pDeviceServer) WpsKeypadSupported(_ context.Context, req *pb.WpsK
 
 	result, err := mgr.WpsKeypadSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WpsKeypadSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) WpsPbcSupported(_ context.Context, req *pb.WpsPbcSupportedRequest) (*pb.WpsPbcSupportedResponse, error) {
+func (s *WifiP2pDeviceServer) WpsPbcSupported(ctx context.Context, req *pb.WpsPbcSupportedRequest) (*pb.WpsPbcSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -693,12 +695,12 @@ func (s *WifiP2pDeviceServer) WpsPbcSupported(_ context.Context, req *pb.WpsPbcS
 
 	result, err := mgr.WpsPbcSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WpsPbcSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDeviceServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pDeviceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -706,7 +708,7 @@ func (s *WifiP2pDeviceServer) WriteToParcel(_ context.Context, req *pb.WriteToPa
 	mgr := &jnipkg.WifiP2pDevice{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -718,22 +720,22 @@ type WifiP2pWfdInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pWfdInfoServer) NewWifiP2pWfdInfo(_ context.Context, req *pb.NewWifiP2PWfdInfoRequest) (*pb.NewWifiP2PWfdInfoResponse, error) {
+func (s *WifiP2pWfdInfoServer) NewWifiP2pWfdInfo(ctx context.Context, req *pb.NewWifiP2PWfdInfoRequest) (*pb.NewWifiP2PWfdInfoResponse, error) {
 	obj, err := jnipkg.NewWifiP2pWfdInfo(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PWfdInfoResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pWfdInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -742,12 +744,12 @@ func (s *WifiP2pWfdInfoServer) DescribeContents(_ context.Context, req *pb.Descr
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) GetControlPort(_ context.Context, req *pb.GetControlPortRequest) (*pb.GetControlPortResponse, error) {
+func (s *WifiP2pWfdInfoServer) GetControlPort(ctx context.Context, req *pb.GetControlPortRequest) (*pb.GetControlPortResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -756,12 +758,12 @@ func (s *WifiP2pWfdInfoServer) GetControlPort(_ context.Context, req *pb.GetCont
 
 	result, err := mgr.GetControlPort()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetControlPortResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) GetDeviceInfo(_ context.Context, req *pb.GetDeviceInfoRequest) (*pb.GetDeviceInfoResponse, error) {
+func (s *WifiP2pWfdInfoServer) GetDeviceInfo(ctx context.Context, req *pb.GetDeviceInfoRequest) (*pb.GetDeviceInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -770,12 +772,12 @@ func (s *WifiP2pWfdInfoServer) GetDeviceInfo(_ context.Context, req *pb.GetDevic
 
 	result, err := mgr.GetDeviceInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDeviceInfoResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) GetDeviceType(_ context.Context, req *pb.GetDeviceTypeRequest) (*pb.GetDeviceTypeResponse, error) {
+func (s *WifiP2pWfdInfoServer) GetDeviceType(ctx context.Context, req *pb.GetDeviceTypeRequest) (*pb.GetDeviceTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -784,12 +786,12 @@ func (s *WifiP2pWfdInfoServer) GetDeviceType(_ context.Context, req *pb.GetDevic
 
 	result, err := mgr.GetDeviceType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDeviceTypeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) GetMaxThroughput(_ context.Context, req *pb.GetMaxThroughputRequest) (*pb.GetMaxThroughputResponse, error) {
+func (s *WifiP2pWfdInfoServer) GetMaxThroughput(ctx context.Context, req *pb.GetMaxThroughputRequest) (*pb.GetMaxThroughputResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -798,12 +800,12 @@ func (s *WifiP2pWfdInfoServer) GetMaxThroughput(_ context.Context, req *pb.GetMa
 
 	result, err := mgr.GetMaxThroughput()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxThroughputResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) GetR2DeviceInfo(_ context.Context, req *pb.GetR2DeviceInfoRequest) (*pb.GetR2DeviceInfoResponse, error) {
+func (s *WifiP2pWfdInfoServer) GetR2DeviceInfo(ctx context.Context, req *pb.GetR2DeviceInfoRequest) (*pb.GetR2DeviceInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -812,12 +814,12 @@ func (s *WifiP2pWfdInfoServer) GetR2DeviceInfo(_ context.Context, req *pb.GetR2D
 
 	result, err := mgr.GetR2DeviceInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetR2DeviceInfoResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) GetR2DeviceType(_ context.Context, req *pb.GetR2DeviceTypeRequest) (*pb.GetR2DeviceTypeResponse, error) {
+func (s *WifiP2pWfdInfoServer) GetR2DeviceType(ctx context.Context, req *pb.GetR2DeviceTypeRequest) (*pb.GetR2DeviceTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -826,12 +828,12 @@ func (s *WifiP2pWfdInfoServer) GetR2DeviceType(_ context.Context, req *pb.GetR2D
 
 	result, err := mgr.GetR2DeviceType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetR2DeviceTypeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) IsContentProtectionSupported(_ context.Context, req *pb.IsContentProtectionSupportedRequest) (*pb.IsContentProtectionSupportedResponse, error) {
+func (s *WifiP2pWfdInfoServer) IsContentProtectionSupported(ctx context.Context, req *pb.IsContentProtectionSupportedRequest) (*pb.IsContentProtectionSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -840,12 +842,12 @@ func (s *WifiP2pWfdInfoServer) IsContentProtectionSupported(_ context.Context, r
 
 	result, err := mgr.IsContentProtectionSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsContentProtectionSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSink(_ context.Context, req *pb.IsCoupledSinkSupportedAtSinkRequest) (*pb.IsCoupledSinkSupportedAtSinkResponse, error) {
+func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSink(ctx context.Context, req *pb.IsCoupledSinkSupportedAtSinkRequest) (*pb.IsCoupledSinkSupportedAtSinkResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -854,12 +856,12 @@ func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSink(_ context.Context, r
 
 	result, err := mgr.IsCoupledSinkSupportedAtSink()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCoupledSinkSupportedAtSinkResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSource(_ context.Context, req *pb.IsCoupledSinkSupportedAtSourceRequest) (*pb.IsCoupledSinkSupportedAtSourceResponse, error) {
+func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSource(ctx context.Context, req *pb.IsCoupledSinkSupportedAtSourceRequest) (*pb.IsCoupledSinkSupportedAtSourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -868,12 +870,12 @@ func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSource(_ context.Context,
 
 	result, err := mgr.IsCoupledSinkSupportedAtSource()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCoupledSinkSupportedAtSourceResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) IsEnabled(_ context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
+func (s *WifiP2pWfdInfoServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -882,12 +884,12 @@ func (s *WifiP2pWfdInfoServer) IsEnabled(_ context.Context, req *pb.IsEnabledReq
 
 	result, err := mgr.IsEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnabledResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) IsR2Supported(_ context.Context, req *pb.IsR2SupportedRequest) (*pb.IsR2SupportedResponse, error) {
+func (s *WifiP2pWfdInfoServer) IsR2Supported(ctx context.Context, req *pb.IsR2SupportedRequest) (*pb.IsR2SupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -896,12 +898,12 @@ func (s *WifiP2pWfdInfoServer) IsR2Supported(_ context.Context, req *pb.IsR2Supp
 
 	result, err := mgr.IsR2Supported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsR2SupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) IsSessionAvailable(_ context.Context, req *pb.IsSessionAvailableRequest) (*pb.IsSessionAvailableResponse, error) {
+func (s *WifiP2pWfdInfoServer) IsSessionAvailable(ctx context.Context, req *pb.IsSessionAvailableRequest) (*pb.IsSessionAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -910,12 +912,12 @@ func (s *WifiP2pWfdInfoServer) IsSessionAvailable(_ context.Context, req *pb.IsS
 
 	result, err := mgr.IsSessionAvailable()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSessionAvailableResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetContentProtectionSupported(_ context.Context, req *pb.SetContentProtectionSupportedRequest) (*pb.SetContentProtectionSupportedResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetContentProtectionSupported(ctx context.Context, req *pb.SetContentProtectionSupportedRequest) (*pb.SetContentProtectionSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -923,12 +925,12 @@ func (s *WifiP2pWfdInfoServer) SetContentProtectionSupported(_ context.Context, 
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetContentProtectionSupported(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentProtectionSupportedResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetControlPort(_ context.Context, req *pb.SetControlPortRequest) (*pb.SetControlPortResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetControlPort(ctx context.Context, req *pb.SetControlPortRequest) (*pb.SetControlPortResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -936,12 +938,12 @@ func (s *WifiP2pWfdInfoServer) SetControlPort(_ context.Context, req *pb.SetCont
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetControlPort(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetControlPortResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSink(_ context.Context, req *pb.SetCoupledSinkSupportAtSinkRequest) (*pb.SetCoupledSinkSupportAtSinkResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSink(ctx context.Context, req *pb.SetCoupledSinkSupportAtSinkRequest) (*pb.SetCoupledSinkSupportAtSinkResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -949,12 +951,12 @@ func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSink(_ context.Context, re
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCoupledSinkSupportAtSink(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCoupledSinkSupportAtSinkResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSource(_ context.Context, req *pb.SetCoupledSinkSupportAtSourceRequest) (*pb.SetCoupledSinkSupportAtSourceResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSource(ctx context.Context, req *pb.SetCoupledSinkSupportAtSourceRequest) (*pb.SetCoupledSinkSupportAtSourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -962,12 +964,12 @@ func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSource(_ context.Context, 
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCoupledSinkSupportAtSource(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCoupledSinkSupportAtSourceResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetDeviceType(_ context.Context, req *pb.SetDeviceTypeRequest) (*pb.SetDeviceTypeResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetDeviceType(ctx context.Context, req *pb.SetDeviceTypeRequest) (*pb.SetDeviceTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -976,12 +978,12 @@ func (s *WifiP2pWfdInfoServer) SetDeviceType(_ context.Context, req *pb.SetDevic
 
 	result, err := mgr.SetDeviceType(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDeviceTypeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetEnabled(_ context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetEnabled(ctx context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -989,12 +991,12 @@ func (s *WifiP2pWfdInfoServer) SetEnabled(_ context.Context, req *pb.SetEnabledR
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEnabledResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetMaxThroughput(_ context.Context, req *pb.SetMaxThroughputRequest) (*pb.SetMaxThroughputResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetMaxThroughput(ctx context.Context, req *pb.SetMaxThroughputRequest) (*pb.SetMaxThroughputResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1002,12 +1004,12 @@ func (s *WifiP2pWfdInfoServer) SetMaxThroughput(_ context.Context, req *pb.SetMa
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMaxThroughput(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMaxThroughputResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetR2DeviceType(_ context.Context, req *pb.SetR2DeviceTypeRequest) (*pb.SetR2DeviceTypeResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetR2DeviceType(ctx context.Context, req *pb.SetR2DeviceTypeRequest) (*pb.SetR2DeviceTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1016,12 +1018,12 @@ func (s *WifiP2pWfdInfoServer) SetR2DeviceType(_ context.Context, req *pb.SetR2D
 
 	result, err := mgr.SetR2DeviceType(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetR2DeviceTypeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) SetSessionAvailable(_ context.Context, req *pb.SetSessionAvailableRequest) (*pb.SetSessionAvailableResponse, error) {
+func (s *WifiP2pWfdInfoServer) SetSessionAvailable(ctx context.Context, req *pb.SetSessionAvailableRequest) (*pb.SetSessionAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1029,12 +1031,12 @@ func (s *WifiP2pWfdInfoServer) SetSessionAvailable(_ context.Context, req *pb.Se
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSessionAvailable(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSessionAvailableResponse{}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pWfdInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1043,12 +1045,12 @@ func (s *WifiP2pWfdInfoServer) ToString(_ context.Context, req *pb.ToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pWfdInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pWfdInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1056,7 +1058,7 @@ func (s *WifiP2pWfdInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToP
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1068,22 +1070,22 @@ type WifiP2pInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pInfoServer) NewWifiP2pInfo(_ context.Context, req *pb.NewWifiP2PInfoRequest) (*pb.NewWifiP2PInfoResponse, error) {
+func (s *WifiP2pInfoServer) NewWifiP2pInfo(ctx context.Context, req *pb.NewWifiP2PInfoRequest) (*pb.NewWifiP2PInfoResponse, error) {
 	obj, err := jnipkg.NewWifiP2pInfo(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PInfoResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1092,12 +1094,12 @@ func (s *WifiP2pInfoServer) DescribeContents(_ context.Context, req *pb.Describe
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1106,12 +1108,12 @@ func (s *WifiP2pInfoServer) ToString(_ context.Context, req *pb.ToStringRequest)
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1119,7 +1121,7 @@ func (s *WifiP2pInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParc
 	mgr := &jnipkg.WifiP2pInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1131,22 +1133,22 @@ type WifiP2pGroupServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pGroupServer) NewWifiP2pGroup(_ context.Context, req *pb.NewWifiP2PGroupRequest) (*pb.NewWifiP2PGroupResponse, error) {
+func (s *WifiP2pGroupServer) NewWifiP2pGroup(ctx context.Context, req *pb.NewWifiP2PGroupRequest) (*pb.NewWifiP2PGroupResponse, error) {
 	obj, err := jnipkg.NewWifiP2pGroup(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PGroupResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pGroupServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pGroupServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1155,12 +1157,12 @@ func (s *WifiP2pGroupServer) DescribeContents(_ context.Context, req *pb.Describ
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) GetClientList(_ context.Context, req *pb.GetClientListRequest) (*pb.GetClientListResponse, error) {
+func (s *WifiP2pGroupServer) GetClientList(ctx context.Context, req *pb.GetClientListRequest) (*pb.GetClientListResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1169,21 +1171,21 @@ func (s *WifiP2pGroupServer) GetClientList(_ context.Context, req *pb.GetClientL
 
 	result, err := mgr.GetClientList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientListResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pGroupServer) GetFrequency(_ context.Context, req *pb.GetFrequencyRequest) (*pb.GetFrequencyResponse, error) {
+func (s *WifiP2pGroupServer) GetFrequency(ctx context.Context, req *pb.GetFrequencyRequest) (*pb.GetFrequencyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1192,12 +1194,12 @@ func (s *WifiP2pGroupServer) GetFrequency(_ context.Context, req *pb.GetFrequenc
 
 	result, err := mgr.GetFrequency()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFrequencyResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) GetGroupOwnerBssid(_ context.Context, req *pb.GetGroupOwnerBssidRequest) (*pb.GetGroupOwnerBssidResponse, error) {
+func (s *WifiP2pGroupServer) GetGroupOwnerBssid(ctx context.Context, req *pb.GetGroupOwnerBssidRequest) (*pb.GetGroupOwnerBssidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1206,21 +1208,21 @@ func (s *WifiP2pGroupServer) GetGroupOwnerBssid(_ context.Context, req *pb.GetGr
 
 	result, err := mgr.GetGroupOwnerBssid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGroupOwnerBssidResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pGroupServer) GetInterface(_ context.Context, req *pb.GetInterfaceRequest) (*pb.GetInterfaceResponse, error) {
+func (s *WifiP2pGroupServer) GetInterface(ctx context.Context, req *pb.GetInterfaceRequest) (*pb.GetInterfaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1229,12 +1231,12 @@ func (s *WifiP2pGroupServer) GetInterface(_ context.Context, req *pb.GetInterfac
 
 	result, err := mgr.GetInterface()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInterfaceResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) GetNetworkId(_ context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
+func (s *WifiP2pGroupServer) GetNetworkId(ctx context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1243,12 +1245,12 @@ func (s *WifiP2pGroupServer) GetNetworkId(_ context.Context, req *pb.GetNetworkI
 
 	result, err := mgr.GetNetworkId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNetworkIdResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) GetNetworkName(_ context.Context, req *pb.GetNetworkNameRequest) (*pb.GetNetworkNameResponse, error) {
+func (s *WifiP2pGroupServer) GetNetworkName(ctx context.Context, req *pb.GetNetworkNameRequest) (*pb.GetNetworkNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1257,12 +1259,12 @@ func (s *WifiP2pGroupServer) GetNetworkName(_ context.Context, req *pb.GetNetwor
 
 	result, err := mgr.GetNetworkName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNetworkNameResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) GetOwner(_ context.Context, req *pb.GetOwnerRequest) (*pb.GetOwnerResponse, error) {
+func (s *WifiP2pGroupServer) GetOwner(ctx context.Context, req *pb.GetOwnerRequest) (*pb.GetOwnerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1271,21 +1273,21 @@ func (s *WifiP2pGroupServer) GetOwner(_ context.Context, req *pb.GetOwnerRequest
 
 	result, err := mgr.GetOwner()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOwnerResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pGroupServer) GetPassphrase(_ context.Context, req *pb.GetPassphraseRequest) (*pb.GetPassphraseResponse, error) {
+func (s *WifiP2pGroupServer) GetPassphrase(ctx context.Context, req *pb.GetPassphraseRequest) (*pb.GetPassphraseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1294,12 +1296,12 @@ func (s *WifiP2pGroupServer) GetPassphrase(_ context.Context, req *pb.GetPassphr
 
 	result, err := mgr.GetPassphrase()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPassphraseResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) GetSecurityType(_ context.Context, req *pb.GetSecurityTypeRequest) (*pb.GetSecurityTypeResponse, error) {
+func (s *WifiP2pGroupServer) GetSecurityType(ctx context.Context, req *pb.GetSecurityTypeRequest) (*pb.GetSecurityTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1308,12 +1310,12 @@ func (s *WifiP2pGroupServer) GetSecurityType(_ context.Context, req *pb.GetSecur
 
 	result, err := mgr.GetSecurityType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSecurityTypeResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) IsGroupOwner(_ context.Context, req *pb.IsGroupOwnerRequest) (*pb.IsGroupOwnerResponse, error) {
+func (s *WifiP2pGroupServer) IsGroupOwner(ctx context.Context, req *pb.IsGroupOwnerRequest) (*pb.IsGroupOwnerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1322,12 +1324,12 @@ func (s *WifiP2pGroupServer) IsGroupOwner(_ context.Context, req *pb.IsGroupOwne
 
 	result, err := mgr.IsGroupOwner()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsGroupOwnerResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pGroupServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1336,12 +1338,12 @@ func (s *WifiP2pGroupServer) ToString(_ context.Context, req *pb.ToStringRequest
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pGroupServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pGroupServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1349,7 +1351,7 @@ func (s *WifiP2pGroupServer) WriteToParcel(_ context.Context, req *pb.WriteToPar
 	mgr := &jnipkg.WifiP2pGroup{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1361,22 +1363,22 @@ type WifiP2pDirInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pDirInfoServer) NewWifiP2pDirInfo(_ context.Context, req *pb.NewWifiP2PDirInfoRequest) (*pb.NewWifiP2PDirInfoResponse, error) {
+func (s *WifiP2pDirInfoServer) NewWifiP2pDirInfo(ctx context.Context, req *pb.NewWifiP2PDirInfoRequest) (*pb.NewWifiP2PDirInfoResponse, error) {
 	obj, err := jnipkg.NewWifiP2pDirInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWifiP2PDirInfoResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDirInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WifiP2pDirInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1385,12 +1387,12 @@ func (s *WifiP2pDirInfoServer) DescribeContents(_ context.Context, req *pb.Descr
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDirInfoServer) GetDirTag(_ context.Context, req *pb.GetDirTagRequest) (*pb.GetDirTagResponse, error) {
+func (s *WifiP2pDirInfoServer) GetDirTag(ctx context.Context, req *pb.GetDirTagRequest) (*pb.GetDirTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1399,21 +1401,21 @@ func (s *WifiP2pDirInfoServer) GetDirTag(_ context.Context, req *pb.GetDirTagReq
 
 	result, err := mgr.GetDirTag()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDirTagResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDirInfoServer) GetMacAddress(_ context.Context, req *pb.GetMacAddressRequest) (*pb.GetMacAddressResponse, error) {
+func (s *WifiP2pDirInfoServer) GetMacAddress(ctx context.Context, req *pb.GetMacAddressRequest) (*pb.GetMacAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1422,21 +1424,21 @@ func (s *WifiP2pDirInfoServer) GetMacAddress(_ context.Context, req *pb.GetMacAd
 
 	result, err := mgr.GetMacAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMacAddressResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDirInfoServer) GetNonce(_ context.Context, req *pb.GetNonceRequest) (*pb.GetNonceResponse, error) {
+func (s *WifiP2pDirInfoServer) GetNonce(ctx context.Context, req *pb.GetNonceRequest) (*pb.GetNonceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1445,21 +1447,21 @@ func (s *WifiP2pDirInfoServer) GetNonce(_ context.Context, req *pb.GetNonceReque
 
 	result, err := mgr.GetNonce()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNonceResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pDirInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WifiP2pDirInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1468,12 +1470,12 @@ func (s *WifiP2pDirInfoServer) ToString(_ context.Context, req *pb.ToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WifiP2pDirInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WifiP2pDirInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1481,7 +1483,7 @@ func (s *WifiP2pDirInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToP
 	mgr := &jnipkg.WifiP2pDirInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1493,630 +1495,630 @@ type WifiP2pManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiP2pManagerServer) AddExternalApprover(_ context.Context, req *pb.AddExternalApproverRequest) (*pb.AddExternalApproverResponse, error) {
+func (s *WifiP2pManagerServer) AddExternalApprover(ctx context.Context, req *pb.AddExternalApproverRequest) (*pb.AddExternalApproverResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddExternalApprover(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddExternalApproverResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) AddLocalService(_ context.Context, req *pb.AddLocalServiceRequest) (*pb.AddLocalServiceResponse, error) {
+func (s *WifiP2pManagerServer) AddLocalService(ctx context.Context, req *pb.AddLocalServiceRequest) (*pb.AddLocalServiceResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddLocalService(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLocalServiceResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) AddServiceRequest(_ context.Context, req *pb.AddServiceRequestRequest) (*pb.AddServiceRequestResponse, error) {
+func (s *WifiP2pManagerServer) AddServiceRequest(ctx context.Context, req *pb.AddServiceRequestRequest) (*pb.AddServiceRequestResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddServiceRequest(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddServiceRequestResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) CancelConnect(_ context.Context, req *pb.CancelConnectRequest) (*pb.CancelConnectResponse, error) {
+func (s *WifiP2pManagerServer) CancelConnect(ctx context.Context, req *pb.CancelConnectRequest) (*pb.CancelConnectResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CancelConnect(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelConnectResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) ClearLocalServices(_ context.Context, req *pb.ClearLocalServicesRequest) (*pb.ClearLocalServicesResponse, error) {
+func (s *WifiP2pManagerServer) ClearLocalServices(ctx context.Context, req *pb.ClearLocalServicesRequest) (*pb.ClearLocalServicesResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearLocalServices(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearLocalServicesResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) ClearServiceRequests(_ context.Context, req *pb.ClearServiceRequestsRequest) (*pb.ClearServiceRequestsResponse, error) {
+func (s *WifiP2pManagerServer) ClearServiceRequests(ctx context.Context, req *pb.ClearServiceRequestsRequest) (*pb.ClearServiceRequestsResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearServiceRequests(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearServiceRequestsResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) Connect(_ context.Context, req *pb.ConnectRequest) (*pb.ConnectResponse, error) {
+func (s *WifiP2pManagerServer) Connect(ctx context.Context, req *pb.ConnectRequest) (*pb.ConnectResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Connect(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConnectResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) CreateGroup3(_ context.Context, req *pb.CreateGroup3Request) (*pb.CreateGroup3Response, error) {
+func (s *WifiP2pManagerServer) CreateGroup3(ctx context.Context, req *pb.CreateGroup3Request) (*pb.CreateGroup3Response, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreateGroup3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateGroup3Response{}, nil
 }
 
-func (s *WifiP2pManagerServer) CreateGroup2_1(_ context.Context, req *pb.CreateGroup2_1Request) (*pb.CreateGroup2_1Response, error) {
+func (s *WifiP2pManagerServer) CreateGroup2_1(ctx context.Context, req *pb.CreateGroup2_1Request) (*pb.CreateGroup2_1Response, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreateGroup2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateGroup2_1Response{}, nil
 }
 
-func (s *WifiP2pManagerServer) DiscoverPeers(_ context.Context, req *pb.DiscoverPeersRequest) (*pb.DiscoverPeersResponse, error) {
+func (s *WifiP2pManagerServer) DiscoverPeers(ctx context.Context, req *pb.DiscoverPeersRequest) (*pb.DiscoverPeersResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverPeers(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) DiscoverPeersOnSocialChannels(_ context.Context, req *pb.DiscoverPeersOnSocialChannelsRequest) (*pb.DiscoverPeersOnSocialChannelsResponse, error) {
+func (s *WifiP2pManagerServer) DiscoverPeersOnSocialChannels(ctx context.Context, req *pb.DiscoverPeersOnSocialChannelsRequest) (*pb.DiscoverPeersOnSocialChannelsResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverPeersOnSocialChannels(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersOnSocialChannelsResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) DiscoverPeersOnSpecificFrequency(_ context.Context, req *pb.DiscoverPeersOnSpecificFrequencyRequest) (*pb.DiscoverPeersOnSpecificFrequencyResponse, error) {
+func (s *WifiP2pManagerServer) DiscoverPeersOnSpecificFrequency(ctx context.Context, req *pb.DiscoverPeersOnSpecificFrequencyRequest) (*pb.DiscoverPeersOnSpecificFrequencyResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverPeersOnSpecificFrequency(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersOnSpecificFrequencyResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) DiscoverServices(_ context.Context, req *pb.DiscoverServicesRequest) (*pb.DiscoverServicesResponse, error) {
+func (s *WifiP2pManagerServer) DiscoverServices(ctx context.Context, req *pb.DiscoverServicesRequest) (*pb.DiscoverServicesResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverServices(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServicesResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) DiscoverUsdBasedServices(_ context.Context, req *pb.DiscoverUsdBasedServicesRequest) (*pb.DiscoverUsdBasedServicesResponse, error) {
+func (s *WifiP2pManagerServer) DiscoverUsdBasedServices(ctx context.Context, req *pb.DiscoverUsdBasedServicesRequest) (*pb.DiscoverUsdBasedServicesResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverUsdBasedServices(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverUsdBasedServicesResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) Initialize(_ context.Context, req *pb.InitializeRequest) (*pb.InitializeResponse, error) {
+func (s *WifiP2pManagerServer) Initialize(ctx context.Context, req *pb.InitializeRequest) (*pb.InitializeResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Initialize(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.InitializeResponse{Result: handle}, nil
 }
 
-func (s *WifiP2pManagerServer) IsChannelConstrainedDiscoverySupported(_ context.Context, req *pb.IsChannelConstrainedDiscoverySupportedRequest) (*pb.IsChannelConstrainedDiscoverySupportedResponse, error) {
+func (s *WifiP2pManagerServer) IsChannelConstrainedDiscoverySupported(ctx context.Context, req *pb.IsChannelConstrainedDiscoverySupportedRequest) (*pb.IsChannelConstrainedDiscoverySupportedResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsChannelConstrainedDiscoverySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsChannelConstrainedDiscoverySupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pManagerServer) IsGroupClientRemovalSupported(_ context.Context, req *pb.IsGroupClientRemovalSupportedRequest) (*pb.IsGroupClientRemovalSupportedResponse, error) {
+func (s *WifiP2pManagerServer) IsGroupClientRemovalSupported(ctx context.Context, req *pb.IsGroupClientRemovalSupportedRequest) (*pb.IsGroupClientRemovalSupportedResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsGroupClientRemovalSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsGroupClientRemovalSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pManagerServer) IsGroupOwnerIPv6LinkLocalAddressProvided(_ context.Context, req *pb.IsGroupOwnerIPv6LinkLocalAddressProvidedRequest) (*pb.IsGroupOwnerIPv6LinkLocalAddressProvidedResponse, error) {
+func (s *WifiP2pManagerServer) IsGroupOwnerIPv6LinkLocalAddressProvided(ctx context.Context, req *pb.IsGroupOwnerIPv6LinkLocalAddressProvidedRequest) (*pb.IsGroupOwnerIPv6LinkLocalAddressProvidedResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsGroupOwnerIPv6LinkLocalAddressProvided()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsGroupOwnerIPv6LinkLocalAddressProvidedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pManagerServer) IsPccModeSupported(_ context.Context, req *pb.IsPccModeSupportedRequest) (*pb.IsPccModeSupportedResponse, error) {
+func (s *WifiP2pManagerServer) IsPccModeSupported(ctx context.Context, req *pb.IsPccModeSupportedRequest) (*pb.IsPccModeSupportedResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPccModeSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPccModeSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pManagerServer) IsSetVendorElementsSupported(_ context.Context, req *pb.IsSetVendorElementsSupportedRequest) (*pb.IsSetVendorElementsSupportedResponse, error) {
+func (s *WifiP2pManagerServer) IsSetVendorElementsSupported(ctx context.Context, req *pb.IsSetVendorElementsSupportedRequest) (*pb.IsSetVendorElementsSupportedResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSetVendorElementsSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSetVendorElementsSupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pManagerServer) IsWiFiDirectR2Supported(_ context.Context, req *pb.IsWiFiDirectR2SupportedRequest) (*pb.IsWiFiDirectR2SupportedResponse, error) {
+func (s *WifiP2pManagerServer) IsWiFiDirectR2Supported(ctx context.Context, req *pb.IsWiFiDirectR2SupportedRequest) (*pb.IsWiFiDirectR2SupportedResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWiFiDirectR2Supported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWiFiDirectR2SupportedResponse{Result: result}, nil
 }
 
-func (s *WifiP2pManagerServer) RegisterWifiP2PListener(_ context.Context, req *pb.RegisterWifiP2PListenerRequest) (*pb.RegisterWifiP2PListenerResponse, error) {
+func (s *WifiP2pManagerServer) RegisterWifiP2PListener(ctx context.Context, req *pb.RegisterWifiP2PListenerRequest) (*pb.RegisterWifiP2PListenerResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterWifiP2pListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterWifiP2PListenerResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RemoveClient(_ context.Context, req *pb.RemoveClientRequest) (*pb.RemoveClientResponse, error) {
+func (s *WifiP2pManagerServer) RemoveClient(ctx context.Context, req *pb.RemoveClientRequest) (*pb.RemoveClientResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveClient(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveClientResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RemoveExternalApprover(_ context.Context, req *pb.RemoveExternalApproverRequest) (*pb.RemoveExternalApproverResponse, error) {
+func (s *WifiP2pManagerServer) RemoveExternalApprover(ctx context.Context, req *pb.RemoveExternalApproverRequest) (*pb.RemoveExternalApproverResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveExternalApprover(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveExternalApproverResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RemoveGroup(_ context.Context, req *pb.RemoveGroupRequest) (*pb.RemoveGroupResponse, error) {
+func (s *WifiP2pManagerServer) RemoveGroup(ctx context.Context, req *pb.RemoveGroupRequest) (*pb.RemoveGroupResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveGroup(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveGroupResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RemoveLocalService(_ context.Context, req *pb.RemoveLocalServiceRequest) (*pb.RemoveLocalServiceResponse, error) {
+func (s *WifiP2pManagerServer) RemoveLocalService(ctx context.Context, req *pb.RemoveLocalServiceRequest) (*pb.RemoveLocalServiceResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveLocalService(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveLocalServiceResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RemoveServiceRequest(_ context.Context, req *pb.RemoveServiceRequestRequest) (*pb.RemoveServiceRequestResponse, error) {
+func (s *WifiP2pManagerServer) RemoveServiceRequest(ctx context.Context, req *pb.RemoveServiceRequestRequest) (*pb.RemoveServiceRequestResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveServiceRequest(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveServiceRequestResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestConnectionInfo(_ context.Context, req *pb.RequestConnectionInfoRequest) (*pb.RequestConnectionInfoResponse, error) {
+func (s *WifiP2pManagerServer) RequestConnectionInfo(ctx context.Context, req *pb.RequestConnectionInfoRequest) (*pb.RequestConnectionInfoResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestConnectionInfo(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestConnectionInfoResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestDeviceInfo(_ context.Context, req *pb.RequestDeviceInfoRequest) (*pb.RequestDeviceInfoResponse, error) {
+func (s *WifiP2pManagerServer) RequestDeviceInfo(ctx context.Context, req *pb.RequestDeviceInfoRequest) (*pb.RequestDeviceInfoResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestDeviceInfo(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDeviceInfoResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestDiscoveryState(_ context.Context, req *pb.RequestDiscoveryStateRequest) (*pb.RequestDiscoveryStateResponse, error) {
+func (s *WifiP2pManagerServer) RequestDiscoveryState(ctx context.Context, req *pb.RequestDiscoveryStateRequest) (*pb.RequestDiscoveryStateResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestDiscoveryState(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDiscoveryStateResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestGroupInfo(_ context.Context, req *pb.RequestGroupInfoRequest) (*pb.RequestGroupInfoResponse, error) {
+func (s *WifiP2pManagerServer) RequestGroupInfo(ctx context.Context, req *pb.RequestGroupInfoRequest) (*pb.RequestGroupInfoResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestGroupInfo(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestGroupInfoResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestNetworkInfo(_ context.Context, req *pb.RequestNetworkInfoRequest) (*pb.RequestNetworkInfoResponse, error) {
+func (s *WifiP2pManagerServer) RequestNetworkInfo(ctx context.Context, req *pb.RequestNetworkInfoRequest) (*pb.RequestNetworkInfoResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestNetworkInfo(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNetworkInfoResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestP2PState(_ context.Context, req *pb.RequestP2PStateRequest) (*pb.RequestP2PStateResponse, error) {
+func (s *WifiP2pManagerServer) RequestP2PState(ctx context.Context, req *pb.RequestP2PStateRequest) (*pb.RequestP2PStateResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestP2pState(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestP2PStateResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) RequestPeers(_ context.Context, req *pb.RequestPeersRequest) (*pb.RequestPeersResponse, error) {
+func (s *WifiP2pManagerServer) RequestPeers(ctx context.Context, req *pb.RequestPeersRequest) (*pb.RequestPeersResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestPeers(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPeersResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) SetConnectionRequestResult4(_ context.Context, req *pb.SetConnectionRequestResult4Request) (*pb.SetConnectionRequestResult4Response, error) {
+func (s *WifiP2pManagerServer) SetConnectionRequestResult4(ctx context.Context, req *pb.SetConnectionRequestResult4Request) (*pb.SetConnectionRequestResult4Response, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetConnectionRequestResult4(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConnectionRequestResult4Response{}, nil
 }
 
-func (s *WifiP2pManagerServer) SetConnectionRequestResult5_1(_ context.Context, req *pb.SetConnectionRequestResult5_1Request) (*pb.SetConnectionRequestResult5_1Response, error) {
+func (s *WifiP2pManagerServer) SetConnectionRequestResult5_1(ctx context.Context, req *pb.SetConnectionRequestResult5_1Request) (*pb.SetConnectionRequestResult5_1Response, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetConnectionRequestResult5_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConnectionRequestResult5_1Response{}, nil
 }
 
-func (s *WifiP2pManagerServer) SetDnsSdResponseListeners(_ context.Context, req *pb.SetDnsSdResponseListenersRequest) (*pb.SetDnsSdResponseListenersResponse, error) {
+func (s *WifiP2pManagerServer) SetDnsSdResponseListeners(ctx context.Context, req *pb.SetDnsSdResponseListenersRequest) (*pb.SetDnsSdResponseListenersResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetDnsSdResponseListeners(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDnsSdResponseListenersResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) SetServiceResponseListener(_ context.Context, req *pb.SetServiceResponseListenerRequest) (*pb.SetServiceResponseListenerResponse, error) {
+func (s *WifiP2pManagerServer) SetServiceResponseListener(ctx context.Context, req *pb.SetServiceResponseListenerRequest) (*pb.SetServiceResponseListenerResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetServiceResponseListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetServiceResponseListenerResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) SetUpnpServiceResponseListener(_ context.Context, req *pb.SetUpnpServiceResponseListenerRequest) (*pb.SetUpnpServiceResponseListenerResponse, error) {
+func (s *WifiP2pManagerServer) SetUpnpServiceResponseListener(ctx context.Context, req *pb.SetUpnpServiceResponseListenerRequest) (*pb.SetUpnpServiceResponseListenerResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetUpnpServiceResponseListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUpnpServiceResponseListenerResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) SetWfdInfo(_ context.Context, req *pb.SetWfdInfoRequest) (*pb.SetWfdInfoResponse, error) {
+func (s *WifiP2pManagerServer) SetWfdInfo(ctx context.Context, req *pb.SetWfdInfoRequest) (*pb.SetWfdInfoResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetWfdInfo(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWfdInfoResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) StartListening(_ context.Context, req *pb.StartListeningRequest) (*pb.StartListeningResponse, error) {
+func (s *WifiP2pManagerServer) StartListening(ctx context.Context, req *pb.StartListeningRequest) (*pb.StartListeningResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartListening(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartListeningResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) StartPeerDiscovery(_ context.Context, req *pb.StartPeerDiscoveryRequest) (*pb.StartPeerDiscoveryResponse, error) {
+func (s *WifiP2pManagerServer) StartPeerDiscovery(ctx context.Context, req *pb.StartPeerDiscoveryRequest) (*pb.StartPeerDiscoveryResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartPeerDiscovery(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartPeerDiscoveryResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) StartUsdBasedLocalServiceAdvertisement(_ context.Context, req *pb.StartUsdBasedLocalServiceAdvertisementRequest) (*pb.StartUsdBasedLocalServiceAdvertisementResponse, error) {
+func (s *WifiP2pManagerServer) StartUsdBasedLocalServiceAdvertisement(ctx context.Context, req *pb.StartUsdBasedLocalServiceAdvertisementRequest) (*pb.StartUsdBasedLocalServiceAdvertisementResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartUsdBasedLocalServiceAdvertisement(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartUsdBasedLocalServiceAdvertisementResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) StopListening(_ context.Context, req *pb.StopListeningRequest) (*pb.StopListeningResponse, error) {
+func (s *WifiP2pManagerServer) StopListening(ctx context.Context, req *pb.StopListeningRequest) (*pb.StopListeningResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StopListening(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopListeningResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) StopPeerDiscovery(_ context.Context, req *pb.StopPeerDiscoveryRequest) (*pb.StopPeerDiscoveryResponse, error) {
+func (s *WifiP2pManagerServer) StopPeerDiscovery(ctx context.Context, req *pb.StopPeerDiscoveryRequest) (*pb.StopPeerDiscoveryResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StopPeerDiscovery(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopPeerDiscoveryResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) UnregisterWifiP2PListener(_ context.Context, req *pb.UnregisterWifiP2PListenerRequest) (*pb.UnregisterWifiP2PListenerResponse, error) {
+func (s *WifiP2pManagerServer) UnregisterWifiP2PListener(ctx context.Context, req *pb.UnregisterWifiP2PListenerRequest) (*pb.UnregisterWifiP2PListenerResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterWifiP2pListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterWifiP2PListenerResponse{}, nil
 }
 
-func (s *WifiP2pManagerServer) GetP2PMaxAllowedVendorElementsLengthBytes(_ context.Context, req *pb.GetP2PMaxAllowedVendorElementsLengthBytesRequest) (*pb.GetP2PMaxAllowedVendorElementsLengthBytesResponse, error) {
+func (s *WifiP2pManagerServer) GetP2PMaxAllowedVendorElementsLengthBytes(ctx context.Context, req *pb.GetP2PMaxAllowedVendorElementsLengthBytesRequest) (*pb.GetP2PMaxAllowedVendorElementsLengthBytesResponse, error) {
 	mgr, err := jnipkg.NewWifiP2pManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetP2pMaxAllowedVendorElementsLengthBytes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetP2PMaxAllowedVendorElementsLengthBytesResponse{Result: result}, nil
 }

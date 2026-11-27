@@ -4,10 +4,12 @@ package actions
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/actions"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/controls/actions"
@@ -22,22 +24,22 @@ type BooleanActionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BooleanActionServer) NewBooleanAction(_ context.Context, req *pb.NewBooleanActionRequest) (*pb.NewBooleanActionResponse, error) {
+func (s *BooleanActionServer) NewBooleanAction(ctx context.Context, req *pb.NewBooleanActionRequest) (*pb.NewBooleanActionResponse, error) {
 	obj, err := jnipkg.NewBooleanAction(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBooleanActionResponse{Result: handle}, nil
 }
 
-func (s *BooleanActionServer) GetActionType(_ context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
+func (s *BooleanActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *BooleanActionServer) GetActionType(_ context.Context, req *pb.GetAction
 
 	result, err := mgr.GetActionType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActionTypeResponse{Result: result}, nil
 }
 
-func (s *BooleanActionServer) GetNewState(_ context.Context, req *pb.GetNewStateRequest) (*pb.GetNewStateResponse, error) {
+func (s *BooleanActionServer) GetNewState(ctx context.Context, req *pb.GetNewStateRequest) (*pb.GetNewStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,7 +62,7 @@ func (s *BooleanActionServer) GetNewState(_ context.Context, req *pb.GetNewState
 
 	result, err := mgr.GetNewState()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNewStateResponse{Result: result}, nil
 }
@@ -72,22 +74,22 @@ type FloatActionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FloatActionServer) NewFloatAction(_ context.Context, req *pb.NewFloatActionRequest) (*pb.NewFloatActionResponse, error) {
+func (s *FloatActionServer) NewFloatAction(ctx context.Context, req *pb.NewFloatActionRequest) (*pb.NewFloatActionResponse, error) {
 	obj, err := jnipkg.NewFloatAction(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFloatActionResponse{Result: handle}, nil
 }
 
-func (s *FloatActionServer) GetActionType(_ context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
+func (s *FloatActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -96,12 +98,12 @@ func (s *FloatActionServer) GetActionType(_ context.Context, req *pb.GetActionTy
 
 	result, err := mgr.GetActionType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActionTypeResponse{Result: result}, nil
 }
 
-func (s *FloatActionServer) GetNewValue(_ context.Context, req *pb.GetNewValueRequest) (*pb.GetNewValueResponse, error) {
+func (s *FloatActionServer) GetNewValue(ctx context.Context, req *pb.GetNewValueRequest) (*pb.GetNewValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -110,7 +112,7 @@ func (s *FloatActionServer) GetNewValue(_ context.Context, req *pb.GetNewValueRe
 
 	result, err := mgr.GetNewValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNewValueResponse{Result: result}, nil
 }
@@ -122,22 +124,22 @@ type CommandActionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CommandActionServer) NewCommandAction(_ context.Context, req *pb.NewCommandActionRequest) (*pb.NewCommandActionResponse, error) {
+func (s *CommandActionServer) NewCommandAction(ctx context.Context, req *pb.NewCommandActionRequest) (*pb.NewCommandActionResponse, error) {
 	obj, err := jnipkg.NewCommandAction(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCommandActionResponse{Result: handle}, nil
 }
 
-func (s *CommandActionServer) GetActionType(_ context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
+func (s *CommandActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -146,7 +148,7 @@ func (s *CommandActionServer) GetActionType(_ context.Context, req *pb.GetAction
 
 	result, err := mgr.GetActionType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActionTypeResponse{Result: result}, nil
 }
@@ -158,22 +160,22 @@ type ModeActionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ModeActionServer) NewModeAction(_ context.Context, req *pb.NewModeActionRequest) (*pb.NewModeActionResponse, error) {
+func (s *ModeActionServer) NewModeAction(ctx context.Context, req *pb.NewModeActionRequest) (*pb.NewModeActionResponse, error) {
 	obj, err := jnipkg.NewModeAction(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewModeActionResponse{Result: handle}, nil
 }
 
-func (s *ModeActionServer) GetActionType(_ context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
+func (s *ModeActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -182,12 +184,12 @@ func (s *ModeActionServer) GetActionType(_ context.Context, req *pb.GetActionTyp
 
 	result, err := mgr.GetActionType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActionTypeResponse{Result: result}, nil
 }
 
-func (s *ModeActionServer) GetNewMode(_ context.Context, req *pb.GetNewModeRequest) (*pb.GetNewModeResponse, error) {
+func (s *ModeActionServer) GetNewMode(ctx context.Context, req *pb.GetNewModeRequest) (*pb.GetNewModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -196,7 +198,7 @@ func (s *ModeActionServer) GetNewMode(_ context.Context, req *pb.GetNewModeReque
 
 	result, err := mgr.GetNewMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNewModeResponse{Result: result}, nil
 }

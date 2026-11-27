@@ -4,10 +4,12 @@ package keystore
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/keystore"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/security/keystore"
@@ -22,121 +24,121 @@ type KeyStoreManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *KeyStoreManagerServer) GetGrantedCertificateChainFromId(_ context.Context, req *pb.GetGrantedCertificateChainFromIdRequest) (*pb.GetGrantedCertificateChainFromIdResponse, error) {
+func (s *KeyStoreManagerServer) GetGrantedCertificateChainFromId(ctx context.Context, req *pb.GetGrantedCertificateChainFromIdRequest) (*pb.GetGrantedCertificateChainFromIdResponse, error) {
 	mgr, err := jnipkg.NewKeyStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGrantedCertificateChainFromId(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGrantedCertificateChainFromIdResponse{Result: handle}, nil
 }
 
-func (s *KeyStoreManagerServer) GetGrantedKeyFromId(_ context.Context, req *pb.GetGrantedKeyFromIdRequest) (*pb.GetGrantedKeyFromIdResponse, error) {
+func (s *KeyStoreManagerServer) GetGrantedKeyFromId(ctx context.Context, req *pb.GetGrantedKeyFromIdRequest) (*pb.GetGrantedKeyFromIdResponse, error) {
 	mgr, err := jnipkg.NewKeyStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGrantedKeyFromId(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGrantedKeyFromIdResponse{Result: handle}, nil
 }
 
-func (s *KeyStoreManagerServer) GetGrantedKeyPairFromId(_ context.Context, req *pb.GetGrantedKeyPairFromIdRequest) (*pb.GetGrantedKeyPairFromIdResponse, error) {
+func (s *KeyStoreManagerServer) GetGrantedKeyPairFromId(ctx context.Context, req *pb.GetGrantedKeyPairFromIdRequest) (*pb.GetGrantedKeyPairFromIdResponse, error) {
 	mgr, err := jnipkg.NewKeyStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetGrantedKeyPairFromId(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGrantedKeyPairFromIdResponse{Result: handle}, nil
 }
 
-func (s *KeyStoreManagerServer) GetSupplementaryAttestationInfo(_ context.Context, req *pb.GetSupplementaryAttestationInfoRequest) (*pb.GetSupplementaryAttestationInfoResponse, error) {
+func (s *KeyStoreManagerServer) GetSupplementaryAttestationInfo(ctx context.Context, req *pb.GetSupplementaryAttestationInfoRequest) (*pb.GetSupplementaryAttestationInfoResponse, error) {
 	mgr, err := jnipkg.NewKeyStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSupplementaryAttestationInfo(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSupplementaryAttestationInfoResponse{Result: handle}, nil
 }
 
-func (s *KeyStoreManagerServer) GrantKeyAccess(_ context.Context, req *pb.GrantKeyAccessRequest) (*pb.GrantKeyAccessResponse, error) {
+func (s *KeyStoreManagerServer) GrantKeyAccess(ctx context.Context, req *pb.GrantKeyAccessRequest) (*pb.GrantKeyAccessResponse, error) {
 	mgr, err := jnipkg.NewKeyStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GrantKeyAccess(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GrantKeyAccessResponse{Result: result}, nil
 }
 
-func (s *KeyStoreManagerServer) RevokeKeyAccess(_ context.Context, req *pb.RevokeKeyAccessRequest) (*pb.RevokeKeyAccessResponse, error) {
+func (s *KeyStoreManagerServer) RevokeKeyAccess(ctx context.Context, req *pb.RevokeKeyAccessRequest) (*pb.RevokeKeyAccessResponse, error) {
 	mgr, err := jnipkg.NewKeyStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RevokeKeyAccess(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RevokeKeyAccessResponse{}, nil
 }
@@ -148,22 +150,22 @@ type WrappedKeyEntryServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WrappedKeyEntryServer) NewWrappedKeyEntry(_ context.Context, req *pb.NewWrappedKeyEntryRequest) (*pb.NewWrappedKeyEntryResponse, error) {
+func (s *WrappedKeyEntryServer) NewWrappedKeyEntry(ctx context.Context, req *pb.NewWrappedKeyEntryRequest) (*pb.NewWrappedKeyEntryResponse, error) {
 	obj, err := jnipkg.NewWrappedKeyEntry(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWrappedKeyEntryResponse{Result: handle}, nil
 }
 
-func (s *WrappedKeyEntryServer) GetAlgorithmParameterSpec(_ context.Context, req *pb.GetAlgorithmParameterSpecRequest) (*pb.GetAlgorithmParameterSpecResponse, error) {
+func (s *WrappedKeyEntryServer) GetAlgorithmParameterSpec(ctx context.Context, req *pb.GetAlgorithmParameterSpecRequest) (*pb.GetAlgorithmParameterSpecResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -172,21 +174,21 @@ func (s *WrappedKeyEntryServer) GetAlgorithmParameterSpec(_ context.Context, req
 
 	result, err := mgr.GetAlgorithmParameterSpec()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAlgorithmParameterSpecResponse{Result: handle}, nil
 }
 
-func (s *WrappedKeyEntryServer) GetTransformation(_ context.Context, req *pb.GetTransformationRequest) (*pb.GetTransformationResponse, error) {
+func (s *WrappedKeyEntryServer) GetTransformation(ctx context.Context, req *pb.GetTransformationRequest) (*pb.GetTransformationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -195,12 +197,12 @@ func (s *WrappedKeyEntryServer) GetTransformation(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetTransformation()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTransformationResponse{Result: result}, nil
 }
 
-func (s *WrappedKeyEntryServer) GetWrappedKeyBytes(_ context.Context, req *pb.GetWrappedKeyBytesRequest) (*pb.GetWrappedKeyBytesResponse, error) {
+func (s *WrappedKeyEntryServer) GetWrappedKeyBytes(ctx context.Context, req *pb.GetWrappedKeyBytesRequest) (*pb.GetWrappedKeyBytesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -209,21 +211,21 @@ func (s *WrappedKeyEntryServer) GetWrappedKeyBytes(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetWrappedKeyBytes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWrappedKeyBytesResponse{Result: handle}, nil
 }
 
-func (s *WrappedKeyEntryServer) GetWrappingKeyAlias(_ context.Context, req *pb.GetWrappingKeyAliasRequest) (*pb.GetWrappingKeyAliasResponse, error) {
+func (s *WrappedKeyEntryServer) GetWrappingKeyAlias(ctx context.Context, req *pb.GetWrappingKeyAliasRequest) (*pb.GetWrappingKeyAliasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -232,7 +234,7 @@ func (s *WrappedKeyEntryServer) GetWrappingKeyAlias(_ context.Context, req *pb.G
 
 	result, err := mgr.GetWrappingKeyAlias()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWrappingKeyAliasResponse{Result: result}, nil
 }
@@ -244,22 +246,22 @@ type BackendBusyExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BackendBusyExceptionServer) NewBackendBusyException(_ context.Context, req *pb.NewBackendBusyExceptionRequest) (*pb.NewBackendBusyExceptionResponse, error) {
+func (s *BackendBusyExceptionServer) NewBackendBusyException(ctx context.Context, req *pb.NewBackendBusyExceptionRequest) (*pb.NewBackendBusyExceptionResponse, error) {
 	obj, err := jnipkg.NewBackendBusyException(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBackendBusyExceptionResponse{Result: handle}, nil
 }
 
-func (s *BackendBusyExceptionServer) GetBackOffHintMillis(_ context.Context, req *pb.GetBackOffHintMillisRequest) (*pb.GetBackOffHintMillisResponse, error) {
+func (s *BackendBusyExceptionServer) GetBackOffHintMillis(ctx context.Context, req *pb.GetBackOffHintMillisRequest) (*pb.GetBackOffHintMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -268,7 +270,7 @@ func (s *BackendBusyExceptionServer) GetBackOffHintMillis(_ context.Context, req
 
 	result, err := mgr.GetBackOffHintMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBackOffHintMillisResponse{Result: result}, nil
 }

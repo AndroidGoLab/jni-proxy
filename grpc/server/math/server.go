@@ -4,10 +4,12 @@ package math
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/math"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/icu/math"
@@ -22,22 +24,22 @@ type BigDecimalServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BigDecimalServer) NewBigDecimal(_ context.Context, req *pb.NewBigDecimalRequest) (*pb.NewBigDecimalResponse, error) {
+func (s *BigDecimalServer) NewBigDecimal(ctx context.Context, req *pb.NewBigDecimalRequest) (*pb.NewBigDecimalResponse, error) {
 	obj, err := jnipkg.NewBigDecimal(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBigDecimalResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Abs0(_ context.Context, req *pb.Abs0Request) (*pb.Abs0Response, error) {
+func (s *BigDecimalServer) Abs0(ctx context.Context, req *pb.Abs0Request) (*pb.Abs0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *BigDecimalServer) Abs0(_ context.Context, req *pb.Abs0Request) (*pb.Abs
 
 	result, err := mgr.Abs0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Abs0Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Abs1_1(_ context.Context, req *pb.Abs1_1Request) (*pb.Abs1_1Response, error) {
+func (s *BigDecimalServer) Abs1_1(ctx context.Context, req *pb.Abs1_1Request) (*pb.Abs1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,21 +71,21 @@ func (s *BigDecimalServer) Abs1_1(_ context.Context, req *pb.Abs1_1Request) (*pb
 
 	result, err := mgr.Abs1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Abs1_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Add1(_ context.Context, req *pb.Add1Request) (*pb.Add1Response, error) {
+func (s *BigDecimalServer) Add1(ctx context.Context, req *pb.Add1Request) (*pb.Add1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -92,21 +94,21 @@ func (s *BigDecimalServer) Add1(_ context.Context, req *pb.Add1Request) (*pb.Add
 
 	result, err := mgr.Add1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Add1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Add2_1(_ context.Context, req *pb.Add2_1Request) (*pb.Add2_1Response, error) {
+func (s *BigDecimalServer) Add2_1(ctx context.Context, req *pb.Add2_1Request) (*pb.Add2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -115,21 +117,21 @@ func (s *BigDecimalServer) Add2_1(_ context.Context, req *pb.Add2_1Request) (*pb
 
 	result, err := mgr.Add2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Add2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ByteValueExact(_ context.Context, req *pb.ByteValueExactRequest) (*pb.ByteValueExactResponse, error) {
+func (s *BigDecimalServer) ByteValueExact(ctx context.Context, req *pb.ByteValueExactRequest) (*pb.ByteValueExactResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -138,12 +140,12 @@ func (s *BigDecimalServer) ByteValueExact(_ context.Context, req *pb.ByteValueEx
 
 	result, err := mgr.ByteValueExact()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ByteValueExactResponse{Result: uint32(result)}, nil
 }
 
-func (s *BigDecimalServer) CompareTo1(_ context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
+func (s *BigDecimalServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -152,12 +154,12 @@ func (s *BigDecimalServer) CompareTo1(_ context.Context, req *pb.CompareTo1Reque
 
 	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1Response{Result: result}, nil
 }
 
-func (s *BigDecimalServer) CompareTo2_1(_ context.Context, req *pb.CompareTo2_1Request) (*pb.CompareTo2_1Response, error) {
+func (s *BigDecimalServer) CompareTo2_1(ctx context.Context, req *pb.CompareTo2_1Request) (*pb.CompareTo2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,12 +168,12 @@ func (s *BigDecimalServer) CompareTo2_1(_ context.Context, req *pb.CompareTo2_1R
 
 	result, err := mgr.CompareTo2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo2_1Response{Result: result}, nil
 }
 
-func (s *BigDecimalServer) Divide1(_ context.Context, req *pb.Divide1Request) (*pb.Divide1Response, error) {
+func (s *BigDecimalServer) Divide1(ctx context.Context, req *pb.Divide1Request) (*pb.Divide1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -180,21 +182,21 @@ func (s *BigDecimalServer) Divide1(_ context.Context, req *pb.Divide1Request) (*
 
 	result, err := mgr.Divide1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Divide1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Divide2_1(_ context.Context, req *pb.Divide2_1Request) (*pb.Divide2_1Response, error) {
+func (s *BigDecimalServer) Divide2_1(ctx context.Context, req *pb.Divide2_1Request) (*pb.Divide2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,21 +205,21 @@ func (s *BigDecimalServer) Divide2_1(_ context.Context, req *pb.Divide2_1Request
 
 	result, err := mgr.Divide2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Divide2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Divide2_2(_ context.Context, req *pb.Divide2_2Request) (*pb.Divide2_2Response, error) {
+func (s *BigDecimalServer) Divide2_2(ctx context.Context, req *pb.Divide2_2Request) (*pb.Divide2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -226,21 +228,21 @@ func (s *BigDecimalServer) Divide2_2(_ context.Context, req *pb.Divide2_2Request
 
 	result, err := mgr.Divide2_2(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Divide2_2Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Divide3_3(_ context.Context, req *pb.Divide3_3Request) (*pb.Divide3_3Response, error) {
+func (s *BigDecimalServer) Divide3_3(ctx context.Context, req *pb.Divide3_3Request) (*pb.Divide3_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -249,21 +251,21 @@ func (s *BigDecimalServer) Divide3_3(_ context.Context, req *pb.Divide3_3Request
 
 	result, err := mgr.Divide3_3(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Divide3_3Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) DivideInteger1(_ context.Context, req *pb.DivideInteger1Request) (*pb.DivideInteger1Response, error) {
+func (s *BigDecimalServer) DivideInteger1(ctx context.Context, req *pb.DivideInteger1Request) (*pb.DivideInteger1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -272,21 +274,21 @@ func (s *BigDecimalServer) DivideInteger1(_ context.Context, req *pb.DivideInteg
 
 	result, err := mgr.DivideInteger1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.DivideInteger1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) DivideInteger2_1(_ context.Context, req *pb.DivideInteger2_1Request) (*pb.DivideInteger2_1Response, error) {
+func (s *BigDecimalServer) DivideInteger2_1(ctx context.Context, req *pb.DivideInteger2_1Request) (*pb.DivideInteger2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -295,21 +297,21 @@ func (s *BigDecimalServer) DivideInteger2_1(_ context.Context, req *pb.DivideInt
 
 	result, err := mgr.DivideInteger2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.DivideInteger2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) DoubleValue(_ context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
+func (s *BigDecimalServer) DoubleValue(ctx context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -318,12 +320,12 @@ func (s *BigDecimalServer) DoubleValue(_ context.Context, req *pb.DoubleValueReq
 
 	result, err := mgr.DoubleValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DoubleValueResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *BigDecimalServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -332,12 +334,12 @@ func (s *BigDecimalServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) FloatValue(_ context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
+func (s *BigDecimalServer) FloatValue(ctx context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -346,12 +348,12 @@ func (s *BigDecimalServer) FloatValue(_ context.Context, req *pb.FloatValueReque
 
 	result, err := mgr.FloatValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FloatValueResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) Format2(_ context.Context, req *pb.Format2Request) (*pb.Format2Response, error) {
+func (s *BigDecimalServer) Format2(ctx context.Context, req *pb.Format2Request) (*pb.Format2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -360,12 +362,12 @@ func (s *BigDecimalServer) Format2(_ context.Context, req *pb.Format2Request) (*
 
 	result, err := mgr.Format2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Format2Response{Result: result}, nil
 }
 
-func (s *BigDecimalServer) Format6_1(_ context.Context, req *pb.Format6_1Request) (*pb.Format6_1Response, error) {
+func (s *BigDecimalServer) Format6_1(ctx context.Context, req *pb.Format6_1Request) (*pb.Format6_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -374,12 +376,12 @@ func (s *BigDecimalServer) Format6_1(_ context.Context, req *pb.Format6_1Request
 
 	result, err := mgr.Format6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Format6_1Response{Result: result}, nil
 }
 
-func (s *BigDecimalServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *BigDecimalServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -388,12 +390,12 @@ func (s *BigDecimalServer) HashCode(_ context.Context, req *pb.HashCodeRequest) 
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) IntValue(_ context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
+func (s *BigDecimalServer) IntValue(ctx context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -402,12 +404,12 @@ func (s *BigDecimalServer) IntValue(_ context.Context, req *pb.IntValueRequest) 
 
 	result, err := mgr.IntValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IntValueResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) IntValueExact(_ context.Context, req *pb.IntValueExactRequest) (*pb.IntValueExactResponse, error) {
+func (s *BigDecimalServer) IntValueExact(ctx context.Context, req *pb.IntValueExactRequest) (*pb.IntValueExactResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -416,12 +418,12 @@ func (s *BigDecimalServer) IntValueExact(_ context.Context, req *pb.IntValueExac
 
 	result, err := mgr.IntValueExact()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IntValueExactResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) LongValue(_ context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
+func (s *BigDecimalServer) LongValue(ctx context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -430,12 +432,12 @@ func (s *BigDecimalServer) LongValue(_ context.Context, req *pb.LongValueRequest
 
 	result, err := mgr.LongValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LongValueResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) LongValueExact(_ context.Context, req *pb.LongValueExactRequest) (*pb.LongValueExactResponse, error) {
+func (s *BigDecimalServer) LongValueExact(ctx context.Context, req *pb.LongValueExactRequest) (*pb.LongValueExactResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -444,12 +446,12 @@ func (s *BigDecimalServer) LongValueExact(_ context.Context, req *pb.LongValueEx
 
 	result, err := mgr.LongValueExact()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LongValueExactResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) Max1(_ context.Context, req *pb.Max1Request) (*pb.Max1Response, error) {
+func (s *BigDecimalServer) Max1(ctx context.Context, req *pb.Max1Request) (*pb.Max1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -458,21 +460,21 @@ func (s *BigDecimalServer) Max1(_ context.Context, req *pb.Max1Request) (*pb.Max
 
 	result, err := mgr.Max1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Max1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Max2_1(_ context.Context, req *pb.Max2_1Request) (*pb.Max2_1Response, error) {
+func (s *BigDecimalServer) Max2_1(ctx context.Context, req *pb.Max2_1Request) (*pb.Max2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -481,21 +483,21 @@ func (s *BigDecimalServer) Max2_1(_ context.Context, req *pb.Max2_1Request) (*pb
 
 	result, err := mgr.Max2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Max2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Min1(_ context.Context, req *pb.Min1Request) (*pb.Min1Response, error) {
+func (s *BigDecimalServer) Min1(ctx context.Context, req *pb.Min1Request) (*pb.Min1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -504,21 +506,21 @@ func (s *BigDecimalServer) Min1(_ context.Context, req *pb.Min1Request) (*pb.Min
 
 	result, err := mgr.Min1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Min1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Min2_1(_ context.Context, req *pb.Min2_1Request) (*pb.Min2_1Response, error) {
+func (s *BigDecimalServer) Min2_1(ctx context.Context, req *pb.Min2_1Request) (*pb.Min2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -527,21 +529,21 @@ func (s *BigDecimalServer) Min2_1(_ context.Context, req *pb.Min2_1Request) (*pb
 
 	result, err := mgr.Min2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Min2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) MovePointLeft(_ context.Context, req *pb.MovePointLeftRequest) (*pb.MovePointLeftResponse, error) {
+func (s *BigDecimalServer) MovePointLeft(ctx context.Context, req *pb.MovePointLeftRequest) (*pb.MovePointLeftResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -550,21 +552,21 @@ func (s *BigDecimalServer) MovePointLeft(_ context.Context, req *pb.MovePointLef
 
 	result, err := mgr.MovePointLeft(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.MovePointLeftResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) MovePointRight(_ context.Context, req *pb.MovePointRightRequest) (*pb.MovePointRightResponse, error) {
+func (s *BigDecimalServer) MovePointRight(ctx context.Context, req *pb.MovePointRightRequest) (*pb.MovePointRightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -573,21 +575,21 @@ func (s *BigDecimalServer) MovePointRight(_ context.Context, req *pb.MovePointRi
 
 	result, err := mgr.MovePointRight(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.MovePointRightResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Multiply1(_ context.Context, req *pb.Multiply1Request) (*pb.Multiply1Response, error) {
+func (s *BigDecimalServer) Multiply1(ctx context.Context, req *pb.Multiply1Request) (*pb.Multiply1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -596,21 +598,21 @@ func (s *BigDecimalServer) Multiply1(_ context.Context, req *pb.Multiply1Request
 
 	result, err := mgr.Multiply1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Multiply1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Multiply2_1(_ context.Context, req *pb.Multiply2_1Request) (*pb.Multiply2_1Response, error) {
+func (s *BigDecimalServer) Multiply2_1(ctx context.Context, req *pb.Multiply2_1Request) (*pb.Multiply2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -619,21 +621,21 @@ func (s *BigDecimalServer) Multiply2_1(_ context.Context, req *pb.Multiply2_1Req
 
 	result, err := mgr.Multiply2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Multiply2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Negate0(_ context.Context, req *pb.Negate0Request) (*pb.Negate0Response, error) {
+func (s *BigDecimalServer) Negate0(ctx context.Context, req *pb.Negate0Request) (*pb.Negate0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -642,21 +644,21 @@ func (s *BigDecimalServer) Negate0(_ context.Context, req *pb.Negate0Request) (*
 
 	result, err := mgr.Negate0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Negate0Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Negate1_1(_ context.Context, req *pb.Negate1_1Request) (*pb.Negate1_1Response, error) {
+func (s *BigDecimalServer) Negate1_1(ctx context.Context, req *pb.Negate1_1Request) (*pb.Negate1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -665,21 +667,21 @@ func (s *BigDecimalServer) Negate1_1(_ context.Context, req *pb.Negate1_1Request
 
 	result, err := mgr.Negate1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Negate1_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Plus0(_ context.Context, req *pb.Plus0Request) (*pb.Plus0Response, error) {
+func (s *BigDecimalServer) Plus0(ctx context.Context, req *pb.Plus0Request) (*pb.Plus0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -688,21 +690,21 @@ func (s *BigDecimalServer) Plus0(_ context.Context, req *pb.Plus0Request) (*pb.P
 
 	result, err := mgr.Plus0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Plus0Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Plus1_1(_ context.Context, req *pb.Plus1_1Request) (*pb.Plus1_1Response, error) {
+func (s *BigDecimalServer) Plus1_1(ctx context.Context, req *pb.Plus1_1Request) (*pb.Plus1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -711,21 +713,21 @@ func (s *BigDecimalServer) Plus1_1(_ context.Context, req *pb.Plus1_1Request) (*
 
 	result, err := mgr.Plus1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Plus1_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Pow1(_ context.Context, req *pb.Pow1Request) (*pb.Pow1Response, error) {
+func (s *BigDecimalServer) Pow1(ctx context.Context, req *pb.Pow1Request) (*pb.Pow1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -734,21 +736,21 @@ func (s *BigDecimalServer) Pow1(_ context.Context, req *pb.Pow1Request) (*pb.Pow
 
 	result, err := mgr.Pow1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Pow1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Pow2_1(_ context.Context, req *pb.Pow2_1Request) (*pb.Pow2_1Response, error) {
+func (s *BigDecimalServer) Pow2_1(ctx context.Context, req *pb.Pow2_1Request) (*pb.Pow2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -757,21 +759,21 @@ func (s *BigDecimalServer) Pow2_1(_ context.Context, req *pb.Pow2_1Request) (*pb
 
 	result, err := mgr.Pow2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Pow2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Remainder1(_ context.Context, req *pb.Remainder1Request) (*pb.Remainder1Response, error) {
+func (s *BigDecimalServer) Remainder1(ctx context.Context, req *pb.Remainder1Request) (*pb.Remainder1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -780,21 +782,21 @@ func (s *BigDecimalServer) Remainder1(_ context.Context, req *pb.Remainder1Reque
 
 	result, err := mgr.Remainder1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Remainder1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Remainder2_1(_ context.Context, req *pb.Remainder2_1Request) (*pb.Remainder2_1Response, error) {
+func (s *BigDecimalServer) Remainder2_1(ctx context.Context, req *pb.Remainder2_1Request) (*pb.Remainder2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -803,21 +805,21 @@ func (s *BigDecimalServer) Remainder2_1(_ context.Context, req *pb.Remainder2_1R
 
 	result, err := mgr.Remainder2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Remainder2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Scale(_ context.Context, req *pb.ScaleRequest) (*pb.ScaleResponse, error) {
+func (s *BigDecimalServer) Scale(ctx context.Context, req *pb.ScaleRequest) (*pb.ScaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -826,12 +828,12 @@ func (s *BigDecimalServer) Scale(_ context.Context, req *pb.ScaleRequest) (*pb.S
 
 	result, err := mgr.Scale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ScaleResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) SetScale1(_ context.Context, req *pb.SetScale1Request) (*pb.SetScale1Response, error) {
+func (s *BigDecimalServer) SetScale1(ctx context.Context, req *pb.SetScale1Request) (*pb.SetScale1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -840,21 +842,21 @@ func (s *BigDecimalServer) SetScale1(_ context.Context, req *pb.SetScale1Request
 
 	result, err := mgr.SetScale1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SetScale1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) SetScale2_1(_ context.Context, req *pb.SetScale2_1Request) (*pb.SetScale2_1Response, error) {
+func (s *BigDecimalServer) SetScale2_1(ctx context.Context, req *pb.SetScale2_1Request) (*pb.SetScale2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -863,21 +865,21 @@ func (s *BigDecimalServer) SetScale2_1(_ context.Context, req *pb.SetScale2_1Req
 
 	result, err := mgr.SetScale2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SetScale2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ShortValueExact(_ context.Context, req *pb.ShortValueExactRequest) (*pb.ShortValueExactResponse, error) {
+func (s *BigDecimalServer) ShortValueExact(ctx context.Context, req *pb.ShortValueExactRequest) (*pb.ShortValueExactResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -886,12 +888,12 @@ func (s *BigDecimalServer) ShortValueExact(_ context.Context, req *pb.ShortValue
 
 	result, err := mgr.ShortValueExact()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShortValueExactResponse{Result: int32(result)}, nil
 }
 
-func (s *BigDecimalServer) Signum(_ context.Context, req *pb.SignumRequest) (*pb.SignumResponse, error) {
+func (s *BigDecimalServer) Signum(ctx context.Context, req *pb.SignumRequest) (*pb.SignumResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -900,12 +902,12 @@ func (s *BigDecimalServer) Signum(_ context.Context, req *pb.SignumRequest) (*pb
 
 	result, err := mgr.Signum()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SignumResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) Subtract1(_ context.Context, req *pb.Subtract1Request) (*pb.Subtract1Response, error) {
+func (s *BigDecimalServer) Subtract1(ctx context.Context, req *pb.Subtract1Request) (*pb.Subtract1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -914,21 +916,21 @@ func (s *BigDecimalServer) Subtract1(_ context.Context, req *pb.Subtract1Request
 
 	result, err := mgr.Subtract1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Subtract1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) Subtract2_1(_ context.Context, req *pb.Subtract2_1Request) (*pb.Subtract2_1Response, error) {
+func (s *BigDecimalServer) Subtract2_1(ctx context.Context, req *pb.Subtract2_1Request) (*pb.Subtract2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -937,21 +939,21 @@ func (s *BigDecimalServer) Subtract2_1(_ context.Context, req *pb.Subtract2_1Req
 
 	result, err := mgr.Subtract2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Subtract2_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ToBigDecimal(_ context.Context, req *pb.ToBigDecimalRequest) (*pb.ToBigDecimalResponse, error) {
+func (s *BigDecimalServer) ToBigDecimal(ctx context.Context, req *pb.ToBigDecimalRequest) (*pb.ToBigDecimalResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -960,21 +962,21 @@ func (s *BigDecimalServer) ToBigDecimal(_ context.Context, req *pb.ToBigDecimalR
 
 	result, err := mgr.ToBigDecimal()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ToBigDecimalResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ToBigInteger(_ context.Context, req *pb.ToBigIntegerRequest) (*pb.ToBigIntegerResponse, error) {
+func (s *BigDecimalServer) ToBigInteger(ctx context.Context, req *pb.ToBigIntegerRequest) (*pb.ToBigIntegerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -983,21 +985,21 @@ func (s *BigDecimalServer) ToBigInteger(_ context.Context, req *pb.ToBigIntegerR
 
 	result, err := mgr.ToBigInteger()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ToBigIntegerResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ToBigIntegerExact(_ context.Context, req *pb.ToBigIntegerExactRequest) (*pb.ToBigIntegerExactResponse, error) {
+func (s *BigDecimalServer) ToBigIntegerExact(ctx context.Context, req *pb.ToBigIntegerExactRequest) (*pb.ToBigIntegerExactResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1006,21 +1008,21 @@ func (s *BigDecimalServer) ToBigIntegerExact(_ context.Context, req *pb.ToBigInt
 
 	result, err := mgr.ToBigIntegerExact()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ToBigIntegerExactResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ToCharArray(_ context.Context, req *pb.ToCharArrayRequest) (*pb.ToCharArrayResponse, error) {
+func (s *BigDecimalServer) ToCharArray(ctx context.Context, req *pb.ToCharArrayRequest) (*pb.ToCharArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1029,21 +1031,21 @@ func (s *BigDecimalServer) ToCharArray(_ context.Context, req *pb.ToCharArrayReq
 
 	result, err := mgr.ToCharArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ToCharArrayResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *BigDecimalServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1052,12 +1054,12 @@ func (s *BigDecimalServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *BigDecimalServer) UnscaledValue(_ context.Context, req *pb.UnscaledValueRequest) (*pb.UnscaledValueResponse, error) {
+func (s *BigDecimalServer) UnscaledValue(ctx context.Context, req *pb.UnscaledValueRequest) (*pb.UnscaledValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1066,21 +1068,21 @@ func (s *BigDecimalServer) UnscaledValue(_ context.Context, req *pb.UnscaledValu
 
 	result, err := mgr.UnscaledValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.UnscaledValueResponse{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) CompareTo1_2(_ context.Context, req *pb.CompareTo1_2Request) (*pb.CompareTo1_2Response, error) {
+func (s *BigDecimalServer) CompareTo1_2(ctx context.Context, req *pb.CompareTo1_2Request) (*pb.CompareTo1_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1089,12 +1091,12 @@ func (s *BigDecimalServer) CompareTo1_2(_ context.Context, req *pb.CompareTo1_2R
 
 	result, err := mgr.CompareTo1_2(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_2Response{Result: result}, nil
 }
 
-func (s *BigDecimalServer) ValueOf1(_ context.Context, req *pb.ValueOf1Request) (*pb.ValueOf1Response, error) {
+func (s *BigDecimalServer) ValueOf1(ctx context.Context, req *pb.ValueOf1Request) (*pb.ValueOf1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1103,21 +1105,21 @@ func (s *BigDecimalServer) ValueOf1(_ context.Context, req *pb.ValueOf1Request) 
 
 	result, err := mgr.ValueOf1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValueOf1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ValueOf1_1(_ context.Context, req *pb.ValueOf1_1Request) (*pb.ValueOf1_1Response, error) {
+func (s *BigDecimalServer) ValueOf1_1(ctx context.Context, req *pb.ValueOf1_1Request) (*pb.ValueOf1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1126,21 +1128,21 @@ func (s *BigDecimalServer) ValueOf1_1(_ context.Context, req *pb.ValueOf1_1Reque
 
 	result, err := mgr.ValueOf1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValueOf1_1Response{Result: handle}, nil
 }
 
-func (s *BigDecimalServer) ValueOf2_2(_ context.Context, req *pb.ValueOf2_2Request) (*pb.ValueOf2_2Response, error) {
+func (s *BigDecimalServer) ValueOf2_2(ctx context.Context, req *pb.ValueOf2_2Request) (*pb.ValueOf2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1149,15 +1151,15 @@ func (s *BigDecimalServer) ValueOf2_2(_ context.Context, req *pb.ValueOf2_2Reque
 
 	result, err := mgr.ValueOf2_2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValueOf2_2Response{Result: handle}, nil
@@ -1170,22 +1172,22 @@ type ContextServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ContextServer) NewContext(_ context.Context, req *pb.NewContextRequest) (*pb.NewContextResponse, error) {
+func (s *ContextServer) NewContext(ctx context.Context, req *pb.NewContextRequest) (*pb.NewContextResponse, error) {
 	obj, err := jnipkg.NewContext(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewContextResponse{Result: handle}, nil
 }
 
-func (s *ContextServer) GetDigits(_ context.Context, req *pb.GetDigitsRequest) (*pb.GetDigitsResponse, error) {
+func (s *ContextServer) GetDigits(ctx context.Context, req *pb.GetDigitsRequest) (*pb.GetDigitsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1194,12 +1196,12 @@ func (s *ContextServer) GetDigits(_ context.Context, req *pb.GetDigitsRequest) (
 
 	result, err := mgr.GetDigits()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDigitsResponse{Result: result}, nil
 }
 
-func (s *ContextServer) GetForm(_ context.Context, req *pb.GetFormRequest) (*pb.GetFormResponse, error) {
+func (s *ContextServer) GetForm(ctx context.Context, req *pb.GetFormRequest) (*pb.GetFormResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1208,12 +1210,12 @@ func (s *ContextServer) GetForm(_ context.Context, req *pb.GetFormRequest) (*pb.
 
 	result, err := mgr.GetForm()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFormResponse{Result: result}, nil
 }
 
-func (s *ContextServer) GetLostDigits(_ context.Context, req *pb.GetLostDigitsRequest) (*pb.GetLostDigitsResponse, error) {
+func (s *ContextServer) GetLostDigits(ctx context.Context, req *pb.GetLostDigitsRequest) (*pb.GetLostDigitsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1222,12 +1224,12 @@ func (s *ContextServer) GetLostDigits(_ context.Context, req *pb.GetLostDigitsRe
 
 	result, err := mgr.GetLostDigits()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLostDigitsResponse{Result: result}, nil
 }
 
-func (s *ContextServer) GetRoundingMode(_ context.Context, req *pb.GetRoundingModeRequest) (*pb.GetRoundingModeResponse, error) {
+func (s *ContextServer) GetRoundingMode(ctx context.Context, req *pb.GetRoundingModeRequest) (*pb.GetRoundingModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1236,12 +1238,12 @@ func (s *ContextServer) GetRoundingMode(_ context.Context, req *pb.GetRoundingMo
 
 	result, err := mgr.GetRoundingMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRoundingModeResponse{Result: result}, nil
 }
 
-func (s *ContextServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ContextServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1250,7 +1252,7 @@ func (s *ContextServer) ToString(_ context.Context, req *pb.ToStringRequest) (*p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

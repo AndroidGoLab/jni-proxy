@@ -4,10 +4,12 @@ package displayhash
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/displayhash"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/view/displayhash"
@@ -22,22 +24,22 @@ type VerifiedDisplayHashServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *VerifiedDisplayHashServer) NewVerifiedDisplayHash(_ context.Context, req *pb.NewVerifiedDisplayHashRequest) (*pb.NewVerifiedDisplayHashResponse, error) {
+func (s *VerifiedDisplayHashServer) NewVerifiedDisplayHash(ctx context.Context, req *pb.NewVerifiedDisplayHashRequest) (*pb.NewVerifiedDisplayHashResponse, error) {
 	obj, err := jnipkg.NewVerifiedDisplayHash(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewVerifiedDisplayHashResponse{Result: handle}, nil
 }
 
-func (s *VerifiedDisplayHashServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *VerifiedDisplayHashServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *VerifiedDisplayHashServer) DescribeContents(_ context.Context, req *pb.
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *VerifiedDisplayHashServer) GetBoundsInWindow(_ context.Context, req *pb.GetBoundsInWindowRequest) (*pb.GetBoundsInWindowResponse, error) {
+func (s *VerifiedDisplayHashServer) GetBoundsInWindow(ctx context.Context, req *pb.GetBoundsInWindowRequest) (*pb.GetBoundsInWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *VerifiedDisplayHashServer) GetBoundsInWindow(_ context.Context, req *pb
 
 	result, err := mgr.GetBoundsInWindow()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetBoundsInWindowResponse{Result: handle}, nil
 }
 
-func (s *VerifiedDisplayHashServer) GetHashAlgorithm(_ context.Context, req *pb.GetHashAlgorithmRequest) (*pb.GetHashAlgorithmResponse, error) {
+func (s *VerifiedDisplayHashServer) GetHashAlgorithm(ctx context.Context, req *pb.GetHashAlgorithmRequest) (*pb.GetHashAlgorithmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,12 +85,12 @@ func (s *VerifiedDisplayHashServer) GetHashAlgorithm(_ context.Context, req *pb.
 
 	result, err := mgr.GetHashAlgorithm()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHashAlgorithmResponse{Result: result}, nil
 }
 
-func (s *VerifiedDisplayHashServer) GetImageHash(_ context.Context, req *pb.GetImageHashRequest) (*pb.GetImageHashResponse, error) {
+func (s *VerifiedDisplayHashServer) GetImageHash(ctx context.Context, req *pb.GetImageHashRequest) (*pb.GetImageHashResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,21 +99,21 @@ func (s *VerifiedDisplayHashServer) GetImageHash(_ context.Context, req *pb.GetI
 
 	result, err := mgr.GetImageHash()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetImageHashResponse{Result: handle}, nil
 }
 
-func (s *VerifiedDisplayHashServer) GetTimeMillis(_ context.Context, req *pb.GetTimeMillisRequest) (*pb.GetTimeMillisResponse, error) {
+func (s *VerifiedDisplayHashServer) GetTimeMillis(ctx context.Context, req *pb.GetTimeMillisRequest) (*pb.GetTimeMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,12 +122,12 @@ func (s *VerifiedDisplayHashServer) GetTimeMillis(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetTimeMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTimeMillisResponse{Result: result}, nil
 }
 
-func (s *VerifiedDisplayHashServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *VerifiedDisplayHashServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *VerifiedDisplayHashServer) ToString(_ context.Context, req *pb.ToString
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *VerifiedDisplayHashServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *VerifiedDisplayHashServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -147,7 +149,7 @@ func (s *VerifiedDisplayHashServer) WriteToParcel(_ context.Context, req *pb.Wri
 	mgr := &jnipkg.VerifiedDisplayHash{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -159,47 +161,47 @@ type DisplayHashManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DisplayHashManagerServer) GetSupportedHashAlgorithms(_ context.Context, req *pb.GetSupportedHashAlgorithmsRequest) (*pb.GetSupportedHashAlgorithmsResponse, error) {
+func (s *DisplayHashManagerServer) GetSupportedHashAlgorithms(ctx context.Context, req *pb.GetSupportedHashAlgorithmsRequest) (*pb.GetSupportedHashAlgorithmsResponse, error) {
 	mgr, err := jnipkg.NewDisplayHashManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSupportedHashAlgorithms()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSupportedHashAlgorithmsResponse{Result: handle}, nil
 }
 
-func (s *DisplayHashManagerServer) VerifyDisplayHash(_ context.Context, req *pb.VerifyDisplayHashRequest) (*pb.VerifyDisplayHashResponse, error) {
+func (s *DisplayHashManagerServer) VerifyDisplayHash(ctx context.Context, req *pb.VerifyDisplayHashRequest) (*pb.VerifyDisplayHashResponse, error) {
 	mgr, err := jnipkg.NewDisplayHashManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.VerifyDisplayHash(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.VerifyDisplayHashResponse{Result: handle}, nil

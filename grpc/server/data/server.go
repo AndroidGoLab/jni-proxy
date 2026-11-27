@@ -4,10 +4,12 @@ package data
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/data"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/telephony/data"
@@ -22,22 +24,22 @@ type NetworkSlicingConfigServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *NetworkSlicingConfigServer) NewNetworkSlicingConfig(_ context.Context, req *pb.NewNetworkSlicingConfigRequest) (*pb.NewNetworkSlicingConfigResponse, error) {
+func (s *NetworkSlicingConfigServer) NewNetworkSlicingConfig(ctx context.Context, req *pb.NewNetworkSlicingConfigRequest) (*pb.NewNetworkSlicingConfigResponse, error) {
 	obj, err := jnipkg.NewNetworkSlicingConfig(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewNetworkSlicingConfigResponse{Result: handle}, nil
 }
 
-func (s *NetworkSlicingConfigServer) DescribeContents(_ context.Context, req *pb.NetworkSlicingConfigDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *NetworkSlicingConfigServer) DescribeContents(ctx context.Context, req *pb.NetworkSlicingConfigDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *NetworkSlicingConfigServer) DescribeContents(_ context.Context, req *pb
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *NetworkSlicingConfigServer) Equals(_ context.Context, req *pb.NetworkSlicingConfigEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *NetworkSlicingConfigServer) Equals(ctx context.Context, req *pb.NetworkSlicingConfigEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *NetworkSlicingConfigServer) Equals(_ context.Context, req *pb.NetworkSl
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *NetworkSlicingConfigServer) GetSliceInfo(_ context.Context, req *pb.NetworkSlicingConfigGetSliceInfoRequest) (*pb.GetSliceInfoResponse, error) {
+func (s *NetworkSlicingConfigServer) GetSliceInfo(ctx context.Context, req *pb.NetworkSlicingConfigGetSliceInfoRequest) (*pb.GetSliceInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *NetworkSlicingConfigServer) GetSliceInfo(_ context.Context, req *pb.Net
 
 	result, err := mgr.GetSliceInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSliceInfoResponse{Result: handle}, nil
 }
 
-func (s *NetworkSlicingConfigServer) GetUrspRules(_ context.Context, req *pb.GetUrspRulesRequest) (*pb.GetUrspRulesResponse, error) {
+func (s *NetworkSlicingConfigServer) GetUrspRules(ctx context.Context, req *pb.GetUrspRulesRequest) (*pb.GetUrspRulesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,21 +99,21 @@ func (s *NetworkSlicingConfigServer) GetUrspRules(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetUrspRules()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUrspRulesResponse{Result: handle}, nil
 }
 
-func (s *NetworkSlicingConfigServer) HashCode(_ context.Context, req *pb.NetworkSlicingConfigHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *NetworkSlicingConfigServer) HashCode(ctx context.Context, req *pb.NetworkSlicingConfigHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,12 +122,12 @@ func (s *NetworkSlicingConfigServer) HashCode(_ context.Context, req *pb.Network
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *NetworkSlicingConfigServer) ToString(_ context.Context, req *pb.NetworkSlicingConfigToStringRequest) (*pb.ToStringResponse, error) {
+func (s *NetworkSlicingConfigServer) ToString(ctx context.Context, req *pb.NetworkSlicingConfigToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *NetworkSlicingConfigServer) ToString(_ context.Context, req *pb.Network
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *NetworkSlicingConfigServer) WriteToParcel(_ context.Context, req *pb.NetworkSlicingConfigWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *NetworkSlicingConfigServer) WriteToParcel(ctx context.Context, req *pb.NetworkSlicingConfigWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -147,7 +149,7 @@ func (s *NetworkSlicingConfigServer) WriteToParcel(_ context.Context, req *pb.Ne
 	mgr := &jnipkg.NetworkSlicingConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

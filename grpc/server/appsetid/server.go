@@ -4,10 +4,12 @@ package appsetid
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appsetid"
 	jnipkg "github.com/AndroidGoLab/jni/adservices/appsetid"
 	"github.com/AndroidGoLab/jni/app"
@@ -22,22 +24,22 @@ type AppSetIdServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppSetIdServer) NewAppSetId(_ context.Context, req *pb.NewAppSetIdRequest) (*pb.NewAppSetIdResponse, error) {
+func (s *AppSetIdServer) NewAppSetId(ctx context.Context, req *pb.NewAppSetIdRequest) (*pb.NewAppSetIdResponse, error) {
 	obj, err := jnipkg.NewAppSetId(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppSetIdResponse{Result: handle}, nil
 }
 
-func (s *AppSetIdServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AppSetIdServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AppSetIdServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.E
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AppSetIdServer) GetId(_ context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
+func (s *AppSetIdServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *AppSetIdServer) GetId(_ context.Context, req *pb.GetIdRequest) (*pb.Get
 
 	result, err := mgr.GetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdResponse{Result: result}, nil
 }
 
-func (s *AppSetIdServer) GetScope(_ context.Context, req *pb.GetScopeRequest) (*pb.GetScopeResponse, error) {
+func (s *AppSetIdServer) GetScope(ctx context.Context, req *pb.GetScopeRequest) (*pb.GetScopeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *AppSetIdServer) GetScope(_ context.Context, req *pb.GetScopeRequest) (*
 
 	result, err := mgr.GetScope()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetScopeResponse{Result: result}, nil
 }
 
-func (s *AppSetIdServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AppSetIdServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,7 +90,7 @@ func (s *AppSetIdServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }

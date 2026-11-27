@@ -4,10 +4,12 @@ package usage
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/usage"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/usage"
@@ -22,22 +24,22 @@ type StatsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StatsServer) NewStats(_ context.Context, req *pb.NewStatsRequest) (*pb.NewStatsResponse, error) {
+func (s *StatsServer) NewStats(ctx context.Context, req *pb.NewStatsRequest) (*pb.NewStatsResponse, error) {
 	obj, err := jnipkg.NewStats(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStatsResponse{Result: handle}, nil
 }
 
-func (s *StatsServer) Add(_ context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
+func (s *StatsServer) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *StatsServer) Add(_ context.Context, req *pb.AddRequest) (*pb.AddRespons
 	mgr := &jnipkg.Stats{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Add(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
-func (s *StatsServer) DescribeContents(_ context.Context, req *pb.StatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *StatsServer) DescribeContents(ctx context.Context, req *pb.StatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,12 +61,12 @@ func (s *StatsServer) DescribeContents(_ context.Context, req *pb.StatsDescribeC
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetFirstTimeStamp(_ context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
+func (s *StatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,12 +75,12 @@ func (s *StatsServer) GetFirstTimeStamp(_ context.Context, req *pb.GetFirstTimeS
 
 	result, err := mgr.GetFirstTimeStamp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFirstTimeStampResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetLastTimeForegroundServiceUsed(_ context.Context, req *pb.GetLastTimeForegroundServiceUsedRequest) (*pb.GetLastTimeForegroundServiceUsedResponse, error) {
+func (s *StatsServer) GetLastTimeForegroundServiceUsed(ctx context.Context, req *pb.GetLastTimeForegroundServiceUsedRequest) (*pb.GetLastTimeForegroundServiceUsedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -87,12 +89,12 @@ func (s *StatsServer) GetLastTimeForegroundServiceUsed(_ context.Context, req *p
 
 	result, err := mgr.GetLastTimeForegroundServiceUsed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeForegroundServiceUsedResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetLastTimeStamp(_ context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
+func (s *StatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -101,12 +103,12 @@ func (s *StatsServer) GetLastTimeStamp(_ context.Context, req *pb.GetLastTimeSta
 
 	result, err := mgr.GetLastTimeStamp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeStampResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetLastTimeUsed(_ context.Context, req *pb.GetLastTimeUsedRequest) (*pb.GetLastTimeUsedResponse, error) {
+func (s *StatsServer) GetLastTimeUsed(ctx context.Context, req *pb.GetLastTimeUsedRequest) (*pb.GetLastTimeUsedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -115,12 +117,12 @@ func (s *StatsServer) GetLastTimeUsed(_ context.Context, req *pb.GetLastTimeUsed
 
 	result, err := mgr.GetLastTimeUsed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeUsedResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetLastTimeVisible(_ context.Context, req *pb.GetLastTimeVisibleRequest) (*pb.GetLastTimeVisibleResponse, error) {
+func (s *StatsServer) GetLastTimeVisible(ctx context.Context, req *pb.GetLastTimeVisibleRequest) (*pb.GetLastTimeVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -129,12 +131,12 @@ func (s *StatsServer) GetLastTimeVisible(_ context.Context, req *pb.GetLastTimeV
 
 	result, err := mgr.GetLastTimeVisible()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeVisibleResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetPackageName(_ context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
+func (s *StatsServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -143,12 +145,12 @@ func (s *StatsServer) GetPackageName(_ context.Context, req *pb.GetPackageNameRe
 
 	result, err := mgr.GetPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPackageNameResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetTotalTimeForegroundServiceUsed(_ context.Context, req *pb.GetTotalTimeForegroundServiceUsedRequest) (*pb.GetTotalTimeForegroundServiceUsedResponse, error) {
+func (s *StatsServer) GetTotalTimeForegroundServiceUsed(ctx context.Context, req *pb.GetTotalTimeForegroundServiceUsedRequest) (*pb.GetTotalTimeForegroundServiceUsedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -157,12 +159,12 @@ func (s *StatsServer) GetTotalTimeForegroundServiceUsed(_ context.Context, req *
 
 	result, err := mgr.GetTotalTimeForegroundServiceUsed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTotalTimeForegroundServiceUsedResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetTotalTimeInForeground(_ context.Context, req *pb.GetTotalTimeInForegroundRequest) (*pb.GetTotalTimeInForegroundResponse, error) {
+func (s *StatsServer) GetTotalTimeInForeground(ctx context.Context, req *pb.GetTotalTimeInForegroundRequest) (*pb.GetTotalTimeInForegroundResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -171,12 +173,12 @@ func (s *StatsServer) GetTotalTimeInForeground(_ context.Context, req *pb.GetTot
 
 	result, err := mgr.GetTotalTimeInForeground()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTotalTimeInForegroundResponse{Result: result}, nil
 }
 
-func (s *StatsServer) GetTotalTimeVisible(_ context.Context, req *pb.GetTotalTimeVisibleRequest) (*pb.GetTotalTimeVisibleResponse, error) {
+func (s *StatsServer) GetTotalTimeVisible(ctx context.Context, req *pb.GetTotalTimeVisibleRequest) (*pb.GetTotalTimeVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -185,12 +187,12 @@ func (s *StatsServer) GetTotalTimeVisible(_ context.Context, req *pb.GetTotalTim
 
 	result, err := mgr.GetTotalTimeVisible()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTotalTimeVisibleResponse{Result: result}, nil
 }
 
-func (s *StatsServer) WriteToParcel(_ context.Context, req *pb.StatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *StatsServer) WriteToParcel(ctx context.Context, req *pb.StatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -198,7 +200,7 @@ func (s *StatsServer) WriteToParcel(_ context.Context, req *pb.StatsWriteToParce
 	mgr := &jnipkg.Stats{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -210,189 +212,189 @@ type NetworkStatsManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *NetworkStatsManagerServer) QueryDetails(_ context.Context, req *pb.QueryDetailsRequest) (*pb.QueryDetailsResponse, error) {
+func (s *NetworkStatsManagerServer) QueryDetails(ctx context.Context, req *pb.QueryDetailsRequest) (*pb.QueryDetailsResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryDetails(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryDetailsResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) QueryDetailsForUid(_ context.Context, req *pb.QueryDetailsForUidRequest) (*pb.QueryDetailsForUidResponse, error) {
+func (s *NetworkStatsManagerServer) QueryDetailsForUid(ctx context.Context, req *pb.QueryDetailsForUidRequest) (*pb.QueryDetailsForUidResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryDetailsForUid(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryDetailsForUidResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) QueryDetailsForUidTag(_ context.Context, req *pb.QueryDetailsForUidTagRequest) (*pb.QueryDetailsForUidTagResponse, error) {
+func (s *NetworkStatsManagerServer) QueryDetailsForUidTag(ctx context.Context, req *pb.QueryDetailsForUidTagRequest) (*pb.QueryDetailsForUidTagResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryDetailsForUidTag(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryDetailsForUidTagResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) QueryDetailsForUidTagState(_ context.Context, req *pb.QueryDetailsForUidTagStateRequest) (*pb.QueryDetailsForUidTagStateResponse, error) {
+func (s *NetworkStatsManagerServer) QueryDetailsForUidTagState(ctx context.Context, req *pb.QueryDetailsForUidTagStateRequest) (*pb.QueryDetailsForUidTagStateResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryDetailsForUidTagState(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryDetailsForUidTagStateResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) QuerySummary(_ context.Context, req *pb.QuerySummaryRequest) (*pb.QuerySummaryResponse, error) {
+func (s *NetworkStatsManagerServer) QuerySummary(ctx context.Context, req *pb.QuerySummaryRequest) (*pb.QuerySummaryResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QuerySummary(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QuerySummaryResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) QuerySummaryForDevice(_ context.Context, req *pb.QuerySummaryForDeviceRequest) (*pb.QuerySummaryForDeviceResponse, error) {
+func (s *NetworkStatsManagerServer) QuerySummaryForDevice(ctx context.Context, req *pb.QuerySummaryForDeviceRequest) (*pb.QuerySummaryForDeviceResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QuerySummaryForDevice(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QuerySummaryForDeviceResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) QuerySummaryForUser(_ context.Context, req *pb.QuerySummaryForUserRequest) (*pb.QuerySummaryForUserResponse, error) {
+func (s *NetworkStatsManagerServer) QuerySummaryForUser(ctx context.Context, req *pb.QuerySummaryForUserRequest) (*pb.QuerySummaryForUserResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QuerySummaryForUser(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QuerySummaryForUserResponse{Result: handle}, nil
 }
 
-func (s *NetworkStatsManagerServer) RegisterUsageCallback(_ context.Context, req *pb.RegisterUsageCallbackRequest) (*pb.RegisterUsageCallbackResponse, error) {
+func (s *NetworkStatsManagerServer) RegisterUsageCallback(ctx context.Context, req *pb.RegisterUsageCallbackRequest) (*pb.RegisterUsageCallbackResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterUsageCallback(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterUsageCallbackResponse{}, nil
 }
 
-func (s *NetworkStatsManagerServer) UnregisterUsageCallback(_ context.Context, req *pb.UnregisterUsageCallbackRequest) (*pb.UnregisterUsageCallbackResponse, error) {
+func (s *NetworkStatsManagerServer) UnregisterUsageCallback(ctx context.Context, req *pb.UnregisterUsageCallbackRequest) (*pb.UnregisterUsageCallbackResponse, error) {
 	mgr, err := jnipkg.NewNetworkStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterUsageCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterUsageCallbackResponse{}, nil
 }
@@ -404,22 +406,22 @@ type EventStatsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *EventStatsServer) NewEventStats(_ context.Context, req *pb.NewEventStatsRequest) (*pb.NewEventStatsResponse, error) {
+func (s *EventStatsServer) NewEventStats(ctx context.Context, req *pb.NewEventStatsRequest) (*pb.NewEventStatsResponse, error) {
 	obj, err := jnipkg.NewEventStats(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewEventStatsResponse{Result: handle}, nil
 }
 
-func (s *EventStatsServer) Add(_ context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
+func (s *EventStatsServer) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -427,12 +429,12 @@ func (s *EventStatsServer) Add(_ context.Context, req *pb.AddRequest) (*pb.AddRe
 	mgr := &jnipkg.EventStats{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Add(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
-func (s *EventStatsServer) DescribeContents(_ context.Context, req *pb.EventStatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *EventStatsServer) DescribeContents(ctx context.Context, req *pb.EventStatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -441,12 +443,12 @@ func (s *EventStatsServer) DescribeContents(_ context.Context, req *pb.EventStat
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) GetCount(_ context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
+func (s *EventStatsServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -455,12 +457,12 @@ func (s *EventStatsServer) GetCount(_ context.Context, req *pb.GetCountRequest) 
 
 	result, err := mgr.GetCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) GetEventType(_ context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
+func (s *EventStatsServer) GetEventType(ctx context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -469,12 +471,12 @@ func (s *EventStatsServer) GetEventType(_ context.Context, req *pb.GetEventTypeR
 
 	result, err := mgr.GetEventType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEventTypeResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) GetFirstTimeStamp(_ context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
+func (s *EventStatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -483,12 +485,12 @@ func (s *EventStatsServer) GetFirstTimeStamp(_ context.Context, req *pb.GetFirst
 
 	result, err := mgr.GetFirstTimeStamp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFirstTimeStampResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) GetLastEventTime(_ context.Context, req *pb.GetLastEventTimeRequest) (*pb.GetLastEventTimeResponse, error) {
+func (s *EventStatsServer) GetLastEventTime(ctx context.Context, req *pb.GetLastEventTimeRequest) (*pb.GetLastEventTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -497,12 +499,12 @@ func (s *EventStatsServer) GetLastEventTime(_ context.Context, req *pb.GetLastEv
 
 	result, err := mgr.GetLastEventTime()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastEventTimeResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) GetLastTimeStamp(_ context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
+func (s *EventStatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -511,12 +513,12 @@ func (s *EventStatsServer) GetLastTimeStamp(_ context.Context, req *pb.GetLastTi
 
 	result, err := mgr.GetLastTimeStamp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeStampResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) GetTotalTime(_ context.Context, req *pb.GetTotalTimeRequest) (*pb.GetTotalTimeResponse, error) {
+func (s *EventStatsServer) GetTotalTime(ctx context.Context, req *pb.GetTotalTimeRequest) (*pb.GetTotalTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -525,12 +527,12 @@ func (s *EventStatsServer) GetTotalTime(_ context.Context, req *pb.GetTotalTimeR
 
 	result, err := mgr.GetTotalTime()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTotalTimeResponse{Result: result}, nil
 }
 
-func (s *EventStatsServer) WriteToParcel(_ context.Context, req *pb.EventStatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *EventStatsServer) WriteToParcel(ctx context.Context, req *pb.EventStatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -538,7 +540,7 @@ func (s *EventStatsServer) WriteToParcel(_ context.Context, req *pb.EventStatsWr
 	mgr := &jnipkg.EventStats{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -550,121 +552,121 @@ type StorageStatsManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StorageStatsManagerServer) GetFreeBytes(_ context.Context, req *pb.GetFreeBytesRequest) (*pb.GetFreeBytesResponse, error) {
+func (s *StorageStatsManagerServer) GetFreeBytes(ctx context.Context, req *pb.GetFreeBytesRequest) (*pb.GetFreeBytesResponse, error) {
 	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetFreeBytes(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFreeBytesResponse{Result: result}, nil
 }
 
-func (s *StorageStatsManagerServer) GetTotalBytes(_ context.Context, req *pb.GetTotalBytesRequest) (*pb.GetTotalBytesResponse, error) {
+func (s *StorageStatsManagerServer) GetTotalBytes(ctx context.Context, req *pb.GetTotalBytesRequest) (*pb.GetTotalBytesResponse, error) {
 	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetTotalBytes(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTotalBytesResponse{Result: result}, nil
 }
 
-func (s *StorageStatsManagerServer) QueryExternalStatsForUser(_ context.Context, req *pb.QueryExternalStatsForUserRequest) (*pb.QueryExternalStatsForUserResponse, error) {
+func (s *StorageStatsManagerServer) QueryExternalStatsForUser(ctx context.Context, req *pb.QueryExternalStatsForUserRequest) (*pb.QueryExternalStatsForUserResponse, error) {
 	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryExternalStatsForUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryExternalStatsForUserResponse{Result: handle}, nil
 }
 
-func (s *StorageStatsManagerServer) QueryStatsForPackage(_ context.Context, req *pb.QueryStatsForPackageRequest) (*pb.QueryStatsForPackageResponse, error) {
+func (s *StorageStatsManagerServer) QueryStatsForPackage(ctx context.Context, req *pb.QueryStatsForPackageRequest) (*pb.QueryStatsForPackageResponse, error) {
 	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryStatsForPackage(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryStatsForPackageResponse{Result: handle}, nil
 }
 
-func (s *StorageStatsManagerServer) QueryStatsForUid(_ context.Context, req *pb.QueryStatsForUidRequest) (*pb.QueryStatsForUidResponse, error) {
+func (s *StorageStatsManagerServer) QueryStatsForUid(ctx context.Context, req *pb.QueryStatsForUidRequest) (*pb.QueryStatsForUidResponse, error) {
 	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryStatsForUid(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryStatsForUidResponse{Result: handle}, nil
 }
 
-func (s *StorageStatsManagerServer) QueryStatsForUser(_ context.Context, req *pb.QueryStatsForUserRequest) (*pb.QueryStatsForUserResponse, error) {
+func (s *StorageStatsManagerServer) QueryStatsForUser(ctx context.Context, req *pb.QueryStatsForUserRequest) (*pb.QueryStatsForUserResponse, error) {
 	mgr, err := jnipkg.NewStorageStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryStatsForUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryStatsForUserResponse{Result: handle}, nil
@@ -677,22 +679,22 @@ type ConfigurationStatsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ConfigurationStatsServer) NewConfigurationStats(_ context.Context, req *pb.NewConfigurationStatsRequest) (*pb.NewConfigurationStatsResponse, error) {
+func (s *ConfigurationStatsServer) NewConfigurationStats(ctx context.Context, req *pb.NewConfigurationStatsRequest) (*pb.NewConfigurationStatsResponse, error) {
 	obj, err := jnipkg.NewConfigurationStats(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewConfigurationStatsResponse{Result: handle}, nil
 }
 
-func (s *ConfigurationStatsServer) DescribeContents(_ context.Context, req *pb.ConfigurationStatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ConfigurationStatsServer) DescribeContents(ctx context.Context, req *pb.ConfigurationStatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -701,12 +703,12 @@ func (s *ConfigurationStatsServer) DescribeContents(_ context.Context, req *pb.C
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ConfigurationStatsServer) GetActivationCount(_ context.Context, req *pb.GetActivationCountRequest) (*pb.GetActivationCountResponse, error) {
+func (s *ConfigurationStatsServer) GetActivationCount(ctx context.Context, req *pb.GetActivationCountRequest) (*pb.GetActivationCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -715,12 +717,12 @@ func (s *ConfigurationStatsServer) GetActivationCount(_ context.Context, req *pb
 
 	result, err := mgr.GetActivationCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActivationCountResponse{Result: result}, nil
 }
 
-func (s *ConfigurationStatsServer) GetConfiguration(_ context.Context, req *pb.ConfigurationStatsGetConfigurationRequest) (*pb.GetConfigurationResponse, error) {
+func (s *ConfigurationStatsServer) GetConfiguration(ctx context.Context, req *pb.ConfigurationStatsGetConfigurationRequest) (*pb.GetConfigurationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -729,21 +731,21 @@ func (s *ConfigurationStatsServer) GetConfiguration(_ context.Context, req *pb.C
 
 	result, err := mgr.GetConfiguration()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetConfigurationResponse{Result: handle}, nil
 }
 
-func (s *ConfigurationStatsServer) GetFirstTimeStamp(_ context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
+func (s *ConfigurationStatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -752,12 +754,12 @@ func (s *ConfigurationStatsServer) GetFirstTimeStamp(_ context.Context, req *pb.
 
 	result, err := mgr.GetFirstTimeStamp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFirstTimeStampResponse{Result: result}, nil
 }
 
-func (s *ConfigurationStatsServer) GetLastTimeActive(_ context.Context, req *pb.GetLastTimeActiveRequest) (*pb.GetLastTimeActiveResponse, error) {
+func (s *ConfigurationStatsServer) GetLastTimeActive(ctx context.Context, req *pb.GetLastTimeActiveRequest) (*pb.GetLastTimeActiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -766,12 +768,12 @@ func (s *ConfigurationStatsServer) GetLastTimeActive(_ context.Context, req *pb.
 
 	result, err := mgr.GetLastTimeActive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeActiveResponse{Result: result}, nil
 }
 
-func (s *ConfigurationStatsServer) GetLastTimeStamp(_ context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
+func (s *ConfigurationStatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -780,12 +782,12 @@ func (s *ConfigurationStatsServer) GetLastTimeStamp(_ context.Context, req *pb.G
 
 	result, err := mgr.GetLastTimeStamp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastTimeStampResponse{Result: result}, nil
 }
 
-func (s *ConfigurationStatsServer) GetTotalTimeActive(_ context.Context, req *pb.GetTotalTimeActiveRequest) (*pb.GetTotalTimeActiveResponse, error) {
+func (s *ConfigurationStatsServer) GetTotalTimeActive(ctx context.Context, req *pb.GetTotalTimeActiveRequest) (*pb.GetTotalTimeActiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -794,12 +796,12 @@ func (s *ConfigurationStatsServer) GetTotalTimeActive(_ context.Context, req *pb
 
 	result, err := mgr.GetTotalTimeActive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTotalTimeActiveResponse{Result: result}, nil
 }
 
-func (s *ConfigurationStatsServer) WriteToParcel(_ context.Context, req *pb.ConfigurationStatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ConfigurationStatsServer) WriteToParcel(ctx context.Context, req *pb.ConfigurationStatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -807,7 +809,7 @@ func (s *ConfigurationStatsServer) WriteToParcel(_ context.Context, req *pb.Conf
 	mgr := &jnipkg.ConfigurationStats{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -819,167 +821,167 @@ type StatsManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StatsManagerServer) GetAppStandbyBucket(_ context.Context, req *pb.GetAppStandbyBucketRequest) (*pb.GetAppStandbyBucketResponse, error) {
+func (s *StatsManagerServer) GetAppStandbyBucket(ctx context.Context, req *pb.GetAppStandbyBucketRequest) (*pb.GetAppStandbyBucketResponse, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAppStandbyBucket()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAppStandbyBucketResponse{Result: result}, nil
 }
 
-func (s *StatsManagerServer) IsAppInactive(_ context.Context, req *pb.IsAppInactiveRequest) (*pb.IsAppInactiveResponse, error) {
+func (s *StatsManagerServer) IsAppInactive(ctx context.Context, req *pb.IsAppInactiveRequest) (*pb.IsAppInactiveResponse, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAppInactive(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAppInactiveResponse{Result: result}, nil
 }
 
-func (s *StatsManagerServer) QueryConfigurations(_ context.Context, req *pb.QueryConfigurationsRequest) (*pb.QueryConfigurationsResponse, error) {
+func (s *StatsManagerServer) QueryConfigurations(ctx context.Context, req *pb.QueryConfigurationsRequest) (*pb.QueryConfigurationsResponse, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryConfigurations(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryConfigurationsResponse{Result: handle}, nil
 }
 
-func (s *StatsManagerServer) QueryEventStats(_ context.Context, req *pb.QueryEventStatsRequest) (*pb.QueryEventStatsResponse, error) {
+func (s *StatsManagerServer) QueryEventStats(ctx context.Context, req *pb.QueryEventStatsRequest) (*pb.QueryEventStatsResponse, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryEventStats(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryEventStatsResponse{Result: handle}, nil
 }
 
-func (s *StatsManagerServer) QueryEvents1(_ context.Context, req *pb.QueryEvents1Request) (*pb.QueryEvents1Response, error) {
+func (s *StatsManagerServer) QueryEvents1(ctx context.Context, req *pb.QueryEvents1Request) (*pb.QueryEvents1Response, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryEvents1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryEvents1Response{Result: handle}, nil
 }
 
-func (s *StatsManagerServer) QueryEvents2_1(_ context.Context, req *pb.QueryEvents2_1Request) (*pb.QueryEvents2_1Response, error) {
+func (s *StatsManagerServer) QueryEvents2_1(ctx context.Context, req *pb.QueryEvents2_1Request) (*pb.QueryEvents2_1Response, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryEvents2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryEvents2_1Response{Result: handle}, nil
 }
 
-func (s *StatsManagerServer) QueryEventsForSelf(_ context.Context, req *pb.QueryEventsForSelfRequest) (*pb.QueryEventsForSelfResponse, error) {
+func (s *StatsManagerServer) QueryEventsForSelf(ctx context.Context, req *pb.QueryEventsForSelfRequest) (*pb.QueryEventsForSelfResponse, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryEventsForSelf(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryEventsForSelfResponse{Result: handle}, nil
 }
 
-func (s *StatsManagerServer) QueryUsageStats(_ context.Context, req *pb.QueryUsageStatsRequest) (*pb.QueryUsageStatsResponse, error) {
+func (s *StatsManagerServer) QueryUsageStats(ctx context.Context, req *pb.QueryUsageStatsRequest) (*pb.QueryUsageStatsResponse, error) {
 	mgr, err := jnipkg.NewStatsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.QueryUsageStats(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.QueryUsageStatsResponse{Result: handle}, nil

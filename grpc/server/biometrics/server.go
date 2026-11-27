@@ -4,10 +4,12 @@ package biometrics
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/biometrics"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/biometrics"
@@ -22,22 +24,22 @@ type PromptContentItemBulletedTextServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PromptContentItemBulletedTextServer) NewPromptContentItemBulletedText(_ context.Context, req *pb.NewPromptContentItemBulletedTextRequest) (*pb.NewPromptContentItemBulletedTextResponse, error) {
+func (s *PromptContentItemBulletedTextServer) NewPromptContentItemBulletedText(ctx context.Context, req *pb.NewPromptContentItemBulletedTextRequest) (*pb.NewPromptContentItemBulletedTextResponse, error) {
 	obj, err := jnipkg.NewPromptContentItemBulletedText(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPromptContentItemBulletedTextResponse{Result: handle}, nil
 }
 
-func (s *PromptContentItemBulletedTextServer) DescribeContents(_ context.Context, req *pb.PromptContentItemBulletedTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *PromptContentItemBulletedTextServer) DescribeContents(ctx context.Context, req *pb.PromptContentItemBulletedTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *PromptContentItemBulletedTextServer) DescribeContents(_ context.Context
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *PromptContentItemBulletedTextServer) WriteToParcel(_ context.Context, req *pb.PromptContentItemBulletedTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *PromptContentItemBulletedTextServer) WriteToParcel(ctx context.Context, req *pb.PromptContentItemBulletedTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,7 +61,7 @@ func (s *PromptContentItemBulletedTextServer) WriteToParcel(_ context.Context, r
 	mgr := &jnipkg.PromptContentItemBulletedText{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -71,22 +73,22 @@ type PromptContentItemPlainTextServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PromptContentItemPlainTextServer) NewPromptContentItemPlainText(_ context.Context, req *pb.NewPromptContentItemPlainTextRequest) (*pb.NewPromptContentItemPlainTextResponse, error) {
+func (s *PromptContentItemPlainTextServer) NewPromptContentItemPlainText(ctx context.Context, req *pb.NewPromptContentItemPlainTextRequest) (*pb.NewPromptContentItemPlainTextResponse, error) {
 	obj, err := jnipkg.NewPromptContentItemPlainText(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPromptContentItemPlainTextResponse{Result: handle}, nil
 }
 
-func (s *PromptContentItemPlainTextServer) DescribeContents(_ context.Context, req *pb.PromptContentItemPlainTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *PromptContentItemPlainTextServer) DescribeContents(ctx context.Context, req *pb.PromptContentItemPlainTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -95,12 +97,12 @@ func (s *PromptContentItemPlainTextServer) DescribeContents(_ context.Context, r
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *PromptContentItemPlainTextServer) WriteToParcel(_ context.Context, req *pb.PromptContentItemPlainTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *PromptContentItemPlainTextServer) WriteToParcel(ctx context.Context, req *pb.PromptContentItemPlainTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -108,7 +110,7 @@ func (s *PromptContentItemPlainTextServer) WriteToParcel(_ context.Context, req 
 	mgr := &jnipkg.PromptContentItemPlainText{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

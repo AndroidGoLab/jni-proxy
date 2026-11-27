@@ -4,10 +4,12 @@ package inputmethodservice
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/inputmethodservice"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/inputmethodservice"
@@ -22,22 +24,22 @@ type KeyboardViewServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *KeyboardViewServer) NewKeyboardView(_ context.Context, req *pb.NewKeyboardViewRequest) (*pb.NewKeyboardViewResponse, error) {
+func (s *KeyboardViewServer) NewKeyboardView(ctx context.Context, req *pb.NewKeyboardViewRequest) (*pb.NewKeyboardViewResponse, error) {
 	obj, err := jnipkg.NewKeyboardView(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewKeyboardViewResponse{Result: handle}, nil
 }
 
-func (s *KeyboardViewServer) Closing(_ context.Context, req *pb.ClosingRequest) (*pb.ClosingResponse, error) {
+func (s *KeyboardViewServer) Closing(ctx context.Context, req *pb.ClosingRequest) (*pb.ClosingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *KeyboardViewServer) Closing(_ context.Context, req *pb.ClosingRequest) 
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Closing(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClosingResponse{}, nil
 }
 
-func (s *KeyboardViewServer) GetKeyboard(_ context.Context, req *pb.GetKeyboardRequest) (*pb.GetKeyboardResponse, error) {
+func (s *KeyboardViewServer) GetKeyboard(ctx context.Context, req *pb.GetKeyboardRequest) (*pb.GetKeyboardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,21 +61,21 @@ func (s *KeyboardViewServer) GetKeyboard(_ context.Context, req *pb.GetKeyboardR
 
 	result, err := mgr.GetKeyboard()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetKeyboardResponse{Result: handle}, nil
 }
 
-func (s *KeyboardViewServer) HandleBack(_ context.Context, req *pb.HandleBackRequest) (*pb.HandleBackResponse, error) {
+func (s *KeyboardViewServer) HandleBack(ctx context.Context, req *pb.HandleBackRequest) (*pb.HandleBackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -82,12 +84,12 @@ func (s *KeyboardViewServer) HandleBack(_ context.Context, req *pb.HandleBackReq
 
 	result, err := mgr.HandleBack()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HandleBackResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) InvalidateAllKeys(_ context.Context, req *pb.InvalidateAllKeysRequest) (*pb.InvalidateAllKeysResponse, error) {
+func (s *KeyboardViewServer) InvalidateAllKeys(ctx context.Context, req *pb.InvalidateAllKeysRequest) (*pb.InvalidateAllKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -95,12 +97,12 @@ func (s *KeyboardViewServer) InvalidateAllKeys(_ context.Context, req *pb.Invali
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.InvalidateAllKeys(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InvalidateAllKeysResponse{}, nil
 }
 
-func (s *KeyboardViewServer) InvalidateKey(_ context.Context, req *pb.InvalidateKeyRequest) (*pb.InvalidateKeyResponse, error) {
+func (s *KeyboardViewServer) InvalidateKey(ctx context.Context, req *pb.InvalidateKeyRequest) (*pb.InvalidateKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -108,12 +110,12 @@ func (s *KeyboardViewServer) InvalidateKey(_ context.Context, req *pb.Invalidate
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.InvalidateKey(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InvalidateKeyResponse{}, nil
 }
 
-func (s *KeyboardViewServer) IsPreviewEnabled(_ context.Context, req *pb.IsPreviewEnabledRequest) (*pb.IsPreviewEnabledResponse, error) {
+func (s *KeyboardViewServer) IsPreviewEnabled(ctx context.Context, req *pb.IsPreviewEnabledRequest) (*pb.IsPreviewEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -122,12 +124,12 @@ func (s *KeyboardViewServer) IsPreviewEnabled(_ context.Context, req *pb.IsPrevi
 
 	result, err := mgr.IsPreviewEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPreviewEnabledResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) IsProximityCorrectionEnabled(_ context.Context, req *pb.IsProximityCorrectionEnabledRequest) (*pb.IsProximityCorrectionEnabledResponse, error) {
+func (s *KeyboardViewServer) IsProximityCorrectionEnabled(ctx context.Context, req *pb.IsProximityCorrectionEnabledRequest) (*pb.IsProximityCorrectionEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -136,12 +138,12 @@ func (s *KeyboardViewServer) IsProximityCorrectionEnabled(_ context.Context, req
 
 	result, err := mgr.IsProximityCorrectionEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsProximityCorrectionEnabledResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) IsShifted(_ context.Context, req *pb.IsShiftedRequest) (*pb.IsShiftedResponse, error) {
+func (s *KeyboardViewServer) IsShifted(ctx context.Context, req *pb.IsShiftedRequest) (*pb.IsShiftedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -150,12 +152,12 @@ func (s *KeyboardViewServer) IsShifted(_ context.Context, req *pb.IsShiftedReque
 
 	result, err := mgr.IsShifted()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsShiftedResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) OnClick(_ context.Context, req *pb.OnClickRequest) (*pb.OnClickResponse, error) {
+func (s *KeyboardViewServer) OnClick(ctx context.Context, req *pb.OnClickRequest) (*pb.OnClickResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -163,12 +165,12 @@ func (s *KeyboardViewServer) OnClick(_ context.Context, req *pb.OnClickRequest) 
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnClick(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnClickResponse{}, nil
 }
 
-func (s *KeyboardViewServer) OnDetachedFromWindow(_ context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
+func (s *KeyboardViewServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -176,12 +178,12 @@ func (s *KeyboardViewServer) OnDetachedFromWindow(_ context.Context, req *pb.OnD
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDetachedFromWindow(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDetachedFromWindowResponse{}, nil
 }
 
-func (s *KeyboardViewServer) OnDraw(_ context.Context, req *pb.OnDrawRequest) (*pb.OnDrawResponse, error) {
+func (s *KeyboardViewServer) OnDraw(ctx context.Context, req *pb.OnDrawRequest) (*pb.OnDrawResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -189,12 +191,12 @@ func (s *KeyboardViewServer) OnDraw(_ context.Context, req *pb.OnDrawRequest) (*
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDraw(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDrawResponse{}, nil
 }
 
-func (s *KeyboardViewServer) OnHoverEvent(_ context.Context, req *pb.OnHoverEventRequest) (*pb.OnHoverEventResponse, error) {
+func (s *KeyboardViewServer) OnHoverEvent(ctx context.Context, req *pb.OnHoverEventRequest) (*pb.OnHoverEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,12 +205,12 @@ func (s *KeyboardViewServer) OnHoverEvent(_ context.Context, req *pb.OnHoverEven
 
 	result, err := mgr.OnHoverEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHoverEventResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) OnMeasure(_ context.Context, req *pb.OnMeasureRequest) (*pb.OnMeasureResponse, error) {
+func (s *KeyboardViewServer) OnMeasure(ctx context.Context, req *pb.OnMeasureRequest) (*pb.OnMeasureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -216,12 +218,12 @@ func (s *KeyboardViewServer) OnMeasure(_ context.Context, req *pb.OnMeasureReque
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnMeasure(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMeasureResponse{}, nil
 }
 
-func (s *KeyboardViewServer) OnSizeChanged(_ context.Context, req *pb.OnSizeChangedRequest) (*pb.OnSizeChangedResponse, error) {
+func (s *KeyboardViewServer) OnSizeChanged(ctx context.Context, req *pb.OnSizeChangedRequest) (*pb.OnSizeChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -229,12 +231,12 @@ func (s *KeyboardViewServer) OnSizeChanged(_ context.Context, req *pb.OnSizeChan
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnSizeChanged(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSizeChangedResponse{}, nil
 }
 
-func (s *KeyboardViewServer) OnTouchEvent(_ context.Context, req *pb.OnTouchEventRequest) (*pb.OnTouchEventResponse, error) {
+func (s *KeyboardViewServer) OnTouchEvent(ctx context.Context, req *pb.OnTouchEventRequest) (*pb.OnTouchEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -243,12 +245,12 @@ func (s *KeyboardViewServer) OnTouchEvent(_ context.Context, req *pb.OnTouchEven
 
 	result, err := mgr.OnTouchEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTouchEventResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) SetKeyboard(_ context.Context, req *pb.SetKeyboardRequest) (*pb.SetKeyboardResponse, error) {
+func (s *KeyboardViewServer) SetKeyboard(ctx context.Context, req *pb.SetKeyboardRequest) (*pb.SetKeyboardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -256,12 +258,12 @@ func (s *KeyboardViewServer) SetKeyboard(_ context.Context, req *pb.SetKeyboardR
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetKeyboard(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeyboardResponse{}, nil
 }
 
-func (s *KeyboardViewServer) SetOnKeyboardActionListener(_ context.Context, req *pb.SetOnKeyboardActionListenerRequest) (*pb.SetOnKeyboardActionListenerResponse, error) {
+func (s *KeyboardViewServer) SetOnKeyboardActionListener(ctx context.Context, req *pb.SetOnKeyboardActionListenerRequest) (*pb.SetOnKeyboardActionListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -269,12 +271,12 @@ func (s *KeyboardViewServer) SetOnKeyboardActionListener(_ context.Context, req 
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOnKeyboardActionListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnKeyboardActionListenerResponse{}, nil
 }
 
-func (s *KeyboardViewServer) SetPopupOffset(_ context.Context, req *pb.SetPopupOffsetRequest) (*pb.SetPopupOffsetResponse, error) {
+func (s *KeyboardViewServer) SetPopupOffset(ctx context.Context, req *pb.SetPopupOffsetRequest) (*pb.SetPopupOffsetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -282,12 +284,12 @@ func (s *KeyboardViewServer) SetPopupOffset(_ context.Context, req *pb.SetPopupO
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPopupOffset(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPopupOffsetResponse{}, nil
 }
 
-func (s *KeyboardViewServer) SetPopupParent(_ context.Context, req *pb.SetPopupParentRequest) (*pb.SetPopupParentResponse, error) {
+func (s *KeyboardViewServer) SetPopupParent(ctx context.Context, req *pb.SetPopupParentRequest) (*pb.SetPopupParentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -295,12 +297,12 @@ func (s *KeyboardViewServer) SetPopupParent(_ context.Context, req *pb.SetPopupP
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPopupParent(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPopupParentResponse{}, nil
 }
 
-func (s *KeyboardViewServer) SetPreviewEnabled(_ context.Context, req *pb.SetPreviewEnabledRequest) (*pb.SetPreviewEnabledResponse, error) {
+func (s *KeyboardViewServer) SetPreviewEnabled(ctx context.Context, req *pb.SetPreviewEnabledRequest) (*pb.SetPreviewEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -308,12 +310,12 @@ func (s *KeyboardViewServer) SetPreviewEnabled(_ context.Context, req *pb.SetPre
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPreviewEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreviewEnabledResponse{}, nil
 }
 
-func (s *KeyboardViewServer) SetProximityCorrectionEnabled(_ context.Context, req *pb.SetProximityCorrectionEnabledRequest) (*pb.SetProximityCorrectionEnabledResponse, error) {
+func (s *KeyboardViewServer) SetProximityCorrectionEnabled(ctx context.Context, req *pb.SetProximityCorrectionEnabledRequest) (*pb.SetProximityCorrectionEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -321,12 +323,12 @@ func (s *KeyboardViewServer) SetProximityCorrectionEnabled(_ context.Context, re
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetProximityCorrectionEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProximityCorrectionEnabledResponse{}, nil
 }
 
-func (s *KeyboardViewServer) SetShifted(_ context.Context, req *pb.SetShiftedRequest) (*pb.SetShiftedResponse, error) {
+func (s *KeyboardViewServer) SetShifted(ctx context.Context, req *pb.SetShiftedRequest) (*pb.SetShiftedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -335,12 +337,12 @@ func (s *KeyboardViewServer) SetShifted(_ context.Context, req *pb.SetShiftedReq
 
 	result, err := mgr.SetShifted(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShiftedResponse{Result: result}, nil
 }
 
-func (s *KeyboardViewServer) SetVerticalCorrection(_ context.Context, req *pb.SetVerticalCorrectionRequest) (*pb.SetVerticalCorrectionResponse, error) {
+func (s *KeyboardViewServer) SetVerticalCorrection(ctx context.Context, req *pb.SetVerticalCorrectionRequest) (*pb.SetVerticalCorrectionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -348,7 +350,7 @@ func (s *KeyboardViewServer) SetVerticalCorrection(_ context.Context, req *pb.Se
 	mgr := &jnipkg.KeyboardView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetVerticalCorrection(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVerticalCorrectionResponse{}, nil
 }
@@ -360,22 +362,22 @@ type KeyboardServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *KeyboardServer) NewKeyboard(_ context.Context, req *pb.NewKeyboardRequest) (*pb.NewKeyboardResponse, error) {
+func (s *KeyboardServer) NewKeyboard(ctx context.Context, req *pb.NewKeyboardRequest) (*pb.NewKeyboardResponse, error) {
 	obj, err := jnipkg.NewKeyboard(s.Ctx.VM, s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewKeyboardResponse{Result: handle}, nil
 }
 
-func (s *KeyboardServer) GetHeight(_ context.Context, req *pb.GetHeightRequest) (*pb.GetHeightResponse, error) {
+func (s *KeyboardServer) GetHeight(ctx context.Context, req *pb.GetHeightRequest) (*pb.GetHeightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -384,12 +386,12 @@ func (s *KeyboardServer) GetHeight(_ context.Context, req *pb.GetHeightRequest) 
 
 	result, err := mgr.GetHeight()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHeightResponse{Result: result}, nil
 }
 
-func (s *KeyboardServer) GetKeys(_ context.Context, req *pb.GetKeysRequest) (*pb.GetKeysResponse, error) {
+func (s *KeyboardServer) GetKeys(ctx context.Context, req *pb.GetKeysRequest) (*pb.GetKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -398,21 +400,21 @@ func (s *KeyboardServer) GetKeys(_ context.Context, req *pb.GetKeysRequest) (*pb
 
 	result, err := mgr.GetKeys()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetKeysResponse{Result: handle}, nil
 }
 
-func (s *KeyboardServer) GetMinWidth(_ context.Context, req *pb.GetMinWidthRequest) (*pb.GetMinWidthResponse, error) {
+func (s *KeyboardServer) GetMinWidth(ctx context.Context, req *pb.GetMinWidthRequest) (*pb.GetMinWidthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -421,12 +423,12 @@ func (s *KeyboardServer) GetMinWidth(_ context.Context, req *pb.GetMinWidthReque
 
 	result, err := mgr.GetMinWidth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinWidthResponse{Result: result}, nil
 }
 
-func (s *KeyboardServer) GetModifierKeys(_ context.Context, req *pb.GetModifierKeysRequest) (*pb.GetModifierKeysResponse, error) {
+func (s *KeyboardServer) GetModifierKeys(ctx context.Context, req *pb.GetModifierKeysRequest) (*pb.GetModifierKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -435,21 +437,21 @@ func (s *KeyboardServer) GetModifierKeys(_ context.Context, req *pb.GetModifierK
 
 	result, err := mgr.GetModifierKeys()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetModifierKeysResponse{Result: handle}, nil
 }
 
-func (s *KeyboardServer) GetNearestKeys(_ context.Context, req *pb.GetNearestKeysRequest) (*pb.GetNearestKeysResponse, error) {
+func (s *KeyboardServer) GetNearestKeys(ctx context.Context, req *pb.GetNearestKeysRequest) (*pb.GetNearestKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -458,21 +460,21 @@ func (s *KeyboardServer) GetNearestKeys(_ context.Context, req *pb.GetNearestKey
 
 	result, err := mgr.GetNearestKeys(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNearestKeysResponse{Result: handle}, nil
 }
 
-func (s *KeyboardServer) GetShiftKeyIndex(_ context.Context, req *pb.GetShiftKeyIndexRequest) (*pb.GetShiftKeyIndexResponse, error) {
+func (s *KeyboardServer) GetShiftKeyIndex(ctx context.Context, req *pb.GetShiftKeyIndexRequest) (*pb.GetShiftKeyIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -481,12 +483,12 @@ func (s *KeyboardServer) GetShiftKeyIndex(_ context.Context, req *pb.GetShiftKey
 
 	result, err := mgr.GetShiftKeyIndex()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetShiftKeyIndexResponse{Result: result}, nil
 }
 
-func (s *KeyboardServer) IsShifted(_ context.Context, req *pb.IsShiftedRequest) (*pb.IsShiftedResponse, error) {
+func (s *KeyboardServer) IsShifted(ctx context.Context, req *pb.IsShiftedRequest) (*pb.IsShiftedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -495,12 +497,12 @@ func (s *KeyboardServer) IsShifted(_ context.Context, req *pb.IsShiftedRequest) 
 
 	result, err := mgr.IsShifted()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsShiftedResponse{Result: result}, nil
 }
 
-func (s *KeyboardServer) SetShifted(_ context.Context, req *pb.SetShiftedRequest) (*pb.SetShiftedResponse, error) {
+func (s *KeyboardServer) SetShifted(ctx context.Context, req *pb.SetShiftedRequest) (*pb.SetShiftedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -509,7 +511,7 @@ func (s *KeyboardServer) SetShifted(_ context.Context, req *pb.SetShiftedRequest
 
 	result, err := mgr.SetShifted(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShiftedResponse{Result: result}, nil
 }
@@ -521,22 +523,22 @@ type ExtractEditTextServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ExtractEditTextServer) NewExtractEditText(_ context.Context, req *pb.NewExtractEditTextRequest) (*pb.NewExtractEditTextResponse, error) {
+func (s *ExtractEditTextServer) NewExtractEditText(ctx context.Context, req *pb.NewExtractEditTextRequest) (*pb.NewExtractEditTextResponse, error) {
 	obj, err := jnipkg.NewExtractEditText(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewExtractEditTextResponse{Result: handle}, nil
 }
 
-func (s *ExtractEditTextServer) FinishInternalChanges(_ context.Context, req *pb.FinishInternalChangesRequest) (*pb.FinishInternalChangesResponse, error) {
+func (s *ExtractEditTextServer) FinishInternalChanges(ctx context.Context, req *pb.FinishInternalChangesRequest) (*pb.FinishInternalChangesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -544,12 +546,12 @@ func (s *ExtractEditTextServer) FinishInternalChanges(_ context.Context, req *pb
 	mgr := &jnipkg.ExtractEditText{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FinishInternalChanges(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishInternalChangesResponse{}, nil
 }
 
-func (s *ExtractEditTextServer) HasFocus(_ context.Context, req *pb.HasFocusRequest) (*pb.HasFocusResponse, error) {
+func (s *ExtractEditTextServer) HasFocus(ctx context.Context, req *pb.HasFocusRequest) (*pb.HasFocusResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -558,12 +560,12 @@ func (s *ExtractEditTextServer) HasFocus(_ context.Context, req *pb.HasFocusRequ
 
 	result, err := mgr.HasFocus()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasFocusResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) HasVerticalScrollBar(_ context.Context, req *pb.HasVerticalScrollBarRequest) (*pb.HasVerticalScrollBarResponse, error) {
+func (s *ExtractEditTextServer) HasVerticalScrollBar(ctx context.Context, req *pb.HasVerticalScrollBarRequest) (*pb.HasVerticalScrollBarResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -572,12 +574,12 @@ func (s *ExtractEditTextServer) HasVerticalScrollBar(_ context.Context, req *pb.
 
 	result, err := mgr.HasVerticalScrollBar()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasVerticalScrollBarResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) HasWindowFocus(_ context.Context, req *pb.HasWindowFocusRequest) (*pb.HasWindowFocusResponse, error) {
+func (s *ExtractEditTextServer) HasWindowFocus(ctx context.Context, req *pb.HasWindowFocusRequest) (*pb.HasWindowFocusResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -586,12 +588,12 @@ func (s *ExtractEditTextServer) HasWindowFocus(_ context.Context, req *pb.HasWin
 
 	result, err := mgr.HasWindowFocus()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasWindowFocusResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) IsFocused(_ context.Context, req *pb.IsFocusedRequest) (*pb.IsFocusedResponse, error) {
+func (s *ExtractEditTextServer) IsFocused(ctx context.Context, req *pb.IsFocusedRequest) (*pb.IsFocusedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -600,12 +602,12 @@ func (s *ExtractEditTextServer) IsFocused(_ context.Context, req *pb.IsFocusedRe
 
 	result, err := mgr.IsFocused()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFocusedResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) IsInputMethodTarget(_ context.Context, req *pb.IsInputMethodTargetRequest) (*pb.IsInputMethodTargetResponse, error) {
+func (s *ExtractEditTextServer) IsInputMethodTarget(ctx context.Context, req *pb.IsInputMethodTargetRequest) (*pb.IsInputMethodTargetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -614,12 +616,12 @@ func (s *ExtractEditTextServer) IsInputMethodTarget(_ context.Context, req *pb.I
 
 	result, err := mgr.IsInputMethodTarget()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInputMethodTargetResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) OnTextContextMenuItem(_ context.Context, req *pb.OnTextContextMenuItemRequest) (*pb.OnTextContextMenuItemResponse, error) {
+func (s *ExtractEditTextServer) OnTextContextMenuItem(ctx context.Context, req *pb.OnTextContextMenuItemRequest) (*pb.OnTextContextMenuItemResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -628,12 +630,12 @@ func (s *ExtractEditTextServer) OnTextContextMenuItem(_ context.Context, req *pb
 
 	result, err := mgr.OnTextContextMenuItem(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTextContextMenuItemResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) PerformClick(_ context.Context, req *pb.PerformClickRequest) (*pb.PerformClickResponse, error) {
+func (s *ExtractEditTextServer) PerformClick(ctx context.Context, req *pb.PerformClickRequest) (*pb.PerformClickResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -642,12 +644,12 @@ func (s *ExtractEditTextServer) PerformClick(_ context.Context, req *pb.PerformC
 
 	result, err := mgr.PerformClick()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PerformClickResponse{Result: result}, nil
 }
 
-func (s *ExtractEditTextServer) SetExtractedText(_ context.Context, req *pb.SetExtractedTextRequest) (*pb.SetExtractedTextResponse, error) {
+func (s *ExtractEditTextServer) SetExtractedText(ctx context.Context, req *pb.SetExtractedTextRequest) (*pb.SetExtractedTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -655,12 +657,12 @@ func (s *ExtractEditTextServer) SetExtractedText(_ context.Context, req *pb.SetE
 	mgr := &jnipkg.ExtractEditText{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExtractedText(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtractedTextResponse{}, nil
 }
 
-func (s *ExtractEditTextServer) StartInternalChanges(_ context.Context, req *pb.StartInternalChangesRequest) (*pb.StartInternalChangesResponse, error) {
+func (s *ExtractEditTextServer) StartInternalChanges(ctx context.Context, req *pb.StartInternalChangesRequest) (*pb.StartInternalChangesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -668,7 +670,7 @@ func (s *ExtractEditTextServer) StartInternalChanges(_ context.Context, req *pb.
 	mgr := &jnipkg.ExtractEditText{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartInternalChanges(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartInternalChangesResponse{}, nil
 }
@@ -680,22 +682,22 @@ type InputMethodServiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InputMethodServiceServer) NewInputMethodService(_ context.Context, req *pb.NewInputMethodServiceRequest) (*pb.NewInputMethodServiceResponse, error) {
+func (s *InputMethodServiceServer) NewInputMethodService(ctx context.Context, req *pb.NewInputMethodServiceRequest) (*pb.NewInputMethodServiceResponse, error) {
 	obj, err := jnipkg.NewInputMethodService(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInputMethodServiceResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) EnableHardwareAcceleration(_ context.Context, req *pb.EnableHardwareAccelerationRequest) (*pb.EnableHardwareAccelerationResponse, error) {
+func (s *InputMethodServiceServer) EnableHardwareAcceleration(ctx context.Context, req *pb.EnableHardwareAccelerationRequest) (*pb.EnableHardwareAccelerationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -704,12 +706,12 @@ func (s *InputMethodServiceServer) EnableHardwareAcceleration(_ context.Context,
 
 	result, err := mgr.EnableHardwareAcceleration()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableHardwareAccelerationResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) FinishConnectionlessStylusHandwriting(_ context.Context, req *pb.FinishConnectionlessStylusHandwritingRequest) (*pb.FinishConnectionlessStylusHandwritingResponse, error) {
+func (s *InputMethodServiceServer) FinishConnectionlessStylusHandwriting(ctx context.Context, req *pb.FinishConnectionlessStylusHandwritingRequest) (*pb.FinishConnectionlessStylusHandwritingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -717,12 +719,12 @@ func (s *InputMethodServiceServer) FinishConnectionlessStylusHandwriting(_ conte
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FinishConnectionlessStylusHandwriting(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishConnectionlessStylusHandwritingResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) FinishStylusHandwriting(_ context.Context, req *pb.FinishStylusHandwritingRequest) (*pb.FinishStylusHandwritingResponse, error) {
+func (s *InputMethodServiceServer) FinishStylusHandwriting(ctx context.Context, req *pb.FinishStylusHandwritingRequest) (*pb.FinishStylusHandwritingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -730,12 +732,12 @@ func (s *InputMethodServiceServer) FinishStylusHandwriting(_ context.Context, re
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FinishStylusHandwriting(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishStylusHandwritingResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) GetBackDisposition(_ context.Context, req *pb.GetBackDispositionRequest) (*pb.GetBackDispositionResponse, error) {
+func (s *InputMethodServiceServer) GetBackDisposition(ctx context.Context, req *pb.GetBackDispositionRequest) (*pb.GetBackDispositionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -744,12 +746,12 @@ func (s *InputMethodServiceServer) GetBackDisposition(_ context.Context, req *pb
 
 	result, err := mgr.GetBackDisposition()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBackDispositionResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) GetCandidatesHiddenVisibility(_ context.Context, req *pb.GetCandidatesHiddenVisibilityRequest) (*pb.GetCandidatesHiddenVisibilityResponse, error) {
+func (s *InputMethodServiceServer) GetCandidatesHiddenVisibility(ctx context.Context, req *pb.GetCandidatesHiddenVisibilityRequest) (*pb.GetCandidatesHiddenVisibilityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -758,12 +760,12 @@ func (s *InputMethodServiceServer) GetCandidatesHiddenVisibility(_ context.Conte
 
 	result, err := mgr.GetCandidatesHiddenVisibility()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCandidatesHiddenVisibilityResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) GetCurrentInputBinding(_ context.Context, req *pb.GetCurrentInputBindingRequest) (*pb.GetCurrentInputBindingResponse, error) {
+func (s *InputMethodServiceServer) GetCurrentInputBinding(ctx context.Context, req *pb.GetCurrentInputBindingRequest) (*pb.GetCurrentInputBindingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -772,21 +774,21 @@ func (s *InputMethodServiceServer) GetCurrentInputBinding(_ context.Context, req
 
 	result, err := mgr.GetCurrentInputBinding()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrentInputBindingResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetCurrentInputConnection(_ context.Context, req *pb.GetCurrentInputConnectionRequest) (*pb.GetCurrentInputConnectionResponse, error) {
+func (s *InputMethodServiceServer) GetCurrentInputConnection(ctx context.Context, req *pb.GetCurrentInputConnectionRequest) (*pb.GetCurrentInputConnectionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -795,21 +797,21 @@ func (s *InputMethodServiceServer) GetCurrentInputConnection(_ context.Context, 
 
 	result, err := mgr.GetCurrentInputConnection()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrentInputConnectionResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetCurrentInputEditorInfo(_ context.Context, req *pb.GetCurrentInputEditorInfoRequest) (*pb.GetCurrentInputEditorInfoResponse, error) {
+func (s *InputMethodServiceServer) GetCurrentInputEditorInfo(ctx context.Context, req *pb.GetCurrentInputEditorInfoRequest) (*pb.GetCurrentInputEditorInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -818,21 +820,21 @@ func (s *InputMethodServiceServer) GetCurrentInputEditorInfo(_ context.Context, 
 
 	result, err := mgr.GetCurrentInputEditorInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrentInputEditorInfoResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetCurrentInputStarted(_ context.Context, req *pb.GetCurrentInputStartedRequest) (*pb.GetCurrentInputStartedResponse, error) {
+func (s *InputMethodServiceServer) GetCurrentInputStarted(ctx context.Context, req *pb.GetCurrentInputStartedRequest) (*pb.GetCurrentInputStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -841,12 +843,12 @@ func (s *InputMethodServiceServer) GetCurrentInputStarted(_ context.Context, req
 
 	result, err := mgr.GetCurrentInputStarted()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentInputStartedResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) GetInputMethodWindowRecommendedHeight(_ context.Context, req *pb.GetInputMethodWindowRecommendedHeightRequest) (*pb.GetInputMethodWindowRecommendedHeightResponse, error) {
+func (s *InputMethodServiceServer) GetInputMethodWindowRecommendedHeight(ctx context.Context, req *pb.GetInputMethodWindowRecommendedHeightRequest) (*pb.GetInputMethodWindowRecommendedHeightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -855,12 +857,12 @@ func (s *InputMethodServiceServer) GetInputMethodWindowRecommendedHeight(_ conte
 
 	result, err := mgr.GetInputMethodWindowRecommendedHeight()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetInputMethodWindowRecommendedHeightResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) GetLayoutInflater(_ context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
+func (s *InputMethodServiceServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -869,21 +871,21 @@ func (s *InputMethodServiceServer) GetLayoutInflater(_ context.Context, req *pb.
 
 	result, err := mgr.GetLayoutInflater()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLayoutInflaterResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetMaxWidth(_ context.Context, req *pb.GetMaxWidthRequest) (*pb.GetMaxWidthResponse, error) {
+func (s *InputMethodServiceServer) GetMaxWidth(ctx context.Context, req *pb.GetMaxWidthRequest) (*pb.GetMaxWidthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -892,12 +894,12 @@ func (s *InputMethodServiceServer) GetMaxWidth(_ context.Context, req *pb.GetMax
 
 	result, err := mgr.GetMaxWidth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxWidthResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) GetStylusHandwritingSessionTimeout(_ context.Context, req *pb.GetStylusHandwritingSessionTimeoutRequest) (*pb.GetStylusHandwritingSessionTimeoutResponse, error) {
+func (s *InputMethodServiceServer) GetStylusHandwritingSessionTimeout(ctx context.Context, req *pb.GetStylusHandwritingSessionTimeoutRequest) (*pb.GetStylusHandwritingSessionTimeoutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -906,21 +908,21 @@ func (s *InputMethodServiceServer) GetStylusHandwritingSessionTimeout(_ context.
 
 	result, err := mgr.GetStylusHandwritingSessionTimeout()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStylusHandwritingSessionTimeoutResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetStylusHandwritingWindow(_ context.Context, req *pb.GetStylusHandwritingWindowRequest) (*pb.GetStylusHandwritingWindowResponse, error) {
+func (s *InputMethodServiceServer) GetStylusHandwritingWindow(ctx context.Context, req *pb.GetStylusHandwritingWindowRequest) (*pb.GetStylusHandwritingWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -929,21 +931,21 @@ func (s *InputMethodServiceServer) GetStylusHandwritingWindow(_ context.Context,
 
 	result, err := mgr.GetStylusHandwritingWindow()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStylusHandwritingWindowResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetSystemService(_ context.Context, req *pb.InputMethodServiceGetSystemServiceRequest) (*pb.GetSystemServiceResponse, error) {
+func (s *InputMethodServiceServer) GetSystemService(ctx context.Context, req *pb.InputMethodServiceGetSystemServiceRequest) (*pb.GetSystemServiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -952,21 +954,21 @@ func (s *InputMethodServiceServer) GetSystemService(_ context.Context, req *pb.I
 
 	result, err := mgr.GetSystemService(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSystemServiceResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetTextForImeAction(_ context.Context, req *pb.GetTextForImeActionRequest) (*pb.GetTextForImeActionResponse, error) {
+func (s *InputMethodServiceServer) GetTextForImeAction(ctx context.Context, req *pb.GetTextForImeActionRequest) (*pb.GetTextForImeActionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -975,21 +977,21 @@ func (s *InputMethodServiceServer) GetTextForImeAction(_ context.Context, req *p
 
 	result, err := mgr.GetTextForImeAction(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTextForImeActionResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) GetWindow(_ context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
+func (s *InputMethodServiceServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -998,21 +1000,21 @@ func (s *InputMethodServiceServer) GetWindow(_ context.Context, req *pb.GetWindo
 
 	result, err := mgr.GetWindow()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWindowResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) HideStatusIcon(_ context.Context, req *pb.HideStatusIconRequest) (*pb.HideStatusIconResponse, error) {
+func (s *InputMethodServiceServer) HideStatusIcon(ctx context.Context, req *pb.HideStatusIconRequest) (*pb.HideStatusIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1020,12 +1022,12 @@ func (s *InputMethodServiceServer) HideStatusIcon(_ context.Context, req *pb.Hid
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.HideStatusIcon(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HideStatusIconResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) HideWindow(_ context.Context, req *pb.HideWindowRequest) (*pb.HideWindowResponse, error) {
+func (s *InputMethodServiceServer) HideWindow(ctx context.Context, req *pb.HideWindowRequest) (*pb.HideWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1033,12 +1035,12 @@ func (s *InputMethodServiceServer) HideWindow(_ context.Context, req *pb.HideWin
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.HideWindow(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HideWindowResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) IsExtractViewShown(_ context.Context, req *pb.IsExtractViewShownRequest) (*pb.IsExtractViewShownResponse, error) {
+func (s *InputMethodServiceServer) IsExtractViewShown(ctx context.Context, req *pb.IsExtractViewShownRequest) (*pb.IsExtractViewShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1047,12 +1049,12 @@ func (s *InputMethodServiceServer) IsExtractViewShown(_ context.Context, req *pb
 
 	result, err := mgr.IsExtractViewShown()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsExtractViewShownResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) IsFullscreenMode(_ context.Context, req *pb.IsFullscreenModeRequest) (*pb.IsFullscreenModeResponse, error) {
+func (s *InputMethodServiceServer) IsFullscreenMode(ctx context.Context, req *pb.IsFullscreenModeRequest) (*pb.IsFullscreenModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1061,12 +1063,12 @@ func (s *InputMethodServiceServer) IsFullscreenMode(_ context.Context, req *pb.I
 
 	result, err := mgr.IsFullscreenMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFullscreenModeResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) IsInputViewShown(_ context.Context, req *pb.IsInputViewShownRequest) (*pb.IsInputViewShownResponse, error) {
+func (s *InputMethodServiceServer) IsInputViewShown(ctx context.Context, req *pb.IsInputViewShownRequest) (*pb.IsInputViewShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1075,12 +1077,12 @@ func (s *InputMethodServiceServer) IsInputViewShown(_ context.Context, req *pb.I
 
 	result, err := mgr.IsInputViewShown()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInputViewShownResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) IsShowInputRequested(_ context.Context, req *pb.IsShowInputRequestedRequest) (*pb.IsShowInputRequestedResponse, error) {
+func (s *InputMethodServiceServer) IsShowInputRequested(ctx context.Context, req *pb.IsShowInputRequestedRequest) (*pb.IsShowInputRequestedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1089,12 +1091,12 @@ func (s *InputMethodServiceServer) IsShowInputRequested(_ context.Context, req *
 
 	result, err := mgr.IsShowInputRequested()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsShowInputRequestedResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnAppPrivateCommand(_ context.Context, req *pb.OnAppPrivateCommandRequest) (*pb.OnAppPrivateCommandResponse, error) {
+func (s *InputMethodServiceServer) OnAppPrivateCommand(ctx context.Context, req *pb.OnAppPrivateCommandRequest) (*pb.OnAppPrivateCommandResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1102,12 +1104,12 @@ func (s *InputMethodServiceServer) OnAppPrivateCommand(_ context.Context, req *p
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnAppPrivateCommand(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAppPrivateCommandResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnBindInput(_ context.Context, req *pb.OnBindInputRequest) (*pb.OnBindInputResponse, error) {
+func (s *InputMethodServiceServer) OnBindInput(ctx context.Context, req *pb.OnBindInputRequest) (*pb.OnBindInputResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1115,12 +1117,12 @@ func (s *InputMethodServiceServer) OnBindInput(_ context.Context, req *pb.OnBind
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnBindInput(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBindInputResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnComputeInsets(_ context.Context, req *pb.OnComputeInsetsRequest) (*pb.OnComputeInsetsResponse, error) {
+func (s *InputMethodServiceServer) OnComputeInsets(ctx context.Context, req *pb.OnComputeInsetsRequest) (*pb.OnComputeInsetsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1128,12 +1130,12 @@ func (s *InputMethodServiceServer) OnComputeInsets(_ context.Context, req *pb.On
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnComputeInsets(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnComputeInsetsResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnConfigurationChanged(_ context.Context, req *pb.InputMethodServiceOnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
+func (s *InputMethodServiceServer) OnConfigurationChanged(ctx context.Context, req *pb.InputMethodServiceOnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1141,12 +1143,12 @@ func (s *InputMethodServiceServer) OnConfigurationChanged(_ context.Context, req
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConfigurationChangedResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnConfigureWindow(_ context.Context, req *pb.OnConfigureWindowRequest) (*pb.OnConfigureWindowResponse, error) {
+func (s *InputMethodServiceServer) OnConfigureWindow(ctx context.Context, req *pb.OnConfigureWindowRequest) (*pb.OnConfigureWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1154,12 +1156,12 @@ func (s *InputMethodServiceServer) OnConfigureWindow(_ context.Context, req *pb.
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnConfigureWindow(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConfigureWindowResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreate(_ context.Context, req *pb.OnCreateRequest) (*pb.OnCreateResponse, error) {
+func (s *InputMethodServiceServer) OnCreate(ctx context.Context, req *pb.OnCreateRequest) (*pb.OnCreateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1167,12 +1169,12 @@ func (s *InputMethodServiceServer) OnCreate(_ context.Context, req *pb.OnCreateR
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCreate(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreateCandidatesView(_ context.Context, req *pb.OnCreateCandidatesViewRequest) (*pb.OnCreateCandidatesViewResponse, error) {
+func (s *InputMethodServiceServer) OnCreateCandidatesView(ctx context.Context, req *pb.OnCreateCandidatesViewRequest) (*pb.OnCreateCandidatesViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1181,21 +1183,21 @@ func (s *InputMethodServiceServer) OnCreateCandidatesView(_ context.Context, req
 
 	result, err := mgr.OnCreateCandidatesView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateCandidatesViewResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreateExtractTextView(_ context.Context, req *pb.OnCreateExtractTextViewRequest) (*pb.OnCreateExtractTextViewResponse, error) {
+func (s *InputMethodServiceServer) OnCreateExtractTextView(ctx context.Context, req *pb.OnCreateExtractTextViewRequest) (*pb.OnCreateExtractTextViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1204,21 +1206,21 @@ func (s *InputMethodServiceServer) OnCreateExtractTextView(_ context.Context, re
 
 	result, err := mgr.OnCreateExtractTextView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateExtractTextViewResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreateInlineSuggestionsRequest(_ context.Context, req *pb.OnCreateInlineSuggestionsRequestRequest) (*pb.OnCreateInlineSuggestionsRequestResponse, error) {
+func (s *InputMethodServiceServer) OnCreateInlineSuggestionsRequest(ctx context.Context, req *pb.OnCreateInlineSuggestionsRequestRequest) (*pb.OnCreateInlineSuggestionsRequestResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1227,21 +1229,21 @@ func (s *InputMethodServiceServer) OnCreateInlineSuggestionsRequest(_ context.Co
 
 	result, err := mgr.OnCreateInlineSuggestionsRequest(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateInlineSuggestionsRequestResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreateInputMethodInterface(_ context.Context, req *pb.InputMethodServiceOnCreateInputMethodInterfaceRequest) (*pb.OnCreateInputMethodInterfaceResponse, error) {
+func (s *InputMethodServiceServer) OnCreateInputMethodInterface(ctx context.Context, req *pb.InputMethodServiceOnCreateInputMethodInterfaceRequest) (*pb.OnCreateInputMethodInterfaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1250,21 +1252,21 @@ func (s *InputMethodServiceServer) OnCreateInputMethodInterface(_ context.Contex
 
 	result, err := mgr.OnCreateInputMethodInterface()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateInputMethodInterfaceResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreateInputMethodSessionInterface(_ context.Context, req *pb.InputMethodServiceOnCreateInputMethodSessionInterfaceRequest) (*pb.OnCreateInputMethodSessionInterfaceResponse, error) {
+func (s *InputMethodServiceServer) OnCreateInputMethodSessionInterface(ctx context.Context, req *pb.InputMethodServiceOnCreateInputMethodSessionInterfaceRequest) (*pb.OnCreateInputMethodSessionInterfaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1273,21 +1275,21 @@ func (s *InputMethodServiceServer) OnCreateInputMethodSessionInterface(_ context
 
 	result, err := mgr.OnCreateInputMethodSessionInterface()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateInputMethodSessionInterfaceResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) OnCreateInputView(_ context.Context, req *pb.OnCreateInputViewRequest) (*pb.OnCreateInputViewResponse, error) {
+func (s *InputMethodServiceServer) OnCreateInputView(ctx context.Context, req *pb.OnCreateInputViewRequest) (*pb.OnCreateInputViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1296,21 +1298,21 @@ func (s *InputMethodServiceServer) OnCreateInputView(_ context.Context, req *pb.
 
 	result, err := mgr.OnCreateInputView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateInputViewResponse{Result: handle}, nil
 }
 
-func (s *InputMethodServiceServer) OnCustomImeSwitcherButtonRequestedVisible(_ context.Context, req *pb.OnCustomImeSwitcherButtonRequestedVisibleRequest) (*pb.OnCustomImeSwitcherButtonRequestedVisibleResponse, error) {
+func (s *InputMethodServiceServer) OnCustomImeSwitcherButtonRequestedVisible(ctx context.Context, req *pb.OnCustomImeSwitcherButtonRequestedVisibleRequest) (*pb.OnCustomImeSwitcherButtonRequestedVisibleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1318,12 +1320,12 @@ func (s *InputMethodServiceServer) OnCustomImeSwitcherButtonRequestedVisible(_ c
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCustomImeSwitcherButtonRequestedVisible(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCustomImeSwitcherButtonRequestedVisibleResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnDestroy(_ context.Context, req *pb.InputMethodServiceOnDestroyRequest) (*pb.OnDestroyResponse, error) {
+func (s *InputMethodServiceServer) OnDestroy(ctx context.Context, req *pb.InputMethodServiceOnDestroyRequest) (*pb.OnDestroyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1331,12 +1333,12 @@ func (s *InputMethodServiceServer) OnDestroy(_ context.Context, req *pb.InputMet
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDestroy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDestroyResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnDisplayCompletions(_ context.Context, req *pb.OnDisplayCompletionsRequest) (*pb.OnDisplayCompletionsResponse, error) {
+func (s *InputMethodServiceServer) OnDisplayCompletions(ctx context.Context, req *pb.OnDisplayCompletionsRequest) (*pb.OnDisplayCompletionsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1344,12 +1346,12 @@ func (s *InputMethodServiceServer) OnDisplayCompletions(_ context.Context, req *
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDisplayCompletions(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDisplayCompletionsResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnEvaluateFullscreenMode(_ context.Context, req *pb.OnEvaluateFullscreenModeRequest) (*pb.OnEvaluateFullscreenModeResponse, error) {
+func (s *InputMethodServiceServer) OnEvaluateFullscreenMode(ctx context.Context, req *pb.OnEvaluateFullscreenModeRequest) (*pb.OnEvaluateFullscreenModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1358,12 +1360,12 @@ func (s *InputMethodServiceServer) OnEvaluateFullscreenMode(_ context.Context, r
 
 	result, err := mgr.OnEvaluateFullscreenMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnEvaluateFullscreenModeResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnEvaluateInputViewShown(_ context.Context, req *pb.OnEvaluateInputViewShownRequest) (*pb.OnEvaluateInputViewShownResponse, error) {
+func (s *InputMethodServiceServer) OnEvaluateInputViewShown(ctx context.Context, req *pb.OnEvaluateInputViewShownRequest) (*pb.OnEvaluateInputViewShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1372,12 +1374,12 @@ func (s *InputMethodServiceServer) OnEvaluateInputViewShown(_ context.Context, r
 
 	result, err := mgr.OnEvaluateInputViewShown()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnEvaluateInputViewShownResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnExtractTextContextMenuItem(_ context.Context, req *pb.OnExtractTextContextMenuItemRequest) (*pb.OnExtractTextContextMenuItemResponse, error) {
+func (s *InputMethodServiceServer) OnExtractTextContextMenuItem(ctx context.Context, req *pb.OnExtractTextContextMenuItemRequest) (*pb.OnExtractTextContextMenuItemResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1386,12 +1388,12 @@ func (s *InputMethodServiceServer) OnExtractTextContextMenuItem(_ context.Contex
 
 	result, err := mgr.OnExtractTextContextMenuItem(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnExtractTextContextMenuItemResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnExtractedCursorMovement(_ context.Context, req *pb.OnExtractedCursorMovementRequest) (*pb.OnExtractedCursorMovementResponse, error) {
+func (s *InputMethodServiceServer) OnExtractedCursorMovement(ctx context.Context, req *pb.OnExtractedCursorMovementRequest) (*pb.OnExtractedCursorMovementResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1399,12 +1401,12 @@ func (s *InputMethodServiceServer) OnExtractedCursorMovement(_ context.Context, 
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnExtractedCursorMovement(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnExtractedCursorMovementResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnExtractedSelectionChanged(_ context.Context, req *pb.OnExtractedSelectionChangedRequest) (*pb.OnExtractedSelectionChangedResponse, error) {
+func (s *InputMethodServiceServer) OnExtractedSelectionChanged(ctx context.Context, req *pb.OnExtractedSelectionChangedRequest) (*pb.OnExtractedSelectionChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1412,12 +1414,12 @@ func (s *InputMethodServiceServer) OnExtractedSelectionChanged(_ context.Context
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnExtractedSelectionChanged(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnExtractedSelectionChangedResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnExtractedTextClicked(_ context.Context, req *pb.OnExtractedTextClickedRequest) (*pb.OnExtractedTextClickedResponse, error) {
+func (s *InputMethodServiceServer) OnExtractedTextClicked(ctx context.Context, req *pb.OnExtractedTextClickedRequest) (*pb.OnExtractedTextClickedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1425,12 +1427,12 @@ func (s *InputMethodServiceServer) OnExtractedTextClicked(_ context.Context, req
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnExtractedTextClicked(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnExtractedTextClickedResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnExtractingInputChanged(_ context.Context, req *pb.OnExtractingInputChangedRequest) (*pb.OnExtractingInputChangedResponse, error) {
+func (s *InputMethodServiceServer) OnExtractingInputChanged(ctx context.Context, req *pb.OnExtractingInputChangedRequest) (*pb.OnExtractingInputChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1438,12 +1440,12 @@ func (s *InputMethodServiceServer) OnExtractingInputChanged(_ context.Context, r
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnExtractingInputChanged(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnExtractingInputChangedResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnFinishCandidatesView(_ context.Context, req *pb.OnFinishCandidatesViewRequest) (*pb.OnFinishCandidatesViewResponse, error) {
+func (s *InputMethodServiceServer) OnFinishCandidatesView(ctx context.Context, req *pb.OnFinishCandidatesViewRequest) (*pb.OnFinishCandidatesViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1451,12 +1453,12 @@ func (s *InputMethodServiceServer) OnFinishCandidatesView(_ context.Context, req
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnFinishCandidatesView(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnFinishCandidatesViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnFinishInput(_ context.Context, req *pb.OnFinishInputRequest) (*pb.OnFinishInputResponse, error) {
+func (s *InputMethodServiceServer) OnFinishInput(ctx context.Context, req *pb.OnFinishInputRequest) (*pb.OnFinishInputResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1464,12 +1466,12 @@ func (s *InputMethodServiceServer) OnFinishInput(_ context.Context, req *pb.OnFi
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnFinishInput(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnFinishInputResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnFinishInputView(_ context.Context, req *pb.OnFinishInputViewRequest) (*pb.OnFinishInputViewResponse, error) {
+func (s *InputMethodServiceServer) OnFinishInputView(ctx context.Context, req *pb.OnFinishInputViewRequest) (*pb.OnFinishInputViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1477,12 +1479,12 @@ func (s *InputMethodServiceServer) OnFinishInputView(_ context.Context, req *pb.
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnFinishInputView(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnFinishInputViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnFinishStylusHandwriting(_ context.Context, req *pb.OnFinishStylusHandwritingRequest) (*pb.OnFinishStylusHandwritingResponse, error) {
+func (s *InputMethodServiceServer) OnFinishStylusHandwriting(ctx context.Context, req *pb.OnFinishStylusHandwritingRequest) (*pb.OnFinishStylusHandwritingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1490,12 +1492,12 @@ func (s *InputMethodServiceServer) OnFinishStylusHandwriting(_ context.Context, 
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnFinishStylusHandwriting(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnFinishStylusHandwritingResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnGenericMotionEvent(_ context.Context, req *pb.InputMethodServiceOnGenericMotionEventRequest) (*pb.OnGenericMotionEventResponse, error) {
+func (s *InputMethodServiceServer) OnGenericMotionEvent(ctx context.Context, req *pb.InputMethodServiceOnGenericMotionEventRequest) (*pb.OnGenericMotionEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1504,12 +1506,12 @@ func (s *InputMethodServiceServer) OnGenericMotionEvent(_ context.Context, req *
 
 	result, err := mgr.OnGenericMotionEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnGenericMotionEventResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnInitializeInterface(_ context.Context, req *pb.OnInitializeInterfaceRequest) (*pb.OnInitializeInterfaceResponse, error) {
+func (s *InputMethodServiceServer) OnInitializeInterface(ctx context.Context, req *pb.OnInitializeInterfaceRequest) (*pb.OnInitializeInterfaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1517,12 +1519,12 @@ func (s *InputMethodServiceServer) OnInitializeInterface(_ context.Context, req 
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnInitializeInterface(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInitializeInterfaceResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnInlineSuggestionsResponse(_ context.Context, req *pb.OnInlineSuggestionsResponseRequest) (*pb.OnInlineSuggestionsResponseResponse, error) {
+func (s *InputMethodServiceServer) OnInlineSuggestionsResponse(ctx context.Context, req *pb.OnInlineSuggestionsResponseRequest) (*pb.OnInlineSuggestionsResponseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1531,12 +1533,12 @@ func (s *InputMethodServiceServer) OnInlineSuggestionsResponse(_ context.Context
 
 	result, err := mgr.OnInlineSuggestionsResponse(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInlineSuggestionsResponseResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnKeyDown(_ context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
+func (s *InputMethodServiceServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1545,12 +1547,12 @@ func (s *InputMethodServiceServer) OnKeyDown(_ context.Context, req *pb.OnKeyDow
 
 	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyDownResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnKeyLongPress(_ context.Context, req *pb.OnKeyLongPressRequest) (*pb.OnKeyLongPressResponse, error) {
+func (s *InputMethodServiceServer) OnKeyLongPress(ctx context.Context, req *pb.OnKeyLongPressRequest) (*pb.OnKeyLongPressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1559,12 +1561,12 @@ func (s *InputMethodServiceServer) OnKeyLongPress(_ context.Context, req *pb.OnK
 
 	result, err := mgr.OnKeyLongPress(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyLongPressResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnKeyMultiple(_ context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
+func (s *InputMethodServiceServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1573,12 +1575,12 @@ func (s *InputMethodServiceServer) OnKeyMultiple(_ context.Context, req *pb.OnKe
 
 	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyMultipleResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnKeyUp(_ context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
+func (s *InputMethodServiceServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1587,12 +1589,12 @@ func (s *InputMethodServiceServer) OnKeyUp(_ context.Context, req *pb.OnKeyUpReq
 
 	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyUpResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnPrepareStylusHandwriting(_ context.Context, req *pb.OnPrepareStylusHandwritingRequest) (*pb.OnPrepareStylusHandwritingResponse, error) {
+func (s *InputMethodServiceServer) OnPrepareStylusHandwriting(ctx context.Context, req *pb.OnPrepareStylusHandwritingRequest) (*pb.OnPrepareStylusHandwritingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1600,12 +1602,12 @@ func (s *InputMethodServiceServer) OnPrepareStylusHandwriting(_ context.Context,
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPrepareStylusHandwriting(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPrepareStylusHandwritingResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnShouldVerifyKeyEvent(_ context.Context, req *pb.InputMethodServiceOnShouldVerifyKeyEventRequest) (*pb.OnShouldVerifyKeyEventResponse, error) {
+func (s *InputMethodServiceServer) OnShouldVerifyKeyEvent(ctx context.Context, req *pb.InputMethodServiceOnShouldVerifyKeyEventRequest) (*pb.OnShouldVerifyKeyEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1614,12 +1616,12 @@ func (s *InputMethodServiceServer) OnShouldVerifyKeyEvent(_ context.Context, req
 
 	result, err := mgr.OnShouldVerifyKeyEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShouldVerifyKeyEventResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnShowInputRequested(_ context.Context, req *pb.OnShowInputRequestedRequest) (*pb.OnShowInputRequestedResponse, error) {
+func (s *InputMethodServiceServer) OnShowInputRequested(ctx context.Context, req *pb.OnShowInputRequestedRequest) (*pb.OnShowInputRequestedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1628,12 +1630,12 @@ func (s *InputMethodServiceServer) OnShowInputRequested(_ context.Context, req *
 
 	result, err := mgr.OnShowInputRequested(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShowInputRequestedResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnStartCandidatesView(_ context.Context, req *pb.OnStartCandidatesViewRequest) (*pb.OnStartCandidatesViewResponse, error) {
+func (s *InputMethodServiceServer) OnStartCandidatesView(ctx context.Context, req *pb.OnStartCandidatesViewRequest) (*pb.OnStartCandidatesViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1641,12 +1643,12 @@ func (s *InputMethodServiceServer) OnStartCandidatesView(_ context.Context, req 
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStartCandidatesView(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartCandidatesViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnStartConnectionlessStylusHandwriting(_ context.Context, req *pb.OnStartConnectionlessStylusHandwritingRequest) (*pb.OnStartConnectionlessStylusHandwritingResponse, error) {
+func (s *InputMethodServiceServer) OnStartConnectionlessStylusHandwriting(ctx context.Context, req *pb.OnStartConnectionlessStylusHandwritingRequest) (*pb.OnStartConnectionlessStylusHandwritingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1655,12 +1657,12 @@ func (s *InputMethodServiceServer) OnStartConnectionlessStylusHandwriting(_ cont
 
 	result, err := mgr.OnStartConnectionlessStylusHandwriting(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartConnectionlessStylusHandwritingResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnStartInput(_ context.Context, req *pb.OnStartInputRequest) (*pb.OnStartInputResponse, error) {
+func (s *InputMethodServiceServer) OnStartInput(ctx context.Context, req *pb.OnStartInputRequest) (*pb.OnStartInputResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1668,12 +1670,12 @@ func (s *InputMethodServiceServer) OnStartInput(_ context.Context, req *pb.OnSta
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStartInput(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartInputResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnStartInputView(_ context.Context, req *pb.OnStartInputViewRequest) (*pb.OnStartInputViewResponse, error) {
+func (s *InputMethodServiceServer) OnStartInputView(ctx context.Context, req *pb.OnStartInputViewRequest) (*pb.OnStartInputViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1681,12 +1683,12 @@ func (s *InputMethodServiceServer) OnStartInputView(_ context.Context, req *pb.O
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStartInputView(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartInputViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnStartStylusHandwriting(_ context.Context, req *pb.OnStartStylusHandwritingRequest) (*pb.OnStartStylusHandwritingResponse, error) {
+func (s *InputMethodServiceServer) OnStartStylusHandwriting(ctx context.Context, req *pb.OnStartStylusHandwritingRequest) (*pb.OnStartStylusHandwritingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1695,12 +1697,12 @@ func (s *InputMethodServiceServer) OnStartStylusHandwriting(_ context.Context, r
 
 	result, err := mgr.OnStartStylusHandwriting()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartStylusHandwritingResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnStylusHandwritingMotionEvent(_ context.Context, req *pb.OnStylusHandwritingMotionEventRequest) (*pb.OnStylusHandwritingMotionEventResponse, error) {
+func (s *InputMethodServiceServer) OnStylusHandwritingMotionEvent(ctx context.Context, req *pb.OnStylusHandwritingMotionEventRequest) (*pb.OnStylusHandwritingMotionEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1708,12 +1710,12 @@ func (s *InputMethodServiceServer) OnStylusHandwritingMotionEvent(_ context.Cont
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStylusHandwritingMotionEvent(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStylusHandwritingMotionEventResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnTrackballEvent(_ context.Context, req *pb.InputMethodServiceOnTrackballEventRequest) (*pb.OnTrackballEventResponse, error) {
+func (s *InputMethodServiceServer) OnTrackballEvent(ctx context.Context, req *pb.InputMethodServiceOnTrackballEventRequest) (*pb.OnTrackballEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1722,12 +1724,12 @@ func (s *InputMethodServiceServer) OnTrackballEvent(_ context.Context, req *pb.I
 
 	result, err := mgr.OnTrackballEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTrackballEventResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) OnUnbindInput(_ context.Context, req *pb.OnUnbindInputRequest) (*pb.OnUnbindInputResponse, error) {
+func (s *InputMethodServiceServer) OnUnbindInput(ctx context.Context, req *pb.OnUnbindInputRequest) (*pb.OnUnbindInputResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1735,12 +1737,12 @@ func (s *InputMethodServiceServer) OnUnbindInput(_ context.Context, req *pb.OnUn
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUnbindInput(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUnbindInputResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateCursor(_ context.Context, req *pb.OnUpdateCursorRequest) (*pb.OnUpdateCursorResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateCursor(ctx context.Context, req *pb.OnUpdateCursorRequest) (*pb.OnUpdateCursorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1748,12 +1750,12 @@ func (s *InputMethodServiceServer) OnUpdateCursor(_ context.Context, req *pb.OnU
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateCursor(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateCursorResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateCursorAnchorInfo(_ context.Context, req *pb.OnUpdateCursorAnchorInfoRequest) (*pb.OnUpdateCursorAnchorInfoResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateCursorAnchorInfo(ctx context.Context, req *pb.OnUpdateCursorAnchorInfoRequest) (*pb.OnUpdateCursorAnchorInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1761,12 +1763,12 @@ func (s *InputMethodServiceServer) OnUpdateCursorAnchorInfo(_ context.Context, r
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateCursorAnchorInfo(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateCursorAnchorInfoResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateEditorToolType(_ context.Context, req *pb.OnUpdateEditorToolTypeRequest) (*pb.OnUpdateEditorToolTypeResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateEditorToolType(ctx context.Context, req *pb.OnUpdateEditorToolTypeRequest) (*pb.OnUpdateEditorToolTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1774,12 +1776,12 @@ func (s *InputMethodServiceServer) OnUpdateEditorToolType(_ context.Context, req
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateEditorToolType(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateEditorToolTypeResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateExtractedText(_ context.Context, req *pb.OnUpdateExtractedTextRequest) (*pb.OnUpdateExtractedTextResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateExtractedText(ctx context.Context, req *pb.OnUpdateExtractedTextRequest) (*pb.OnUpdateExtractedTextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1787,12 +1789,12 @@ func (s *InputMethodServiceServer) OnUpdateExtractedText(_ context.Context, req 
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateExtractedText(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateExtractedTextResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateExtractingViews(_ context.Context, req *pb.OnUpdateExtractingViewsRequest) (*pb.OnUpdateExtractingViewsResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateExtractingViews(ctx context.Context, req *pb.OnUpdateExtractingViewsRequest) (*pb.OnUpdateExtractingViewsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1800,12 +1802,12 @@ func (s *InputMethodServiceServer) OnUpdateExtractingViews(_ context.Context, re
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateExtractingViews(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateExtractingViewsResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateExtractingVisibility(_ context.Context, req *pb.OnUpdateExtractingVisibilityRequest) (*pb.OnUpdateExtractingVisibilityResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateExtractingVisibility(ctx context.Context, req *pb.OnUpdateExtractingVisibilityRequest) (*pb.OnUpdateExtractingVisibilityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1813,12 +1815,12 @@ func (s *InputMethodServiceServer) OnUpdateExtractingVisibility(_ context.Contex
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateExtractingVisibility(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateExtractingVisibilityResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnUpdateSelection(_ context.Context, req *pb.OnUpdateSelectionRequest) (*pb.OnUpdateSelectionResponse, error) {
+func (s *InputMethodServiceServer) OnUpdateSelection(ctx context.Context, req *pb.OnUpdateSelectionRequest) (*pb.OnUpdateSelectionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1826,12 +1828,12 @@ func (s *InputMethodServiceServer) OnUpdateSelection(_ context.Context, req *pb.
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdateSelection(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateSelectionResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnViewClicked(_ context.Context, req *pb.OnViewClickedRequest) (*pb.OnViewClickedResponse, error) {
+func (s *InputMethodServiceServer) OnViewClicked(ctx context.Context, req *pb.OnViewClickedRequest) (*pb.OnViewClickedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1839,12 +1841,12 @@ func (s *InputMethodServiceServer) OnViewClicked(_ context.Context, req *pb.OnVi
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnViewClicked(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnViewClickedResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnWindowHidden(_ context.Context, req *pb.OnWindowHiddenRequest) (*pb.OnWindowHiddenResponse, error) {
+func (s *InputMethodServiceServer) OnWindowHidden(ctx context.Context, req *pb.OnWindowHiddenRequest) (*pb.OnWindowHiddenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1852,12 +1854,12 @@ func (s *InputMethodServiceServer) OnWindowHidden(_ context.Context, req *pb.OnW
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWindowHidden(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowHiddenResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) OnWindowShown(_ context.Context, req *pb.OnWindowShownRequest) (*pb.OnWindowShownResponse, error) {
+func (s *InputMethodServiceServer) OnWindowShown(ctx context.Context, req *pb.OnWindowShownRequest) (*pb.OnWindowShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1865,12 +1867,12 @@ func (s *InputMethodServiceServer) OnWindowShown(_ context.Context, req *pb.OnWi
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWindowShown(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowShownResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) RequestHideSelf(_ context.Context, req *pb.RequestHideSelfRequest) (*pb.RequestHideSelfResponse, error) {
+func (s *InputMethodServiceServer) RequestHideSelf(ctx context.Context, req *pb.RequestHideSelfRequest) (*pb.RequestHideSelfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1878,12 +1880,12 @@ func (s *InputMethodServiceServer) RequestHideSelf(_ context.Context, req *pb.Re
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RequestHideSelf(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestHideSelfResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) RequestShowSelf(_ context.Context, req *pb.RequestShowSelfRequest) (*pb.RequestShowSelfResponse, error) {
+func (s *InputMethodServiceServer) RequestShowSelf(ctx context.Context, req *pb.RequestShowSelfRequest) (*pb.RequestShowSelfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1891,12 +1893,12 @@ func (s *InputMethodServiceServer) RequestShowSelf(_ context.Context, req *pb.Re
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RequestShowSelf(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestShowSelfResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SendDefaultEditorAction(_ context.Context, req *pb.SendDefaultEditorActionRequest) (*pb.SendDefaultEditorActionResponse, error) {
+func (s *InputMethodServiceServer) SendDefaultEditorAction(ctx context.Context, req *pb.SendDefaultEditorActionRequest) (*pb.SendDefaultEditorActionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1905,12 +1907,12 @@ func (s *InputMethodServiceServer) SendDefaultEditorAction(_ context.Context, re
 
 	result, err := mgr.SendDefaultEditorAction(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendDefaultEditorActionResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) SendDownUpKeyEvents(_ context.Context, req *pb.SendDownUpKeyEventsRequest) (*pb.SendDownUpKeyEventsResponse, error) {
+func (s *InputMethodServiceServer) SendDownUpKeyEvents(ctx context.Context, req *pb.SendDownUpKeyEventsRequest) (*pb.SendDownUpKeyEventsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1918,12 +1920,12 @@ func (s *InputMethodServiceServer) SendDownUpKeyEvents(_ context.Context, req *p
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendDownUpKeyEvents(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendDownUpKeyEventsResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SendKeyChar(_ context.Context, req *pb.SendKeyCharRequest) (*pb.SendKeyCharResponse, error) {
+func (s *InputMethodServiceServer) SendKeyChar(ctx context.Context, req *pb.SendKeyCharRequest) (*pb.SendKeyCharResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1931,12 +1933,12 @@ func (s *InputMethodServiceServer) SendKeyChar(_ context.Context, req *pb.SendKe
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendKeyChar(uint16(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendKeyCharResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetBackDisposition(_ context.Context, req *pb.SetBackDispositionRequest) (*pb.SetBackDispositionResponse, error) {
+func (s *InputMethodServiceServer) SetBackDisposition(ctx context.Context, req *pb.SetBackDispositionRequest) (*pb.SetBackDispositionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1944,12 +1946,12 @@ func (s *InputMethodServiceServer) SetBackDisposition(_ context.Context, req *pb
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetBackDisposition(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBackDispositionResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetCandidatesView(_ context.Context, req *pb.SetCandidatesViewRequest) (*pb.SetCandidatesViewResponse, error) {
+func (s *InputMethodServiceServer) SetCandidatesView(ctx context.Context, req *pb.SetCandidatesViewRequest) (*pb.SetCandidatesViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1957,12 +1959,12 @@ func (s *InputMethodServiceServer) SetCandidatesView(_ context.Context, req *pb.
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCandidatesView(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCandidatesViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetCandidatesViewShown(_ context.Context, req *pb.SetCandidatesViewShownRequest) (*pb.SetCandidatesViewShownResponse, error) {
+func (s *InputMethodServiceServer) SetCandidatesViewShown(ctx context.Context, req *pb.SetCandidatesViewShownRequest) (*pb.SetCandidatesViewShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1970,12 +1972,12 @@ func (s *InputMethodServiceServer) SetCandidatesViewShown(_ context.Context, req
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCandidatesViewShown(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCandidatesViewShownResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetExtractView(_ context.Context, req *pb.SetExtractViewRequest) (*pb.SetExtractViewResponse, error) {
+func (s *InputMethodServiceServer) SetExtractView(ctx context.Context, req *pb.SetExtractViewRequest) (*pb.SetExtractViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1983,12 +1985,12 @@ func (s *InputMethodServiceServer) SetExtractView(_ context.Context, req *pb.Set
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExtractView(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtractViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetExtractViewShown(_ context.Context, req *pb.SetExtractViewShownRequest) (*pb.SetExtractViewShownResponse, error) {
+func (s *InputMethodServiceServer) SetExtractViewShown(ctx context.Context, req *pb.SetExtractViewShownRequest) (*pb.SetExtractViewShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1996,12 +1998,12 @@ func (s *InputMethodServiceServer) SetExtractViewShown(_ context.Context, req *p
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExtractViewShown(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtractViewShownResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetInputView(_ context.Context, req *pb.SetInputViewRequest) (*pb.SetInputViewResponse, error) {
+func (s *InputMethodServiceServer) SetInputView(ctx context.Context, req *pb.SetInputViewRequest) (*pb.SetInputViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2009,12 +2011,12 @@ func (s *InputMethodServiceServer) SetInputView(_ context.Context, req *pb.SetIn
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetInputView(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInputViewResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetStylusHandwritingRegion(_ context.Context, req *pb.SetStylusHandwritingRegionRequest) (*pb.SetStylusHandwritingRegionResponse, error) {
+func (s *InputMethodServiceServer) SetStylusHandwritingRegion(ctx context.Context, req *pb.SetStylusHandwritingRegionRequest) (*pb.SetStylusHandwritingRegionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2022,12 +2024,12 @@ func (s *InputMethodServiceServer) SetStylusHandwritingRegion(_ context.Context,
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetStylusHandwritingRegion(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStylusHandwritingRegionResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetStylusHandwritingSessionTimeout(_ context.Context, req *pb.SetStylusHandwritingSessionTimeoutRequest) (*pb.SetStylusHandwritingSessionTimeoutResponse, error) {
+func (s *InputMethodServiceServer) SetStylusHandwritingSessionTimeout(ctx context.Context, req *pb.SetStylusHandwritingSessionTimeoutRequest) (*pb.SetStylusHandwritingSessionTimeoutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2035,12 +2037,12 @@ func (s *InputMethodServiceServer) SetStylusHandwritingSessionTimeout(_ context.
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetStylusHandwritingSessionTimeout(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStylusHandwritingSessionTimeoutResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SetTheme(_ context.Context, req *pb.SetThemeRequest) (*pb.SetThemeResponse, error) {
+func (s *InputMethodServiceServer) SetTheme(ctx context.Context, req *pb.SetThemeRequest) (*pb.SetThemeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2048,12 +2050,12 @@ func (s *InputMethodServiceServer) SetTheme(_ context.Context, req *pb.SetThemeR
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTheme(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetThemeResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) ShouldOfferSwitchingToNextInputMethod(_ context.Context, req *pb.ShouldOfferSwitchingToNextInputMethodRequest) (*pb.ShouldOfferSwitchingToNextInputMethodResponse, error) {
+func (s *InputMethodServiceServer) ShouldOfferSwitchingToNextInputMethod(ctx context.Context, req *pb.ShouldOfferSwitchingToNextInputMethodRequest) (*pb.ShouldOfferSwitchingToNextInputMethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2062,12 +2064,12 @@ func (s *InputMethodServiceServer) ShouldOfferSwitchingToNextInputMethod(_ conte
 
 	result, err := mgr.ShouldOfferSwitchingToNextInputMethod()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldOfferSwitchingToNextInputMethodResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) ShowStatusIcon(_ context.Context, req *pb.ShowStatusIconRequest) (*pb.ShowStatusIconResponse, error) {
+func (s *InputMethodServiceServer) ShowStatusIcon(ctx context.Context, req *pb.ShowStatusIconRequest) (*pb.ShowStatusIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2075,12 +2077,12 @@ func (s *InputMethodServiceServer) ShowStatusIcon(_ context.Context, req *pb.Sho
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ShowStatusIcon(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowStatusIconResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) ShowWindow(_ context.Context, req *pb.ShowWindowRequest) (*pb.ShowWindowResponse, error) {
+func (s *InputMethodServiceServer) ShowWindow(ctx context.Context, req *pb.ShowWindowRequest) (*pb.ShowWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2088,12 +2090,12 @@ func (s *InputMethodServiceServer) ShowWindow(_ context.Context, req *pb.ShowWin
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ShowWindow(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowWindowResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) SwitchInputMethod1(_ context.Context, req *pb.SwitchInputMethod1Request) (*pb.SwitchInputMethod1Response, error) {
+func (s *InputMethodServiceServer) SwitchInputMethod1(ctx context.Context, req *pb.SwitchInputMethod1Request) (*pb.SwitchInputMethod1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2101,12 +2103,12 @@ func (s *InputMethodServiceServer) SwitchInputMethod1(_ context.Context, req *pb
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SwitchInputMethod1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchInputMethod1Response{}, nil
 }
 
-func (s *InputMethodServiceServer) SwitchInputMethod2_1(_ context.Context, req *pb.SwitchInputMethod2_1Request) (*pb.SwitchInputMethod2_1Response, error) {
+func (s *InputMethodServiceServer) SwitchInputMethod2_1(ctx context.Context, req *pb.SwitchInputMethod2_1Request) (*pb.SwitchInputMethod2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2114,12 +2116,12 @@ func (s *InputMethodServiceServer) SwitchInputMethod2_1(_ context.Context, req *
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SwitchInputMethod2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchInputMethod2_1Response{}, nil
 }
 
-func (s *InputMethodServiceServer) SwitchToNextInputMethod(_ context.Context, req *pb.SwitchToNextInputMethodRequest) (*pb.SwitchToNextInputMethodResponse, error) {
+func (s *InputMethodServiceServer) SwitchToNextInputMethod(ctx context.Context, req *pb.SwitchToNextInputMethodRequest) (*pb.SwitchToNextInputMethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2128,12 +2130,12 @@ func (s *InputMethodServiceServer) SwitchToNextInputMethod(_ context.Context, re
 
 	result, err := mgr.SwitchToNextInputMethod(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchToNextInputMethodResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) SwitchToPreviousInputMethod(_ context.Context, req *pb.SwitchToPreviousInputMethodRequest) (*pb.SwitchToPreviousInputMethodResponse, error) {
+func (s *InputMethodServiceServer) SwitchToPreviousInputMethod(ctx context.Context, req *pb.SwitchToPreviousInputMethodRequest) (*pb.SwitchToPreviousInputMethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2142,12 +2144,12 @@ func (s *InputMethodServiceServer) SwitchToPreviousInputMethod(_ context.Context
 
 	result, err := mgr.SwitchToPreviousInputMethod()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchToPreviousInputMethodResponse{Result: result}, nil
 }
 
-func (s *InputMethodServiceServer) UpdateFullscreenMode(_ context.Context, req *pb.UpdateFullscreenModeRequest) (*pb.UpdateFullscreenModeResponse, error) {
+func (s *InputMethodServiceServer) UpdateFullscreenMode(ctx context.Context, req *pb.UpdateFullscreenModeRequest) (*pb.UpdateFullscreenModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2155,12 +2157,12 @@ func (s *InputMethodServiceServer) UpdateFullscreenMode(_ context.Context, req *
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UpdateFullscreenMode(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateFullscreenModeResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) UpdateInputViewShown(_ context.Context, req *pb.UpdateInputViewShownRequest) (*pb.UpdateInputViewShownResponse, error) {
+func (s *InputMethodServiceServer) UpdateInputViewShown(ctx context.Context, req *pb.UpdateInputViewShownRequest) (*pb.UpdateInputViewShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2168,12 +2170,12 @@ func (s *InputMethodServiceServer) UpdateInputViewShown(_ context.Context, req *
 	mgr := &jnipkg.InputMethodService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UpdateInputViewShown(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateInputViewShownResponse{}, nil
 }
 
-func (s *InputMethodServiceServer) GetStylusHandwritingIdleTimeoutMax(_ context.Context, req *pb.GetStylusHandwritingIdleTimeoutMaxRequest) (*pb.GetStylusHandwritingIdleTimeoutMaxResponse, error) {
+func (s *InputMethodServiceServer) GetStylusHandwritingIdleTimeoutMax(ctx context.Context, req *pb.GetStylusHandwritingIdleTimeoutMaxRequest) (*pb.GetStylusHandwritingIdleTimeoutMaxResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2182,15 +2184,15 @@ func (s *InputMethodServiceServer) GetStylusHandwritingIdleTimeoutMax(_ context.
 
 	result, err := mgr.GetStylusHandwritingIdleTimeoutMax()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStylusHandwritingIdleTimeoutMaxResponse{Result: handle}, nil

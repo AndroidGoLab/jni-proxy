@@ -4,15 +4,15 @@ package role
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/role"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/role"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,53 +22,53 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) CreateRequestRoleIntent(_ context.Context, req *pb.CreateRequestRoleIntentRequest) (*pb.CreateRequestRoleIntentResponse, error) {
+func (s *ManagerServer) CreateRequestRoleIntent(ctx context.Context, req *pb.CreateRequestRoleIntentRequest) (*pb.CreateRequestRoleIntentResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateRequestRoleIntent(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateRequestRoleIntentResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) IsRoleAvailable(_ context.Context, req *pb.IsRoleAvailableRequest) (*pb.IsRoleAvailableResponse, error) {
+func (s *ManagerServer) IsRoleAvailable(ctx context.Context, req *pb.IsRoleAvailableRequest) (*pb.IsRoleAvailableResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsRoleAvailable(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRoleAvailableResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsRoleHeld(_ context.Context, req *pb.IsRoleHeldRequest) (*pb.IsRoleHeldResponse, error) {
+func (s *ManagerServer) IsRoleHeld(ctx context.Context, req *pb.IsRoleHeldRequest) (*pb.IsRoleHeldResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsRoleHeld(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRoleHeldResponse{Result: result}, nil
 }

@@ -4,12 +4,12 @@ package battery
 
 import (
 	"context"
+	"fmt"
 
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/battery"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/battery"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -18,72 +18,72 @@ type ManagerServer struct {
 	Ctx *app.Context
 }
 
-func (s *ManagerServer) ComputeChargeTimeRemaining(_ context.Context, req *pb.ComputeChargeTimeRemainingRequest) (*pb.ComputeChargeTimeRemainingResponse, error) {
+func (s *ManagerServer) ComputeChargeTimeRemaining(ctx context.Context, req *pb.ComputeChargeTimeRemainingRequest) (*pb.ComputeChargeTimeRemainingResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ComputeChargeTimeRemaining()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComputeChargeTimeRemainingResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetIntProperty(_ context.Context, req *pb.GetIntPropertyRequest) (*pb.GetIntPropertyResponse, error) {
+func (s *ManagerServer) GetIntProperty(ctx context.Context, req *pb.GetIntPropertyRequest) (*pb.GetIntPropertyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetIntProperty(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIntPropertyResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetLongProperty(_ context.Context, req *pb.GetLongPropertyRequest) (*pb.GetLongPropertyResponse, error) {
+func (s *ManagerServer) GetLongProperty(ctx context.Context, req *pb.GetLongPropertyRequest) (*pb.GetLongPropertyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLongProperty(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLongPropertyResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetStringProperty(_ context.Context, req *pb.GetStringPropertyRequest) (*pb.GetStringPropertyResponse, error) {
+func (s *ManagerServer) GetStringProperty(ctx context.Context, req *pb.GetStringPropertyRequest) (*pb.GetStringPropertyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStringProperty(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStringPropertyResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsCharging(_ context.Context, req *pb.IsChargingRequest) (*pb.IsChargingResponse, error) {
+func (s *ManagerServer) IsCharging(ctx context.Context, req *pb.IsChargingRequest) (*pb.IsChargingResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCharging()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsChargingResponse{Result: result}, nil
 }

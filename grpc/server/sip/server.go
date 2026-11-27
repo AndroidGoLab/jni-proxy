@@ -4,10 +4,12 @@ package sip
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/sip"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/sip"
@@ -22,22 +24,22 @@ type AudioCallServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AudioCallServer) NewAudioCall(_ context.Context, req *pb.NewAudioCallRequest) (*pb.NewAudioCallResponse, error) {
+func (s *AudioCallServer) NewAudioCall(ctx context.Context, req *pb.NewAudioCallRequest) (*pb.NewAudioCallResponse, error) {
 	obj, err := jnipkg.NewAudioCall(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAudioCallResponse{Result: handle}, nil
 }
 
-func (s *AudioCallServer) AnswerCall(_ context.Context, req *pb.AnswerCallRequest) (*pb.AnswerCallResponse, error) {
+func (s *AudioCallServer) AnswerCall(ctx context.Context, req *pb.AnswerCallRequest) (*pb.AnswerCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *AudioCallServer) AnswerCall(_ context.Context, req *pb.AnswerCallReques
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AnswerCall(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AnswerCallResponse{}, nil
 }
 
-func (s *AudioCallServer) AttachCall(_ context.Context, req *pb.AttachCallRequest) (*pb.AttachCallResponse, error) {
+func (s *AudioCallServer) AttachCall(ctx context.Context, req *pb.AttachCallRequest) (*pb.AttachCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *AudioCallServer) AttachCall(_ context.Context, req *pb.AttachCallReques
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AttachCall(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AttachCallResponse{}, nil
 }
 
-func (s *AudioCallServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *AudioCallServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -71,12 +73,12 @@ func (s *AudioCallServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.Cl
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *AudioCallServer) ContinueCall(_ context.Context, req *pb.ContinueCallRequest) (*pb.ContinueCallResponse, error) {
+func (s *AudioCallServer) ContinueCall(ctx context.Context, req *pb.ContinueCallRequest) (*pb.ContinueCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -84,12 +86,12 @@ func (s *AudioCallServer) ContinueCall(_ context.Context, req *pb.ContinueCallRe
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ContinueCall(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContinueCallResponse{}, nil
 }
 
-func (s *AudioCallServer) EndCall(_ context.Context, req *pb.EndCallRequest) (*pb.EndCallResponse, error) {
+func (s *AudioCallServer) EndCall(ctx context.Context, req *pb.EndCallRequest) (*pb.EndCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *AudioCallServer) EndCall(_ context.Context, req *pb.EndCallRequest) (*p
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EndCall(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EndCallResponse{}, nil
 }
 
-func (s *AudioCallServer) GetLocalProfile(_ context.Context, req *pb.GetLocalProfileRequest) (*pb.GetLocalProfileResponse, error) {
+func (s *AudioCallServer) GetLocalProfile(ctx context.Context, req *pb.GetLocalProfileRequest) (*pb.GetLocalProfileResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,21 +113,21 @@ func (s *AudioCallServer) GetLocalProfile(_ context.Context, req *pb.GetLocalPro
 
 	result, err := mgr.GetLocalProfile()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLocalProfileResponse{Result: handle}, nil
 }
 
-func (s *AudioCallServer) GetPeerProfile(_ context.Context, req *pb.GetPeerProfileRequest) (*pb.GetPeerProfileResponse, error) {
+func (s *AudioCallServer) GetPeerProfile(ctx context.Context, req *pb.GetPeerProfileRequest) (*pb.GetPeerProfileResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,21 +136,21 @@ func (s *AudioCallServer) GetPeerProfile(_ context.Context, req *pb.GetPeerProfi
 
 	result, err := mgr.GetPeerProfile()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPeerProfileResponse{Result: handle}, nil
 }
 
-func (s *AudioCallServer) GetState(_ context.Context, req *pb.GetStateRequest) (*pb.GetStateResponse, error) {
+func (s *AudioCallServer) GetState(ctx context.Context, req *pb.GetStateRequest) (*pb.GetStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -157,12 +159,12 @@ func (s *AudioCallServer) GetState(_ context.Context, req *pb.GetStateRequest) (
 
 	result, err := mgr.GetState()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStateResponse{Result: result}, nil
 }
 
-func (s *AudioCallServer) HoldCall(_ context.Context, req *pb.HoldCallRequest) (*pb.HoldCallResponse, error) {
+func (s *AudioCallServer) HoldCall(ctx context.Context, req *pb.HoldCallRequest) (*pb.HoldCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -170,12 +172,12 @@ func (s *AudioCallServer) HoldCall(_ context.Context, req *pb.HoldCallRequest) (
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.HoldCall(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HoldCallResponse{}, nil
 }
 
-func (s *AudioCallServer) IsInCall(_ context.Context, req *pb.IsInCallRequest) (*pb.IsInCallResponse, error) {
+func (s *AudioCallServer) IsInCall(ctx context.Context, req *pb.IsInCallRequest) (*pb.IsInCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -184,12 +186,12 @@ func (s *AudioCallServer) IsInCall(_ context.Context, req *pb.IsInCallRequest) (
 
 	result, err := mgr.IsInCall()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInCallResponse{Result: result}, nil
 }
 
-func (s *AudioCallServer) IsMuted(_ context.Context, req *pb.IsMutedRequest) (*pb.IsMutedResponse, error) {
+func (s *AudioCallServer) IsMuted(ctx context.Context, req *pb.IsMutedRequest) (*pb.IsMutedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -198,12 +200,12 @@ func (s *AudioCallServer) IsMuted(_ context.Context, req *pb.IsMutedRequest) (*p
 
 	result, err := mgr.IsMuted()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsMutedResponse{Result: result}, nil
 }
 
-func (s *AudioCallServer) IsOnHold(_ context.Context, req *pb.IsOnHoldRequest) (*pb.IsOnHoldResponse, error) {
+func (s *AudioCallServer) IsOnHold(ctx context.Context, req *pb.IsOnHoldRequest) (*pb.IsOnHoldResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -212,12 +214,12 @@ func (s *AudioCallServer) IsOnHold(_ context.Context, req *pb.IsOnHoldRequest) (
 
 	result, err := mgr.IsOnHold()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsOnHoldResponse{Result: result}, nil
 }
 
-func (s *AudioCallServer) MakeCall(_ context.Context, req *pb.MakeCallRequest) (*pb.MakeCallResponse, error) {
+func (s *AudioCallServer) MakeCall(ctx context.Context, req *pb.MakeCallRequest) (*pb.MakeCallResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -225,12 +227,12 @@ func (s *AudioCallServer) MakeCall(_ context.Context, req *pb.MakeCallRequest) (
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.MakeCall(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MakeCallResponse{}, nil
 }
 
-func (s *AudioCallServer) SendDtmf1(_ context.Context, req *pb.SendDtmf1Request) (*pb.SendDtmf1Response, error) {
+func (s *AudioCallServer) SendDtmf1(ctx context.Context, req *pb.SendDtmf1Request) (*pb.SendDtmf1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -238,12 +240,12 @@ func (s *AudioCallServer) SendDtmf1(_ context.Context, req *pb.SendDtmf1Request)
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendDtmf1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendDtmf1Response{}, nil
 }
 
-func (s *AudioCallServer) SendDtmf2_1(_ context.Context, req *pb.SendDtmf2_1Request) (*pb.SendDtmf2_1Response, error) {
+func (s *AudioCallServer) SendDtmf2_1(ctx context.Context, req *pb.SendDtmf2_1Request) (*pb.SendDtmf2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -251,12 +253,12 @@ func (s *AudioCallServer) SendDtmf2_1(_ context.Context, req *pb.SendDtmf2_1Requ
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendDtmf2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendDtmf2_1Response{}, nil
 }
 
-func (s *AudioCallServer) SetListener1(_ context.Context, req *pb.SetListener1Request) (*pb.SetListener1Response, error) {
+func (s *AudioCallServer) SetListener1(ctx context.Context, req *pb.SetListener1Request) (*pb.SetListener1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -264,12 +266,12 @@ func (s *AudioCallServer) SetListener1(_ context.Context, req *pb.SetListener1Re
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetListener1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetListener1Response{}, nil
 }
 
-func (s *AudioCallServer) SetListener2_1(_ context.Context, req *pb.SetListener2_1Request) (*pb.SetListener2_1Response, error) {
+func (s *AudioCallServer) SetListener2_1(ctx context.Context, req *pb.SetListener2_1Request) (*pb.SetListener2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -277,12 +279,12 @@ func (s *AudioCallServer) SetListener2_1(_ context.Context, req *pb.SetListener2
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetListener2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetListener2_1Response{}, nil
 }
 
-func (s *AudioCallServer) SetSpeakerMode(_ context.Context, req *pb.SetSpeakerModeRequest) (*pb.SetSpeakerModeResponse, error) {
+func (s *AudioCallServer) SetSpeakerMode(ctx context.Context, req *pb.SetSpeakerModeRequest) (*pb.SetSpeakerModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -290,12 +292,12 @@ func (s *AudioCallServer) SetSpeakerMode(_ context.Context, req *pb.SetSpeakerMo
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSpeakerMode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSpeakerModeResponse{}, nil
 }
 
-func (s *AudioCallServer) StartAudio(_ context.Context, req *pb.StartAudioRequest) (*pb.StartAudioResponse, error) {
+func (s *AudioCallServer) StartAudio(ctx context.Context, req *pb.StartAudioRequest) (*pb.StartAudioResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -303,12 +305,12 @@ func (s *AudioCallServer) StartAudio(_ context.Context, req *pb.StartAudioReques
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartAudio(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartAudioResponse{}, nil
 }
 
-func (s *AudioCallServer) ToggleMute(_ context.Context, req *pb.ToggleMuteRequest) (*pb.ToggleMuteResponse, error) {
+func (s *AudioCallServer) ToggleMute(ctx context.Context, req *pb.ToggleMuteRequest) (*pb.ToggleMuteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -316,7 +318,7 @@ func (s *AudioCallServer) ToggleMute(_ context.Context, req *pb.ToggleMuteReques
 	mgr := &jnipkg.AudioCall{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ToggleMute(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToggleMuteResponse{}, nil
 }

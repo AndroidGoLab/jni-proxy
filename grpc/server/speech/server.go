@@ -4,10 +4,12 @@ package speech
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/speech"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/speech"
@@ -22,22 +24,22 @@ type AlternativeSpansServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AlternativeSpansServer) NewAlternativeSpans(_ context.Context, req *pb.NewAlternativeSpansRequest) (*pb.NewAlternativeSpansResponse, error) {
+func (s *AlternativeSpansServer) NewAlternativeSpans(ctx context.Context, req *pb.NewAlternativeSpansRequest) (*pb.NewAlternativeSpansResponse, error) {
 	obj, err := jnipkg.NewAlternativeSpans(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAlternativeSpansResponse{Result: handle}, nil
 }
 
-func (s *AlternativeSpansServer) DescribeContents(_ context.Context, req *pb.AlternativeSpansDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AlternativeSpansServer) DescribeContents(ctx context.Context, req *pb.AlternativeSpansDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AlternativeSpansServer) DescribeContents(_ context.Context, req *pb.Alt
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpansServer) Equals(_ context.Context, req *pb.AlternativeSpansEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AlternativeSpansServer) Equals(ctx context.Context, req *pb.AlternativeSpansEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *AlternativeSpansServer) Equals(_ context.Context, req *pb.AlternativeSp
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpansServer) GetSpans(_ context.Context, req *pb.GetSpansRequest) (*pb.GetSpansResponse, error) {
+func (s *AlternativeSpansServer) GetSpans(ctx context.Context, req *pb.GetSpansRequest) (*pb.GetSpansResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *AlternativeSpansServer) GetSpans(_ context.Context, req *pb.GetSpansReq
 
 	result, err := mgr.GetSpans()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSpansResponse{Result: handle}, nil
 }
 
-func (s *AlternativeSpansServer) HashCode(_ context.Context, req *pb.AlternativeSpansHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AlternativeSpansServer) HashCode(ctx context.Context, req *pb.AlternativeSpansHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *AlternativeSpansServer) HashCode(_ context.Context, req *pb.Alternative
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpansServer) ToString(_ context.Context, req *pb.AlternativeSpansToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AlternativeSpansServer) ToString(ctx context.Context, req *pb.AlternativeSpansToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,12 +113,12 @@ func (s *AlternativeSpansServer) ToString(_ context.Context, req *pb.Alternative
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpansServer) WriteToParcel(_ context.Context, req *pb.AlternativeSpansWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AlternativeSpansServer) WriteToParcel(ctx context.Context, req *pb.AlternativeSpansWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -124,7 +126,7 @@ func (s *AlternativeSpansServer) WriteToParcel(_ context.Context, req *pb.Altern
 	mgr := &jnipkg.AlternativeSpans{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -136,22 +138,22 @@ type AlternativeSpanServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AlternativeSpanServer) NewAlternativeSpan(_ context.Context, req *pb.NewAlternativeSpanRequest) (*pb.NewAlternativeSpanResponse, error) {
+func (s *AlternativeSpanServer) NewAlternativeSpan(ctx context.Context, req *pb.NewAlternativeSpanRequest) (*pb.NewAlternativeSpanResponse, error) {
 	obj, err := jnipkg.NewAlternativeSpan(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAlternativeSpanResponse{Result: handle}, nil
 }
 
-func (s *AlternativeSpanServer) DescribeContents(_ context.Context, req *pb.AlternativeSpanDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AlternativeSpanServer) DescribeContents(ctx context.Context, req *pb.AlternativeSpanDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -160,12 +162,12 @@ func (s *AlternativeSpanServer) DescribeContents(_ context.Context, req *pb.Alte
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpanServer) Equals(_ context.Context, req *pb.AlternativeSpanEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AlternativeSpanServer) Equals(ctx context.Context, req *pb.AlternativeSpanEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -174,12 +176,12 @@ func (s *AlternativeSpanServer) Equals(_ context.Context, req *pb.AlternativeSpa
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpanServer) GetAlternatives(_ context.Context, req *pb.GetAlternativesRequest) (*pb.GetAlternativesResponse, error) {
+func (s *AlternativeSpanServer) GetAlternatives(ctx context.Context, req *pb.GetAlternativesRequest) (*pb.GetAlternativesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -188,21 +190,21 @@ func (s *AlternativeSpanServer) GetAlternatives(_ context.Context, req *pb.GetAl
 
 	result, err := mgr.GetAlternatives()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAlternativesResponse{Result: handle}, nil
 }
 
-func (s *AlternativeSpanServer) GetEndPosition(_ context.Context, req *pb.GetEndPositionRequest) (*pb.GetEndPositionResponse, error) {
+func (s *AlternativeSpanServer) GetEndPosition(ctx context.Context, req *pb.GetEndPositionRequest) (*pb.GetEndPositionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -211,12 +213,12 @@ func (s *AlternativeSpanServer) GetEndPosition(_ context.Context, req *pb.GetEnd
 
 	result, err := mgr.GetEndPosition()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEndPositionResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpanServer) GetStartPosition(_ context.Context, req *pb.GetStartPositionRequest) (*pb.GetStartPositionResponse, error) {
+func (s *AlternativeSpanServer) GetStartPosition(ctx context.Context, req *pb.GetStartPositionRequest) (*pb.GetStartPositionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -225,12 +227,12 @@ func (s *AlternativeSpanServer) GetStartPosition(_ context.Context, req *pb.GetS
 
 	result, err := mgr.GetStartPosition()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStartPositionResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpanServer) HashCode(_ context.Context, req *pb.AlternativeSpanHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AlternativeSpanServer) HashCode(ctx context.Context, req *pb.AlternativeSpanHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -239,12 +241,12 @@ func (s *AlternativeSpanServer) HashCode(_ context.Context, req *pb.AlternativeS
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpanServer) ToString(_ context.Context, req *pb.AlternativeSpanToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AlternativeSpanServer) ToString(ctx context.Context, req *pb.AlternativeSpanToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -253,12 +255,12 @@ func (s *AlternativeSpanServer) ToString(_ context.Context, req *pb.AlternativeS
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AlternativeSpanServer) WriteToParcel(_ context.Context, req *pb.AlternativeSpanWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AlternativeSpanServer) WriteToParcel(ctx context.Context, req *pb.AlternativeSpanWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -266,7 +268,7 @@ func (s *AlternativeSpanServer) WriteToParcel(_ context.Context, req *pb.Alterna
 	mgr := &jnipkg.AlternativeSpan{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -278,22 +280,22 @@ type TextToSpeechServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TextToSpeechServer) NewTextToSpeech(_ context.Context, req *pb.NewTextToSpeechRequest) (*pb.NewTextToSpeechResponse, error) {
+func (s *TextToSpeechServer) NewTextToSpeech(ctx context.Context, req *pb.NewTextToSpeechRequest) (*pb.NewTextToSpeechResponse, error) {
 	obj, err := jnipkg.NewTextToSpeech(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTextToSpeechResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) AddEarcon2(_ context.Context, req *pb.AddEarcon2Request) (*pb.AddEarcon2Response, error) {
+func (s *TextToSpeechServer) AddEarcon2(ctx context.Context, req *pb.AddEarcon2Request) (*pb.AddEarcon2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -302,12 +304,12 @@ func (s *TextToSpeechServer) AddEarcon2(_ context.Context, req *pb.AddEarcon2Req
 
 	result, err := mgr.AddEarcon2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddEarcon2Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddEarcon2_1(_ context.Context, req *pb.AddEarcon2_1Request) (*pb.AddEarcon2_1Response, error) {
+func (s *TextToSpeechServer) AddEarcon2_1(ctx context.Context, req *pb.AddEarcon2_1Request) (*pb.AddEarcon2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -316,12 +318,12 @@ func (s *TextToSpeechServer) AddEarcon2_1(_ context.Context, req *pb.AddEarcon2_
 
 	result, err := mgr.AddEarcon2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddEarcon2_1Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddEarcon2_2(_ context.Context, req *pb.AddEarcon2_2Request) (*pb.AddEarcon2_2Response, error) {
+func (s *TextToSpeechServer) AddEarcon2_2(ctx context.Context, req *pb.AddEarcon2_2Request) (*pb.AddEarcon2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -330,12 +332,12 @@ func (s *TextToSpeechServer) AddEarcon2_2(_ context.Context, req *pb.AddEarcon2_
 
 	result, err := mgr.AddEarcon2_2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddEarcon2_2Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddEarcon3_3(_ context.Context, req *pb.AddEarcon3_3Request) (*pb.AddEarcon3_3Response, error) {
+func (s *TextToSpeechServer) AddEarcon3_3(ctx context.Context, req *pb.AddEarcon3_3Request) (*pb.AddEarcon3_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -344,12 +346,12 @@ func (s *TextToSpeechServer) AddEarcon3_3(_ context.Context, req *pb.AddEarcon3_
 
 	result, err := mgr.AddEarcon3_3(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddEarcon3_3Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddSpeech2(_ context.Context, req *pb.AddSpeech2Request) (*pb.AddSpeech2Response, error) {
+func (s *TextToSpeechServer) AddSpeech2(ctx context.Context, req *pb.AddSpeech2Request) (*pb.AddSpeech2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -358,12 +360,12 @@ func (s *TextToSpeechServer) AddSpeech2(_ context.Context, req *pb.AddSpeech2Req
 
 	result, err := mgr.AddSpeech2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSpeech2Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddSpeech2_1(_ context.Context, req *pb.AddSpeech2_1Request) (*pb.AddSpeech2_1Response, error) {
+func (s *TextToSpeechServer) AddSpeech2_1(ctx context.Context, req *pb.AddSpeech2_1Request) (*pb.AddSpeech2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -372,12 +374,12 @@ func (s *TextToSpeechServer) AddSpeech2_1(_ context.Context, req *pb.AddSpeech2_
 
 	result, err := mgr.AddSpeech2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSpeech2_1Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddSpeech3_2(_ context.Context, req *pb.AddSpeech3_2Request) (*pb.AddSpeech3_2Response, error) {
+func (s *TextToSpeechServer) AddSpeech3_2(ctx context.Context, req *pb.AddSpeech3_2Request) (*pb.AddSpeech3_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -386,12 +388,12 @@ func (s *TextToSpeechServer) AddSpeech3_2(_ context.Context, req *pb.AddSpeech3_
 
 	result, err := mgr.AddSpeech3_2(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSpeech3_2Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddSpeech2_3(_ context.Context, req *pb.AddSpeech2_3Request) (*pb.AddSpeech2_3Response, error) {
+func (s *TextToSpeechServer) AddSpeech2_3(ctx context.Context, req *pb.AddSpeech2_3Request) (*pb.AddSpeech2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -400,12 +402,12 @@ func (s *TextToSpeechServer) AddSpeech2_3(_ context.Context, req *pb.AddSpeech2_
 
 	result, err := mgr.AddSpeech2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSpeech2_3Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AddSpeech3_4(_ context.Context, req *pb.AddSpeech3_4Request) (*pb.AddSpeech3_4Response, error) {
+func (s *TextToSpeechServer) AddSpeech3_4(ctx context.Context, req *pb.AddSpeech3_4Request) (*pb.AddSpeech3_4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -414,12 +416,12 @@ func (s *TextToSpeechServer) AddSpeech3_4(_ context.Context, req *pb.AddSpeech3_
 
 	result, err := mgr.AddSpeech3_4(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSpeech3_4Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) AreDefaultsEnforced(_ context.Context, req *pb.AreDefaultsEnforcedRequest) (*pb.AreDefaultsEnforcedResponse, error) {
+func (s *TextToSpeechServer) AreDefaultsEnforced(ctx context.Context, req *pb.AreDefaultsEnforcedRequest) (*pb.AreDefaultsEnforcedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -428,12 +430,12 @@ func (s *TextToSpeechServer) AreDefaultsEnforced(_ context.Context, req *pb.AreD
 
 	result, err := mgr.AreDefaultsEnforced()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreDefaultsEnforcedResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) GetAvailableLanguages(_ context.Context, req *pb.GetAvailableLanguagesRequest) (*pb.GetAvailableLanguagesResponse, error) {
+func (s *TextToSpeechServer) GetAvailableLanguages(ctx context.Context, req *pb.GetAvailableLanguagesRequest) (*pb.GetAvailableLanguagesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -442,21 +444,21 @@ func (s *TextToSpeechServer) GetAvailableLanguages(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetAvailableLanguages()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAvailableLanguagesResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetDefaultEngine(_ context.Context, req *pb.GetDefaultEngineRequest) (*pb.GetDefaultEngineResponse, error) {
+func (s *TextToSpeechServer) GetDefaultEngine(ctx context.Context, req *pb.GetDefaultEngineRequest) (*pb.GetDefaultEngineResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -465,12 +467,12 @@ func (s *TextToSpeechServer) GetDefaultEngine(_ context.Context, req *pb.GetDefa
 
 	result, err := mgr.GetDefaultEngine()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDefaultEngineResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) GetDefaultLanguage(_ context.Context, req *pb.GetDefaultLanguageRequest) (*pb.GetDefaultLanguageResponse, error) {
+func (s *TextToSpeechServer) GetDefaultLanguage(ctx context.Context, req *pb.GetDefaultLanguageRequest) (*pb.GetDefaultLanguageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -479,21 +481,21 @@ func (s *TextToSpeechServer) GetDefaultLanguage(_ context.Context, req *pb.GetDe
 
 	result, err := mgr.GetDefaultLanguage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultLanguageResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetDefaultVoice(_ context.Context, req *pb.GetDefaultVoiceRequest) (*pb.GetDefaultVoiceResponse, error) {
+func (s *TextToSpeechServer) GetDefaultVoice(ctx context.Context, req *pb.GetDefaultVoiceRequest) (*pb.GetDefaultVoiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -502,21 +504,21 @@ func (s *TextToSpeechServer) GetDefaultVoice(_ context.Context, req *pb.GetDefau
 
 	result, err := mgr.GetDefaultVoice()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultVoiceResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetEngines(_ context.Context, req *pb.GetEnginesRequest) (*pb.GetEnginesResponse, error) {
+func (s *TextToSpeechServer) GetEngines(ctx context.Context, req *pb.GetEnginesRequest) (*pb.GetEnginesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -525,21 +527,21 @@ func (s *TextToSpeechServer) GetEngines(_ context.Context, req *pb.GetEnginesReq
 
 	result, err := mgr.GetEngines()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEnginesResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetFeatures(_ context.Context, req *pb.GetFeaturesRequest) (*pb.GetFeaturesResponse, error) {
+func (s *TextToSpeechServer) GetFeatures(ctx context.Context, req *pb.GetFeaturesRequest) (*pb.GetFeaturesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -548,21 +550,21 @@ func (s *TextToSpeechServer) GetFeatures(_ context.Context, req *pb.GetFeaturesR
 
 	result, err := mgr.GetFeatures(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFeaturesResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetLanguage(_ context.Context, req *pb.GetLanguageRequest) (*pb.GetLanguageResponse, error) {
+func (s *TextToSpeechServer) GetLanguage(ctx context.Context, req *pb.GetLanguageRequest) (*pb.GetLanguageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -571,21 +573,21 @@ func (s *TextToSpeechServer) GetLanguage(_ context.Context, req *pb.GetLanguageR
 
 	result, err := mgr.GetLanguage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLanguageResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetVoice(_ context.Context, req *pb.GetVoiceRequest) (*pb.GetVoiceResponse, error) {
+func (s *TextToSpeechServer) GetVoice(ctx context.Context, req *pb.GetVoiceRequest) (*pb.GetVoiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -594,21 +596,21 @@ func (s *TextToSpeechServer) GetVoice(_ context.Context, req *pb.GetVoiceRequest
 
 	result, err := mgr.GetVoice()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetVoiceResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) GetVoices(_ context.Context, req *pb.GetVoicesRequest) (*pb.GetVoicesResponse, error) {
+func (s *TextToSpeechServer) GetVoices(ctx context.Context, req *pb.GetVoicesRequest) (*pb.GetVoicesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -617,21 +619,21 @@ func (s *TextToSpeechServer) GetVoices(_ context.Context, req *pb.GetVoicesReque
 
 	result, err := mgr.GetVoices()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetVoicesResponse{Result: handle}, nil
 }
 
-func (s *TextToSpeechServer) IsLanguageAvailable(_ context.Context, req *pb.IsLanguageAvailableRequest) (*pb.IsLanguageAvailableResponse, error) {
+func (s *TextToSpeechServer) IsLanguageAvailable(ctx context.Context, req *pb.IsLanguageAvailableRequest) (*pb.IsLanguageAvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -640,12 +642,12 @@ func (s *TextToSpeechServer) IsLanguageAvailable(_ context.Context, req *pb.IsLa
 
 	result, err := mgr.IsLanguageAvailable(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLanguageAvailableResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) IsSpeaking(_ context.Context, req *pb.IsSpeakingRequest) (*pb.IsSpeakingResponse, error) {
+func (s *TextToSpeechServer) IsSpeaking(ctx context.Context, req *pb.IsSpeakingRequest) (*pb.IsSpeakingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -654,12 +656,12 @@ func (s *TextToSpeechServer) IsSpeaking(_ context.Context, req *pb.IsSpeakingReq
 
 	result, err := mgr.IsSpeaking()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSpeakingResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) PlayEarcon(_ context.Context, req *pb.PlayEarconRequest) (*pb.PlayEarconResponse, error) {
+func (s *TextToSpeechServer) PlayEarcon(ctx context.Context, req *pb.PlayEarconRequest) (*pb.PlayEarconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -668,12 +670,12 @@ func (s *TextToSpeechServer) PlayEarcon(_ context.Context, req *pb.PlayEarconReq
 
 	result, err := mgr.PlayEarcon(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PlayEarconResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) PlaySilentUtterance(_ context.Context, req *pb.PlaySilentUtteranceRequest) (*pb.PlaySilentUtteranceResponse, error) {
+func (s *TextToSpeechServer) PlaySilentUtterance(ctx context.Context, req *pb.PlaySilentUtteranceRequest) (*pb.PlaySilentUtteranceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -682,12 +684,12 @@ func (s *TextToSpeechServer) PlaySilentUtterance(_ context.Context, req *pb.Play
 
 	result, err := mgr.PlaySilentUtterance(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PlaySilentUtteranceResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetAudioAttributes(_ context.Context, req *pb.SetAudioAttributesRequest) (*pb.SetAudioAttributesResponse, error) {
+func (s *TextToSpeechServer) SetAudioAttributes(ctx context.Context, req *pb.SetAudioAttributesRequest) (*pb.SetAudioAttributesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -696,12 +698,12 @@ func (s *TextToSpeechServer) SetAudioAttributes(_ context.Context, req *pb.SetAu
 
 	result, err := mgr.SetAudioAttributes(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAudioAttributesResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetEngineByPackageName(_ context.Context, req *pb.SetEngineByPackageNameRequest) (*pb.SetEngineByPackageNameResponse, error) {
+func (s *TextToSpeechServer) SetEngineByPackageName(ctx context.Context, req *pb.SetEngineByPackageNameRequest) (*pb.SetEngineByPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -710,12 +712,12 @@ func (s *TextToSpeechServer) SetEngineByPackageName(_ context.Context, req *pb.S
 
 	result, err := mgr.SetEngineByPackageName(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEngineByPackageNameResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetLanguage(_ context.Context, req *pb.SetLanguageRequest) (*pb.SetLanguageResponse, error) {
+func (s *TextToSpeechServer) SetLanguage(ctx context.Context, req *pb.SetLanguageRequest) (*pb.SetLanguageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -724,12 +726,12 @@ func (s *TextToSpeechServer) SetLanguage(_ context.Context, req *pb.SetLanguageR
 
 	result, err := mgr.SetLanguage(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLanguageResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetOnUtteranceCompletedListener(_ context.Context, req *pb.SetOnUtteranceCompletedListenerRequest) (*pb.SetOnUtteranceCompletedListenerResponse, error) {
+func (s *TextToSpeechServer) SetOnUtteranceCompletedListener(ctx context.Context, req *pb.SetOnUtteranceCompletedListenerRequest) (*pb.SetOnUtteranceCompletedListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -738,12 +740,12 @@ func (s *TextToSpeechServer) SetOnUtteranceCompletedListener(_ context.Context, 
 
 	result, err := mgr.SetOnUtteranceCompletedListener(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnUtteranceCompletedListenerResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetOnUtteranceProgressListener(_ context.Context, req *pb.SetOnUtteranceProgressListenerRequest) (*pb.SetOnUtteranceProgressListenerResponse, error) {
+func (s *TextToSpeechServer) SetOnUtteranceProgressListener(ctx context.Context, req *pb.SetOnUtteranceProgressListenerRequest) (*pb.SetOnUtteranceProgressListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -752,12 +754,12 @@ func (s *TextToSpeechServer) SetOnUtteranceProgressListener(_ context.Context, r
 
 	result, err := mgr.SetOnUtteranceProgressListener(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnUtteranceProgressListenerResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetPitch(_ context.Context, req *pb.SetPitchRequest) (*pb.SetPitchResponse, error) {
+func (s *TextToSpeechServer) SetPitch(ctx context.Context, req *pb.SetPitchRequest) (*pb.SetPitchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -766,12 +768,12 @@ func (s *TextToSpeechServer) SetPitch(_ context.Context, req *pb.SetPitchRequest
 
 	result, err := mgr.SetPitch(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPitchResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetSpeechRate(_ context.Context, req *pb.SetSpeechRateRequest) (*pb.SetSpeechRateResponse, error) {
+func (s *TextToSpeechServer) SetSpeechRate(ctx context.Context, req *pb.SetSpeechRateRequest) (*pb.SetSpeechRateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -780,12 +782,12 @@ func (s *TextToSpeechServer) SetSpeechRate(_ context.Context, req *pb.SetSpeechR
 
 	result, err := mgr.SetSpeechRate(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSpeechRateResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SetVoice(_ context.Context, req *pb.SetVoiceRequest) (*pb.SetVoiceResponse, error) {
+func (s *TextToSpeechServer) SetVoice(ctx context.Context, req *pb.SetVoiceRequest) (*pb.SetVoiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -794,12 +796,12 @@ func (s *TextToSpeechServer) SetVoice(_ context.Context, req *pb.SetVoiceRequest
 
 	result, err := mgr.SetVoice(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVoiceResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) Shutdown(_ context.Context, req *pb.ShutdownRequest) (*pb.ShutdownResponse, error) {
+func (s *TextToSpeechServer) Shutdown(ctx context.Context, req *pb.ShutdownRequest) (*pb.ShutdownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -807,12 +809,12 @@ func (s *TextToSpeechServer) Shutdown(_ context.Context, req *pb.ShutdownRequest
 	mgr := &jnipkg.TextToSpeech{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Shutdown(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShutdownResponse{}, nil
 }
 
-func (s *TextToSpeechServer) Speak(_ context.Context, req *pb.SpeakRequest) (*pb.SpeakResponse, error) {
+func (s *TextToSpeechServer) Speak(ctx context.Context, req *pb.SpeakRequest) (*pb.SpeakResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -821,12 +823,12 @@ func (s *TextToSpeechServer) Speak(_ context.Context, req *pb.SpeakRequest) (*pb
 
 	result, err := mgr.Speak(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SpeakResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) Stop(_ context.Context, req *pb.StopRequest) (*pb.StopResponse, error) {
+func (s *TextToSpeechServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.StopResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -835,12 +837,12 @@ func (s *TextToSpeechServer) Stop(_ context.Context, req *pb.StopRequest) (*pb.S
 
 	result, err := mgr.Stop()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopResponse{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SynthesizeToFile4(_ context.Context, req *pb.SynthesizeToFile4Request) (*pb.SynthesizeToFile4Response, error) {
+func (s *TextToSpeechServer) SynthesizeToFile4(ctx context.Context, req *pb.SynthesizeToFile4Request) (*pb.SynthesizeToFile4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -849,12 +851,12 @@ func (s *TextToSpeechServer) SynthesizeToFile4(_ context.Context, req *pb.Synthe
 
 	result, err := mgr.SynthesizeToFile4(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SynthesizeToFile4Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) SynthesizeToFile4_1(_ context.Context, req *pb.SynthesizeToFile4_1Request) (*pb.SynthesizeToFile4_1Response, error) {
+func (s *TextToSpeechServer) SynthesizeToFile4_1(ctx context.Context, req *pb.SynthesizeToFile4_1Request) (*pb.SynthesizeToFile4_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -863,12 +865,12 @@ func (s *TextToSpeechServer) SynthesizeToFile4_1(_ context.Context, req *pb.Synt
 
 	result, err := mgr.SynthesizeToFile4_1(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SynthesizeToFile4_1Response{Result: result}, nil
 }
 
-func (s *TextToSpeechServer) GetMaxSpeechInputLength(_ context.Context, req *pb.GetMaxSpeechInputLengthRequest) (*pb.GetMaxSpeechInputLengthResponse, error) {
+func (s *TextToSpeechServer) GetMaxSpeechInputLength(ctx context.Context, req *pb.GetMaxSpeechInputLengthRequest) (*pb.GetMaxSpeechInputLengthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -877,7 +879,7 @@ func (s *TextToSpeechServer) GetMaxSpeechInputLength(_ context.Context, req *pb.
 
 	result, err := mgr.GetMaxSpeechInputLength()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxSpeechInputLengthResponse{Result: result}, nil
 }

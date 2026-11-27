@@ -4,15 +4,15 @@ package notification
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/notification"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/notification"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,684 +22,684 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AddAutomaticZenRule(_ context.Context, req *pb.AddAutomaticZenRuleRequest) (*pb.AddAutomaticZenRuleResponse, error) {
+func (s *ManagerServer) AddAutomaticZenRule(ctx context.Context, req *pb.AddAutomaticZenRuleRequest) (*pb.AddAutomaticZenRuleResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddAutomaticZenRule(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddAutomaticZenRuleResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AreAutomaticZenRulesUserManaged(_ context.Context, req *pb.AreAutomaticZenRulesUserManagedRequest) (*pb.AreAutomaticZenRulesUserManagedResponse, error) {
+func (s *ManagerServer) AreAutomaticZenRulesUserManaged(ctx context.Context, req *pb.AreAutomaticZenRulesUserManagedRequest) (*pb.AreAutomaticZenRulesUserManagedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreAutomaticZenRulesUserManaged()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreAutomaticZenRulesUserManagedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AreBubblesAllowed(_ context.Context, req *pb.AreBubblesAllowedRequest) (*pb.AreBubblesAllowedResponse, error) {
+func (s *ManagerServer) AreBubblesAllowed(ctx context.Context, req *pb.AreBubblesAllowedRequest) (*pb.AreBubblesAllowedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreBubblesAllowed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreBubblesAllowedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AreBubblesEnabled(_ context.Context, req *pb.AreBubblesEnabledRequest) (*pb.AreBubblesEnabledResponse, error) {
+func (s *ManagerServer) AreBubblesEnabled(ctx context.Context, req *pb.AreBubblesEnabledRequest) (*pb.AreBubblesEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreBubblesEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreBubblesEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AreNotificationsEnabled(_ context.Context, req *pb.AreNotificationsEnabledRequest) (*pb.AreNotificationsEnabledResponse, error) {
+func (s *ManagerServer) AreNotificationsEnabled(ctx context.Context, req *pb.AreNotificationsEnabledRequest) (*pb.AreNotificationsEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreNotificationsEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreNotificationsEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AreNotificationsPaused(_ context.Context, req *pb.AreNotificationsPausedRequest) (*pb.AreNotificationsPausedResponse, error) {
+func (s *ManagerServer) AreNotificationsPaused(ctx context.Context, req *pb.AreNotificationsPausedRequest) (*pb.AreNotificationsPausedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreNotificationsPaused()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreNotificationsPausedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) CanNotifyAsPackage(_ context.Context, req *pb.CanNotifyAsPackageRequest) (*pb.CanNotifyAsPackageResponse, error) {
+func (s *ManagerServer) CanNotifyAsPackage(ctx context.Context, req *pb.CanNotifyAsPackageRequest) (*pb.CanNotifyAsPackageResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanNotifyAsPackage(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanNotifyAsPackageResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) CanPostPromotedNotifications(_ context.Context, req *pb.CanPostPromotedNotificationsRequest) (*pb.CanPostPromotedNotificationsResponse, error) {
+func (s *ManagerServer) CanPostPromotedNotifications(ctx context.Context, req *pb.CanPostPromotedNotificationsRequest) (*pb.CanPostPromotedNotificationsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanPostPromotedNotifications()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanPostPromotedNotificationsResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) CanUseFullScreenIntent(_ context.Context, req *pb.CanUseFullScreenIntentRequest) (*pb.CanUseFullScreenIntentResponse, error) {
+func (s *ManagerServer) CanUseFullScreenIntent(ctx context.Context, req *pb.CanUseFullScreenIntentRequest) (*pb.CanUseFullScreenIntentResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanUseFullScreenIntent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanUseFullScreenIntentResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Cancel1(_ context.Context, req *pb.Cancel1Request) (*pb.Cancel1Response, error) {
+func (s *ManagerServer) Cancel1(ctx context.Context, req *pb.Cancel1Request) (*pb.Cancel1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Cancel1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Cancel1Response{}, nil
 }
 
-func (s *ManagerServer) Cancel2_1(_ context.Context, req *pb.Cancel2_1Request) (*pb.Cancel2_1Response, error) {
+func (s *ManagerServer) Cancel2_1(ctx context.Context, req *pb.Cancel2_1Request) (*pb.Cancel2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Cancel2_1(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Cancel2_1Response{}, nil
 }
 
-func (s *ManagerServer) CancelAll(_ context.Context, req *pb.CancelAllRequest) (*pb.CancelAllResponse, error) {
+func (s *ManagerServer) CancelAll(ctx context.Context, req *pb.CancelAllRequest) (*pb.CancelAllResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CancelAll(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelAllResponse{}, nil
 }
 
-func (s *ManagerServer) CancelAsPackage(_ context.Context, req *pb.CancelAsPackageRequest) (*pb.CancelAsPackageResponse, error) {
+func (s *ManagerServer) CancelAsPackage(ctx context.Context, req *pb.CancelAsPackageRequest) (*pb.CancelAsPackageResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CancelAsPackage(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelAsPackageResponse{}, nil
 }
 
-func (s *ManagerServer) CreateNotificationChannel(_ context.Context, req *pb.CreateNotificationChannelRequest) (*pb.CreateNotificationChannelResponse, error) {
+func (s *ManagerServer) CreateNotificationChannel(ctx context.Context, req *pb.CreateNotificationChannelRequest) (*pb.CreateNotificationChannelResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreateNotificationChannel(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateNotificationChannelResponse{}, nil
 }
 
-func (s *ManagerServer) CreateNotificationChannelGroup(_ context.Context, req *pb.CreateNotificationChannelGroupRequest) (*pb.CreateNotificationChannelGroupResponse, error) {
+func (s *ManagerServer) CreateNotificationChannelGroup(ctx context.Context, req *pb.CreateNotificationChannelGroupRequest) (*pb.CreateNotificationChannelGroupResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreateNotificationChannelGroup(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateNotificationChannelGroupResponse{}, nil
 }
 
-func (s *ManagerServer) DeleteNotificationChannel(_ context.Context, req *pb.DeleteNotificationChannelRequest) (*pb.DeleteNotificationChannelResponse, error) {
+func (s *ManagerServer) DeleteNotificationChannel(ctx context.Context, req *pb.DeleteNotificationChannelRequest) (*pb.DeleteNotificationChannelResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteNotificationChannel(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteNotificationChannelResponse{}, nil
 }
 
-func (s *ManagerServer) DeleteNotificationChannelGroup(_ context.Context, req *pb.DeleteNotificationChannelGroupRequest) (*pb.DeleteNotificationChannelGroupResponse, error) {
+func (s *ManagerServer) DeleteNotificationChannelGroup(ctx context.Context, req *pb.DeleteNotificationChannelGroupRequest) (*pb.DeleteNotificationChannelGroupResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteNotificationChannelGroup(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteNotificationChannelGroupResponse{}, nil
 }
 
-func (s *ManagerServer) GetActiveNotifications(_ context.Context, req *pb.GetActiveNotificationsRequest) (*pb.GetActiveNotificationsResponse, error) {
+func (s *ManagerServer) GetActiveNotifications(ctx context.Context, req *pb.GetActiveNotificationsRequest) (*pb.GetActiveNotificationsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetActiveNotifications()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActiveNotificationsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetAutomaticZenRule(_ context.Context, req *pb.GetAutomaticZenRuleRequest) (*pb.GetAutomaticZenRuleResponse, error) {
+func (s *ManagerServer) GetAutomaticZenRule(ctx context.Context, req *pb.GetAutomaticZenRuleRequest) (*pb.GetAutomaticZenRuleResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutomaticZenRule(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAutomaticZenRuleResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetAutomaticZenRuleState(_ context.Context, req *pb.GetAutomaticZenRuleStateRequest) (*pb.GetAutomaticZenRuleStateResponse, error) {
+func (s *ManagerServer) GetAutomaticZenRuleState(ctx context.Context, req *pb.GetAutomaticZenRuleStateRequest) (*pb.GetAutomaticZenRuleStateResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAutomaticZenRuleState(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAutomaticZenRuleStateResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetBubblePreference(_ context.Context, req *pb.GetBubblePreferenceRequest) (*pb.GetBubblePreferenceResponse, error) {
+func (s *ManagerServer) GetBubblePreference(ctx context.Context, req *pb.GetBubblePreferenceRequest) (*pb.GetBubblePreferenceResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetBubblePreference()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBubblePreferenceResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetConsolidatedNotificationPolicy(_ context.Context, req *pb.GetConsolidatedNotificationPolicyRequest) (*pb.GetConsolidatedNotificationPolicyResponse, error) {
+func (s *ManagerServer) GetConsolidatedNotificationPolicy(ctx context.Context, req *pb.GetConsolidatedNotificationPolicyRequest) (*pb.GetConsolidatedNotificationPolicyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetConsolidatedNotificationPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetConsolidatedNotificationPolicyResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetCurrentInterruptionFilter(_ context.Context, req *pb.GetCurrentInterruptionFilterRequest) (*pb.GetCurrentInterruptionFilterResponse, error) {
+func (s *ManagerServer) GetCurrentInterruptionFilter(ctx context.Context, req *pb.GetCurrentInterruptionFilterRequest) (*pb.GetCurrentInterruptionFilterResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCurrentInterruptionFilter()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentInterruptionFilterResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetImportance(_ context.Context, req *pb.GetImportanceRequest) (*pb.GetImportanceResponse, error) {
+func (s *ManagerServer) GetImportance(ctx context.Context, req *pb.GetImportanceRequest) (*pb.GetImportanceResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetImportance()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetImportanceResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetNotificationChannel1(_ context.Context, req *pb.GetNotificationChannel1Request) (*pb.GetNotificationChannel1Response, error) {
+func (s *ManagerServer) GetNotificationChannel1(ctx context.Context, req *pb.GetNotificationChannel1Request) (*pb.GetNotificationChannel1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationChannel1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNotificationChannel1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetNotificationChannel2_1(_ context.Context, req *pb.GetNotificationChannel2_1Request) (*pb.GetNotificationChannel2_1Response, error) {
+func (s *ManagerServer) GetNotificationChannel2_1(ctx context.Context, req *pb.GetNotificationChannel2_1Request) (*pb.GetNotificationChannel2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationChannel2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNotificationChannel2_1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetNotificationChannelGroup(_ context.Context, req *pb.GetNotificationChannelGroupRequest) (*pb.GetNotificationChannelGroupResponse, error) {
+func (s *ManagerServer) GetNotificationChannelGroup(ctx context.Context, req *pb.GetNotificationChannelGroupRequest) (*pb.GetNotificationChannelGroupResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationChannelGroup(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNotificationChannelGroupResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetNotificationChannelGroups(_ context.Context, req *pb.GetNotificationChannelGroupsRequest) (*pb.GetNotificationChannelGroupsResponse, error) {
+func (s *ManagerServer) GetNotificationChannelGroups(ctx context.Context, req *pb.GetNotificationChannelGroupsRequest) (*pb.GetNotificationChannelGroupsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationChannelGroups()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNotificationChannelGroupsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetNotificationChannels(_ context.Context, req *pb.GetNotificationChannelsRequest) (*pb.GetNotificationChannelsResponse, error) {
+func (s *ManagerServer) GetNotificationChannels(ctx context.Context, req *pb.GetNotificationChannelsRequest) (*pb.GetNotificationChannelsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationChannels()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNotificationChannelsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetNotificationDelegate(_ context.Context, req *pb.GetNotificationDelegateRequest) (*pb.GetNotificationDelegateResponse, error) {
+func (s *ManagerServer) GetNotificationDelegate(ctx context.Context, req *pb.GetNotificationDelegateRequest) (*pb.GetNotificationDelegateResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationDelegate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNotificationDelegateResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetNotificationPolicy(_ context.Context, req *pb.GetNotificationPolicyRequest) (*pb.GetNotificationPolicyResponse, error) {
+func (s *ManagerServer) GetNotificationPolicy(ctx context.Context, req *pb.GetNotificationPolicyRequest) (*pb.GetNotificationPolicyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNotificationPolicy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNotificationPolicyResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) IsNotificationListenerAccessGranted(_ context.Context, req *pb.IsNotificationListenerAccessGrantedRequest) (*pb.IsNotificationListenerAccessGrantedResponse, error) {
+func (s *ManagerServer) IsNotificationListenerAccessGranted(ctx context.Context, req *pb.IsNotificationListenerAccessGrantedRequest) (*pb.IsNotificationListenerAccessGrantedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsNotificationListenerAccessGranted(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNotificationListenerAccessGrantedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsNotificationPolicyAccessGranted(_ context.Context, req *pb.IsNotificationPolicyAccessGrantedRequest) (*pb.IsNotificationPolicyAccessGrantedResponse, error) {
+func (s *ManagerServer) IsNotificationPolicyAccessGranted(ctx context.Context, req *pb.IsNotificationPolicyAccessGrantedRequest) (*pb.IsNotificationPolicyAccessGrantedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsNotificationPolicyAccessGranted()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNotificationPolicyAccessGrantedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) MatchesCallFilter(_ context.Context, req *pb.MatchesCallFilterRequest) (*pb.MatchesCallFilterResponse, error) {
+func (s *ManagerServer) MatchesCallFilter(ctx context.Context, req *pb.MatchesCallFilterRequest) (*pb.MatchesCallFilterResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.MatchesCallFilter(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MatchesCallFilterResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Notify2(_ context.Context, req *pb.Notify2Request) (*pb.Notify2Response, error) {
+func (s *ManagerServer) Notify2(ctx context.Context, req *pb.Notify2Request) (*pb.Notify2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Notify2(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Notify2Response{}, nil
 }
 
-func (s *ManagerServer) Notify3_1(_ context.Context, req *pb.Notify3_1Request) (*pb.Notify3_1Response, error) {
+func (s *ManagerServer) Notify3_1(ctx context.Context, req *pb.Notify3_1Request) (*pb.Notify3_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Notify3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Notify3_1Response{}, nil
 }
 
-func (s *ManagerServer) NotifyAsPackage(_ context.Context, req *pb.NotifyAsPackageRequest) (*pb.NotifyAsPackageResponse, error) {
+func (s *ManagerServer) NotifyAsPackage(ctx context.Context, req *pb.NotifyAsPackageRequest) (*pb.NotifyAsPackageResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.NotifyAsPackage(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyAsPackageResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveAutomaticZenRule(_ context.Context, req *pb.RemoveAutomaticZenRuleRequest) (*pb.RemoveAutomaticZenRuleResponse, error) {
+func (s *ManagerServer) RemoveAutomaticZenRule(ctx context.Context, req *pb.RemoveAutomaticZenRuleRequest) (*pb.RemoveAutomaticZenRuleResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveAutomaticZenRule(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAutomaticZenRuleResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) SetAutomaticZenRuleState(_ context.Context, req *pb.SetAutomaticZenRuleStateRequest) (*pb.SetAutomaticZenRuleStateResponse, error) {
+func (s *ManagerServer) SetAutomaticZenRuleState(ctx context.Context, req *pb.SetAutomaticZenRuleStateRequest) (*pb.SetAutomaticZenRuleStateResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAutomaticZenRuleState(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutomaticZenRuleStateResponse{}, nil
 }
 
-func (s *ManagerServer) SetInterruptionFilter(_ context.Context, req *pb.SetInterruptionFilterRequest) (*pb.SetInterruptionFilterResponse, error) {
+func (s *ManagerServer) SetInterruptionFilter(ctx context.Context, req *pb.SetInterruptionFilterRequest) (*pb.SetInterruptionFilterResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetInterruptionFilter(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInterruptionFilterResponse{}, nil
 }
 
-func (s *ManagerServer) SetNotificationDelegate(_ context.Context, req *pb.SetNotificationDelegateRequest) (*pb.SetNotificationDelegateResponse, error) {
+func (s *ManagerServer) SetNotificationDelegate(ctx context.Context, req *pb.SetNotificationDelegateRequest) (*pb.SetNotificationDelegateResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetNotificationDelegate(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNotificationDelegateResponse{}, nil
 }
 
-func (s *ManagerServer) SetNotificationPolicy(_ context.Context, req *pb.SetNotificationPolicyRequest) (*pb.SetNotificationPolicyResponse, error) {
+func (s *ManagerServer) SetNotificationPolicy(ctx context.Context, req *pb.SetNotificationPolicyRequest) (*pb.SetNotificationPolicyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetNotificationPolicy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNotificationPolicyResponse{}, nil
 }
 
-func (s *ManagerServer) ShouldHideSilentStatusBarIcons(_ context.Context, req *pb.ShouldHideSilentStatusBarIconsRequest) (*pb.ShouldHideSilentStatusBarIconsResponse, error) {
+func (s *ManagerServer) ShouldHideSilentStatusBarIcons(ctx context.Context, req *pb.ShouldHideSilentStatusBarIconsRequest) (*pb.ShouldHideSilentStatusBarIconsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ShouldHideSilentStatusBarIcons()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShouldHideSilentStatusBarIconsResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) UpdateAutomaticZenRule(_ context.Context, req *pb.UpdateAutomaticZenRuleRequest) (*pb.UpdateAutomaticZenRuleResponse, error) {
+func (s *ManagerServer) UpdateAutomaticZenRule(ctx context.Context, req *pb.UpdateAutomaticZenRuleRequest) (*pb.UpdateAutomaticZenRuleResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.UpdateAutomaticZenRule(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAutomaticZenRuleResponse{Result: result}, nil
 }

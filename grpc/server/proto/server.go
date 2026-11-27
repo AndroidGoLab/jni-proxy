@@ -4,10 +4,12 @@ package proto
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/proto"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/util/proto"
@@ -22,22 +24,22 @@ type OutputStreamServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *OutputStreamServer) NewOutputStream(_ context.Context, req *pb.NewOutputStreamRequest) (*pb.NewOutputStreamResponse, error) {
+func (s *OutputStreamServer) NewOutputStream(ctx context.Context, req *pb.NewOutputStreamRequest) (*pb.NewOutputStreamResponse, error) {
 	obj, err := jnipkg.NewOutputStream(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewOutputStreamResponse{Result: handle}, nil
 }
 
-func (s *OutputStreamServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
+func (s *OutputStreamServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *OutputStreamServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.D
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Dump(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
-func (s *OutputStreamServer) End(_ context.Context, req *pb.EndRequest) (*pb.EndResponse, error) {
+func (s *OutputStreamServer) End(ctx context.Context, req *pb.EndRequest) (*pb.EndResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *OutputStreamServer) End(_ context.Context, req *pb.EndRequest) (*pb.End
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.End(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EndResponse{}, nil
 }
 
-func (s *OutputStreamServer) Flush(_ context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
+func (s *OutputStreamServer) Flush(ctx context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -71,12 +73,12 @@ func (s *OutputStreamServer) Flush(_ context.Context, req *pb.FlushRequest) (*pb
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Flush(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FlushResponse{}, nil
 }
 
-func (s *OutputStreamServer) GetBytes(_ context.Context, req *pb.GetBytesRequest) (*pb.GetBytesResponse, error) {
+func (s *OutputStreamServer) GetBytes(ctx context.Context, req *pb.GetBytesRequest) (*pb.GetBytesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -85,21 +87,21 @@ func (s *OutputStreamServer) GetBytes(_ context.Context, req *pb.GetBytesRequest
 
 	result, err := mgr.GetBytes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetBytesResponse{Result: handle}, nil
 }
 
-func (s *OutputStreamServer) GetRawSize(_ context.Context, req *pb.GetRawSizeRequest) (*pb.GetRawSizeResponse, error) {
+func (s *OutputStreamServer) GetRawSize(ctx context.Context, req *pb.GetRawSizeRequest) (*pb.GetRawSizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -108,12 +110,12 @@ func (s *OutputStreamServer) GetRawSize(_ context.Context, req *pb.GetRawSizeReq
 
 	result, err := mgr.GetRawSize()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRawSizeResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) Start(_ context.Context, req *pb.StartRequest) (*pb.StartResponse, error) {
+func (s *OutputStreamServer) Start(ctx context.Context, req *pb.StartRequest) (*pb.StartResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -122,12 +124,12 @@ func (s *OutputStreamServer) Start(_ context.Context, req *pb.StartRequest) (*pb
 
 	result, err := mgr.Start(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) Write2(_ context.Context, req *pb.Write2Request) (*pb.Write2Response, error) {
+func (s *OutputStreamServer) Write2(ctx context.Context, req *pb.Write2Request) (*pb.Write2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -135,12 +137,12 @@ func (s *OutputStreamServer) Write2(_ context.Context, req *pb.Write2Request) (*
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2Response{}, nil
 }
 
-func (s *OutputStreamServer) Write2_1(_ context.Context, req *pb.Write2_1Request) (*pb.Write2_1Response, error) {
+func (s *OutputStreamServer) Write2_1(ctx context.Context, req *pb.Write2_1Request) (*pb.Write2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -148,12 +150,12 @@ func (s *OutputStreamServer) Write2_1(_ context.Context, req *pb.Write2_1Request
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2_1Response{}, nil
 }
 
-func (s *OutputStreamServer) Write2_2(_ context.Context, req *pb.Write2_2Request) (*pb.Write2_2Response, error) {
+func (s *OutputStreamServer) Write2_2(ctx context.Context, req *pb.Write2_2Request) (*pb.Write2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -161,12 +163,12 @@ func (s *OutputStreamServer) Write2_2(_ context.Context, req *pb.Write2_2Request
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2_2(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2_2Response{}, nil
 }
 
-func (s *OutputStreamServer) Write2_3(_ context.Context, req *pb.Write2_3Request) (*pb.Write2_3Response, error) {
+func (s *OutputStreamServer) Write2_3(ctx context.Context, req *pb.Write2_3Request) (*pb.Write2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -174,12 +176,12 @@ func (s *OutputStreamServer) Write2_3(_ context.Context, req *pb.Write2_3Request
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2_3(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2_3Response{}, nil
 }
 
-func (s *OutputStreamServer) Write2_4(_ context.Context, req *pb.Write2_4Request) (*pb.Write2_4Response, error) {
+func (s *OutputStreamServer) Write2_4(ctx context.Context, req *pb.Write2_4Request) (*pb.Write2_4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -187,12 +189,12 @@ func (s *OutputStreamServer) Write2_4(_ context.Context, req *pb.Write2_4Request
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2_4(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2_4Response{}, nil
 }
 
-func (s *OutputStreamServer) Write2_5(_ context.Context, req *pb.Write2_5Request) (*pb.Write2_5Response, error) {
+func (s *OutputStreamServer) Write2_5(ctx context.Context, req *pb.Write2_5Request) (*pb.Write2_5Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -200,12 +202,12 @@ func (s *OutputStreamServer) Write2_5(_ context.Context, req *pb.Write2_5Request
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2_5(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2_5Response{}, nil
 }
 
-func (s *OutputStreamServer) Write2_6(_ context.Context, req *pb.Write2_6Request) (*pb.Write2_6Response, error) {
+func (s *OutputStreamServer) Write2_6(ctx context.Context, req *pb.Write2_6Request) (*pb.Write2_6Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -213,12 +215,12 @@ func (s *OutputStreamServer) Write2_6(_ context.Context, req *pb.Write2_6Request
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write2_6(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write2_6Response{}, nil
 }
 
-func (s *OutputStreamServer) WriteTag(_ context.Context, req *pb.WriteTagRequest) (*pb.WriteTagResponse, error) {
+func (s *OutputStreamServer) WriteTag(ctx context.Context, req *pb.WriteTagRequest) (*pb.WriteTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -226,12 +228,12 @@ func (s *OutputStreamServer) WriteTag(_ context.Context, req *pb.WriteTagRequest
 	mgr := &jnipkg.OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteTag(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteTagResponse{}, nil
 }
 
-func (s *OutputStreamServer) CheckFieldId(_ context.Context, req *pb.CheckFieldIdRequest) (*pb.CheckFieldIdResponse, error) {
+func (s *OutputStreamServer) CheckFieldId(ctx context.Context, req *pb.CheckFieldIdRequest) (*pb.CheckFieldIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -240,12 +242,12 @@ func (s *OutputStreamServer) CheckFieldId(_ context.Context, req *pb.CheckFieldI
 
 	result, err := mgr.CheckFieldId(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CheckFieldIdResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) GetFieldCountString(_ context.Context, req *pb.GetFieldCountStringRequest) (*pb.GetFieldCountStringResponse, error) {
+func (s *OutputStreamServer) GetFieldCountString(ctx context.Context, req *pb.GetFieldCountStringRequest) (*pb.GetFieldCountStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -254,12 +256,12 @@ func (s *OutputStreamServer) GetFieldCountString(_ context.Context, req *pb.GetF
 
 	result, err := mgr.GetFieldCountString(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFieldCountStringResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) GetFieldIdString(_ context.Context, req *pb.GetFieldIdStringRequest) (*pb.GetFieldIdStringResponse, error) {
+func (s *OutputStreamServer) GetFieldIdString(ctx context.Context, req *pb.GetFieldIdStringRequest) (*pb.GetFieldIdStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -268,12 +270,12 @@ func (s *OutputStreamServer) GetFieldIdString(_ context.Context, req *pb.GetFiel
 
 	result, err := mgr.GetFieldIdString(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFieldIdStringResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) GetFieldTypeString(_ context.Context, req *pb.GetFieldTypeStringRequest) (*pb.GetFieldTypeStringResponse, error) {
+func (s *OutputStreamServer) GetFieldTypeString(ctx context.Context, req *pb.GetFieldTypeStringRequest) (*pb.GetFieldTypeStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -282,12 +284,12 @@ func (s *OutputStreamServer) GetFieldTypeString(_ context.Context, req *pb.GetFi
 
 	result, err := mgr.GetFieldTypeString(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFieldTypeStringResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) GetWireTypeString(_ context.Context, req *pb.GetWireTypeStringRequest) (*pb.GetWireTypeStringResponse, error) {
+func (s *OutputStreamServer) GetWireTypeString(ctx context.Context, req *pb.GetWireTypeStringRequest) (*pb.GetWireTypeStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -296,12 +298,12 @@ func (s *OutputStreamServer) GetWireTypeString(_ context.Context, req *pb.GetWir
 
 	result, err := mgr.GetWireTypeString(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWireTypeStringResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) MakeFieldId(_ context.Context, req *pb.MakeFieldIdRequest) (*pb.MakeFieldIdResponse, error) {
+func (s *OutputStreamServer) MakeFieldId(ctx context.Context, req *pb.MakeFieldIdRequest) (*pb.MakeFieldIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -310,12 +312,12 @@ func (s *OutputStreamServer) MakeFieldId(_ context.Context, req *pb.MakeFieldIdR
 
 	result, err := mgr.MakeFieldId(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MakeFieldIdResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) MakeToken(_ context.Context, req *pb.MakeTokenRequest) (*pb.MakeTokenResponse, error) {
+func (s *OutputStreamServer) MakeToken(ctx context.Context, req *pb.MakeTokenRequest) (*pb.MakeTokenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -324,12 +326,12 @@ func (s *OutputStreamServer) MakeToken(_ context.Context, req *pb.MakeTokenReque
 
 	result, err := mgr.MakeToken(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MakeTokenResponse{Result: result}, nil
 }
 
-func (s *OutputStreamServer) Token2String(_ context.Context, req *pb.Token2StringRequest) (*pb.Token2StringResponse, error) {
+func (s *OutputStreamServer) Token2String(ctx context.Context, req *pb.Token2StringRequest) (*pb.Token2StringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -338,7 +340,7 @@ func (s *OutputStreamServer) Token2String(_ context.Context, req *pb.Token2Strin
 
 	result, err := mgr.Token2String(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Token2StringResponse{Result: result}, nil
 }

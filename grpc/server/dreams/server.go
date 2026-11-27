@@ -4,10 +4,12 @@ package dreams
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/dreams"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/dreams"
@@ -22,22 +24,22 @@ type DreamServiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DreamServiceServer) NewDreamService(_ context.Context, req *pb.NewDreamServiceRequest) (*pb.NewDreamServiceResponse, error) {
+func (s *DreamServiceServer) NewDreamService(ctx context.Context, req *pb.NewDreamServiceRequest) (*pb.NewDreamServiceResponse, error) {
 	obj, err := jnipkg.NewDreamService(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDreamServiceResponse{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) AddContentView(_ context.Context, req *pb.AddContentViewRequest) (*pb.AddContentViewResponse, error) {
+func (s *DreamServiceServer) AddContentView(ctx context.Context, req *pb.AddContentViewRequest) (*pb.AddContentViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *DreamServiceServer) AddContentView(_ context.Context, req *pb.AddConten
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddContentView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddContentViewResponse{}, nil
 }
 
-func (s *DreamServiceServer) DispatchGenericMotionEvent(_ context.Context, req *pb.DispatchGenericMotionEventRequest) (*pb.DispatchGenericMotionEventResponse, error) {
+func (s *DreamServiceServer) DispatchGenericMotionEvent(ctx context.Context, req *pb.DispatchGenericMotionEventRequest) (*pb.DispatchGenericMotionEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,12 +61,12 @@ func (s *DreamServiceServer) DispatchGenericMotionEvent(_ context.Context, req *
 
 	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchGenericMotionEventResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) DispatchKeyEvent(_ context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
+func (s *DreamServiceServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,12 +75,12 @@ func (s *DreamServiceServer) DispatchKeyEvent(_ context.Context, req *pb.Dispatc
 
 	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchKeyEventResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) DispatchKeyShortcutEvent(_ context.Context, req *pb.DispatchKeyShortcutEventRequest) (*pb.DispatchKeyShortcutEventResponse, error) {
+func (s *DreamServiceServer) DispatchKeyShortcutEvent(ctx context.Context, req *pb.DispatchKeyShortcutEventRequest) (*pb.DispatchKeyShortcutEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -87,12 +89,12 @@ func (s *DreamServiceServer) DispatchKeyShortcutEvent(_ context.Context, req *pb
 
 	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchKeyShortcutEventResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) DispatchPopulateAccessibilityEvent(_ context.Context, req *pb.DispatchPopulateAccessibilityEventRequest) (*pb.DispatchPopulateAccessibilityEventResponse, error) {
+func (s *DreamServiceServer) DispatchPopulateAccessibilityEvent(ctx context.Context, req *pb.DispatchPopulateAccessibilityEventRequest) (*pb.DispatchPopulateAccessibilityEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -101,12 +103,12 @@ func (s *DreamServiceServer) DispatchPopulateAccessibilityEvent(_ context.Contex
 
 	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchPopulateAccessibilityEventResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) DispatchTouchEvent(_ context.Context, req *pb.DispatchTouchEventRequest) (*pb.DispatchTouchEventResponse, error) {
+func (s *DreamServiceServer) DispatchTouchEvent(ctx context.Context, req *pb.DispatchTouchEventRequest) (*pb.DispatchTouchEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -115,12 +117,12 @@ func (s *DreamServiceServer) DispatchTouchEvent(_ context.Context, req *pb.Dispa
 
 	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchTouchEventResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) DispatchTrackballEvent(_ context.Context, req *pb.DispatchTrackballEventRequest) (*pb.DispatchTrackballEventResponse, error) {
+func (s *DreamServiceServer) DispatchTrackballEvent(ctx context.Context, req *pb.DispatchTrackballEventRequest) (*pb.DispatchTrackballEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -129,12 +131,12 @@ func (s *DreamServiceServer) DispatchTrackballEvent(_ context.Context, req *pb.D
 
 	result, err := mgr.DispatchTrackballEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchTrackballEventResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) Finish(_ context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
+func (s *DreamServiceServer) Finish(ctx context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -142,12 +144,12 @@ func (s *DreamServiceServer) Finish(_ context.Context, req *pb.FinishRequest) (*
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Finish(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishResponse{}, nil
 }
 
-func (s *DreamServiceServer) GetWindow(_ context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
+func (s *DreamServiceServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -156,21 +158,21 @@ func (s *DreamServiceServer) GetWindow(_ context.Context, req *pb.GetWindowReque
 
 	result, err := mgr.GetWindow()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWindowResponse{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) GetWindowManager(_ context.Context, req *pb.GetWindowManagerRequest) (*pb.GetWindowManagerResponse, error) {
+func (s *DreamServiceServer) GetWindowManager(ctx context.Context, req *pb.GetWindowManagerRequest) (*pb.GetWindowManagerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -179,21 +181,21 @@ func (s *DreamServiceServer) GetWindowManager(_ context.Context, req *pb.GetWind
 
 	result, err := mgr.GetWindowManager()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWindowManagerResponse{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) IsFullscreen(_ context.Context, req *pb.IsFullscreenRequest) (*pb.IsFullscreenResponse, error) {
+func (s *DreamServiceServer) IsFullscreen(ctx context.Context, req *pb.IsFullscreenRequest) (*pb.IsFullscreenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -202,12 +204,12 @@ func (s *DreamServiceServer) IsFullscreen(_ context.Context, req *pb.IsFullscree
 
 	result, err := mgr.IsFullscreen()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFullscreenResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) IsInteractive(_ context.Context, req *pb.IsInteractiveRequest) (*pb.IsInteractiveResponse, error) {
+func (s *DreamServiceServer) IsInteractive(ctx context.Context, req *pb.IsInteractiveRequest) (*pb.IsInteractiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -216,12 +218,12 @@ func (s *DreamServiceServer) IsInteractive(_ context.Context, req *pb.IsInteract
 
 	result, err := mgr.IsInteractive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInteractiveResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) IsScreenBright(_ context.Context, req *pb.IsScreenBrightRequest) (*pb.IsScreenBrightResponse, error) {
+func (s *DreamServiceServer) IsScreenBright(ctx context.Context, req *pb.IsScreenBrightRequest) (*pb.IsScreenBrightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -230,12 +232,12 @@ func (s *DreamServiceServer) IsScreenBright(_ context.Context, req *pb.IsScreenB
 
 	result, err := mgr.IsScreenBright()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsScreenBrightResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnActionModeFinished(_ context.Context, req *pb.OnActionModeFinishedRequest) (*pb.OnActionModeFinishedResponse, error) {
+func (s *DreamServiceServer) OnActionModeFinished(ctx context.Context, req *pb.OnActionModeFinishedRequest) (*pb.OnActionModeFinishedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -243,12 +245,12 @@ func (s *DreamServiceServer) OnActionModeFinished(_ context.Context, req *pb.OnA
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnActionModeFinished(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeFinishedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnActionModeStarted(_ context.Context, req *pb.OnActionModeStartedRequest) (*pb.OnActionModeStartedResponse, error) {
+func (s *DreamServiceServer) OnActionModeStarted(ctx context.Context, req *pb.OnActionModeStartedRequest) (*pb.OnActionModeStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -256,12 +258,12 @@ func (s *DreamServiceServer) OnActionModeStarted(_ context.Context, req *pb.OnAc
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnActionModeStarted(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeStartedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnAttachedToWindow(_ context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
+func (s *DreamServiceServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -269,12 +271,12 @@ func (s *DreamServiceServer) OnAttachedToWindow(_ context.Context, req *pb.OnAtt
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnAttachedToWindow(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAttachedToWindowResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnBind(_ context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
+func (s *DreamServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -283,21 +285,21 @@ func (s *DreamServiceServer) OnBind(_ context.Context, req *pb.OnBindRequest) (*
 
 	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnBindResponse{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) OnContentChanged(_ context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
+func (s *DreamServiceServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -305,12 +307,12 @@ func (s *DreamServiceServer) OnContentChanged(_ context.Context, req *pb.OnConte
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnContentChanged(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnContentChangedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnCreate(_ context.Context, req *pb.OnCreateRequest) (*pb.OnCreateResponse, error) {
+func (s *DreamServiceServer) OnCreate(ctx context.Context, req *pb.OnCreateRequest) (*pb.OnCreateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -318,12 +320,12 @@ func (s *DreamServiceServer) OnCreate(_ context.Context, req *pb.OnCreateRequest
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCreate(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnCreatePanelMenu(_ context.Context, req *pb.OnCreatePanelMenuRequest) (*pb.OnCreatePanelMenuResponse, error) {
+func (s *DreamServiceServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCreatePanelMenuRequest) (*pb.OnCreatePanelMenuResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -332,12 +334,12 @@ func (s *DreamServiceServer) OnCreatePanelMenu(_ context.Context, req *pb.OnCrea
 
 	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreatePanelMenuResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnCreatePanelView(_ context.Context, req *pb.OnCreatePanelViewRequest) (*pb.OnCreatePanelViewResponse, error) {
+func (s *DreamServiceServer) OnCreatePanelView(ctx context.Context, req *pb.OnCreatePanelViewRequest) (*pb.OnCreatePanelViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -346,21 +348,21 @@ func (s *DreamServiceServer) OnCreatePanelView(_ context.Context, req *pb.OnCrea
 
 	result, err := mgr.OnCreatePanelView(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreatePanelViewResponse{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) OnDestroy(_ context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
+func (s *DreamServiceServer) OnDestroy(ctx context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -368,12 +370,12 @@ func (s *DreamServiceServer) OnDestroy(_ context.Context, req *pb.OnDestroyReque
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDestroy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDestroyResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnDetachedFromWindow(_ context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
+func (s *DreamServiceServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -381,12 +383,12 @@ func (s *DreamServiceServer) OnDetachedFromWindow(_ context.Context, req *pb.OnD
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDetachedFromWindow(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDetachedFromWindowResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnDreamingStarted(_ context.Context, req *pb.OnDreamingStartedRequest) (*pb.OnDreamingStartedResponse, error) {
+func (s *DreamServiceServer) OnDreamingStarted(ctx context.Context, req *pb.OnDreamingStartedRequest) (*pb.OnDreamingStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -394,12 +396,12 @@ func (s *DreamServiceServer) OnDreamingStarted(_ context.Context, req *pb.OnDrea
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDreamingStarted(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDreamingStartedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnDreamingStopped(_ context.Context, req *pb.OnDreamingStoppedRequest) (*pb.OnDreamingStoppedResponse, error) {
+func (s *DreamServiceServer) OnDreamingStopped(ctx context.Context, req *pb.OnDreamingStoppedRequest) (*pb.OnDreamingStoppedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -407,12 +409,12 @@ func (s *DreamServiceServer) OnDreamingStopped(_ context.Context, req *pb.OnDrea
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDreamingStopped(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDreamingStoppedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnMenuItemSelected(_ context.Context, req *pb.OnMenuItemSelectedRequest) (*pb.OnMenuItemSelectedResponse, error) {
+func (s *DreamServiceServer) OnMenuItemSelected(ctx context.Context, req *pb.OnMenuItemSelectedRequest) (*pb.OnMenuItemSelectedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -421,12 +423,12 @@ func (s *DreamServiceServer) OnMenuItemSelected(_ context.Context, req *pb.OnMen
 
 	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMenuItemSelectedResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnMenuOpened(_ context.Context, req *pb.OnMenuOpenedRequest) (*pb.OnMenuOpenedResponse, error) {
+func (s *DreamServiceServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpenedRequest) (*pb.OnMenuOpenedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -435,12 +437,12 @@ func (s *DreamServiceServer) OnMenuOpened(_ context.Context, req *pb.OnMenuOpene
 
 	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMenuOpenedResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnPanelClosed(_ context.Context, req *pb.OnPanelClosedRequest) (*pb.OnPanelClosedResponse, error) {
+func (s *DreamServiceServer) OnPanelClosed(ctx context.Context, req *pb.OnPanelClosedRequest) (*pb.OnPanelClosedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -448,12 +450,12 @@ func (s *DreamServiceServer) OnPanelClosed(_ context.Context, req *pb.OnPanelClo
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPanelClosedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnPreparePanel(_ context.Context, req *pb.OnPreparePanelRequest) (*pb.OnPreparePanelResponse, error) {
+func (s *DreamServiceServer) OnPreparePanel(ctx context.Context, req *pb.OnPreparePanelRequest) (*pb.OnPreparePanelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -462,12 +464,12 @@ func (s *DreamServiceServer) OnPreparePanel(_ context.Context, req *pb.OnPrepare
 
 	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPreparePanelResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnSearchRequested0(_ context.Context, req *pb.OnSearchRequested0Request) (*pb.OnSearchRequested0Response, error) {
+func (s *DreamServiceServer) OnSearchRequested0(ctx context.Context, req *pb.OnSearchRequested0Request) (*pb.OnSearchRequested0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -476,12 +478,12 @@ func (s *DreamServiceServer) OnSearchRequested0(_ context.Context, req *pb.OnSea
 
 	result, err := mgr.OnSearchRequested0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSearchRequested0Response{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnSearchRequested1_1(_ context.Context, req *pb.OnSearchRequested1_1Request) (*pb.OnSearchRequested1_1Response, error) {
+func (s *DreamServiceServer) OnSearchRequested1_1(ctx context.Context, req *pb.OnSearchRequested1_1Request) (*pb.OnSearchRequested1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -490,12 +492,12 @@ func (s *DreamServiceServer) OnSearchRequested1_1(_ context.Context, req *pb.OnS
 
 	result, err := mgr.OnSearchRequested1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSearchRequested1_1Response{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnUnbind(_ context.Context, req *pb.OnUnbindRequest) (*pb.OnUnbindResponse, error) {
+func (s *DreamServiceServer) OnUnbind(ctx context.Context, req *pb.OnUnbindRequest) (*pb.OnUnbindResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -504,12 +506,12 @@ func (s *DreamServiceServer) OnUnbind(_ context.Context, req *pb.OnUnbindRequest
 
 	result, err := mgr.OnUnbind(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUnbindResponse{Result: result}, nil
 }
 
-func (s *DreamServiceServer) OnWakeUp(_ context.Context, req *pb.OnWakeUpRequest) (*pb.OnWakeUpResponse, error) {
+func (s *DreamServiceServer) OnWakeUp(ctx context.Context, req *pb.OnWakeUpRequest) (*pb.OnWakeUpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -517,12 +519,12 @@ func (s *DreamServiceServer) OnWakeUp(_ context.Context, req *pb.OnWakeUpRequest
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWakeUp(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWakeUpResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnWindowAttributesChanged(_ context.Context, req *pb.OnWindowAttributesChangedRequest) (*pb.OnWindowAttributesChangedResponse, error) {
+func (s *DreamServiceServer) OnWindowAttributesChanged(ctx context.Context, req *pb.OnWindowAttributesChangedRequest) (*pb.OnWindowAttributesChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -530,12 +532,12 @@ func (s *DreamServiceServer) OnWindowAttributesChanged(_ context.Context, req *p
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWindowAttributesChanged(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowAttributesChangedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnWindowFocusChanged(_ context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
+func (s *DreamServiceServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -543,12 +545,12 @@ func (s *DreamServiceServer) OnWindowFocusChanged(_ context.Context, req *pb.OnW
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWindowFocusChanged(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowFocusChangedResponse{}, nil
 }
 
-func (s *DreamServiceServer) OnWindowStartingActionMode1(_ context.Context, req *pb.OnWindowStartingActionMode1Request) (*pb.OnWindowStartingActionMode1Response, error) {
+func (s *DreamServiceServer) OnWindowStartingActionMode1(ctx context.Context, req *pb.OnWindowStartingActionMode1Request) (*pb.OnWindowStartingActionMode1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -557,21 +559,21 @@ func (s *DreamServiceServer) OnWindowStartingActionMode1(_ context.Context, req 
 
 	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnWindowStartingActionMode1Response{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) OnWindowStartingActionMode2_1(_ context.Context, req *pb.OnWindowStartingActionMode2_1Request) (*pb.OnWindowStartingActionMode2_1Response, error) {
+func (s *DreamServiceServer) OnWindowStartingActionMode2_1(ctx context.Context, req *pb.OnWindowStartingActionMode2_1Request) (*pb.OnWindowStartingActionMode2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -580,21 +582,21 @@ func (s *DreamServiceServer) OnWindowStartingActionMode2_1(_ context.Context, re
 
 	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnWindowStartingActionMode2_1Response{Result: handle}, nil
 }
 
-func (s *DreamServiceServer) SetContentView1(_ context.Context, req *pb.SetContentView1Request) (*pb.SetContentView1Response, error) {
+func (s *DreamServiceServer) SetContentView1(ctx context.Context, req *pb.SetContentView1Request) (*pb.SetContentView1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -602,12 +604,12 @@ func (s *DreamServiceServer) SetContentView1(_ context.Context, req *pb.SetConte
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetContentView1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView1Response{}, nil
 }
 
-func (s *DreamServiceServer) SetContentView2_1(_ context.Context, req *pb.SetContentView2_1Request) (*pb.SetContentView2_1Response, error) {
+func (s *DreamServiceServer) SetContentView2_1(ctx context.Context, req *pb.SetContentView2_1Request) (*pb.SetContentView2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -615,12 +617,12 @@ func (s *DreamServiceServer) SetContentView2_1(_ context.Context, req *pb.SetCon
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetContentView2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView2_1Response{}, nil
 }
 
-func (s *DreamServiceServer) SetContentView1_2(_ context.Context, req *pb.SetContentView1_2Request) (*pb.SetContentView1_2Response, error) {
+func (s *DreamServiceServer) SetContentView1_2(ctx context.Context, req *pb.SetContentView1_2Request) (*pb.SetContentView1_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -628,12 +630,12 @@ func (s *DreamServiceServer) SetContentView1_2(_ context.Context, req *pb.SetCon
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetContentView1_2(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView1_2Response{}, nil
 }
 
-func (s *DreamServiceServer) SetFullscreen(_ context.Context, req *pb.SetFullscreenRequest) (*pb.SetFullscreenResponse, error) {
+func (s *DreamServiceServer) SetFullscreen(ctx context.Context, req *pb.SetFullscreenRequest) (*pb.SetFullscreenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -641,12 +643,12 @@ func (s *DreamServiceServer) SetFullscreen(_ context.Context, req *pb.SetFullscr
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFullscreen(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFullscreenResponse{}, nil
 }
 
-func (s *DreamServiceServer) SetInteractive(_ context.Context, req *pb.SetInteractiveRequest) (*pb.SetInteractiveResponse, error) {
+func (s *DreamServiceServer) SetInteractive(ctx context.Context, req *pb.SetInteractiveRequest) (*pb.SetInteractiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -654,12 +656,12 @@ func (s *DreamServiceServer) SetInteractive(_ context.Context, req *pb.SetIntera
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetInteractive(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInteractiveResponse{}, nil
 }
 
-func (s *DreamServiceServer) SetScreenBright(_ context.Context, req *pb.SetScreenBrightRequest) (*pb.SetScreenBrightResponse, error) {
+func (s *DreamServiceServer) SetScreenBright(ctx context.Context, req *pb.SetScreenBrightRequest) (*pb.SetScreenBrightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -667,12 +669,12 @@ func (s *DreamServiceServer) SetScreenBright(_ context.Context, req *pb.SetScree
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetScreenBright(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetScreenBrightResponse{}, nil
 }
 
-func (s *DreamServiceServer) WakeUp(_ context.Context, req *pb.WakeUpRequest) (*pb.WakeUpResponse, error) {
+func (s *DreamServiceServer) WakeUp(ctx context.Context, req *pb.WakeUpRequest) (*pb.WakeUpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -680,7 +682,7 @@ func (s *DreamServiceServer) WakeUp(_ context.Context, req *pb.WakeUpRequest) (*
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WakeUp(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WakeUpResponse{}, nil
 }

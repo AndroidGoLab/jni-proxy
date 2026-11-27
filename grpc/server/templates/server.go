@@ -4,10 +4,12 @@ package templates
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/templates"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/controls/templates"
@@ -22,22 +24,22 @@ type ThumbnailTemplateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ThumbnailTemplateServer) NewThumbnailTemplate(_ context.Context, req *pb.NewThumbnailTemplateRequest) (*pb.NewThumbnailTemplateResponse, error) {
+func (s *ThumbnailTemplateServer) NewThumbnailTemplate(ctx context.Context, req *pb.NewThumbnailTemplateRequest) (*pb.NewThumbnailTemplateResponse, error) {
 	obj, err := jnipkg.NewThumbnailTemplate(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewThumbnailTemplateResponse{Result: handle}, nil
 }
 
-func (s *ThumbnailTemplateServer) GetContentDescription(_ context.Context, req *pb.GetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
+func (s *ThumbnailTemplateServer) GetContentDescription(ctx context.Context, req *pb.GetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *ThumbnailTemplateServer) GetContentDescription(_ context.Context, req *
 
 	result, err := mgr.GetContentDescription()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetContentDescriptionResponse{Result: handle}, nil
 }
 
-func (s *ThumbnailTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
+func (s *ThumbnailTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,12 +71,12 @@ func (s *ThumbnailTemplateServer) GetTemplateType(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetTemplateType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
 
-func (s *ThumbnailTemplateServer) GetThumbnail(_ context.Context, req *pb.GetThumbnailRequest) (*pb.GetThumbnailResponse, error) {
+func (s *ThumbnailTemplateServer) GetThumbnail(ctx context.Context, req *pb.GetThumbnailRequest) (*pb.GetThumbnailResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,21 +85,21 @@ func (s *ThumbnailTemplateServer) GetThumbnail(_ context.Context, req *pb.GetThu
 
 	result, err := mgr.GetThumbnail()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetThumbnailResponse{Result: handle}, nil
 }
 
-func (s *ThumbnailTemplateServer) IsActive(_ context.Context, req *pb.IsActiveRequest) (*pb.IsActiveResponse, error) {
+func (s *ThumbnailTemplateServer) IsActive(ctx context.Context, req *pb.IsActiveRequest) (*pb.IsActiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,7 +108,7 @@ func (s *ThumbnailTemplateServer) IsActive(_ context.Context, req *pb.IsActiveRe
 
 	result, err := mgr.IsActive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsActiveResponse{Result: result}, nil
 }
@@ -118,22 +120,22 @@ type StatelessTemplateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StatelessTemplateServer) NewStatelessTemplate(_ context.Context, req *pb.NewStatelessTemplateRequest) (*pb.NewStatelessTemplateResponse, error) {
+func (s *StatelessTemplateServer) NewStatelessTemplate(ctx context.Context, req *pb.NewStatelessTemplateRequest) (*pb.NewStatelessTemplateResponse, error) {
 	obj, err := jnipkg.NewStatelessTemplate(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStatelessTemplateResponse{Result: handle}, nil
 }
 
-func (s *StatelessTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
+func (s *StatelessTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -142,7 +144,7 @@ func (s *StatelessTemplateServer) GetTemplateType(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetTemplateType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
@@ -154,22 +156,22 @@ type ToggleRangeTemplateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ToggleRangeTemplateServer) NewToggleRangeTemplate(_ context.Context, req *pb.NewToggleRangeTemplateRequest) (*pb.NewToggleRangeTemplateResponse, error) {
+func (s *ToggleRangeTemplateServer) NewToggleRangeTemplate(ctx context.Context, req *pb.NewToggleRangeTemplateRequest) (*pb.NewToggleRangeTemplateResponse, error) {
 	obj, err := jnipkg.NewToggleRangeTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewToggleRangeTemplateResponse{Result: handle}, nil
 }
 
-func (s *ToggleRangeTemplateServer) GetActionDescription(_ context.Context, req *pb.GetActionDescriptionRequest) (*pb.GetActionDescriptionResponse, error) {
+func (s *ToggleRangeTemplateServer) GetActionDescription(ctx context.Context, req *pb.GetActionDescriptionRequest) (*pb.GetActionDescriptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -178,21 +180,21 @@ func (s *ToggleRangeTemplateServer) GetActionDescription(_ context.Context, req 
 
 	result, err := mgr.GetActionDescription()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActionDescriptionResponse{Result: handle}, nil
 }
 
-func (s *ToggleRangeTemplateServer) GetRange(_ context.Context, req *pb.GetRangeRequest) (*pb.GetRangeResponse, error) {
+func (s *ToggleRangeTemplateServer) GetRange(ctx context.Context, req *pb.GetRangeRequest) (*pb.GetRangeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -201,21 +203,21 @@ func (s *ToggleRangeTemplateServer) GetRange(_ context.Context, req *pb.GetRange
 
 	result, err := mgr.GetRange()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRangeResponse{Result: handle}, nil
 }
 
-func (s *ToggleRangeTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
+func (s *ToggleRangeTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -224,12 +226,12 @@ func (s *ToggleRangeTemplateServer) GetTemplateType(_ context.Context, req *pb.G
 
 	result, err := mgr.GetTemplateType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
 
-func (s *ToggleRangeTemplateServer) IsChecked(_ context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
+func (s *ToggleRangeTemplateServer) IsChecked(ctx context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -238,7 +240,7 @@ func (s *ToggleRangeTemplateServer) IsChecked(_ context.Context, req *pb.IsCheck
 
 	result, err := mgr.IsChecked()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCheckedResponse{Result: result}, nil
 }
@@ -250,22 +252,22 @@ type RangeTemplateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RangeTemplateServer) NewRangeTemplate(_ context.Context, req *pb.NewRangeTemplateRequest) (*pb.NewRangeTemplateResponse, error) {
+func (s *RangeTemplateServer) NewRangeTemplate(ctx context.Context, req *pb.NewRangeTemplateRequest) (*pb.NewRangeTemplateResponse, error) {
 	obj, err := jnipkg.NewRangeTemplate(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRangeTemplateResponse{Result: handle}, nil
 }
 
-func (s *RangeTemplateServer) GetCurrentValue(_ context.Context, req *pb.GetCurrentValueRequest) (*pb.GetCurrentValueResponse, error) {
+func (s *RangeTemplateServer) GetCurrentValue(ctx context.Context, req *pb.GetCurrentValueRequest) (*pb.GetCurrentValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -274,12 +276,12 @@ func (s *RangeTemplateServer) GetCurrentValue(_ context.Context, req *pb.GetCurr
 
 	result, err := mgr.GetCurrentValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentValueResponse{Result: result}, nil
 }
 
-func (s *RangeTemplateServer) GetFormatString(_ context.Context, req *pb.GetFormatStringRequest) (*pb.GetFormatStringResponse, error) {
+func (s *RangeTemplateServer) GetFormatString(ctx context.Context, req *pb.GetFormatStringRequest) (*pb.GetFormatStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -288,21 +290,21 @@ func (s *RangeTemplateServer) GetFormatString(_ context.Context, req *pb.GetForm
 
 	result, err := mgr.GetFormatString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFormatStringResponse{Result: handle}, nil
 }
 
-func (s *RangeTemplateServer) GetMaxValue(_ context.Context, req *pb.GetMaxValueRequest) (*pb.GetMaxValueResponse, error) {
+func (s *RangeTemplateServer) GetMaxValue(ctx context.Context, req *pb.GetMaxValueRequest) (*pb.GetMaxValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -311,12 +313,12 @@ func (s *RangeTemplateServer) GetMaxValue(_ context.Context, req *pb.GetMaxValue
 
 	result, err := mgr.GetMaxValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxValueResponse{Result: result}, nil
 }
 
-func (s *RangeTemplateServer) GetMinValue(_ context.Context, req *pb.GetMinValueRequest) (*pb.GetMinValueResponse, error) {
+func (s *RangeTemplateServer) GetMinValue(ctx context.Context, req *pb.GetMinValueRequest) (*pb.GetMinValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -325,12 +327,12 @@ func (s *RangeTemplateServer) GetMinValue(_ context.Context, req *pb.GetMinValue
 
 	result, err := mgr.GetMinValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinValueResponse{Result: result}, nil
 }
 
-func (s *RangeTemplateServer) GetStepValue(_ context.Context, req *pb.GetStepValueRequest) (*pb.GetStepValueResponse, error) {
+func (s *RangeTemplateServer) GetStepValue(ctx context.Context, req *pb.GetStepValueRequest) (*pb.GetStepValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -339,12 +341,12 @@ func (s *RangeTemplateServer) GetStepValue(_ context.Context, req *pb.GetStepVal
 
 	result, err := mgr.GetStepValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStepValueResponse{Result: result}, nil
 }
 
-func (s *RangeTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
+func (s *RangeTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -353,7 +355,7 @@ func (s *RangeTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemp
 
 	result, err := mgr.GetTemplateType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
@@ -365,22 +367,22 @@ type TemperatureControlTemplateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TemperatureControlTemplateServer) NewTemperatureControlTemplate(_ context.Context, req *pb.NewTemperatureControlTemplateRequest) (*pb.NewTemperatureControlTemplateResponse, error) {
+func (s *TemperatureControlTemplateServer) NewTemperatureControlTemplate(ctx context.Context, req *pb.NewTemperatureControlTemplateRequest) (*pb.NewTemperatureControlTemplateResponse, error) {
 	obj, err := jnipkg.NewTemperatureControlTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTemperatureControlTemplateResponse{Result: handle}, nil
 }
 
-func (s *TemperatureControlTemplateServer) GetCurrentActiveMode(_ context.Context, req *pb.GetCurrentActiveModeRequest) (*pb.GetCurrentActiveModeResponse, error) {
+func (s *TemperatureControlTemplateServer) GetCurrentActiveMode(ctx context.Context, req *pb.GetCurrentActiveModeRequest) (*pb.GetCurrentActiveModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -389,12 +391,12 @@ func (s *TemperatureControlTemplateServer) GetCurrentActiveMode(_ context.Contex
 
 	result, err := mgr.GetCurrentActiveMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentActiveModeResponse{Result: result}, nil
 }
 
-func (s *TemperatureControlTemplateServer) GetCurrentMode(_ context.Context, req *pb.GetCurrentModeRequest) (*pb.GetCurrentModeResponse, error) {
+func (s *TemperatureControlTemplateServer) GetCurrentMode(ctx context.Context, req *pb.GetCurrentModeRequest) (*pb.GetCurrentModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -403,12 +405,12 @@ func (s *TemperatureControlTemplateServer) GetCurrentMode(_ context.Context, req
 
 	result, err := mgr.GetCurrentMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentModeResponse{Result: result}, nil
 }
 
-func (s *TemperatureControlTemplateServer) GetModes(_ context.Context, req *pb.GetModesRequest) (*pb.GetModesResponse, error) {
+func (s *TemperatureControlTemplateServer) GetModes(ctx context.Context, req *pb.GetModesRequest) (*pb.GetModesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -417,12 +419,12 @@ func (s *TemperatureControlTemplateServer) GetModes(_ context.Context, req *pb.G
 
 	result, err := mgr.GetModes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetModesResponse{Result: result}, nil
 }
 
-func (s *TemperatureControlTemplateServer) GetTemplate(_ context.Context, req *pb.GetTemplateRequest) (*pb.GetTemplateResponse, error) {
+func (s *TemperatureControlTemplateServer) GetTemplate(ctx context.Context, req *pb.GetTemplateRequest) (*pb.GetTemplateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -431,21 +433,21 @@ func (s *TemperatureControlTemplateServer) GetTemplate(_ context.Context, req *p
 
 	result, err := mgr.GetTemplate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTemplateResponse{Result: handle}, nil
 }
 
-func (s *TemperatureControlTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
+func (s *TemperatureControlTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -454,7 +456,7 @@ func (s *TemperatureControlTemplateServer) GetTemplateType(_ context.Context, re
 
 	result, err := mgr.GetTemplateType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
@@ -466,22 +468,22 @@ type ToggleTemplateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ToggleTemplateServer) NewToggleTemplate(_ context.Context, req *pb.NewToggleTemplateRequest) (*pb.NewToggleTemplateResponse, error) {
+func (s *ToggleTemplateServer) NewToggleTemplate(ctx context.Context, req *pb.NewToggleTemplateRequest) (*pb.NewToggleTemplateResponse, error) {
 	obj, err := jnipkg.NewToggleTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewToggleTemplateResponse{Result: handle}, nil
 }
 
-func (s *ToggleTemplateServer) GetContentDescription(_ context.Context, req *pb.GetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
+func (s *ToggleTemplateServer) GetContentDescription(ctx context.Context, req *pb.GetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -490,21 +492,21 @@ func (s *ToggleTemplateServer) GetContentDescription(_ context.Context, req *pb.
 
 	result, err := mgr.GetContentDescription()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetContentDescriptionResponse{Result: handle}, nil
 }
 
-func (s *ToggleTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
+func (s *ToggleTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -513,12 +515,12 @@ func (s *ToggleTemplateServer) GetTemplateType(_ context.Context, req *pb.GetTem
 
 	result, err := mgr.GetTemplateType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemplateTypeResponse{Result: result}, nil
 }
 
-func (s *ToggleTemplateServer) IsChecked(_ context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
+func (s *ToggleTemplateServer) IsChecked(ctx context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -527,7 +529,7 @@ func (s *ToggleTemplateServer) IsChecked(_ context.Context, req *pb.IsCheckedReq
 
 	result, err := mgr.IsChecked()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCheckedResponse{Result: result}, nil
 }
@@ -539,22 +541,22 @@ type ControlButtonServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ControlButtonServer) NewControlButton(_ context.Context, req *pb.NewControlButtonRequest) (*pb.NewControlButtonResponse, error) {
+func (s *ControlButtonServer) NewControlButton(ctx context.Context, req *pb.NewControlButtonRequest) (*pb.NewControlButtonResponse, error) {
 	obj, err := jnipkg.NewControlButton(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewControlButtonResponse{Result: handle}, nil
 }
 
-func (s *ControlButtonServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ControlButtonServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -563,12 +565,12 @@ func (s *ControlButtonServer) DescribeContents(_ context.Context, req *pb.Descri
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ControlButtonServer) GetActionDescription(_ context.Context, req *pb.GetActionDescriptionRequest) (*pb.GetActionDescriptionResponse, error) {
+func (s *ControlButtonServer) GetActionDescription(ctx context.Context, req *pb.GetActionDescriptionRequest) (*pb.GetActionDescriptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -577,21 +579,21 @@ func (s *ControlButtonServer) GetActionDescription(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetActionDescription()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActionDescriptionResponse{Result: handle}, nil
 }
 
-func (s *ControlButtonServer) IsChecked(_ context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
+func (s *ControlButtonServer) IsChecked(ctx context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -600,12 +602,12 @@ func (s *ControlButtonServer) IsChecked(_ context.Context, req *pb.IsCheckedRequ
 
 	result, err := mgr.IsChecked()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCheckedResponse{Result: result}, nil
 }
 
-func (s *ControlButtonServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ControlButtonServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -613,7 +615,7 @@ func (s *ControlButtonServer) WriteToParcel(_ context.Context, req *pb.WriteToPa
 	mgr := &jnipkg.ControlButton{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

@@ -4,15 +4,15 @@ package biometric
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/biometric"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/biometric"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,66 +22,66 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) CanAuthenticate0(_ context.Context, req *pb.CanAuthenticate0Request) (*pb.CanAuthenticate0Response, error) {
+func (s *ManagerServer) CanAuthenticate0(ctx context.Context, req *pb.CanAuthenticate0Request) (*pb.CanAuthenticate0Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanAuthenticate0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanAuthenticate0Response{Result: result}, nil
 }
 
-func (s *ManagerServer) CanAuthenticate1_1(_ context.Context, req *pb.CanAuthenticate1_1Request) (*pb.CanAuthenticate1_1Response, error) {
+func (s *ManagerServer) CanAuthenticate1_1(ctx context.Context, req *pb.CanAuthenticate1_1Request) (*pb.CanAuthenticate1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanAuthenticate1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanAuthenticate1_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) GetLastAuthenticationTime(_ context.Context, req *pb.GetLastAuthenticationTimeRequest) (*pb.GetLastAuthenticationTimeResponse, error) {
+func (s *ManagerServer) GetLastAuthenticationTime(ctx context.Context, req *pb.GetLastAuthenticationTimeRequest) (*pb.GetLastAuthenticationTimeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLastAuthenticationTime(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastAuthenticationTimeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetStrings(_ context.Context, req *pb.GetStringsRequest) (*pb.GetStringsResponse, error) {
+func (s *ManagerServer) GetStrings(ctx context.Context, req *pb.GetStringsRequest) (*pb.GetStringsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStrings(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStringsResponse{Result: handle}, nil

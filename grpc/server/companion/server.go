@@ -4,10 +4,12 @@ package companion
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/companion"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/companion"
@@ -22,22 +24,22 @@ type DevicePresenceEventServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DevicePresenceEventServer) NewDevicePresenceEvent(_ context.Context, req *pb.NewDevicePresenceEventRequest) (*pb.NewDevicePresenceEventResponse, error) {
+func (s *DevicePresenceEventServer) NewDevicePresenceEvent(ctx context.Context, req *pb.NewDevicePresenceEventRequest) (*pb.NewDevicePresenceEventResponse, error) {
 	obj, err := jnipkg.NewDevicePresenceEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDevicePresenceEventResponse{Result: handle}, nil
 }
 
-func (s *DevicePresenceEventServer) DescribeContents(_ context.Context, req *pb.DevicePresenceEventDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *DevicePresenceEventServer) DescribeContents(ctx context.Context, req *pb.DevicePresenceEventDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *DevicePresenceEventServer) DescribeContents(_ context.Context, req *pb.
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *DevicePresenceEventServer) Equals(_ context.Context, req *pb.DevicePresenceEventEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *DevicePresenceEventServer) Equals(ctx context.Context, req *pb.DevicePresenceEventEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *DevicePresenceEventServer) Equals(_ context.Context, req *pb.DevicePres
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *DevicePresenceEventServer) GetAssociationId(_ context.Context, req *pb.GetAssociationIdRequest) (*pb.GetAssociationIdResponse, error) {
+func (s *DevicePresenceEventServer) GetAssociationId(ctx context.Context, req *pb.GetAssociationIdRequest) (*pb.GetAssociationIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *DevicePresenceEventServer) GetAssociationId(_ context.Context, req *pb.
 
 	result, err := mgr.GetAssociationId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAssociationIdResponse{Result: result}, nil
 }
 
-func (s *DevicePresenceEventServer) GetEvent(_ context.Context, req *pb.GetEventRequest) (*pb.GetEventResponse, error) {
+func (s *DevicePresenceEventServer) GetEvent(ctx context.Context, req *pb.GetEventRequest) (*pb.GetEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *DevicePresenceEventServer) GetEvent(_ context.Context, req *pb.GetEvent
 
 	result, err := mgr.GetEvent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEventResponse{Result: result}, nil
 }
 
-func (s *DevicePresenceEventServer) GetUuid(_ context.Context, req *pb.GetUuidRequest) (*pb.GetUuidResponse, error) {
+func (s *DevicePresenceEventServer) GetUuid(ctx context.Context, req *pb.GetUuidRequest) (*pb.GetUuidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,21 +104,21 @@ func (s *DevicePresenceEventServer) GetUuid(_ context.Context, req *pb.GetUuidRe
 
 	result, err := mgr.GetUuid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUuidResponse{Result: handle}, nil
 }
 
-func (s *DevicePresenceEventServer) HashCode(_ context.Context, req *pb.DevicePresenceEventHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *DevicePresenceEventServer) HashCode(ctx context.Context, req *pb.DevicePresenceEventHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -125,12 +127,12 @@ func (s *DevicePresenceEventServer) HashCode(_ context.Context, req *pb.DevicePr
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DevicePresenceEventServer) ToString(_ context.Context, req *pb.DevicePresenceEventToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DevicePresenceEventServer) ToString(ctx context.Context, req *pb.DevicePresenceEventToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -139,12 +141,12 @@ func (s *DevicePresenceEventServer) ToString(_ context.Context, req *pb.DevicePr
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *DevicePresenceEventServer) WriteToParcel(_ context.Context, req *pb.DevicePresenceEventWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *DevicePresenceEventServer) WriteToParcel(ctx context.Context, req *pb.DevicePresenceEventWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -152,7 +154,7 @@ func (s *DevicePresenceEventServer) WriteToParcel(_ context.Context, req *pb.Dev
 	mgr := &jnipkg.DevicePresenceEvent{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -164,305 +166,305 @@ type DeviceManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DeviceManagerServer) Associate(_ context.Context, req *pb.AssociateRequest) (*pb.AssociateResponse, error) {
+func (s *DeviceManagerServer) Associate(ctx context.Context, req *pb.AssociateRequest) (*pb.AssociateResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Associate(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AssociateResponse{}, nil
 }
 
-func (s *DeviceManagerServer) AttachSystemDataTransport(_ context.Context, req *pb.AttachSystemDataTransportRequest) (*pb.AttachSystemDataTransportResponse, error) {
+func (s *DeviceManagerServer) AttachSystemDataTransport(ctx context.Context, req *pb.AttachSystemDataTransportRequest) (*pb.AttachSystemDataTransportResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AttachSystemDataTransport(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AttachSystemDataTransportResponse{}, nil
 }
 
-func (s *DeviceManagerServer) BuildAssociationCancellationIntent(_ context.Context, req *pb.BuildAssociationCancellationIntentRequest) (*pb.BuildAssociationCancellationIntentResponse, error) {
+func (s *DeviceManagerServer) BuildAssociationCancellationIntent(ctx context.Context, req *pb.BuildAssociationCancellationIntentRequest) (*pb.BuildAssociationCancellationIntentResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BuildAssociationCancellationIntent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.BuildAssociationCancellationIntentResponse{Result: handle}, nil
 }
 
-func (s *DeviceManagerServer) BuildPermissionTransferUserConsentIntent(_ context.Context, req *pb.BuildPermissionTransferUserConsentIntentRequest) (*pb.BuildPermissionTransferUserConsentIntentResponse, error) {
+func (s *DeviceManagerServer) BuildPermissionTransferUserConsentIntent(ctx context.Context, req *pb.BuildPermissionTransferUserConsentIntentRequest) (*pb.BuildPermissionTransferUserConsentIntentResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BuildPermissionTransferUserConsentIntent(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.BuildPermissionTransferUserConsentIntentResponse{Result: handle}, nil
 }
 
-func (s *DeviceManagerServer) DetachSystemDataTransport(_ context.Context, req *pb.DetachSystemDataTransportRequest) (*pb.DetachSystemDataTransportResponse, error) {
+func (s *DeviceManagerServer) DetachSystemDataTransport(ctx context.Context, req *pb.DetachSystemDataTransportRequest) (*pb.DetachSystemDataTransportResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DetachSystemDataTransport(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DetachSystemDataTransportResponse{}, nil
 }
 
-func (s *DeviceManagerServer) DisableSystemDataSyncForTypes(_ context.Context, req *pb.DisableSystemDataSyncForTypesRequest) (*pb.DisableSystemDataSyncForTypesResponse, error) {
+func (s *DeviceManagerServer) DisableSystemDataSyncForTypes(ctx context.Context, req *pb.DisableSystemDataSyncForTypesRequest) (*pb.DisableSystemDataSyncForTypesResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DisableSystemDataSyncForTypes(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisableSystemDataSyncForTypesResponse{}, nil
 }
 
-func (s *DeviceManagerServer) Disassociate1(_ context.Context, req *pb.Disassociate1Request) (*pb.Disassociate1Response, error) {
+func (s *DeviceManagerServer) Disassociate1(ctx context.Context, req *pb.Disassociate1Request) (*pb.Disassociate1Response, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Disassociate1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Disassociate1Response{}, nil
 }
 
-func (s *DeviceManagerServer) Disassociate1_1(_ context.Context, req *pb.Disassociate1_1Request) (*pb.Disassociate1_1Response, error) {
+func (s *DeviceManagerServer) Disassociate1_1(ctx context.Context, req *pb.Disassociate1_1Request) (*pb.Disassociate1_1Response, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Disassociate1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Disassociate1_1Response{}, nil
 }
 
-func (s *DeviceManagerServer) EnableSystemDataSyncForTypes(_ context.Context, req *pb.EnableSystemDataSyncForTypesRequest) (*pb.EnableSystemDataSyncForTypesResponse, error) {
+func (s *DeviceManagerServer) EnableSystemDataSyncForTypes(ctx context.Context, req *pb.EnableSystemDataSyncForTypesRequest) (*pb.EnableSystemDataSyncForTypesResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.EnableSystemDataSyncForTypes(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableSystemDataSyncForTypesResponse{}, nil
 }
 
-func (s *DeviceManagerServer) GetAssociations(_ context.Context, req *pb.GetAssociationsRequest) (*pb.GetAssociationsResponse, error) {
+func (s *DeviceManagerServer) GetAssociations(ctx context.Context, req *pb.GetAssociationsRequest) (*pb.GetAssociationsResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAssociations()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAssociationsResponse{Result: handle}, nil
 }
 
-func (s *DeviceManagerServer) GetMyAssociations(_ context.Context, req *pb.GetMyAssociationsRequest) (*pb.GetMyAssociationsResponse, error) {
+func (s *DeviceManagerServer) GetMyAssociations(ctx context.Context, req *pb.GetMyAssociationsRequest) (*pb.GetMyAssociationsResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMyAssociations()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMyAssociationsResponse{Result: handle}, nil
 }
 
-func (s *DeviceManagerServer) HasNotificationAccess(_ context.Context, req *pb.HasNotificationAccessRequest) (*pb.HasNotificationAccessResponse, error) {
+func (s *DeviceManagerServer) HasNotificationAccess(ctx context.Context, req *pb.HasNotificationAccessRequest) (*pb.HasNotificationAccessResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasNotificationAccess(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasNotificationAccessResponse{Result: result}, nil
 }
 
-func (s *DeviceManagerServer) IsPermissionTransferUserConsented(_ context.Context, req *pb.IsPermissionTransferUserConsentedRequest) (*pb.IsPermissionTransferUserConsentedResponse, error) {
+func (s *DeviceManagerServer) IsPermissionTransferUserConsented(ctx context.Context, req *pb.IsPermissionTransferUserConsentedRequest) (*pb.IsPermissionTransferUserConsentedResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPermissionTransferUserConsented(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPermissionTransferUserConsentedResponse{Result: result}, nil
 }
 
-func (s *DeviceManagerServer) RemoveBond(_ context.Context, req *pb.RemoveBondRequest) (*pb.RemoveBondResponse, error) {
+func (s *DeviceManagerServer) RemoveBond(ctx context.Context, req *pb.RemoveBondRequest) (*pb.RemoveBondResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveBond(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveBondResponse{Result: result}, nil
 }
 
-func (s *DeviceManagerServer) RequestNotificationAccess(_ context.Context, req *pb.RequestNotificationAccessRequest) (*pb.RequestNotificationAccessResponse, error) {
+func (s *DeviceManagerServer) RequestNotificationAccess(ctx context.Context, req *pb.RequestNotificationAccessRequest) (*pb.RequestNotificationAccessResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestNotificationAccess(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNotificationAccessResponse{}, nil
 }
 
-func (s *DeviceManagerServer) SetDeviceId(_ context.Context, req *pb.SetDeviceIdRequest) (*pb.SetDeviceIdResponse, error) {
+func (s *DeviceManagerServer) SetDeviceId(ctx context.Context, req *pb.SetDeviceIdRequest) (*pb.SetDeviceIdResponse, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetDeviceId(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDeviceIdResponse{}, nil
 }
 
-func (s *DeviceManagerServer) StartObservingDevicePresence1(_ context.Context, req *pb.StartObservingDevicePresence1Request) (*pb.StartObservingDevicePresence1Response, error) {
+func (s *DeviceManagerServer) StartObservingDevicePresence1(ctx context.Context, req *pb.StartObservingDevicePresence1Request) (*pb.StartObservingDevicePresence1Response, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartObservingDevicePresence1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartObservingDevicePresence1Response{}, nil
 }
 
-func (s *DeviceManagerServer) StartObservingDevicePresence1_1(_ context.Context, req *pb.StartObservingDevicePresence1_1Request) (*pb.StartObservingDevicePresence1_1Response, error) {
+func (s *DeviceManagerServer) StartObservingDevicePresence1_1(ctx context.Context, req *pb.StartObservingDevicePresence1_1Request) (*pb.StartObservingDevicePresence1_1Response, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartObservingDevicePresence1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartObservingDevicePresence1_1Response{}, nil
 }
 
-func (s *DeviceManagerServer) StopObservingDevicePresence1(_ context.Context, req *pb.StopObservingDevicePresence1Request) (*pb.StopObservingDevicePresence1Response, error) {
+func (s *DeviceManagerServer) StopObservingDevicePresence1(ctx context.Context, req *pb.StopObservingDevicePresence1Request) (*pb.StopObservingDevicePresence1Response, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StopObservingDevicePresence1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopObservingDevicePresence1Response{}, nil
 }
 
-func (s *DeviceManagerServer) StopObservingDevicePresence1_1(_ context.Context, req *pb.StopObservingDevicePresence1_1Request) (*pb.StopObservingDevicePresence1_1Response, error) {
+func (s *DeviceManagerServer) StopObservingDevicePresence1_1(ctx context.Context, req *pb.StopObservingDevicePresence1_1Request) (*pb.StopObservingDevicePresence1_1Response, error) {
 	mgr, err := jnipkg.NewDeviceManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StopObservingDevicePresence1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopObservingDevicePresence1_1Response{}, nil
 }

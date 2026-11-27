@@ -4,15 +4,15 @@ package keyguard
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/keyguard"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/keyguard"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,170 +22,170 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AddKeyguardLockedStateListener(_ context.Context, req *pb.AddKeyguardLockedStateListenerRequest) (*pb.AddKeyguardLockedStateListenerResponse, error) {
+func (s *ManagerServer) AddKeyguardLockedStateListener(ctx context.Context, req *pb.AddKeyguardLockedStateListenerRequest) (*pb.AddKeyguardLockedStateListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddKeyguardLockedStateListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddKeyguardLockedStateListenerResponse{}, nil
 }
 
-func (s *ManagerServer) CreateConfirmDeviceCredentialIntent(_ context.Context, req *pb.CreateConfirmDeviceCredentialIntentRequest) (*pb.CreateConfirmDeviceCredentialIntentResponse, error) {
+func (s *ManagerServer) CreateConfirmDeviceCredentialIntent(ctx context.Context, req *pb.CreateConfirmDeviceCredentialIntentRequest) (*pb.CreateConfirmDeviceCredentialIntentResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateConfirmDeviceCredentialIntent(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateConfirmDeviceCredentialIntentResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) ExitKeyguardSecurely(_ context.Context, req *pb.ExitKeyguardSecurelyRequest) (*pb.ExitKeyguardSecurelyResponse, error) {
+func (s *ManagerServer) ExitKeyguardSecurely(ctx context.Context, req *pb.ExitKeyguardSecurelyRequest) (*pb.ExitKeyguardSecurelyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ExitKeyguardSecurely(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ExitKeyguardSecurelyResponse{}, nil
 }
 
-func (s *ManagerServer) InKeyguardRestrictedInputMode(_ context.Context, req *pb.InKeyguardRestrictedInputModeRequest) (*pb.InKeyguardRestrictedInputModeResponse, error) {
+func (s *ManagerServer) InKeyguardRestrictedInputMode(ctx context.Context, req *pb.InKeyguardRestrictedInputModeRequest) (*pb.InKeyguardRestrictedInputModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.InKeyguardRestrictedInputMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InKeyguardRestrictedInputModeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDeviceLocked(_ context.Context, req *pb.IsDeviceLockedRequest) (*pb.IsDeviceLockedResponse, error) {
+func (s *ManagerServer) IsDeviceLocked(ctx context.Context, req *pb.IsDeviceLockedRequest) (*pb.IsDeviceLockedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceLocked()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceLockedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDeviceSecure(_ context.Context, req *pb.IsDeviceSecureRequest) (*pb.IsDeviceSecureResponse, error) {
+func (s *ManagerServer) IsDeviceSecure(ctx context.Context, req *pb.IsDeviceSecureRequest) (*pb.IsDeviceSecureResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceSecure()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceSecureResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsKeyguardLocked(_ context.Context, req *pb.IsKeyguardLockedRequest) (*pb.IsKeyguardLockedResponse, error) {
+func (s *ManagerServer) IsKeyguardLocked(ctx context.Context, req *pb.IsKeyguardLockedRequest) (*pb.IsKeyguardLockedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsKeyguardLocked()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsKeyguardLockedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsKeyguardSecure(_ context.Context, req *pb.IsKeyguardSecureRequest) (*pb.IsKeyguardSecureResponse, error) {
+func (s *ManagerServer) IsKeyguardSecure(ctx context.Context, req *pb.IsKeyguardSecureRequest) (*pb.IsKeyguardSecureResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsKeyguardSecure()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsKeyguardSecureResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) NewKeyguardLock(_ context.Context, req *pb.NewKeyguardLockRequest) (*pb.NewKeyguardLockResponse, error) {
+func (s *ManagerServer) NewKeyguardLock(ctx context.Context, req *pb.NewKeyguardLockRequest) (*pb.NewKeyguardLockResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.NewKeyguardLock(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NewKeyguardLockResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) RemoveKeyguardLockedStateListener(_ context.Context, req *pb.RemoveKeyguardLockedStateListenerRequest) (*pb.RemoveKeyguardLockedStateListenerResponse, error) {
+func (s *ManagerServer) RemoveKeyguardLockedStateListener(ctx context.Context, req *pb.RemoveKeyguardLockedStateListenerRequest) (*pb.RemoveKeyguardLockedStateListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveKeyguardLockedStateListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveKeyguardLockedStateListenerResponse{}, nil
 }
 
-func (s *ManagerServer) RequestDismissKeyguard(_ context.Context, req *pb.RequestDismissKeyguardRequest) (*pb.RequestDismissKeyguardResponse, error) {
+func (s *ManagerServer) RequestDismissKeyguard(ctx context.Context, req *pb.RequestDismissKeyguardRequest) (*pb.RequestDismissKeyguardResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestDismissKeyguard(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDismissKeyguardResponse{}, nil
 }

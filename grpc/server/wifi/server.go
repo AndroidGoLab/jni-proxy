@@ -4,10 +4,12 @@ package wifi
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/wifi"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/wifi"
@@ -22,22 +24,22 @@ type ScanResultServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ScanResultServer) NewScanResult(_ context.Context, req *pb.NewScanResultRequest) (*pb.NewScanResultResponse, error) {
+func (s *ScanResultServer) NewScanResult(ctx context.Context, req *pb.NewScanResultRequest) (*pb.NewScanResultResponse, error) {
 	obj, err := jnipkg.NewScanResult(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewScanResultResponse{Result: handle}, nil
 }
 
-func (s *ScanResultServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ScanResultServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *ScanResultServer) DescribeContents(_ context.Context, req *pb.DescribeC
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) GetAffiliatedMloLinks(_ context.Context, req *pb.GetAffiliatedMloLinksRequest) (*pb.GetAffiliatedMloLinksResponse, error) {
+func (s *ScanResultServer) GetAffiliatedMloLinks(ctx context.Context, req *pb.GetAffiliatedMloLinksRequest) (*pb.GetAffiliatedMloLinksResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *ScanResultServer) GetAffiliatedMloLinks(_ context.Context, req *pb.GetA
 
 	result, err := mgr.GetAffiliatedMloLinks()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAffiliatedMloLinksResponse{Result: handle}, nil
 }
 
-func (s *ScanResultServer) GetApMldMacAddress(_ context.Context, req *pb.GetApMldMacAddressRequest) (*pb.GetApMldMacAddressResponse, error) {
+func (s *ScanResultServer) GetApMldMacAddress(ctx context.Context, req *pb.GetApMldMacAddressRequest) (*pb.GetApMldMacAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,21 +85,21 @@ func (s *ScanResultServer) GetApMldMacAddress(_ context.Context, req *pb.GetApMl
 
 	result, err := mgr.GetApMldMacAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetApMldMacAddressResponse{Result: handle}, nil
 }
 
-func (s *ScanResultServer) GetApMloLinkId(_ context.Context, req *pb.GetApMloLinkIdRequest) (*pb.GetApMloLinkIdResponse, error) {
+func (s *ScanResultServer) GetApMloLinkId(ctx context.Context, req *pb.GetApMloLinkIdRequest) (*pb.GetApMloLinkIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,12 +108,12 @@ func (s *ScanResultServer) GetApMloLinkId(_ context.Context, req *pb.GetApMloLin
 
 	result, err := mgr.GetApMloLinkId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetApMloLinkIdResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) GetInformationElements(_ context.Context, req *pb.GetInformationElementsRequest) (*pb.GetInformationElementsResponse, error) {
+func (s *ScanResultServer) GetInformationElements(ctx context.Context, req *pb.GetInformationElementsRequest) (*pb.GetInformationElementsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,21 +122,21 @@ func (s *ScanResultServer) GetInformationElements(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetInformationElements()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInformationElementsResponse{Result: handle}, nil
 }
 
-func (s *ScanResultServer) GetSecurityTypes(_ context.Context, req *pb.GetSecurityTypesRequest) (*pb.GetSecurityTypesResponse, error) {
+func (s *ScanResultServer) GetSecurityTypes(ctx context.Context, req *pb.GetSecurityTypesRequest) (*pb.GetSecurityTypesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -143,21 +145,21 @@ func (s *ScanResultServer) GetSecurityTypes(_ context.Context, req *pb.GetSecuri
 
 	result, err := mgr.GetSecurityTypes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSecurityTypesResponse{Result: handle}, nil
 }
 
-func (s *ScanResultServer) GetWifiSsid(_ context.Context, req *pb.GetWifiSsidRequest) (*pb.GetWifiSsidResponse, error) {
+func (s *ScanResultServer) GetWifiSsid(ctx context.Context, req *pb.GetWifiSsidRequest) (*pb.GetWifiSsidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,21 +168,21 @@ func (s *ScanResultServer) GetWifiSsid(_ context.Context, req *pb.GetWifiSsidReq
 
 	result, err := mgr.GetWifiSsid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWifiSsidResponse{Result: handle}, nil
 }
 
-func (s *ScanResultServer) GetWifiStandard(_ context.Context, req *pb.GetWifiStandardRequest) (*pb.GetWifiStandardResponse, error) {
+func (s *ScanResultServer) GetWifiStandard(ctx context.Context, req *pb.GetWifiStandardRequest) (*pb.GetWifiStandardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -189,12 +191,12 @@ func (s *ScanResultServer) GetWifiStandard(_ context.Context, req *pb.GetWifiSta
 
 	result, err := mgr.GetWifiStandard()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWifiStandardResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) Is80211AzNtbResponder(_ context.Context, req *pb.Is80211AzNtbResponderRequest) (*pb.Is80211AzNtbResponderResponse, error) {
+func (s *ScanResultServer) Is80211AzNtbResponder(ctx context.Context, req *pb.Is80211AzNtbResponderRequest) (*pb.Is80211AzNtbResponderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,12 +205,12 @@ func (s *ScanResultServer) Is80211AzNtbResponder(_ context.Context, req *pb.Is80
 
 	result, err := mgr.Is80211azNtbResponder()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Is80211AzNtbResponderResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) Is80211McResponder(_ context.Context, req *pb.Is80211McResponderRequest) (*pb.Is80211McResponderResponse, error) {
+func (s *ScanResultServer) Is80211McResponder(ctx context.Context, req *pb.Is80211McResponderRequest) (*pb.Is80211McResponderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -217,12 +219,12 @@ func (s *ScanResultServer) Is80211McResponder(_ context.Context, req *pb.Is80211
 
 	result, err := mgr.Is80211mcResponder()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Is80211McResponderResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) IsPasspointNetwork(_ context.Context, req *pb.IsPasspointNetworkRequest) (*pb.IsPasspointNetworkResponse, error) {
+func (s *ScanResultServer) IsPasspointNetwork(ctx context.Context, req *pb.IsPasspointNetworkRequest) (*pb.IsPasspointNetworkResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -231,12 +233,12 @@ func (s *ScanResultServer) IsPasspointNetwork(_ context.Context, req *pb.IsPassp
 
 	result, err := mgr.IsPasspointNetwork()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPasspointNetworkResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) IsRangingFrameProtectionRequired(_ context.Context, req *pb.IsRangingFrameProtectionRequiredRequest) (*pb.IsRangingFrameProtectionRequiredResponse, error) {
+func (s *ScanResultServer) IsRangingFrameProtectionRequired(ctx context.Context, req *pb.IsRangingFrameProtectionRequiredRequest) (*pb.IsRangingFrameProtectionRequiredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -245,12 +247,12 @@ func (s *ScanResultServer) IsRangingFrameProtectionRequired(_ context.Context, r
 
 	result, err := mgr.IsRangingFrameProtectionRequired()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRangingFrameProtectionRequiredResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) IsSecureHeLtfSupported(_ context.Context, req *pb.IsSecureHeLtfSupportedRequest) (*pb.IsSecureHeLtfSupportedResponse, error) {
+func (s *ScanResultServer) IsSecureHeLtfSupported(ctx context.Context, req *pb.IsSecureHeLtfSupportedRequest) (*pb.IsSecureHeLtfSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -259,12 +261,12 @@ func (s *ScanResultServer) IsSecureHeLtfSupported(_ context.Context, req *pb.IsS
 
 	result, err := mgr.IsSecureHeLtfSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSecureHeLtfSupportedResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) IsTwtResponder(_ context.Context, req *pb.IsTwtResponderRequest) (*pb.IsTwtResponderResponse, error) {
+func (s *ScanResultServer) IsTwtResponder(ctx context.Context, req *pb.IsTwtResponderRequest) (*pb.IsTwtResponderResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -273,12 +275,12 @@ func (s *ScanResultServer) IsTwtResponder(_ context.Context, req *pb.IsTwtRespon
 
 	result, err := mgr.IsTwtResponder()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTwtResponderResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ScanResultServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -287,12 +289,12 @@ func (s *ScanResultServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ScanResultServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -300,12 +302,12 @@ func (s *ScanResultServer) WriteToParcel(_ context.Context, req *pb.WriteToParce
 	mgr := &jnipkg.ScanResult{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
-func (s *ScanResultServer) ConvertChannelToFrequencyMhzIfSupported(_ context.Context, req *pb.ConvertChannelToFrequencyMhzIfSupportedRequest) (*pb.ConvertChannelToFrequencyMhzIfSupportedResponse, error) {
+func (s *ScanResultServer) ConvertChannelToFrequencyMhzIfSupported(ctx context.Context, req *pb.ConvertChannelToFrequencyMhzIfSupportedRequest) (*pb.ConvertChannelToFrequencyMhzIfSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -314,12 +316,12 @@ func (s *ScanResultServer) ConvertChannelToFrequencyMhzIfSupported(_ context.Con
 
 	result, err := mgr.ConvertChannelToFrequencyMhzIfSupported(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConvertChannelToFrequencyMhzIfSupportedResponse{Result: result}, nil
 }
 
-func (s *ScanResultServer) ConvertFrequencyMhzToChannelIfSupported(_ context.Context, req *pb.ConvertFrequencyMhzToChannelIfSupportedRequest) (*pb.ConvertFrequencyMhzToChannelIfSupportedResponse, error) {
+func (s *ScanResultServer) ConvertFrequencyMhzToChannelIfSupported(ctx context.Context, req *pb.ConvertFrequencyMhzToChannelIfSupportedRequest) (*pb.ConvertFrequencyMhzToChannelIfSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -328,7 +330,7 @@ func (s *ScanResultServer) ConvertFrequencyMhzToChannelIfSupported(_ context.Con
 
 	result, err := mgr.ConvertFrequencyMhzToChannelIfSupported(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConvertFrequencyMhzToChannelIfSupportedResponse{Result: result}, nil
 }
@@ -340,22 +342,22 @@ type EnterpriseConfigServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *EnterpriseConfigServer) NewEnterpriseConfig(_ context.Context, req *pb.NewEnterpriseConfigRequest) (*pb.NewEnterpriseConfigResponse, error) {
+func (s *EnterpriseConfigServer) NewEnterpriseConfig(ctx context.Context, req *pb.NewEnterpriseConfigRequest) (*pb.NewEnterpriseConfigResponse, error) {
 	obj, err := jnipkg.NewEnterpriseConfig(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewEnterpriseConfigResponse{Result: handle}, nil
 }
 
-func (s *EnterpriseConfigServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *EnterpriseConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -364,12 +366,12 @@ func (s *EnterpriseConfigServer) DescribeContents(_ context.Context, req *pb.Des
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) EnableTrustOnFirstUse(_ context.Context, req *pb.EnableTrustOnFirstUseRequest) (*pb.EnableTrustOnFirstUseResponse, error) {
+func (s *EnterpriseConfigServer) EnableTrustOnFirstUse(ctx context.Context, req *pb.EnableTrustOnFirstUseRequest) (*pb.EnableTrustOnFirstUseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -377,12 +379,12 @@ func (s *EnterpriseConfigServer) EnableTrustOnFirstUse(_ context.Context, req *p
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EnableTrustOnFirstUse(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableTrustOnFirstUseResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) GetAltSubjectMatch(_ context.Context, req *pb.GetAltSubjectMatchRequest) (*pb.GetAltSubjectMatchResponse, error) {
+func (s *EnterpriseConfigServer) GetAltSubjectMatch(ctx context.Context, req *pb.GetAltSubjectMatchRequest) (*pb.GetAltSubjectMatchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -391,12 +393,12 @@ func (s *EnterpriseConfigServer) GetAltSubjectMatch(_ context.Context, req *pb.G
 
 	result, err := mgr.GetAltSubjectMatch()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAltSubjectMatchResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetAnonymousIdentity(_ context.Context, req *pb.GetAnonymousIdentityRequest) (*pb.GetAnonymousIdentityResponse, error) {
+func (s *EnterpriseConfigServer) GetAnonymousIdentity(ctx context.Context, req *pb.GetAnonymousIdentityRequest) (*pb.GetAnonymousIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -405,12 +407,12 @@ func (s *EnterpriseConfigServer) GetAnonymousIdentity(_ context.Context, req *pb
 
 	result, err := mgr.GetAnonymousIdentity()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAnonymousIdentityResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetCaCertificate(_ context.Context, req *pb.GetCaCertificateRequest) (*pb.GetCaCertificateResponse, error) {
+func (s *EnterpriseConfigServer) GetCaCertificate(ctx context.Context, req *pb.GetCaCertificateRequest) (*pb.GetCaCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -419,21 +421,21 @@ func (s *EnterpriseConfigServer) GetCaCertificate(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetCaCertificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCaCertificateResponse{Result: handle}, nil
 }
 
-func (s *EnterpriseConfigServer) GetCaCertificates(_ context.Context, req *pb.GetCaCertificatesRequest) (*pb.GetCaCertificatesResponse, error) {
+func (s *EnterpriseConfigServer) GetCaCertificates(ctx context.Context, req *pb.GetCaCertificatesRequest) (*pb.GetCaCertificatesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -442,21 +444,21 @@ func (s *EnterpriseConfigServer) GetCaCertificates(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetCaCertificates()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCaCertificatesResponse{Result: handle}, nil
 }
 
-func (s *EnterpriseConfigServer) GetClientCertificate(_ context.Context, req *pb.GetClientCertificateRequest) (*pb.GetClientCertificateResponse, error) {
+func (s *EnterpriseConfigServer) GetClientCertificate(ctx context.Context, req *pb.GetClientCertificateRequest) (*pb.GetClientCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -465,21 +467,21 @@ func (s *EnterpriseConfigServer) GetClientCertificate(_ context.Context, req *pb
 
 	result, err := mgr.GetClientCertificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientCertificateResponse{Result: handle}, nil
 }
 
-func (s *EnterpriseConfigServer) GetClientCertificateChain(_ context.Context, req *pb.GetClientCertificateChainRequest) (*pb.GetClientCertificateChainResponse, error) {
+func (s *EnterpriseConfigServer) GetClientCertificateChain(ctx context.Context, req *pb.GetClientCertificateChainRequest) (*pb.GetClientCertificateChainResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -488,21 +490,21 @@ func (s *EnterpriseConfigServer) GetClientCertificateChain(_ context.Context, re
 
 	result, err := mgr.GetClientCertificateChain()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientCertificateChainResponse{Result: handle}, nil
 }
 
-func (s *EnterpriseConfigServer) GetClientKeyPairAlias(_ context.Context, req *pb.GetClientKeyPairAliasRequest) (*pb.GetClientKeyPairAliasResponse, error) {
+func (s *EnterpriseConfigServer) GetClientKeyPairAlias(ctx context.Context, req *pb.GetClientKeyPairAliasRequest) (*pb.GetClientKeyPairAliasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -511,12 +513,12 @@ func (s *EnterpriseConfigServer) GetClientKeyPairAlias(_ context.Context, req *p
 
 	result, err := mgr.GetClientKeyPairAlias()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetClientKeyPairAliasResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetClientPrivateKey(_ context.Context, req *pb.GetClientPrivateKeyRequest) (*pb.GetClientPrivateKeyResponse, error) {
+func (s *EnterpriseConfigServer) GetClientPrivateKey(ctx context.Context, req *pb.GetClientPrivateKeyRequest) (*pb.GetClientPrivateKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -525,21 +527,21 @@ func (s *EnterpriseConfigServer) GetClientPrivateKey(_ context.Context, req *pb.
 
 	result, err := mgr.GetClientPrivateKey()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientPrivateKeyResponse{Result: handle}, nil
 }
 
-func (s *EnterpriseConfigServer) GetDecoratedIdentityPrefix(_ context.Context, req *pb.GetDecoratedIdentityPrefixRequest) (*pb.GetDecoratedIdentityPrefixResponse, error) {
+func (s *EnterpriseConfigServer) GetDecoratedIdentityPrefix(ctx context.Context, req *pb.GetDecoratedIdentityPrefixRequest) (*pb.GetDecoratedIdentityPrefixResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -548,12 +550,12 @@ func (s *EnterpriseConfigServer) GetDecoratedIdentityPrefix(_ context.Context, r
 
 	result, err := mgr.GetDecoratedIdentityPrefix()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDecoratedIdentityPrefixResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetDomainSuffixMatch(_ context.Context, req *pb.GetDomainSuffixMatchRequest) (*pb.GetDomainSuffixMatchResponse, error) {
+func (s *EnterpriseConfigServer) GetDomainSuffixMatch(ctx context.Context, req *pb.GetDomainSuffixMatchRequest) (*pb.GetDomainSuffixMatchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -562,12 +564,12 @@ func (s *EnterpriseConfigServer) GetDomainSuffixMatch(_ context.Context, req *pb
 
 	result, err := mgr.GetDomainSuffixMatch()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDomainSuffixMatchResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetEapMethod(_ context.Context, req *pb.GetEapMethodRequest) (*pb.GetEapMethodResponse, error) {
+func (s *EnterpriseConfigServer) GetEapMethod(ctx context.Context, req *pb.GetEapMethodRequest) (*pb.GetEapMethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -576,12 +578,12 @@ func (s *EnterpriseConfigServer) GetEapMethod(_ context.Context, req *pb.GetEapM
 
 	result, err := mgr.GetEapMethod()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEapMethodResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetIdentity(_ context.Context, req *pb.GetIdentityRequest) (*pb.GetIdentityResponse, error) {
+func (s *EnterpriseConfigServer) GetIdentity(ctx context.Context, req *pb.GetIdentityRequest) (*pb.GetIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -590,12 +592,12 @@ func (s *EnterpriseConfigServer) GetIdentity(_ context.Context, req *pb.GetIdent
 
 	result, err := mgr.GetIdentity()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdentityResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetMinimumTlsVersion(_ context.Context, req *pb.GetMinimumTlsVersionRequest) (*pb.GetMinimumTlsVersionResponse, error) {
+func (s *EnterpriseConfigServer) GetMinimumTlsVersion(ctx context.Context, req *pb.GetMinimumTlsVersionRequest) (*pb.GetMinimumTlsVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -604,12 +606,12 @@ func (s *EnterpriseConfigServer) GetMinimumTlsVersion(_ context.Context, req *pb
 
 	result, err := mgr.GetMinimumTlsVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinimumTlsVersionResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetPassword(_ context.Context, req *pb.GetPasswordRequest) (*pb.GetPasswordResponse, error) {
+func (s *EnterpriseConfigServer) GetPassword(ctx context.Context, req *pb.GetPasswordRequest) (*pb.GetPasswordResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -618,12 +620,12 @@ func (s *EnterpriseConfigServer) GetPassword(_ context.Context, req *pb.GetPassw
 
 	result, err := mgr.GetPassword()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetPhase2Method(_ context.Context, req *pb.GetPhase2MethodRequest) (*pb.GetPhase2MethodResponse, error) {
+func (s *EnterpriseConfigServer) GetPhase2Method(ctx context.Context, req *pb.GetPhase2MethodRequest) (*pb.GetPhase2MethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -632,12 +634,12 @@ func (s *EnterpriseConfigServer) GetPhase2Method(_ context.Context, req *pb.GetP
 
 	result, err := mgr.GetPhase2Method()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPhase2MethodResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetPlmn(_ context.Context, req *pb.GetPlmnRequest) (*pb.GetPlmnResponse, error) {
+func (s *EnterpriseConfigServer) GetPlmn(ctx context.Context, req *pb.GetPlmnRequest) (*pb.GetPlmnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -646,12 +648,12 @@ func (s *EnterpriseConfigServer) GetPlmn(_ context.Context, req *pb.GetPlmnReque
 
 	result, err := mgr.GetPlmn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPlmnResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetRealm(_ context.Context, req *pb.GetRealmRequest) (*pb.GetRealmResponse, error) {
+func (s *EnterpriseConfigServer) GetRealm(ctx context.Context, req *pb.GetRealmRequest) (*pb.GetRealmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -660,12 +662,12 @@ func (s *EnterpriseConfigServer) GetRealm(_ context.Context, req *pb.GetRealmReq
 
 	result, err := mgr.GetRealm()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRealmResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) GetSubjectMatch(_ context.Context, req *pb.GetSubjectMatchRequest) (*pb.GetSubjectMatchResponse, error) {
+func (s *EnterpriseConfigServer) GetSubjectMatch(ctx context.Context, req *pb.GetSubjectMatchRequest) (*pb.GetSubjectMatchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -674,12 +676,12 @@ func (s *EnterpriseConfigServer) GetSubjectMatch(_ context.Context, req *pb.GetS
 
 	result, err := mgr.GetSubjectMatch()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSubjectMatchResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) HasCaCertificate(_ context.Context, req *pb.HasCaCertificateRequest) (*pb.HasCaCertificateResponse, error) {
+func (s *EnterpriseConfigServer) HasCaCertificate(ctx context.Context, req *pb.HasCaCertificateRequest) (*pb.HasCaCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -688,12 +690,12 @@ func (s *EnterpriseConfigServer) HasCaCertificate(_ context.Context, req *pb.Has
 
 	result, err := mgr.HasCaCertificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasCaCertificateResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) IsAuthenticationSimBased(_ context.Context, req *pb.IsAuthenticationSimBasedRequest) (*pb.IsAuthenticationSimBasedResponse, error) {
+func (s *EnterpriseConfigServer) IsAuthenticationSimBased(ctx context.Context, req *pb.IsAuthenticationSimBasedRequest) (*pb.IsAuthenticationSimBasedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -702,12 +704,12 @@ func (s *EnterpriseConfigServer) IsAuthenticationSimBased(_ context.Context, req
 
 	result, err := mgr.IsAuthenticationSimBased()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAuthenticationSimBasedResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) IsEapMethodServerCertUsed(_ context.Context, req *pb.IsEapMethodServerCertUsedRequest) (*pb.IsEapMethodServerCertUsedResponse, error) {
+func (s *EnterpriseConfigServer) IsEapMethodServerCertUsed(ctx context.Context, req *pb.IsEapMethodServerCertUsedRequest) (*pb.IsEapMethodServerCertUsedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -716,12 +718,12 @@ func (s *EnterpriseConfigServer) IsEapMethodServerCertUsed(_ context.Context, re
 
 	result, err := mgr.IsEapMethodServerCertUsed()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEapMethodServerCertUsedResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) IsServerCertValidationEnabled(_ context.Context, req *pb.IsServerCertValidationEnabledRequest) (*pb.IsServerCertValidationEnabledResponse, error) {
+func (s *EnterpriseConfigServer) IsServerCertValidationEnabled(ctx context.Context, req *pb.IsServerCertValidationEnabledRequest) (*pb.IsServerCertValidationEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -730,12 +732,12 @@ func (s *EnterpriseConfigServer) IsServerCertValidationEnabled(_ context.Context
 
 	result, err := mgr.IsServerCertValidationEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsServerCertValidationEnabledResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) IsTrustOnFirstUseEnabled(_ context.Context, req *pb.IsTrustOnFirstUseEnabledRequest) (*pb.IsTrustOnFirstUseEnabledResponse, error) {
+func (s *EnterpriseConfigServer) IsTrustOnFirstUseEnabled(ctx context.Context, req *pb.IsTrustOnFirstUseEnabledRequest) (*pb.IsTrustOnFirstUseEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -744,12 +746,12 @@ func (s *EnterpriseConfigServer) IsTrustOnFirstUseEnabled(_ context.Context, req
 
 	result, err := mgr.IsTrustOnFirstUseEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTrustOnFirstUseEnabledResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) SetAltSubjectMatch(_ context.Context, req *pb.SetAltSubjectMatchRequest) (*pb.SetAltSubjectMatchResponse, error) {
+func (s *EnterpriseConfigServer) SetAltSubjectMatch(ctx context.Context, req *pb.SetAltSubjectMatchRequest) (*pb.SetAltSubjectMatchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -757,12 +759,12 @@ func (s *EnterpriseConfigServer) SetAltSubjectMatch(_ context.Context, req *pb.S
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAltSubjectMatch(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAltSubjectMatchResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetAnonymousIdentity(_ context.Context, req *pb.SetAnonymousIdentityRequest) (*pb.SetAnonymousIdentityResponse, error) {
+func (s *EnterpriseConfigServer) SetAnonymousIdentity(ctx context.Context, req *pb.SetAnonymousIdentityRequest) (*pb.SetAnonymousIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -770,12 +772,12 @@ func (s *EnterpriseConfigServer) SetAnonymousIdentity(_ context.Context, req *pb
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAnonymousIdentity(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAnonymousIdentityResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetCaCertificate(_ context.Context, req *pb.SetCaCertificateRequest) (*pb.SetCaCertificateResponse, error) {
+func (s *EnterpriseConfigServer) SetCaCertificate(ctx context.Context, req *pb.SetCaCertificateRequest) (*pb.SetCaCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -783,12 +785,12 @@ func (s *EnterpriseConfigServer) SetCaCertificate(_ context.Context, req *pb.Set
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCaCertificate(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCaCertificateResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetCaCertificates(_ context.Context, req *pb.SetCaCertificatesRequest) (*pb.SetCaCertificatesResponse, error) {
+func (s *EnterpriseConfigServer) SetCaCertificates(ctx context.Context, req *pb.SetCaCertificatesRequest) (*pb.SetCaCertificatesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -796,12 +798,12 @@ func (s *EnterpriseConfigServer) SetCaCertificates(_ context.Context, req *pb.Se
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCaCertificates(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCaCertificatesResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetClientKeyEntry(_ context.Context, req *pb.SetClientKeyEntryRequest) (*pb.SetClientKeyEntryResponse, error) {
+func (s *EnterpriseConfigServer) SetClientKeyEntry(ctx context.Context, req *pb.SetClientKeyEntryRequest) (*pb.SetClientKeyEntryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -809,12 +811,12 @@ func (s *EnterpriseConfigServer) SetClientKeyEntry(_ context.Context, req *pb.Se
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetClientKeyEntry(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientKeyEntryResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetClientKeyEntryWithCertificateChain(_ context.Context, req *pb.SetClientKeyEntryWithCertificateChainRequest) (*pb.SetClientKeyEntryWithCertificateChainResponse, error) {
+func (s *EnterpriseConfigServer) SetClientKeyEntryWithCertificateChain(ctx context.Context, req *pb.SetClientKeyEntryWithCertificateChainRequest) (*pb.SetClientKeyEntryWithCertificateChainResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -822,12 +824,12 @@ func (s *EnterpriseConfigServer) SetClientKeyEntryWithCertificateChain(_ context
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetClientKeyEntryWithCertificateChain(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientKeyEntryWithCertificateChainResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetClientKeyPairAlias(_ context.Context, req *pb.SetClientKeyPairAliasRequest) (*pb.SetClientKeyPairAliasResponse, error) {
+func (s *EnterpriseConfigServer) SetClientKeyPairAlias(ctx context.Context, req *pb.SetClientKeyPairAliasRequest) (*pb.SetClientKeyPairAliasResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -835,12 +837,12 @@ func (s *EnterpriseConfigServer) SetClientKeyPairAlias(_ context.Context, req *p
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetClientKeyPairAlias(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientKeyPairAliasResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetDecoratedIdentityPrefix(_ context.Context, req *pb.SetDecoratedIdentityPrefixRequest) (*pb.SetDecoratedIdentityPrefixResponse, error) {
+func (s *EnterpriseConfigServer) SetDecoratedIdentityPrefix(ctx context.Context, req *pb.SetDecoratedIdentityPrefixRequest) (*pb.SetDecoratedIdentityPrefixResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -848,12 +850,12 @@ func (s *EnterpriseConfigServer) SetDecoratedIdentityPrefix(_ context.Context, r
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDecoratedIdentityPrefix(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDecoratedIdentityPrefixResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetDomainSuffixMatch(_ context.Context, req *pb.SetDomainSuffixMatchRequest) (*pb.SetDomainSuffixMatchResponse, error) {
+func (s *EnterpriseConfigServer) SetDomainSuffixMatch(ctx context.Context, req *pb.SetDomainSuffixMatchRequest) (*pb.SetDomainSuffixMatchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -861,12 +863,12 @@ func (s *EnterpriseConfigServer) SetDomainSuffixMatch(_ context.Context, req *pb
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDomainSuffixMatch(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDomainSuffixMatchResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetEapMethod(_ context.Context, req *pb.SetEapMethodRequest) (*pb.SetEapMethodResponse, error) {
+func (s *EnterpriseConfigServer) SetEapMethod(ctx context.Context, req *pb.SetEapMethodRequest) (*pb.SetEapMethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -874,12 +876,12 @@ func (s *EnterpriseConfigServer) SetEapMethod(_ context.Context, req *pb.SetEapM
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetEapMethod(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEapMethodResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetIdentity(_ context.Context, req *pb.SetIdentityRequest) (*pb.SetIdentityResponse, error) {
+func (s *EnterpriseConfigServer) SetIdentity(ctx context.Context, req *pb.SetIdentityRequest) (*pb.SetIdentityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -887,12 +889,12 @@ func (s *EnterpriseConfigServer) SetIdentity(_ context.Context, req *pb.SetIdent
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIdentity(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIdentityResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetMinimumTlsVersion(_ context.Context, req *pb.SetMinimumTlsVersionRequest) (*pb.SetMinimumTlsVersionResponse, error) {
+func (s *EnterpriseConfigServer) SetMinimumTlsVersion(ctx context.Context, req *pb.SetMinimumTlsVersionRequest) (*pb.SetMinimumTlsVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -900,12 +902,12 @@ func (s *EnterpriseConfigServer) SetMinimumTlsVersion(_ context.Context, req *pb
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMinimumTlsVersion(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMinimumTlsVersionResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetPassword(_ context.Context, req *pb.SetPasswordRequest) (*pb.SetPasswordResponse, error) {
+func (s *EnterpriseConfigServer) SetPassword(ctx context.Context, req *pb.SetPasswordRequest) (*pb.SetPasswordResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -913,12 +915,12 @@ func (s *EnterpriseConfigServer) SetPassword(_ context.Context, req *pb.SetPassw
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPassword(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetPhase2Method(_ context.Context, req *pb.SetPhase2MethodRequest) (*pb.SetPhase2MethodResponse, error) {
+func (s *EnterpriseConfigServer) SetPhase2Method(ctx context.Context, req *pb.SetPhase2MethodRequest) (*pb.SetPhase2MethodResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -926,12 +928,12 @@ func (s *EnterpriseConfigServer) SetPhase2Method(_ context.Context, req *pb.SetP
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPhase2Method(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPhase2MethodResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetPlmn(_ context.Context, req *pb.SetPlmnRequest) (*pb.SetPlmnResponse, error) {
+func (s *EnterpriseConfigServer) SetPlmn(ctx context.Context, req *pb.SetPlmnRequest) (*pb.SetPlmnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -939,12 +941,12 @@ func (s *EnterpriseConfigServer) SetPlmn(_ context.Context, req *pb.SetPlmnReque
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetPlmn(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPlmnResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetRealm(_ context.Context, req *pb.SetRealmRequest) (*pb.SetRealmResponse, error) {
+func (s *EnterpriseConfigServer) SetRealm(ctx context.Context, req *pb.SetRealmRequest) (*pb.SetRealmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -952,12 +954,12 @@ func (s *EnterpriseConfigServer) SetRealm(_ context.Context, req *pb.SetRealmReq
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRealm(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRealmResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) SetSubjectMatch(_ context.Context, req *pb.SetSubjectMatchRequest) (*pb.SetSubjectMatchResponse, error) {
+func (s *EnterpriseConfigServer) SetSubjectMatch(ctx context.Context, req *pb.SetSubjectMatchRequest) (*pb.SetSubjectMatchResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -965,12 +967,12 @@ func (s *EnterpriseConfigServer) SetSubjectMatch(_ context.Context, req *pb.SetS
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSubjectMatch(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSubjectMatchResponse{}, nil
 }
 
-func (s *EnterpriseConfigServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *EnterpriseConfigServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -979,12 +981,12 @@ func (s *EnterpriseConfigServer) ToString(_ context.Context, req *pb.ToStringReq
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *EnterpriseConfigServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *EnterpriseConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -992,7 +994,7 @@ func (s *EnterpriseConfigServer) WriteToParcel(_ context.Context, req *pb.WriteT
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1004,22 +1006,22 @@ type MloLinkServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MloLinkServer) NewMloLink(_ context.Context, req *pb.NewMloLinkRequest) (*pb.NewMloLinkResponse, error) {
+func (s *MloLinkServer) NewMloLink(ctx context.Context, req *pb.NewMloLinkRequest) (*pb.NewMloLinkResponse, error) {
 	obj, err := jnipkg.NewMloLink(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMloLinkResponse{Result: handle}, nil
 }
 
-func (s *MloLinkServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *MloLinkServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1028,12 +1030,12 @@ func (s *MloLinkServer) DescribeContents(_ context.Context, req *pb.DescribeCont
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) Equals(_ context.Context, req *pb.MloLinkEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *MloLinkServer) Equals(ctx context.Context, req *pb.MloLinkEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1042,12 +1044,12 @@ func (s *MloLinkServer) Equals(_ context.Context, req *pb.MloLinkEqualsRequest) 
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetApMacAddress(_ context.Context, req *pb.GetApMacAddressRequest) (*pb.GetApMacAddressResponse, error) {
+func (s *MloLinkServer) GetApMacAddress(ctx context.Context, req *pb.GetApMacAddressRequest) (*pb.GetApMacAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1056,21 +1058,21 @@ func (s *MloLinkServer) GetApMacAddress(_ context.Context, req *pb.GetApMacAddre
 
 	result, err := mgr.GetApMacAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetApMacAddressResponse{Result: handle}, nil
 }
 
-func (s *MloLinkServer) GetBand(_ context.Context, req *pb.GetBandRequest) (*pb.GetBandResponse, error) {
+func (s *MloLinkServer) GetBand(ctx context.Context, req *pb.GetBandRequest) (*pb.GetBandResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1079,12 +1081,12 @@ func (s *MloLinkServer) GetBand(_ context.Context, req *pb.GetBandRequest) (*pb.
 
 	result, err := mgr.GetBand()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBandResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetChannel(_ context.Context, req *pb.GetChannelRequest) (*pb.GetChannelResponse, error) {
+func (s *MloLinkServer) GetChannel(ctx context.Context, req *pb.GetChannelRequest) (*pb.GetChannelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1093,12 +1095,12 @@ func (s *MloLinkServer) GetChannel(_ context.Context, req *pb.GetChannelRequest)
 
 	result, err := mgr.GetChannel()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetChannelResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetLinkId(_ context.Context, req *pb.GetLinkIdRequest) (*pb.GetLinkIdResponse, error) {
+func (s *MloLinkServer) GetLinkId(ctx context.Context, req *pb.GetLinkIdRequest) (*pb.GetLinkIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1107,12 +1109,12 @@ func (s *MloLinkServer) GetLinkId(_ context.Context, req *pb.GetLinkIdRequest) (
 
 	result, err := mgr.GetLinkId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLinkIdResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetRssi(_ context.Context, req *pb.GetRssiRequest) (*pb.GetRssiResponse, error) {
+func (s *MloLinkServer) GetRssi(ctx context.Context, req *pb.GetRssiRequest) (*pb.GetRssiResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1121,12 +1123,12 @@ func (s *MloLinkServer) GetRssi(_ context.Context, req *pb.GetRssiRequest) (*pb.
 
 	result, err := mgr.GetRssi()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRssiResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetRxLinkSpeedMbps(_ context.Context, req *pb.GetRxLinkSpeedMbpsRequest) (*pb.GetRxLinkSpeedMbpsResponse, error) {
+func (s *MloLinkServer) GetRxLinkSpeedMbps(ctx context.Context, req *pb.GetRxLinkSpeedMbpsRequest) (*pb.GetRxLinkSpeedMbpsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1135,12 +1137,12 @@ func (s *MloLinkServer) GetRxLinkSpeedMbps(_ context.Context, req *pb.GetRxLinkS
 
 	result, err := mgr.GetRxLinkSpeedMbps()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRxLinkSpeedMbpsResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetStaMacAddress(_ context.Context, req *pb.GetStaMacAddressRequest) (*pb.GetStaMacAddressResponse, error) {
+func (s *MloLinkServer) GetStaMacAddress(ctx context.Context, req *pb.GetStaMacAddressRequest) (*pb.GetStaMacAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1149,21 +1151,21 @@ func (s *MloLinkServer) GetStaMacAddress(_ context.Context, req *pb.GetStaMacAdd
 
 	result, err := mgr.GetStaMacAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetStaMacAddressResponse{Result: handle}, nil
 }
 
-func (s *MloLinkServer) GetState(_ context.Context, req *pb.GetStateRequest) (*pb.GetStateResponse, error) {
+func (s *MloLinkServer) GetState(ctx context.Context, req *pb.GetStateRequest) (*pb.GetStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1172,12 +1174,12 @@ func (s *MloLinkServer) GetState(_ context.Context, req *pb.GetStateRequest) (*p
 
 	result, err := mgr.GetState()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStateResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) GetTxLinkSpeedMbps(_ context.Context, req *pb.GetTxLinkSpeedMbpsRequest) (*pb.GetTxLinkSpeedMbpsResponse, error) {
+func (s *MloLinkServer) GetTxLinkSpeedMbps(ctx context.Context, req *pb.GetTxLinkSpeedMbpsRequest) (*pb.GetTxLinkSpeedMbpsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1186,12 +1188,12 @@ func (s *MloLinkServer) GetTxLinkSpeedMbps(_ context.Context, req *pb.GetTxLinkS
 
 	result, err := mgr.GetTxLinkSpeedMbps()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTxLinkSpeedMbpsResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) HashCode(_ context.Context, req *pb.MloLinkHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *MloLinkServer) HashCode(ctx context.Context, req *pb.MloLinkHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1200,12 +1202,12 @@ func (s *MloLinkServer) HashCode(_ context.Context, req *pb.MloLinkHashCodeReque
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *MloLinkServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1214,12 +1216,12 @@ func (s *MloLinkServer) ToString(_ context.Context, req *pb.ToStringRequest) (*p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *MloLinkServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *MloLinkServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1227,7 +1229,7 @@ func (s *MloLinkServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRe
 	mgr := &jnipkg.MloLink{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1239,22 +1241,22 @@ type AvailableChannelServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AvailableChannelServer) NewAvailableChannel(_ context.Context, req *pb.NewAvailableChannelRequest) (*pb.NewAvailableChannelResponse, error) {
+func (s *AvailableChannelServer) NewAvailableChannel(ctx context.Context, req *pb.NewAvailableChannelRequest) (*pb.NewAvailableChannelResponse, error) {
 	obj, err := jnipkg.NewAvailableChannel(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAvailableChannelResponse{Result: handle}, nil
 }
 
-func (s *AvailableChannelServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AvailableChannelServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1263,12 +1265,12 @@ func (s *AvailableChannelServer) DescribeContents(_ context.Context, req *pb.Des
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) Equals(_ context.Context, req *pb.AvailableChannelEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AvailableChannelServer) Equals(ctx context.Context, req *pb.AvailableChannelEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1277,12 +1279,12 @@ func (s *AvailableChannelServer) Equals(_ context.Context, req *pb.AvailableChan
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) GetChannelWidth(_ context.Context, req *pb.GetChannelWidthRequest) (*pb.GetChannelWidthResponse, error) {
+func (s *AvailableChannelServer) GetChannelWidth(ctx context.Context, req *pb.GetChannelWidthRequest) (*pb.GetChannelWidthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1291,12 +1293,12 @@ func (s *AvailableChannelServer) GetChannelWidth(_ context.Context, req *pb.GetC
 
 	result, err := mgr.GetChannelWidth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetChannelWidthResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) GetFrequencyMhz(_ context.Context, req *pb.GetFrequencyMhzRequest) (*pb.GetFrequencyMhzResponse, error) {
+func (s *AvailableChannelServer) GetFrequencyMhz(ctx context.Context, req *pb.GetFrequencyMhzRequest) (*pb.GetFrequencyMhzResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1305,12 +1307,12 @@ func (s *AvailableChannelServer) GetFrequencyMhz(_ context.Context, req *pb.GetF
 
 	result, err := mgr.GetFrequencyMhz()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFrequencyMhzResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) GetOperationalModes(_ context.Context, req *pb.GetOperationalModesRequest) (*pb.GetOperationalModesResponse, error) {
+func (s *AvailableChannelServer) GetOperationalModes(ctx context.Context, req *pb.GetOperationalModesRequest) (*pb.GetOperationalModesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1319,12 +1321,12 @@ func (s *AvailableChannelServer) GetOperationalModes(_ context.Context, req *pb.
 
 	result, err := mgr.GetOperationalModes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOperationalModesResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) HashCode(_ context.Context, req *pb.AvailableChannelHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AvailableChannelServer) HashCode(ctx context.Context, req *pb.AvailableChannelHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1333,12 +1335,12 @@ func (s *AvailableChannelServer) HashCode(_ context.Context, req *pb.AvailableCh
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AvailableChannelServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1347,12 +1349,12 @@ func (s *AvailableChannelServer) ToString(_ context.Context, req *pb.ToStringReq
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AvailableChannelServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AvailableChannelServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1360,7 +1362,7 @@ func (s *AvailableChannelServer) WriteToParcel(_ context.Context, req *pb.WriteT
 	mgr := &jnipkg.AvailableChannel{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1372,22 +1374,22 @@ type ConfigurationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ConfigurationServer) NewConfiguration(_ context.Context, req *pb.NewConfigurationRequest) (*pb.NewConfigurationResponse, error) {
+func (s *ConfigurationServer) NewConfiguration(ctx context.Context, req *pb.NewConfigurationRequest) (*pb.NewConfigurationResponse, error) {
 	obj, err := jnipkg.NewConfiguration(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewConfigurationResponse{Result: handle}, nil
 }
 
-func (s *ConfigurationServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ConfigurationServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1396,12 +1398,12 @@ func (s *ConfigurationServer) DescribeContents(_ context.Context, req *pb.Descri
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ConfigurationServer) GetHttpProxy(_ context.Context, req *pb.GetHttpProxyRequest) (*pb.GetHttpProxyResponse, error) {
+func (s *ConfigurationServer) GetHttpProxy(ctx context.Context, req *pb.GetHttpProxyRequest) (*pb.GetHttpProxyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1410,21 +1412,21 @@ func (s *ConfigurationServer) GetHttpProxy(_ context.Context, req *pb.GetHttpPro
 
 	result, err := mgr.GetHttpProxy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHttpProxyResponse{Result: handle}, nil
 }
 
-func (s *ConfigurationServer) GetKey(_ context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
+func (s *ConfigurationServer) GetKey(ctx context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1433,12 +1435,12 @@ func (s *ConfigurationServer) GetKey(_ context.Context, req *pb.GetKeyRequest) (
 
 	result, err := mgr.GetKey()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetKeyResponse{Result: result}, nil
 }
 
-func (s *ConfigurationServer) GetMacRandomizationSetting(_ context.Context, req *pb.ConfigurationGetMacRandomizationSettingRequest) (*pb.GetMacRandomizationSettingResponse, error) {
+func (s *ConfigurationServer) GetMacRandomizationSetting(ctx context.Context, req *pb.ConfigurationGetMacRandomizationSettingRequest) (*pb.GetMacRandomizationSettingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1447,12 +1449,12 @@ func (s *ConfigurationServer) GetMacRandomizationSetting(_ context.Context, req 
 
 	result, err := mgr.GetMacRandomizationSetting()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMacRandomizationSettingResponse{Result: result}, nil
 }
 
-func (s *ConfigurationServer) GetRandomizedMacAddress(_ context.Context, req *pb.GetRandomizedMacAddressRequest) (*pb.GetRandomizedMacAddressResponse, error) {
+func (s *ConfigurationServer) GetRandomizedMacAddress(ctx context.Context, req *pb.GetRandomizedMacAddressRequest) (*pb.GetRandomizedMacAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1461,21 +1463,21 @@ func (s *ConfigurationServer) GetRandomizedMacAddress(_ context.Context, req *pb
 
 	result, err := mgr.GetRandomizedMacAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRandomizedMacAddressResponse{Result: handle}, nil
 }
 
-func (s *ConfigurationServer) IsDppConfigurator(_ context.Context, req *pb.IsDppConfiguratorRequest) (*pb.IsDppConfiguratorResponse, error) {
+func (s *ConfigurationServer) IsDppConfigurator(ctx context.Context, req *pb.IsDppConfiguratorRequest) (*pb.IsDppConfiguratorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1484,12 +1486,12 @@ func (s *ConfigurationServer) IsDppConfigurator(_ context.Context, req *pb.IsDpp
 
 	result, err := mgr.IsDppConfigurator()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDppConfiguratorResponse{Result: result}, nil
 }
 
-func (s *ConfigurationServer) IsPasspoint(_ context.Context, req *pb.IsPasspointRequest) (*pb.IsPasspointResponse, error) {
+func (s *ConfigurationServer) IsPasspoint(ctx context.Context, req *pb.IsPasspointRequest) (*pb.IsPasspointResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1498,12 +1500,12 @@ func (s *ConfigurationServer) IsPasspoint(_ context.Context, req *pb.IsPasspoint
 
 	result, err := mgr.IsPasspoint()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPasspointResponse{Result: result}, nil
 }
 
-func (s *ConfigurationServer) SetHttpProxy(_ context.Context, req *pb.SetHttpProxyRequest) (*pb.SetHttpProxyResponse, error) {
+func (s *ConfigurationServer) SetHttpProxy(ctx context.Context, req *pb.SetHttpProxyRequest) (*pb.SetHttpProxyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1511,12 +1513,12 @@ func (s *ConfigurationServer) SetHttpProxy(_ context.Context, req *pb.SetHttpPro
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetHttpProxy(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHttpProxyResponse{}, nil
 }
 
-func (s *ConfigurationServer) SetIpConfiguration(_ context.Context, req *pb.SetIpConfigurationRequest) (*pb.SetIpConfigurationResponse, error) {
+func (s *ConfigurationServer) SetIpConfiguration(ctx context.Context, req *pb.SetIpConfigurationRequest) (*pb.SetIpConfigurationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1524,12 +1526,12 @@ func (s *ConfigurationServer) SetIpConfiguration(_ context.Context, req *pb.SetI
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIpConfiguration(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIpConfigurationResponse{}, nil
 }
 
-func (s *ConfigurationServer) SetMacRandomizationSetting(_ context.Context, req *pb.ConfigurationSetMacRandomizationSettingRequest) (*pb.ConfigurationSetMacRandomizationSettingResponse, error) {
+func (s *ConfigurationServer) SetMacRandomizationSetting(ctx context.Context, req *pb.ConfigurationSetMacRandomizationSettingRequest) (*pb.ConfigurationSetMacRandomizationSettingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1537,12 +1539,12 @@ func (s *ConfigurationServer) SetMacRandomizationSetting(_ context.Context, req 
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMacRandomizationSetting(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConfigurationSetMacRandomizationSettingResponse{}, nil
 }
 
-func (s *ConfigurationServer) SetSecurityParams(_ context.Context, req *pb.SetSecurityParamsRequest) (*pb.SetSecurityParamsResponse, error) {
+func (s *ConfigurationServer) SetSecurityParams(ctx context.Context, req *pb.SetSecurityParamsRequest) (*pb.SetSecurityParamsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1550,12 +1552,12 @@ func (s *ConfigurationServer) SetSecurityParams(_ context.Context, req *pb.SetSe
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSecurityParams(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSecurityParamsResponse{}, nil
 }
 
-func (s *ConfigurationServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1564,12 +1566,12 @@ func (s *ConfigurationServer) ToString(_ context.Context, req *pb.ToStringReques
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ConfigurationServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ConfigurationServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1577,7 +1579,7 @@ func (s *ConfigurationServer) WriteToParcel(_ context.Context, req *pb.WriteToPa
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -1589,1549 +1591,1549 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AddLocalOnlyConnectionFailureListener(_ context.Context, req *pb.AddLocalOnlyConnectionFailureListenerRequest) (*pb.AddLocalOnlyConnectionFailureListenerResponse, error) {
+func (s *ManagerServer) AddLocalOnlyConnectionFailureListener(ctx context.Context, req *pb.AddLocalOnlyConnectionFailureListenerRequest) (*pb.AddLocalOnlyConnectionFailureListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddLocalOnlyConnectionFailureListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLocalOnlyConnectionFailureListenerResponse{}, nil
 }
 
-func (s *ManagerServer) AddNetwork(_ context.Context, req *pb.AddNetworkRequest) (*pb.AddNetworkResponse, error) {
+func (s *ManagerServer) AddNetwork(ctx context.Context, req *pb.AddNetworkRequest) (*pb.AddNetworkResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddNetwork(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddNetworkResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) AddNetworkPrivileged(_ context.Context, req *pb.AddNetworkPrivilegedRequest) (*pb.AddNetworkPrivilegedResponse, error) {
+func (s *ManagerServer) AddNetworkPrivileged(ctx context.Context, req *pb.AddNetworkPrivilegedRequest) (*pb.AddNetworkPrivilegedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddNetworkPrivileged(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AddNetworkPrivilegedResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) AddOrUpdatePasspointConfiguration(_ context.Context, req *pb.AddOrUpdatePasspointConfigurationRequest) (*pb.AddOrUpdatePasspointConfigurationResponse, error) {
+func (s *ManagerServer) AddOrUpdatePasspointConfiguration(ctx context.Context, req *pb.AddOrUpdatePasspointConfigurationRequest) (*pb.AddOrUpdatePasspointConfigurationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddOrUpdatePasspointConfiguration(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOrUpdatePasspointConfigurationResponse{}, nil
 }
 
-func (s *ManagerServer) AddSuggestionConnectionStatusListener(_ context.Context, req *pb.AddSuggestionConnectionStatusListenerRequest) (*pb.AddSuggestionConnectionStatusListenerResponse, error) {
+func (s *ManagerServer) AddSuggestionConnectionStatusListener(ctx context.Context, req *pb.AddSuggestionConnectionStatusListenerRequest) (*pb.AddSuggestionConnectionStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddSuggestionConnectionStatusListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSuggestionConnectionStatusListenerResponse{}, nil
 }
 
-func (s *ManagerServer) AddSuggestionUserApprovalStatusListener(_ context.Context, req *pb.AddSuggestionUserApprovalStatusListenerRequest) (*pb.AddSuggestionUserApprovalStatusListenerResponse, error) {
+func (s *ManagerServer) AddSuggestionUserApprovalStatusListener(ctx context.Context, req *pb.AddSuggestionUserApprovalStatusListenerRequest) (*pb.AddSuggestionUserApprovalStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddSuggestionUserApprovalStatusListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSuggestionUserApprovalStatusListenerResponse{}, nil
 }
 
-func (s *ManagerServer) AddWifiStateChangedListener(_ context.Context, req *pb.AddWifiStateChangedListenerRequest) (*pb.AddWifiStateChangedListenerResponse, error) {
+func (s *ManagerServer) AddWifiStateChangedListener(ctx context.Context, req *pb.AddWifiStateChangedListenerRequest) (*pb.AddWifiStateChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddWifiStateChangedListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddWifiStateChangedListenerResponse{}, nil
 }
 
-func (s *ManagerServer) AllowAutojoinGlobal(_ context.Context, req *pb.AllowAutojoinGlobalRequest) (*pb.AllowAutojoinGlobalResponse, error) {
+func (s *ManagerServer) AllowAutojoinGlobal(ctx context.Context, req *pb.AllowAutojoinGlobalRequest) (*pb.AllowAutojoinGlobalResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AllowAutojoinGlobal(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AllowAutojoinGlobalResponse{}, nil
 }
 
-func (s *ManagerServer) CalculateSignalLevel1(_ context.Context, req *pb.CalculateSignalLevel1Request) (*pb.CalculateSignalLevel1Response, error) {
+func (s *ManagerServer) CalculateSignalLevel1(ctx context.Context, req *pb.CalculateSignalLevel1Request) (*pb.CalculateSignalLevel1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CalculateSignalLevel1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CalculateSignalLevel1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) CancelWps(_ context.Context, req *pb.CancelWpsRequest) (*pb.CancelWpsResponse, error) {
+func (s *ManagerServer) CancelWps(ctx context.Context, req *pb.CancelWpsRequest) (*pb.CancelWpsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CancelWps(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelWpsResponse{}, nil
 }
 
-func (s *ManagerServer) CreateMulticastLock(_ context.Context, req *pb.CreateMulticastLockRequest) (*pb.CreateMulticastLockResponse, error) {
+func (s *ManagerServer) CreateMulticastLock(ctx context.Context, req *pb.CreateMulticastLockRequest) (*pb.CreateMulticastLockResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateMulticastLock(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateMulticastLockResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) CreateWifiLock2(_ context.Context, req *pb.CreateWifiLock2Request) (*pb.CreateWifiLock2Response, error) {
+func (s *ManagerServer) CreateWifiLock2(ctx context.Context, req *pb.CreateWifiLock2Request) (*pb.CreateWifiLock2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateWifiLock2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateWifiLock2Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) CreateWifiLock1_1(_ context.Context, req *pb.CreateWifiLock1_1Request) (*pb.CreateWifiLock1_1Response, error) {
+func (s *ManagerServer) CreateWifiLock1_1(ctx context.Context, req *pb.CreateWifiLock1_1Request) (*pb.CreateWifiLock1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateWifiLock1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateWifiLock1_1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) DisableNetwork(_ context.Context, req *pb.DisableNetworkRequest) (*pb.DisableNetworkResponse, error) {
+func (s *ManagerServer) DisableNetwork(ctx context.Context, req *pb.DisableNetworkRequest) (*pb.DisableNetworkResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.DisableNetwork(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisableNetworkResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) DisallowCurrentSuggestedNetwork(_ context.Context, req *pb.DisallowCurrentSuggestedNetworkRequest) (*pb.DisallowCurrentSuggestedNetworkResponse, error) {
+func (s *ManagerServer) DisallowCurrentSuggestedNetwork(ctx context.Context, req *pb.DisallowCurrentSuggestedNetworkRequest) (*pb.DisallowCurrentSuggestedNetworkResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DisallowCurrentSuggestedNetwork(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisallowCurrentSuggestedNetworkResponse{}, nil
 }
 
-func (s *ManagerServer) Disconnect(_ context.Context, req *pb.DisconnectRequest) (*pb.DisconnectResponse, error) {
+func (s *ManagerServer) Disconnect(ctx context.Context, req *pb.DisconnectRequest) (*pb.DisconnectResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Disconnect()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisconnectResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) EnableNetwork(_ context.Context, req *pb.EnableNetworkRequest) (*pb.EnableNetworkResponse, error) {
+func (s *ManagerServer) EnableNetwork(ctx context.Context, req *pb.EnableNetworkRequest) (*pb.EnableNetworkResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.EnableNetwork(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableNetworkResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) FlushPasspointAnqpCache(_ context.Context, req *pb.FlushPasspointAnqpCacheRequest) (*pb.FlushPasspointAnqpCacheResponse, error) {
+func (s *ManagerServer) FlushPasspointAnqpCache(ctx context.Context, req *pb.FlushPasspointAnqpCacheRequest) (*pb.FlushPasspointAnqpCacheResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.FlushPasspointAnqpCache(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FlushPasspointAnqpCacheResponse{}, nil
 }
 
-func (s *ManagerServer) GetAllowedChannels(_ context.Context, req *pb.GetAllowedChannelsRequest) (*pb.GetAllowedChannelsResponse, error) {
+func (s *ManagerServer) GetAllowedChannels(ctx context.Context, req *pb.GetAllowedChannelsRequest) (*pb.GetAllowedChannelsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAllowedChannels(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAllowedChannelsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetCallerConfiguredNetworks(_ context.Context, req *pb.GetCallerConfiguredNetworksRequest) (*pb.GetCallerConfiguredNetworksResponse, error) {
+func (s *ManagerServer) GetCallerConfiguredNetworks(ctx context.Context, req *pb.GetCallerConfiguredNetworksRequest) (*pb.GetCallerConfiguredNetworksResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCallerConfiguredNetworks()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCallerConfiguredNetworksResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetConfiguredNetworks(_ context.Context, req *pb.GetConfiguredNetworksRequest) (*pb.GetConfiguredNetworksResponse, error) {
+func (s *ManagerServer) GetConfiguredNetworks(ctx context.Context, req *pb.GetConfiguredNetworksRequest) (*pb.GetConfiguredNetworksResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetConfiguredNetworks()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetConfiguredNetworksResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetConnectionInfo(_ context.Context, req *pb.GetConnectionInfoRequest) (*pb.GetConnectionInfoResponse, error) {
+func (s *ManagerServer) GetConnectionInfo(ctx context.Context, req *pb.GetConnectionInfoRequest) (*pb.GetConnectionInfoResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetConnectionInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetConnectionInfoResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetDhcpInfo(_ context.Context, req *pb.GetDhcpInfoRequest) (*pb.GetDhcpInfoResponse, error) {
+func (s *ManagerServer) GetDhcpInfo(ctx context.Context, req *pb.GetDhcpInfoRequest) (*pb.GetDhcpInfoResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDhcpInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDhcpInfoResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetMaxNumberOfChannelsPerNetworkSpecifierRequest(_ context.Context, req *pb.GetMaxNumberOfChannelsPerNetworkSpecifierRequestRequest) (*pb.GetMaxNumberOfChannelsPerNetworkSpecifierRequestResponse, error) {
+func (s *ManagerServer) GetMaxNumberOfChannelsPerNetworkSpecifierRequest(ctx context.Context, req *pb.GetMaxNumberOfChannelsPerNetworkSpecifierRequestRequest) (*pb.GetMaxNumberOfChannelsPerNetworkSpecifierRequestResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaxNumberOfChannelsPerNetworkSpecifierRequest()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxNumberOfChannelsPerNetworkSpecifierRequestResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetMaxNumberOfNetworkSuggestionsPerApp(_ context.Context, req *pb.GetMaxNumberOfNetworkSuggestionsPerAppRequest) (*pb.GetMaxNumberOfNetworkSuggestionsPerAppResponse, error) {
+func (s *ManagerServer) GetMaxNumberOfNetworkSuggestionsPerApp(ctx context.Context, req *pb.GetMaxNumberOfNetworkSuggestionsPerAppRequest) (*pb.GetMaxNumberOfNetworkSuggestionsPerAppResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaxNumberOfNetworkSuggestionsPerApp()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxNumberOfNetworkSuggestionsPerAppResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetMaxSignalLevel(_ context.Context, req *pb.GetMaxSignalLevelRequest) (*pb.GetMaxSignalLevelResponse, error) {
+func (s *ManagerServer) GetMaxSignalLevel(ctx context.Context, req *pb.GetMaxSignalLevelRequest) (*pb.GetMaxSignalLevelResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMaxSignalLevel()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxSignalLevelResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetNetworkSuggestions(_ context.Context, req *pb.GetNetworkSuggestionsRequest) (*pb.GetNetworkSuggestionsResponse, error) {
+func (s *ManagerServer) GetNetworkSuggestions(ctx context.Context, req *pb.GetNetworkSuggestionsRequest) (*pb.GetNetworkSuggestionsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNetworkSuggestions()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNetworkSuggestionsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetPasspointConfigurations(_ context.Context, req *pb.GetPasspointConfigurationsRequest) (*pb.GetPasspointConfigurationsResponse, error) {
+func (s *ManagerServer) GetPasspointConfigurations(ctx context.Context, req *pb.GetPasspointConfigurationsRequest) (*pb.GetPasspointConfigurationsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPasspointConfigurations()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPasspointConfigurationsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetScanResults(_ context.Context, req *pb.GetScanResultsRequest) (*pb.GetScanResultsResponse, error) {
+func (s *ManagerServer) GetScanResults(ctx context.Context, req *pb.GetScanResultsRequest) (*pb.GetScanResultsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetScanResults()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetScanResultsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetStaConcurrencyForMultiInternetMode(_ context.Context, req *pb.GetStaConcurrencyForMultiInternetModeRequest) (*pb.GetStaConcurrencyForMultiInternetModeResponse, error) {
+func (s *ManagerServer) GetStaConcurrencyForMultiInternetMode(ctx context.Context, req *pb.GetStaConcurrencyForMultiInternetModeRequest) (*pb.GetStaConcurrencyForMultiInternetModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetStaConcurrencyForMultiInternetMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStaConcurrencyForMultiInternetModeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetUsableChannels(_ context.Context, req *pb.GetUsableChannelsRequest) (*pb.GetUsableChannelsResponse, error) {
+func (s *ManagerServer) GetUsableChannels(ctx context.Context, req *pb.GetUsableChannelsRequest) (*pb.GetUsableChannelsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetUsableChannels(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUsableChannelsResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetWifiState(_ context.Context, req *pb.GetWifiStateRequest) (*pb.GetWifiStateResponse, error) {
+func (s *ManagerServer) GetWifiState(ctx context.Context, req *pb.GetWifiStateRequest) (*pb.GetWifiStateResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetWifiState()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWifiStateResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Is24GHzBandSupported(_ context.Context, req *pb.Is24GHzBandSupportedRequest) (*pb.Is24GHzBandSupportedResponse, error) {
+func (s *ManagerServer) Is24GHzBandSupported(ctx context.Context, req *pb.Is24GHzBandSupportedRequest) (*pb.Is24GHzBandSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Is24GHzBandSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Is24GHzBandSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Is5GHzBandSupported(_ context.Context, req *pb.Is5GHzBandSupportedRequest) (*pb.Is5GHzBandSupportedResponse, error) {
+func (s *ManagerServer) Is5GHzBandSupported(ctx context.Context, req *pb.Is5GHzBandSupportedRequest) (*pb.Is5GHzBandSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Is5GHzBandSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Is5GHzBandSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Is60GHzBandSupported(_ context.Context, req *pb.Is60GHzBandSupportedRequest) (*pb.Is60GHzBandSupportedResponse, error) {
+func (s *ManagerServer) Is60GHzBandSupported(ctx context.Context, req *pb.Is60GHzBandSupportedRequest) (*pb.Is60GHzBandSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Is60GHzBandSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Is60GHzBandSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Is6GHzBandSupported(_ context.Context, req *pb.Is6GHzBandSupportedRequest) (*pb.Is6GHzBandSupportedResponse, error) {
+func (s *ManagerServer) Is6GHzBandSupported(ctx context.Context, req *pb.Is6GHzBandSupportedRequest) (*pb.Is6GHzBandSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Is6GHzBandSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Is6GHzBandSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsAggressiveRoamingModeSupported(_ context.Context, req *pb.IsAggressiveRoamingModeSupportedRequest) (*pb.IsAggressiveRoamingModeSupportedResponse, error) {
+func (s *ManagerServer) IsAggressiveRoamingModeSupported(ctx context.Context, req *pb.IsAggressiveRoamingModeSupportedRequest) (*pb.IsAggressiveRoamingModeSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAggressiveRoamingModeSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAggressiveRoamingModeSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsAutoWakeupEnabled(_ context.Context, req *pb.IsAutoWakeupEnabledRequest) (*pb.IsAutoWakeupEnabledResponse, error) {
+func (s *ManagerServer) IsAutoWakeupEnabled(ctx context.Context, req *pb.IsAutoWakeupEnabledRequest) (*pb.IsAutoWakeupEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAutoWakeupEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAutoWakeupEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsBridgedApConcurrencySupported(_ context.Context, req *pb.IsBridgedApConcurrencySupportedRequest) (*pb.IsBridgedApConcurrencySupportedResponse, error) {
+func (s *ManagerServer) IsBridgedApConcurrencySupported(ctx context.Context, req *pb.IsBridgedApConcurrencySupportedRequest) (*pb.IsBridgedApConcurrencySupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsBridgedApConcurrencySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsBridgedApConcurrencySupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsCarrierNetworkOffloadEnabled(_ context.Context, req *pb.IsCarrierNetworkOffloadEnabledRequest) (*pb.IsCarrierNetworkOffloadEnabledResponse, error) {
+func (s *ManagerServer) IsCarrierNetworkOffloadEnabled(ctx context.Context, req *pb.IsCarrierNetworkOffloadEnabledRequest) (*pb.IsCarrierNetworkOffloadEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsCarrierNetworkOffloadEnabled(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCarrierNetworkOffloadEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsD2DSupportedWhenInfraStaDisabled(_ context.Context, req *pb.IsD2DSupportedWhenInfraStaDisabledRequest) (*pb.IsD2DSupportedWhenInfraStaDisabledResponse, error) {
+func (s *ManagerServer) IsD2DSupportedWhenInfraStaDisabled(ctx context.Context, req *pb.IsD2DSupportedWhenInfraStaDisabledRequest) (*pb.IsD2DSupportedWhenInfraStaDisabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsD2dSupportedWhenInfraStaDisabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsD2DSupportedWhenInfraStaDisabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDecoratedIdentitySupported(_ context.Context, req *pb.IsDecoratedIdentitySupportedRequest) (*pb.IsDecoratedIdentitySupportedResponse, error) {
+func (s *ManagerServer) IsDecoratedIdentitySupported(ctx context.Context, req *pb.IsDecoratedIdentitySupportedRequest) (*pb.IsDecoratedIdentitySupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDecoratedIdentitySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDecoratedIdentitySupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDeviceToApRttSupported(_ context.Context, req *pb.IsDeviceToApRttSupportedRequest) (*pb.IsDeviceToApRttSupportedResponse, error) {
+func (s *ManagerServer) IsDeviceToApRttSupported(ctx context.Context, req *pb.IsDeviceToApRttSupportedRequest) (*pb.IsDeviceToApRttSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceToApRttSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceToApRttSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDualBandSimultaneousSupported(_ context.Context, req *pb.IsDualBandSimultaneousSupportedRequest) (*pb.IsDualBandSimultaneousSupportedResponse, error) {
+func (s *ManagerServer) IsDualBandSimultaneousSupported(ctx context.Context, req *pb.IsDualBandSimultaneousSupportedRequest) (*pb.IsDualBandSimultaneousSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDualBandSimultaneousSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDualBandSimultaneousSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsEasyConnectDppAkmSupported(_ context.Context, req *pb.IsEasyConnectDppAkmSupportedRequest) (*pb.IsEasyConnectDppAkmSupportedResponse, error) {
+func (s *ManagerServer) IsEasyConnectDppAkmSupported(ctx context.Context, req *pb.IsEasyConnectDppAkmSupportedRequest) (*pb.IsEasyConnectDppAkmSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEasyConnectDppAkmSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEasyConnectDppAkmSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsEasyConnectEnrolleeResponderModeSupported(_ context.Context, req *pb.IsEasyConnectEnrolleeResponderModeSupportedRequest) (*pb.IsEasyConnectEnrolleeResponderModeSupportedResponse, error) {
+func (s *ManagerServer) IsEasyConnectEnrolleeResponderModeSupported(ctx context.Context, req *pb.IsEasyConnectEnrolleeResponderModeSupportedRequest) (*pb.IsEasyConnectEnrolleeResponderModeSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEasyConnectEnrolleeResponderModeSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEasyConnectEnrolleeResponderModeSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsEasyConnectSupported(_ context.Context, req *pb.IsEasyConnectSupportedRequest) (*pb.IsEasyConnectSupportedResponse, error) {
+func (s *ManagerServer) IsEasyConnectSupported(ctx context.Context, req *pb.IsEasyConnectSupportedRequest) (*pb.IsEasyConnectSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEasyConnectSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEasyConnectSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsEnhancedOpenSupported(_ context.Context, req *pb.IsEnhancedOpenSupportedRequest) (*pb.IsEnhancedOpenSupportedResponse, error) {
+func (s *ManagerServer) IsEnhancedOpenSupported(ctx context.Context, req *pb.IsEnhancedOpenSupportedRequest) (*pb.IsEnhancedOpenSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEnhancedOpenSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnhancedOpenSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsEnhancedPowerReportingSupported(_ context.Context, req *pb.IsEnhancedPowerReportingSupportedRequest) (*pb.IsEnhancedPowerReportingSupportedResponse, error) {
+func (s *ManagerServer) IsEnhancedPowerReportingSupported(ctx context.Context, req *pb.IsEnhancedPowerReportingSupportedRequest) (*pb.IsEnhancedPowerReportingSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEnhancedPowerReportingSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnhancedPowerReportingSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsMakeBeforeBreakWifiSwitchingSupported(_ context.Context, req *pb.IsMakeBeforeBreakWifiSwitchingSupportedRequest) (*pb.IsMakeBeforeBreakWifiSwitchingSupportedResponse, error) {
+func (s *ManagerServer) IsMakeBeforeBreakWifiSwitchingSupported(ctx context.Context, req *pb.IsMakeBeforeBreakWifiSwitchingSupportedRequest) (*pb.IsMakeBeforeBreakWifiSwitchingSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsMakeBeforeBreakWifiSwitchingSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsMakeBeforeBreakWifiSwitchingSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsP2PSupported(_ context.Context, req *pb.IsP2PSupportedRequest) (*pb.IsP2PSupportedResponse, error) {
+func (s *ManagerServer) IsP2PSupported(ctx context.Context, req *pb.IsP2PSupportedRequest) (*pb.IsP2PSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsP2pSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsP2PSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsPasspointTermsAndConditionsSupported(_ context.Context, req *pb.IsPasspointTermsAndConditionsSupportedRequest) (*pb.IsPasspointTermsAndConditionsSupportedResponse, error) {
+func (s *ManagerServer) IsPasspointTermsAndConditionsSupported(ctx context.Context, req *pb.IsPasspointTermsAndConditionsSupportedRequest) (*pb.IsPasspointTermsAndConditionsSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPasspointTermsAndConditionsSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPasspointTermsAndConditionsSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsPreferredNetworkOffloadSupported(_ context.Context, req *pb.IsPreferredNetworkOffloadSupportedRequest) (*pb.IsPreferredNetworkOffloadSupportedResponse, error) {
+func (s *ManagerServer) IsPreferredNetworkOffloadSupported(ctx context.Context, req *pb.IsPreferredNetworkOffloadSupportedRequest) (*pb.IsPreferredNetworkOffloadSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPreferredNetworkOffloadSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPreferredNetworkOffloadSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsScanAlwaysAvailable(_ context.Context, req *pb.IsScanAlwaysAvailableRequest) (*pb.IsScanAlwaysAvailableResponse, error) {
+func (s *ManagerServer) IsScanAlwaysAvailable(ctx context.Context, req *pb.IsScanAlwaysAvailableRequest) (*pb.IsScanAlwaysAvailableResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsScanAlwaysAvailable()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsScanAlwaysAvailableResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsScanThrottleEnabled(_ context.Context, req *pb.IsScanThrottleEnabledRequest) (*pb.IsScanThrottleEnabledResponse, error) {
+func (s *ManagerServer) IsScanThrottleEnabled(ctx context.Context, req *pb.IsScanThrottleEnabledRequest) (*pb.IsScanThrottleEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsScanThrottleEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsScanThrottleEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsStaApConcurrencySupported(_ context.Context, req *pb.IsStaApConcurrencySupportedRequest) (*pb.IsStaApConcurrencySupportedResponse, error) {
+func (s *ManagerServer) IsStaApConcurrencySupported(ctx context.Context, req *pb.IsStaApConcurrencySupportedRequest) (*pb.IsStaApConcurrencySupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsStaApConcurrencySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStaApConcurrencySupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsStaBridgedApConcurrencySupported(_ context.Context, req *pb.IsStaBridgedApConcurrencySupportedRequest) (*pb.IsStaBridgedApConcurrencySupportedResponse, error) {
+func (s *ManagerServer) IsStaBridgedApConcurrencySupported(ctx context.Context, req *pb.IsStaBridgedApConcurrencySupportedRequest) (*pb.IsStaBridgedApConcurrencySupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsStaBridgedApConcurrencySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStaBridgedApConcurrencySupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsStaConcurrencyForLocalOnlyConnectionsSupported(_ context.Context, req *pb.IsStaConcurrencyForLocalOnlyConnectionsSupportedRequest) (*pb.IsStaConcurrencyForLocalOnlyConnectionsSupportedResponse, error) {
+func (s *ManagerServer) IsStaConcurrencyForLocalOnlyConnectionsSupported(ctx context.Context, req *pb.IsStaConcurrencyForLocalOnlyConnectionsSupportedRequest) (*pb.IsStaConcurrencyForLocalOnlyConnectionsSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsStaConcurrencyForLocalOnlyConnectionsSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStaConcurrencyForLocalOnlyConnectionsSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsStaConcurrencyForMultiInternetSupported(_ context.Context, req *pb.IsStaConcurrencyForMultiInternetSupportedRequest) (*pb.IsStaConcurrencyForMultiInternetSupportedResponse, error) {
+func (s *ManagerServer) IsStaConcurrencyForMultiInternetSupported(ctx context.Context, req *pb.IsStaConcurrencyForMultiInternetSupportedRequest) (*pb.IsStaConcurrencyForMultiInternetSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsStaConcurrencyForMultiInternetSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsStaConcurrencyForMultiInternetSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsTdlsSupported(_ context.Context, req *pb.IsTdlsSupportedRequest) (*pb.IsTdlsSupportedResponse, error) {
+func (s *ManagerServer) IsTdlsSupported(ctx context.Context, req *pb.IsTdlsSupportedRequest) (*pb.IsTdlsSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsTdlsSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTdlsSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsTidToLinkMappingNegotiationSupported(_ context.Context, req *pb.IsTidToLinkMappingNegotiationSupportedRequest) (*pb.IsTidToLinkMappingNegotiationSupportedResponse, error) {
+func (s *ManagerServer) IsTidToLinkMappingNegotiationSupported(ctx context.Context, req *pb.IsTidToLinkMappingNegotiationSupportedRequest) (*pb.IsTidToLinkMappingNegotiationSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsTidToLinkMappingNegotiationSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTidToLinkMappingNegotiationSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsTlsMinimumVersionSupported(_ context.Context, req *pb.IsTlsMinimumVersionSupportedRequest) (*pb.IsTlsMinimumVersionSupportedResponse, error) {
+func (s *ManagerServer) IsTlsMinimumVersionSupported(ctx context.Context, req *pb.IsTlsMinimumVersionSupportedRequest) (*pb.IsTlsMinimumVersionSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsTlsMinimumVersionSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTlsMinimumVersionSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsTlsV13Supported(_ context.Context, req *pb.IsTlsV13SupportedRequest) (*pb.IsTlsV13SupportedResponse, error) {
+func (s *ManagerServer) IsTlsV13Supported(ctx context.Context, req *pb.IsTlsV13SupportedRequest) (*pb.IsTlsV13SupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsTlsV13Supported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTlsV13SupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsTrustOnFirstUseSupported(_ context.Context, req *pb.IsTrustOnFirstUseSupportedRequest) (*pb.IsTrustOnFirstUseSupportedResponse, error) {
+func (s *ManagerServer) IsTrustOnFirstUseSupported(ctx context.Context, req *pb.IsTrustOnFirstUseSupportedRequest) (*pb.IsTrustOnFirstUseSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsTrustOnFirstUseSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsTrustOnFirstUseSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWapiSupported(_ context.Context, req *pb.IsWapiSupportedRequest) (*pb.IsWapiSupportedResponse, error) {
+func (s *ManagerServer) IsWapiSupported(ctx context.Context, req *pb.IsWapiSupportedRequest) (*pb.IsWapiSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWapiSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWapiSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWepSupported(_ context.Context, req *pb.IsWepSupportedRequest) (*pb.IsWepSupportedResponse, error) {
+func (s *ManagerServer) IsWepSupported(ctx context.Context, req *pb.IsWepSupportedRequest) (*pb.IsWepSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWepSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWepSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWifiDisplayR2Supported(_ context.Context, req *pb.IsWifiDisplayR2SupportedRequest) (*pb.IsWifiDisplayR2SupportedResponse, error) {
+func (s *ManagerServer) IsWifiDisplayR2Supported(ctx context.Context, req *pb.IsWifiDisplayR2SupportedRequest) (*pb.IsWifiDisplayR2SupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWifiDisplayR2Supported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWifiDisplayR2SupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWifiEnabled(_ context.Context, req *pb.IsWifiEnabledRequest) (*pb.IsWifiEnabledResponse, error) {
+func (s *ManagerServer) IsWifiEnabled(ctx context.Context, req *pb.IsWifiEnabledRequest) (*pb.IsWifiEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWifiEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWifiEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWifiPasspointEnabled(_ context.Context, req *pb.IsWifiPasspointEnabledRequest) (*pb.IsWifiPasspointEnabledResponse, error) {
+func (s *ManagerServer) IsWifiPasspointEnabled(ctx context.Context, req *pb.IsWifiPasspointEnabledRequest) (*pb.IsWifiPasspointEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWifiPasspointEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWifiPasspointEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWifiStandardSupported(_ context.Context, req *pb.IsWifiStandardSupportedRequest) (*pb.IsWifiStandardSupportedResponse, error) {
+func (s *ManagerServer) IsWifiStandardSupported(ctx context.Context, req *pb.IsWifiStandardSupportedRequest) (*pb.IsWifiStandardSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWifiStandardSupported(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWifiStandardSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWpa3SaeH2ESupported(_ context.Context, req *pb.IsWpa3SaeH2ESupportedRequest) (*pb.IsWpa3SaeH2ESupportedResponse, error) {
+func (s *ManagerServer) IsWpa3SaeH2ESupported(ctx context.Context, req *pb.IsWpa3SaeH2ESupportedRequest) (*pb.IsWpa3SaeH2ESupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWpa3SaeH2eSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWpa3SaeH2ESupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWpa3SaePublicKeySupported(_ context.Context, req *pb.IsWpa3SaePublicKeySupportedRequest) (*pb.IsWpa3SaePublicKeySupportedResponse, error) {
+func (s *ManagerServer) IsWpa3SaePublicKeySupported(ctx context.Context, req *pb.IsWpa3SaePublicKeySupportedRequest) (*pb.IsWpa3SaePublicKeySupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWpa3SaePublicKeySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWpa3SaePublicKeySupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWpa3SaeSupported(_ context.Context, req *pb.IsWpa3SaeSupportedRequest) (*pb.IsWpa3SaeSupportedResponse, error) {
+func (s *ManagerServer) IsWpa3SaeSupported(ctx context.Context, req *pb.IsWpa3SaeSupportedRequest) (*pb.IsWpa3SaeSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWpa3SaeSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWpa3SaeSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWpa3SuiteBSupported(_ context.Context, req *pb.IsWpa3SuiteBSupportedRequest) (*pb.IsWpa3SuiteBSupportedResponse, error) {
+func (s *ManagerServer) IsWpa3SuiteBSupported(ctx context.Context, req *pb.IsWpa3SuiteBSupportedRequest) (*pb.IsWpa3SuiteBSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWpa3SuiteBSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWpa3SuiteBSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWpaPersonalSupported(_ context.Context, req *pb.IsWpaPersonalSupportedRequest) (*pb.IsWpaPersonalSupportedResponse, error) {
+func (s *ManagerServer) IsWpaPersonalSupported(ctx context.Context, req *pb.IsWpaPersonalSupportedRequest) (*pb.IsWpaPersonalSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWpaPersonalSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWpaPersonalSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) PingSupplicant(_ context.Context, req *pb.PingSupplicantRequest) (*pb.PingSupplicantResponse, error) {
+func (s *ManagerServer) PingSupplicant(ctx context.Context, req *pb.PingSupplicantRequest) (*pb.PingSupplicantResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.PingSupplicant()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PingSupplicantResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) QuerySendDhcpHostnameRestriction(_ context.Context, req *pb.QuerySendDhcpHostnameRestrictionRequest) (*pb.QuerySendDhcpHostnameRestrictionResponse, error) {
+func (s *ManagerServer) QuerySendDhcpHostnameRestriction(ctx context.Context, req *pb.QuerySendDhcpHostnameRestrictionRequest) (*pb.QuerySendDhcpHostnameRestrictionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.QuerySendDhcpHostnameRestriction(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.QuerySendDhcpHostnameRestrictionResponse{}, nil
 }
 
-func (s *ManagerServer) Reassociate(_ context.Context, req *pb.ReassociateRequest) (*pb.ReassociateResponse, error) {
+func (s *ManagerServer) Reassociate(ctx context.Context, req *pb.ReassociateRequest) (*pb.ReassociateResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Reassociate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReassociateResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Reconnect(_ context.Context, req *pb.ReconnectRequest) (*pb.ReconnectResponse, error) {
+func (s *ManagerServer) Reconnect(ctx context.Context, req *pb.ReconnectRequest) (*pb.ReconnectResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Reconnect()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReconnectResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterScanResultsCallback(_ context.Context, req *pb.RegisterScanResultsCallbackRequest) (*pb.RegisterScanResultsCallbackResponse, error) {
+func (s *ManagerServer) RegisterScanResultsCallback(ctx context.Context, req *pb.RegisterScanResultsCallbackRequest) (*pb.RegisterScanResultsCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterScanResultsCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterScanResultsCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) RegisterSubsystemRestartTrackingCallback(_ context.Context, req *pb.RegisterSubsystemRestartTrackingCallbackRequest) (*pb.RegisterSubsystemRestartTrackingCallbackResponse, error) {
+func (s *ManagerServer) RegisterSubsystemRestartTrackingCallback(ctx context.Context, req *pb.RegisterSubsystemRestartTrackingCallbackRequest) (*pb.RegisterSubsystemRestartTrackingCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterSubsystemRestartTrackingCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterSubsystemRestartTrackingCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveLocalOnlyConnectionFailureListener(_ context.Context, req *pb.RemoveLocalOnlyConnectionFailureListenerRequest) (*pb.RemoveLocalOnlyConnectionFailureListenerResponse, error) {
+func (s *ManagerServer) RemoveLocalOnlyConnectionFailureListener(ctx context.Context, req *pb.RemoveLocalOnlyConnectionFailureListenerRequest) (*pb.RemoveLocalOnlyConnectionFailureListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveLocalOnlyConnectionFailureListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveLocalOnlyConnectionFailureListenerResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveNetwork(_ context.Context, req *pb.RemoveNetworkRequest) (*pb.RemoveNetworkResponse, error) {
+func (s *ManagerServer) RemoveNetwork(ctx context.Context, req *pb.RemoveNetworkRequest) (*pb.RemoveNetworkResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveNetwork(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveNetworkResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RemoveNonCallerConfiguredNetworks(_ context.Context, req *pb.RemoveNonCallerConfiguredNetworksRequest) (*pb.RemoveNonCallerConfiguredNetworksResponse, error) {
+func (s *ManagerServer) RemoveNonCallerConfiguredNetworks(ctx context.Context, req *pb.RemoveNonCallerConfiguredNetworksRequest) (*pb.RemoveNonCallerConfiguredNetworksResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveNonCallerConfiguredNetworks()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveNonCallerConfiguredNetworksResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RemovePasspointConfiguration(_ context.Context, req *pb.RemovePasspointConfigurationRequest) (*pb.RemovePasspointConfigurationResponse, error) {
+func (s *ManagerServer) RemovePasspointConfiguration(ctx context.Context, req *pb.RemovePasspointConfigurationRequest) (*pb.RemovePasspointConfigurationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemovePasspointConfiguration(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemovePasspointConfigurationResponse{}, nil
 }
 
-func (s *ManagerServer) RemovePerSsidRoamingMode(_ context.Context, req *pb.RemovePerSsidRoamingModeRequest) (*pb.RemovePerSsidRoamingModeResponse, error) {
+func (s *ManagerServer) RemovePerSsidRoamingMode(ctx context.Context, req *pb.RemovePerSsidRoamingModeRequest) (*pb.RemovePerSsidRoamingModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemovePerSsidRoamingMode(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemovePerSsidRoamingModeResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveSuggestionConnectionStatusListener(_ context.Context, req *pb.RemoveSuggestionConnectionStatusListenerRequest) (*pb.RemoveSuggestionConnectionStatusListenerResponse, error) {
+func (s *ManagerServer) RemoveSuggestionConnectionStatusListener(ctx context.Context, req *pb.RemoveSuggestionConnectionStatusListenerRequest) (*pb.RemoveSuggestionConnectionStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveSuggestionConnectionStatusListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSuggestionConnectionStatusListenerResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveSuggestionUserApprovalStatusListener(_ context.Context, req *pb.RemoveSuggestionUserApprovalStatusListenerRequest) (*pb.RemoveSuggestionUserApprovalStatusListenerResponse, error) {
+func (s *ManagerServer) RemoveSuggestionUserApprovalStatusListener(ctx context.Context, req *pb.RemoveSuggestionUserApprovalStatusListenerRequest) (*pb.RemoveSuggestionUserApprovalStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveSuggestionUserApprovalStatusListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSuggestionUserApprovalStatusListenerResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveWifiStateChangedListener(_ context.Context, req *pb.RemoveWifiStateChangedListenerRequest) (*pb.RemoveWifiStateChangedListenerResponse, error) {
+func (s *ManagerServer) RemoveWifiStateChangedListener(ctx context.Context, req *pb.RemoveWifiStateChangedListenerRequest) (*pb.RemoveWifiStateChangedListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveWifiStateChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveWifiStateChangedListenerResponse{}, nil
 }
 
-func (s *ManagerServer) SaveConfiguration(_ context.Context, req *pb.SaveConfigurationRequest) (*pb.SaveConfigurationResponse, error) {
+func (s *ManagerServer) SaveConfiguration(ctx context.Context, req *pb.SaveConfigurationRequest) (*pb.SaveConfigurationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SaveConfiguration()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SaveConfigurationResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) SetPerSsidRoamingMode(_ context.Context, req *pb.SetPerSsidRoamingModeRequest) (*pb.SetPerSsidRoamingModeResponse, error) {
+func (s *ManagerServer) SetPerSsidRoamingMode(ctx context.Context, req *pb.SetPerSsidRoamingModeRequest) (*pb.SetPerSsidRoamingModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPerSsidRoamingMode(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPerSsidRoamingModeResponse{}, nil
 }
 
-func (s *ManagerServer) SetSendDhcpHostnameRestriction(_ context.Context, req *pb.SetSendDhcpHostnameRestrictionRequest) (*pb.SetSendDhcpHostnameRestrictionResponse, error) {
+func (s *ManagerServer) SetSendDhcpHostnameRestriction(ctx context.Context, req *pb.SetSendDhcpHostnameRestrictionRequest) (*pb.SetSendDhcpHostnameRestrictionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetSendDhcpHostnameRestriction(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSendDhcpHostnameRestrictionResponse{}, nil
 }
 
-func (s *ManagerServer) SetTdlsEnabled(_ context.Context, req *pb.SetTdlsEnabledRequest) (*pb.SetTdlsEnabledResponse, error) {
+func (s *ManagerServer) SetTdlsEnabled(ctx context.Context, req *pb.SetTdlsEnabledRequest) (*pb.SetTdlsEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTdlsEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTdlsEnabledResponse{}, nil
 }
 
-func (s *ManagerServer) SetTdlsEnabledWithMacAddress(_ context.Context, req *pb.SetTdlsEnabledWithMacAddressRequest) (*pb.SetTdlsEnabledWithMacAddressResponse, error) {
+func (s *ManagerServer) SetTdlsEnabledWithMacAddress(ctx context.Context, req *pb.SetTdlsEnabledWithMacAddressRequest) (*pb.SetTdlsEnabledWithMacAddressResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTdlsEnabledWithMacAddress(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTdlsEnabledWithMacAddressResponse{}, nil
 }
 
-func (s *ManagerServer) SetWifiEnabled(_ context.Context, req *pb.SetWifiEnabledRequest) (*pb.SetWifiEnabledResponse, error) {
+func (s *ManagerServer) SetWifiEnabled(ctx context.Context, req *pb.SetWifiEnabledRequest) (*pb.SetWifiEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetWifiEnabled(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWifiEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) StartLocalOnlyHotspotWithConfiguration(_ context.Context, req *pb.StartLocalOnlyHotspotWithConfigurationRequest) (*pb.StartLocalOnlyHotspotWithConfigurationResponse, error) {
+func (s *ManagerServer) StartLocalOnlyHotspotWithConfiguration(ctx context.Context, req *pb.StartLocalOnlyHotspotWithConfigurationRequest) (*pb.StartLocalOnlyHotspotWithConfigurationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartLocalOnlyHotspotWithConfiguration(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartLocalOnlyHotspotWithConfigurationResponse{}, nil
 }
 
-func (s *ManagerServer) StartScan(_ context.Context, req *pb.StartScanRequest) (*pb.StartScanResponse, error) {
+func (s *ManagerServer) StartScan(ctx context.Context, req *pb.StartScanRequest) (*pb.StartScanResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.StartScan()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartScanResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) StartWps(_ context.Context, req *pb.StartWpsRequest) (*pb.StartWpsResponse, error) {
+func (s *ManagerServer) StartWps(ctx context.Context, req *pb.StartWpsRequest) (*pb.StartWpsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartWps(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartWpsResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterScanResultsCallback(_ context.Context, req *pb.UnregisterScanResultsCallbackRequest) (*pb.UnregisterScanResultsCallbackResponse, error) {
+func (s *ManagerServer) UnregisterScanResultsCallback(ctx context.Context, req *pb.UnregisterScanResultsCallbackRequest) (*pb.UnregisterScanResultsCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterScanResultsCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterScanResultsCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterSubsystemRestartTrackingCallback(_ context.Context, req *pb.UnregisterSubsystemRestartTrackingCallbackRequest) (*pb.UnregisterSubsystemRestartTrackingCallbackResponse, error) {
+func (s *ManagerServer) UnregisterSubsystemRestartTrackingCallback(ctx context.Context, req *pb.UnregisterSubsystemRestartTrackingCallbackRequest) (*pb.UnregisterSubsystemRestartTrackingCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterSubsystemRestartTrackingCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterSubsystemRestartTrackingCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) UpdateNetwork(_ context.Context, req *pb.UpdateNetworkRequest) (*pb.UpdateNetworkResponse, error) {
+func (s *ManagerServer) UpdateNetwork(ctx context.Context, req *pb.UpdateNetworkRequest) (*pb.UpdateNetworkResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.UpdateNetwork(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateNetworkResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) ValidateSoftApConfiguration(_ context.Context, req *pb.ValidateSoftApConfigurationRequest) (*pb.ValidateSoftApConfigurationResponse, error) {
+func (s *ManagerServer) ValidateSoftApConfiguration(ctx context.Context, req *pb.ValidateSoftApConfigurationRequest) (*pb.ValidateSoftApConfigurationResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ValidateSoftApConfiguration(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ValidateSoftApConfigurationResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) CalculateSignalLevel2_1(_ context.Context, req *pb.CalculateSignalLevel2_1Request) (*pb.CalculateSignalLevel2_1Response, error) {
+func (s *ManagerServer) CalculateSignalLevel2_1(ctx context.Context, req *pb.CalculateSignalLevel2_1Request) (*pb.CalculateSignalLevel2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CalculateSignalLevel2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CalculateSignalLevel2_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) CompareSignalLevel(_ context.Context, req *pb.CompareSignalLevelRequest) (*pb.CompareSignalLevelResponse, error) {
+func (s *ManagerServer) CompareSignalLevel(ctx context.Context, req *pb.CompareSignalLevelRequest) (*pb.CompareSignalLevelResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CompareSignalLevel(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareSignalLevelResponse{Result: result}, nil
 }
@@ -3143,22 +3145,22 @@ type WpsInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WpsInfoServer) NewWpsInfo(_ context.Context, req *pb.NewWpsInfoRequest) (*pb.NewWpsInfoResponse, error) {
+func (s *WpsInfoServer) NewWpsInfo(ctx context.Context, req *pb.NewWpsInfoRequest) (*pb.NewWpsInfoResponse, error) {
 	obj, err := jnipkg.NewWpsInfo(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWpsInfoResponse{Result: handle}, nil
 }
 
-func (s *WpsInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WpsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3167,12 +3169,12 @@ func (s *WpsInfoServer) DescribeContents(_ context.Context, req *pb.DescribeCont
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WpsInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *WpsInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3181,12 +3183,12 @@ func (s *WpsInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *WpsInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WpsInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3194,7 +3196,7 @@ func (s *WpsInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRe
 	mgr := &jnipkg.WpsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

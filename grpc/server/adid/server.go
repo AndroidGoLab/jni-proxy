@@ -4,10 +4,12 @@ package adid
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/adid"
 	jnipkg "github.com/AndroidGoLab/jni/adservices/adid"
 	"github.com/AndroidGoLab/jni/app"
@@ -22,22 +24,22 @@ type AdIdServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AdIdServer) NewAdId(_ context.Context, req *pb.NewAdIdRequest) (*pb.NewAdIdResponse, error) {
+func (s *AdIdServer) NewAdId(ctx context.Context, req *pb.NewAdIdRequest) (*pb.NewAdIdResponse, error) {
 	obj, err := jnipkg.NewAdId(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAdIdResponse{Result: handle}, nil
 }
 
-func (s *AdIdServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AdIdServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AdIdServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.Equal
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AdIdServer) GetAdId(_ context.Context, req *pb.GetAdIdRequest) (*pb.GetAdIdResponse, error) {
+func (s *AdIdServer) GetAdId(ctx context.Context, req *pb.GetAdIdRequest) (*pb.GetAdIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *AdIdServer) GetAdId(_ context.Context, req *pb.GetAdIdRequest) (*pb.Get
 
 	result, err := mgr.GetAdId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAdIdResponse{Result: result}, nil
 }
 
-func (s *AdIdServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AdIdServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *AdIdServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.H
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AdIdServer) IsLimitAdTrackingEnabled(_ context.Context, req *pb.IsLimitAdTrackingEnabledRequest) (*pb.IsLimitAdTrackingEnabledResponse, error) {
+func (s *AdIdServer) IsLimitAdTrackingEnabled(ctx context.Context, req *pb.IsLimitAdTrackingEnabledRequest) (*pb.IsLimitAdTrackingEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *AdIdServer) IsLimitAdTrackingEnabled(_ context.Context, req *pb.IsLimit
 
 	result, err := mgr.IsLimitAdTrackingEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLimitAdTrackingEnabledResponse{Result: result}, nil
 }
 
-func (s *AdIdServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AdIdServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,7 +104,7 @@ func (s *AdIdServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.T
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

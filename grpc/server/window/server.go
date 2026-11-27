@@ -4,10 +4,12 @@ package window
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/window"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/window"
@@ -22,22 +24,22 @@ type BackEventServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BackEventServer) NewBackEvent(_ context.Context, req *pb.NewBackEventRequest) (*pb.NewBackEventResponse, error) {
+func (s *BackEventServer) NewBackEvent(ctx context.Context, req *pb.NewBackEventRequest) (*pb.NewBackEventResponse, error) {
 	obj, err := jnipkg.NewBackEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBackEventResponse{Result: handle}, nil
 }
 
-func (s *BackEventServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *BackEventServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *BackEventServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) GetFrameTimeMillis(_ context.Context, req *pb.GetFrameTimeMillisRequest) (*pb.GetFrameTimeMillisResponse, error) {
+func (s *BackEventServer) GetFrameTimeMillis(ctx context.Context, req *pb.GetFrameTimeMillisRequest) (*pb.GetFrameTimeMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *BackEventServer) GetFrameTimeMillis(_ context.Context, req *pb.GetFrame
 
 	result, err := mgr.GetFrameTimeMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFrameTimeMillisResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) GetProgress(_ context.Context, req *pb.GetProgressRequest) (*pb.GetProgressResponse, error) {
+func (s *BackEventServer) GetProgress(ctx context.Context, req *pb.GetProgressRequest) (*pb.GetProgressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *BackEventServer) GetProgress(_ context.Context, req *pb.GetProgressRequ
 
 	result, err := mgr.GetProgress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetProgressResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) GetSwipeEdge(_ context.Context, req *pb.GetSwipeEdgeRequest) (*pb.GetSwipeEdgeResponse, error) {
+func (s *BackEventServer) GetSwipeEdge(ctx context.Context, req *pb.GetSwipeEdgeRequest) (*pb.GetSwipeEdgeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *BackEventServer) GetSwipeEdge(_ context.Context, req *pb.GetSwipeEdgeRe
 
 	result, err := mgr.GetSwipeEdge()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSwipeEdgeResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) GetTouchX(_ context.Context, req *pb.GetTouchXRequest) (*pb.GetTouchXResponse, error) {
+func (s *BackEventServer) GetTouchX(ctx context.Context, req *pb.GetTouchXRequest) (*pb.GetTouchXResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,12 +104,12 @@ func (s *BackEventServer) GetTouchX(_ context.Context, req *pb.GetTouchXRequest)
 
 	result, err := mgr.GetTouchX()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTouchXResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) GetTouchY(_ context.Context, req *pb.GetTouchYRequest) (*pb.GetTouchYResponse, error) {
+func (s *BackEventServer) GetTouchY(ctx context.Context, req *pb.GetTouchYRequest) (*pb.GetTouchYResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -116,12 +118,12 @@ func (s *BackEventServer) GetTouchY(_ context.Context, req *pb.GetTouchYRequest)
 
 	result, err := mgr.GetTouchY()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTouchYResponse{Result: result}, nil
 }
 
-func (s *BackEventServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *BackEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -130,7 +132,7 @@ func (s *BackEventServer) ToString(_ context.Context, req *pb.ToStringRequest) (
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -142,22 +144,22 @@ type TrustedPresentationThresholdsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TrustedPresentationThresholdsServer) NewTrustedPresentationThresholds(_ context.Context, req *pb.NewTrustedPresentationThresholdsRequest) (*pb.NewTrustedPresentationThresholdsResponse, error) {
+func (s *TrustedPresentationThresholdsServer) NewTrustedPresentationThresholds(ctx context.Context, req *pb.NewTrustedPresentationThresholdsRequest) (*pb.NewTrustedPresentationThresholdsResponse, error) {
 	obj, err := jnipkg.NewTrustedPresentationThresholds(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTrustedPresentationThresholdsResponse{Result: handle}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) DescribeContents(_ context.Context, req *pb.TrustedPresentationThresholdsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *TrustedPresentationThresholdsServer) DescribeContents(ctx context.Context, req *pb.TrustedPresentationThresholdsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,12 +168,12 @@ func (s *TrustedPresentationThresholdsServer) DescribeContents(_ context.Context
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *TrustedPresentationThresholdsServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -180,12 +182,12 @@ func (s *TrustedPresentationThresholdsServer) Equals(_ context.Context, req *pb.
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) GetMinAlpha(_ context.Context, req *pb.GetMinAlphaRequest) (*pb.GetMinAlphaResponse, error) {
+func (s *TrustedPresentationThresholdsServer) GetMinAlpha(ctx context.Context, req *pb.GetMinAlphaRequest) (*pb.GetMinAlphaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -194,12 +196,12 @@ func (s *TrustedPresentationThresholdsServer) GetMinAlpha(_ context.Context, req
 
 	result, err := mgr.GetMinAlpha()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinAlphaResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) GetMinFractionRendered(_ context.Context, req *pb.GetMinFractionRenderedRequest) (*pb.GetMinFractionRenderedResponse, error) {
+func (s *TrustedPresentationThresholdsServer) GetMinFractionRendered(ctx context.Context, req *pb.GetMinFractionRenderedRequest) (*pb.GetMinFractionRenderedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -208,12 +210,12 @@ func (s *TrustedPresentationThresholdsServer) GetMinFractionRendered(_ context.C
 
 	result, err := mgr.GetMinFractionRendered()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinFractionRenderedResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) GetStabilityRequirementMillis(_ context.Context, req *pb.GetStabilityRequirementMillisRequest) (*pb.GetStabilityRequirementMillisResponse, error) {
+func (s *TrustedPresentationThresholdsServer) GetStabilityRequirementMillis(ctx context.Context, req *pb.GetStabilityRequirementMillisRequest) (*pb.GetStabilityRequirementMillisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -222,12 +224,12 @@ func (s *TrustedPresentationThresholdsServer) GetStabilityRequirementMillis(_ co
 
 	result, err := mgr.GetStabilityRequirementMillis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStabilityRequirementMillisResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) HashCode(_ context.Context, req *pb.TrustedPresentationThresholdsHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *TrustedPresentationThresholdsServer) HashCode(ctx context.Context, req *pb.TrustedPresentationThresholdsHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -236,12 +238,12 @@ func (s *TrustedPresentationThresholdsServer) HashCode(_ context.Context, req *p
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *TrustedPresentationThresholdsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -250,12 +252,12 @@ func (s *TrustedPresentationThresholdsServer) ToString(_ context.Context, req *p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *TrustedPresentationThresholdsServer) WriteToParcel(_ context.Context, req *pb.TrustedPresentationThresholdsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *TrustedPresentationThresholdsServer) WriteToParcel(ctx context.Context, req *pb.TrustedPresentationThresholdsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -263,7 +265,7 @@ func (s *TrustedPresentationThresholdsServer) WriteToParcel(_ context.Context, r
 	mgr := &jnipkg.TrustedPresentationThresholds{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -275,22 +277,22 @@ type SurfaceSyncGroupServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SurfaceSyncGroupServer) NewSurfaceSyncGroup(_ context.Context, req *pb.NewSurfaceSyncGroupRequest) (*pb.NewSurfaceSyncGroupResponse, error) {
+func (s *SurfaceSyncGroupServer) NewSurfaceSyncGroup(ctx context.Context, req *pb.NewSurfaceSyncGroupRequest) (*pb.NewSurfaceSyncGroupResponse, error) {
 	obj, err := jnipkg.NewSurfaceSyncGroup(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSurfaceSyncGroupResponse{Result: handle}, nil
 }
 
-func (s *SurfaceSyncGroupServer) Add2(_ context.Context, req *pb.Add2Request) (*pb.Add2Response, error) {
+func (s *SurfaceSyncGroupServer) Add2(ctx context.Context, req *pb.Add2Request) (*pb.Add2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -299,12 +301,12 @@ func (s *SurfaceSyncGroupServer) Add2(_ context.Context, req *pb.Add2Request) (*
 
 	result, err := mgr.Add2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Add2Response{Result: result}, nil
 }
 
-func (s *SurfaceSyncGroupServer) Add2_1(_ context.Context, req *pb.Add2_1Request) (*pb.Add2_1Response, error) {
+func (s *SurfaceSyncGroupServer) Add2_1(ctx context.Context, req *pb.Add2_1Request) (*pb.Add2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -313,12 +315,12 @@ func (s *SurfaceSyncGroupServer) Add2_1(_ context.Context, req *pb.Add2_1Request
 
 	result, err := mgr.Add2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Add2_1Response{Result: result}, nil
 }
 
-func (s *SurfaceSyncGroupServer) AddTransaction(_ context.Context, req *pb.AddTransactionRequest) (*pb.AddTransactionResponse, error) {
+func (s *SurfaceSyncGroupServer) AddTransaction(ctx context.Context, req *pb.AddTransactionRequest) (*pb.AddTransactionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -326,12 +328,12 @@ func (s *SurfaceSyncGroupServer) AddTransaction(_ context.Context, req *pb.AddTr
 	mgr := &jnipkg.SurfaceSyncGroup{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddTransaction(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddTransactionResponse{}, nil
 }
 
-func (s *SurfaceSyncGroupServer) MarkSyncReady(_ context.Context, req *pb.MarkSyncReadyRequest) (*pb.MarkSyncReadyResponse, error) {
+func (s *SurfaceSyncGroupServer) MarkSyncReady(ctx context.Context, req *pb.MarkSyncReadyRequest) (*pb.MarkSyncReadyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -339,7 +341,7 @@ func (s *SurfaceSyncGroupServer) MarkSyncReady(_ context.Context, req *pb.MarkSy
 	mgr := &jnipkg.SurfaceSyncGroup{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.MarkSyncReady(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MarkSyncReadyResponse{}, nil
 }

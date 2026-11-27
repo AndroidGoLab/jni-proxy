@@ -4,10 +4,12 @@ package datatypes
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/datatypes"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/health/connect/datatypes"
@@ -22,22 +24,22 @@ type ExerciseRouteServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ExerciseRouteServer) NewExerciseRoute(_ context.Context, req *pb.NewExerciseRouteRequest) (*pb.NewExerciseRouteResponse, error) {
+func (s *ExerciseRouteServer) NewExerciseRoute(ctx context.Context, req *pb.NewExerciseRouteRequest) (*pb.NewExerciseRouteResponse, error) {
 	obj, err := jnipkg.NewExerciseRoute(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewExerciseRouteResponse{Result: handle}, nil
 }
 
-func (s *ExerciseRouteServer) DescribeContents(_ context.Context, req *pb.ExerciseRouteDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ExerciseRouteServer) DescribeContents(ctx context.Context, req *pb.ExerciseRouteDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *ExerciseRouteServer) DescribeContents(_ context.Context, req *pb.Exerci
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ExerciseRouteServer) Equals(_ context.Context, req *pb.ExerciseRouteEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *ExerciseRouteServer) Equals(ctx context.Context, req *pb.ExerciseRouteEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *ExerciseRouteServer) Equals(_ context.Context, req *pb.ExerciseRouteEqu
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *ExerciseRouteServer) GetRouteLocations(_ context.Context, req *pb.GetRouteLocationsRequest) (*pb.GetRouteLocationsResponse, error) {
+func (s *ExerciseRouteServer) GetRouteLocations(ctx context.Context, req *pb.GetRouteLocationsRequest) (*pb.GetRouteLocationsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,21 +76,21 @@ func (s *ExerciseRouteServer) GetRouteLocations(_ context.Context, req *pb.GetRo
 
 	result, err := mgr.GetRouteLocations()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRouteLocationsResponse{Result: handle}, nil
 }
 
-func (s *ExerciseRouteServer) HashCode(_ context.Context, req *pb.ExerciseRouteHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *ExerciseRouteServer) HashCode(ctx context.Context, req *pb.ExerciseRouteHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *ExerciseRouteServer) HashCode(_ context.Context, req *pb.ExerciseRouteH
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *ExerciseRouteServer) WriteToParcel(_ context.Context, req *pb.ExerciseRouteWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ExerciseRouteServer) WriteToParcel(ctx context.Context, req *pb.ExerciseRouteWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -110,7 +112,7 @@ func (s *ExerciseRouteServer) WriteToParcel(_ context.Context, req *pb.ExerciseR
 	mgr := &jnipkg.ExerciseRoute{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

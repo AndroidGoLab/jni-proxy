@@ -4,10 +4,12 @@ package translation
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/translation"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/view/translation"
@@ -22,22 +24,22 @@ type SpecServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SpecServer) NewSpec(_ context.Context, req *pb.NewSpecRequest) (*pb.NewSpecResponse, error) {
+func (s *SpecServer) NewSpec(ctx context.Context, req *pb.NewSpecRequest) (*pb.NewSpecResponse, error) {
 	obj, err := jnipkg.NewSpec(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSpecResponse{Result: handle}, nil
 }
 
-func (s *SpecServer) DescribeContents(_ context.Context, req *pb.SpecDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SpecServer) DescribeContents(ctx context.Context, req *pb.SpecDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *SpecServer) DescribeContents(_ context.Context, req *pb.SpecDescribeCon
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SpecServer) Equals(_ context.Context, req *pb.SpecEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SpecServer) Equals(ctx context.Context, req *pb.SpecEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *SpecServer) Equals(_ context.Context, req *pb.SpecEqualsRequest) (*pb.E
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SpecServer) GetDataFormat(_ context.Context, req *pb.GetDataFormatRequest) (*pb.GetDataFormatResponse, error) {
+func (s *SpecServer) GetDataFormat(ctx context.Context, req *pb.GetDataFormatRequest) (*pb.GetDataFormatResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *SpecServer) GetDataFormat(_ context.Context, req *pb.GetDataFormatReque
 
 	result, err := mgr.GetDataFormat()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDataFormatResponse{Result: result}, nil
 }
 
-func (s *SpecServer) GetLocale(_ context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
+func (s *SpecServer) GetLocale(ctx context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,21 +90,21 @@ func (s *SpecServer) GetLocale(_ context.Context, req *pb.GetLocaleRequest) (*pb
 
 	result, err := mgr.GetLocale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLocaleResponse{Result: handle}, nil
 }
 
-func (s *SpecServer) HashCode(_ context.Context, req *pb.SpecHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *SpecServer) HashCode(ctx context.Context, req *pb.SpecHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,12 +113,12 @@ func (s *SpecServer) HashCode(_ context.Context, req *pb.SpecHashCodeRequest) (*
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SpecServer) ToString(_ context.Context, req *pb.SpecToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SpecServer) ToString(ctx context.Context, req *pb.SpecToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -125,12 +127,12 @@ func (s *SpecServer) ToString(_ context.Context, req *pb.SpecToStringRequest) (*
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SpecServer) WriteToParcel(_ context.Context, req *pb.SpecWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SpecServer) WriteToParcel(ctx context.Context, req *pb.SpecWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -138,7 +140,7 @@ func (s *SpecServer) WriteToParcel(_ context.Context, req *pb.SpecWriteToParcelR
 	mgr := &jnipkg.Spec{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

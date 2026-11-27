@@ -4,10 +4,12 @@ package observer
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/observer"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/appsearch/observer"
@@ -22,22 +24,22 @@ type DocumentChangeInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DocumentChangeInfoServer) NewDocumentChangeInfo(_ context.Context, req *pb.NewDocumentChangeInfoRequest) (*pb.NewDocumentChangeInfoResponse, error) {
+func (s *DocumentChangeInfoServer) NewDocumentChangeInfo(ctx context.Context, req *pb.NewDocumentChangeInfoRequest) (*pb.NewDocumentChangeInfoResponse, error) {
 	obj, err := jnipkg.NewDocumentChangeInfo(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDocumentChangeInfoResponse{Result: handle}, nil
 }
 
-func (s *DocumentChangeInfoServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *DocumentChangeInfoServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *DocumentChangeInfoServer) Equals(_ context.Context, req *pb.EqualsReque
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) GetChangedDocumentIds(_ context.Context, req *pb.GetChangedDocumentIdsRequest) (*pb.GetChangedDocumentIdsResponse, error) {
+func (s *DocumentChangeInfoServer) GetChangedDocumentIds(ctx context.Context, req *pb.GetChangedDocumentIdsRequest) (*pb.GetChangedDocumentIdsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *DocumentChangeInfoServer) GetChangedDocumentIds(_ context.Context, req 
 
 	result, err := mgr.GetChangedDocumentIds()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetChangedDocumentIdsResponse{Result: handle}, nil
 }
 
-func (s *DocumentChangeInfoServer) GetDatabaseName(_ context.Context, req *pb.GetDatabaseNameRequest) (*pb.GetDatabaseNameResponse, error) {
+func (s *DocumentChangeInfoServer) GetDatabaseName(ctx context.Context, req *pb.GetDatabaseNameRequest) (*pb.GetDatabaseNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,12 +85,12 @@ func (s *DocumentChangeInfoServer) GetDatabaseName(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetDatabaseName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDatabaseNameResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) GetNamespace(_ context.Context, req *pb.GetNamespaceRequest) (*pb.GetNamespaceResponse, error) {
+func (s *DocumentChangeInfoServer) GetNamespace(ctx context.Context, req *pb.GetNamespaceRequest) (*pb.GetNamespaceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *DocumentChangeInfoServer) GetNamespace(_ context.Context, req *pb.GetNa
 
 	result, err := mgr.GetNamespace()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNamespaceResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) GetPackageName(_ context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
+func (s *DocumentChangeInfoServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,12 +113,12 @@ func (s *DocumentChangeInfoServer) GetPackageName(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPackageNameResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) GetSchemaName(_ context.Context, req *pb.GetSchemaNameRequest) (*pb.GetSchemaNameResponse, error) {
+func (s *DocumentChangeInfoServer) GetSchemaName(ctx context.Context, req *pb.GetSchemaNameRequest) (*pb.GetSchemaNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -125,12 +127,12 @@ func (s *DocumentChangeInfoServer) GetSchemaName(_ context.Context, req *pb.GetS
 
 	result, err := mgr.GetSchemaName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSchemaNameResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *DocumentChangeInfoServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -139,12 +141,12 @@ func (s *DocumentChangeInfoServer) HashCode(_ context.Context, req *pb.HashCodeR
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DocumentChangeInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DocumentChangeInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -153,7 +155,7 @@ func (s *DocumentChangeInfoServer) ToString(_ context.Context, req *pb.ToStringR
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -165,22 +167,22 @@ type SchemaChangeInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SchemaChangeInfoServer) NewSchemaChangeInfo(_ context.Context, req *pb.NewSchemaChangeInfoRequest) (*pb.NewSchemaChangeInfoResponse, error) {
+func (s *SchemaChangeInfoServer) NewSchemaChangeInfo(ctx context.Context, req *pb.NewSchemaChangeInfoRequest) (*pb.NewSchemaChangeInfoResponse, error) {
 	obj, err := jnipkg.NewSchemaChangeInfo(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSchemaChangeInfoResponse{Result: handle}, nil
 }
 
-func (s *SchemaChangeInfoServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SchemaChangeInfoServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -189,12 +191,12 @@ func (s *SchemaChangeInfoServer) Equals(_ context.Context, req *pb.EqualsRequest
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SchemaChangeInfoServer) GetChangedSchemaNames(_ context.Context, req *pb.GetChangedSchemaNamesRequest) (*pb.GetChangedSchemaNamesResponse, error) {
+func (s *SchemaChangeInfoServer) GetChangedSchemaNames(ctx context.Context, req *pb.GetChangedSchemaNamesRequest) (*pb.GetChangedSchemaNamesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,21 +205,21 @@ func (s *SchemaChangeInfoServer) GetChangedSchemaNames(_ context.Context, req *p
 
 	result, err := mgr.GetChangedSchemaNames()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetChangedSchemaNamesResponse{Result: handle}, nil
 }
 
-func (s *SchemaChangeInfoServer) GetDatabaseName(_ context.Context, req *pb.GetDatabaseNameRequest) (*pb.GetDatabaseNameResponse, error) {
+func (s *SchemaChangeInfoServer) GetDatabaseName(ctx context.Context, req *pb.GetDatabaseNameRequest) (*pb.GetDatabaseNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -226,12 +228,12 @@ func (s *SchemaChangeInfoServer) GetDatabaseName(_ context.Context, req *pb.GetD
 
 	result, err := mgr.GetDatabaseName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDatabaseNameResponse{Result: result}, nil
 }
 
-func (s *SchemaChangeInfoServer) GetPackageName(_ context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
+func (s *SchemaChangeInfoServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -240,12 +242,12 @@ func (s *SchemaChangeInfoServer) GetPackageName(_ context.Context, req *pb.GetPa
 
 	result, err := mgr.GetPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPackageNameResponse{Result: result}, nil
 }
 
-func (s *SchemaChangeInfoServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *SchemaChangeInfoServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -254,12 +256,12 @@ func (s *SchemaChangeInfoServer) HashCode(_ context.Context, req *pb.HashCodeReq
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SchemaChangeInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SchemaChangeInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -268,7 +270,7 @@ func (s *SchemaChangeInfoServer) ToString(_ context.Context, req *pb.ToStringReq
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

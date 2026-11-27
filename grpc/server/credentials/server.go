@@ -4,13 +4,13 @@ package credentials
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/credentials"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/credentials"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // CredentialManagerServer implements pb.CredentialManagerServiceServer.
@@ -20,42 +20,42 @@ type CredentialManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CredentialManagerServer) IsEnabledCredentialProviderService(_ context.Context, req *pb.IsEnabledCredentialProviderServiceRequest) (*pb.IsEnabledCredentialProviderServiceResponse, error) {
+func (s *CredentialManagerServer) IsEnabledCredentialProviderService(ctx context.Context, req *pb.IsEnabledCredentialProviderServiceRequest) (*pb.IsEnabledCredentialProviderServiceResponse, error) {
 	mgr, err := jnipkg.NewCredentialManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEnabledCredentialProviderService(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnabledCredentialProviderServiceResponse{Result: result}, nil
 }
 
-func (s *CredentialManagerServer) RegisterCredentialDescription(_ context.Context, req *pb.RegisterCredentialDescriptionRequest) (*pb.RegisterCredentialDescriptionResponse, error) {
+func (s *CredentialManagerServer) RegisterCredentialDescription(ctx context.Context, req *pb.RegisterCredentialDescriptionRequest) (*pb.RegisterCredentialDescriptionResponse, error) {
 	mgr, err := jnipkg.NewCredentialManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterCredentialDescription(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterCredentialDescriptionResponse{}, nil
 }
 
-func (s *CredentialManagerServer) UnregisterCredentialDescription(_ context.Context, req *pb.UnregisterCredentialDescriptionRequest) (*pb.UnregisterCredentialDescriptionResponse, error) {
+func (s *CredentialManagerServer) UnregisterCredentialDescription(ctx context.Context, req *pb.UnregisterCredentialDescriptionRequest) (*pb.UnregisterCredentialDescriptionResponse, error) {
 	mgr, err := jnipkg.NewCredentialManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterCredentialDescription(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCredentialDescriptionResponse{}, nil
 }

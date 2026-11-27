@@ -4,13 +4,13 @@ package nsd
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/nsd"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/nsd"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -20,171 +20,171 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) DiscoverServices3(_ context.Context, req *pb.DiscoverServices3Request) (*pb.DiscoverServices3Response, error) {
+func (s *ManagerServer) DiscoverServices3(ctx context.Context, req *pb.DiscoverServices3Request) (*pb.DiscoverServices3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverServices3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices3Response{}, nil
 }
 
-func (s *ManagerServer) DiscoverServices5_1(_ context.Context, req *pb.DiscoverServices5_1Request) (*pb.DiscoverServices5_1Response, error) {
+func (s *ManagerServer) DiscoverServices5_1(ctx context.Context, req *pb.DiscoverServices5_1Request) (*pb.DiscoverServices5_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverServices5_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices5_1Response{}, nil
 }
 
-func (s *ManagerServer) DiscoverServices5_2(_ context.Context, req *pb.DiscoverServices5_2Request) (*pb.DiscoverServices5_2Response, error) {
+func (s *ManagerServer) DiscoverServices5_2(ctx context.Context, req *pb.DiscoverServices5_2Request) (*pb.DiscoverServices5_2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverServices5_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices5_2Response{}, nil
 }
 
-func (s *ManagerServer) DiscoverServices3_3(_ context.Context, req *pb.DiscoverServices3_3Request) (*pb.DiscoverServices3_3Response, error) {
+func (s *ManagerServer) DiscoverServices3_3(ctx context.Context, req *pb.DiscoverServices3_3Request) (*pb.DiscoverServices3_3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DiscoverServices3_3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices3_3Response{}, nil
 }
 
-func (s *ManagerServer) RegisterService3(_ context.Context, req *pb.RegisterService3Request) (*pb.RegisterService3Response, error) {
+func (s *ManagerServer) RegisterService3(ctx context.Context, req *pb.RegisterService3Request) (*pb.RegisterService3Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterService3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterService3Response{}, nil
 }
 
-func (s *ManagerServer) RegisterService4_1(_ context.Context, req *pb.RegisterService4_1Request) (*pb.RegisterService4_1Response, error) {
+func (s *ManagerServer) RegisterService4_1(ctx context.Context, req *pb.RegisterService4_1Request) (*pb.RegisterService4_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterService4_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterService4_1Response{}, nil
 }
 
-func (s *ManagerServer) RegisterServiceInfoCallback(_ context.Context, req *pb.RegisterServiceInfoCallbackRequest) (*pb.RegisterServiceInfoCallbackResponse, error) {
+func (s *ManagerServer) RegisterServiceInfoCallback(ctx context.Context, req *pb.RegisterServiceInfoCallbackRequest) (*pb.RegisterServiceInfoCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterServiceInfoCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterServiceInfoCallbackResponse{}, nil
 }
 
-func (s *ManagerServer) ResolveService2(_ context.Context, req *pb.ResolveService2Request) (*pb.ResolveService2Response, error) {
+func (s *ManagerServer) ResolveService2(ctx context.Context, req *pb.ResolveService2Request) (*pb.ResolveService2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ResolveService2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResolveService2Response{}, nil
 }
 
-func (s *ManagerServer) ResolveService3_1(_ context.Context, req *pb.ResolveService3_1Request) (*pb.ResolveService3_1Response, error) {
+func (s *ManagerServer) ResolveService3_1(ctx context.Context, req *pb.ResolveService3_1Request) (*pb.ResolveService3_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ResolveService3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResolveService3_1Response{}, nil
 }
 
-func (s *ManagerServer) StopServiceDiscovery(_ context.Context, req *pb.StopServiceDiscoveryRequest) (*pb.StopServiceDiscoveryResponse, error) {
+func (s *ManagerServer) StopServiceDiscovery(ctx context.Context, req *pb.StopServiceDiscoveryRequest) (*pb.StopServiceDiscoveryResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StopServiceDiscovery(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopServiceDiscoveryResponse{}, nil
 }
 
-func (s *ManagerServer) StopServiceResolution(_ context.Context, req *pb.StopServiceResolutionRequest) (*pb.StopServiceResolutionResponse, error) {
+func (s *ManagerServer) StopServiceResolution(ctx context.Context, req *pb.StopServiceResolutionRequest) (*pb.StopServiceResolutionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StopServiceResolution(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopServiceResolutionResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterService(_ context.Context, req *pb.UnregisterServiceRequest) (*pb.UnregisterServiceResponse, error) {
+func (s *ManagerServer) UnregisterService(ctx context.Context, req *pb.UnregisterServiceRequest) (*pb.UnregisterServiceResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterService(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterServiceResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterServiceInfoCallback(_ context.Context, req *pb.UnregisterServiceInfoCallbackRequest) (*pb.UnregisterServiceInfoCallbackResponse, error) {
+func (s *ManagerServer) UnregisterServiceInfoCallback(ctx context.Context, req *pb.UnregisterServiceInfoCallbackRequest) (*pb.UnregisterServiceInfoCallbackResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterServiceInfoCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterServiceInfoCallbackResponse{}, nil
 }

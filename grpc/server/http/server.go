@@ -4,10 +4,12 @@ package http
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/http"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/http"
@@ -22,22 +24,22 @@ type X509TrustManagerExtensionsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *X509TrustManagerExtensionsServer) NewX509TrustManagerExtensions(_ context.Context, req *pb.NewX509TrustManagerExtensionsRequest) (*pb.NewX509TrustManagerExtensionsResponse, error) {
+func (s *X509TrustManagerExtensionsServer) NewX509TrustManagerExtensions(ctx context.Context, req *pb.NewX509TrustManagerExtensionsRequest) (*pb.NewX509TrustManagerExtensionsResponse, error) {
 	obj, err := jnipkg.NewX509TrustManagerExtensions(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewX509TrustManagerExtensionsResponse{Result: handle}, nil
 }
 
-func (s *X509TrustManagerExtensionsServer) CheckServerTrusted5(_ context.Context, req *pb.CheckServerTrusted5Request) (*pb.CheckServerTrusted5Response, error) {
+func (s *X509TrustManagerExtensionsServer) CheckServerTrusted5(ctx context.Context, req *pb.CheckServerTrusted5Request) (*pb.CheckServerTrusted5Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *X509TrustManagerExtensionsServer) CheckServerTrusted5(_ context.Context
 
 	result, err := mgr.CheckServerTrusted5(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CheckServerTrusted5Response{Result: handle}, nil
 }
 
-func (s *X509TrustManagerExtensionsServer) CheckServerTrusted3_1(_ context.Context, req *pb.CheckServerTrusted3_1Request) (*pb.CheckServerTrusted3_1Response, error) {
+func (s *X509TrustManagerExtensionsServer) CheckServerTrusted3_1(ctx context.Context, req *pb.CheckServerTrusted3_1Request) (*pb.CheckServerTrusted3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,21 +71,21 @@ func (s *X509TrustManagerExtensionsServer) CheckServerTrusted3_1(_ context.Conte
 
 	result, err := mgr.CheckServerTrusted3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CheckServerTrusted3_1Response{Result: handle}, nil
 }
 
-func (s *X509TrustManagerExtensionsServer) IsSameTrustConfiguration(_ context.Context, req *pb.IsSameTrustConfigurationRequest) (*pb.IsSameTrustConfigurationResponse, error) {
+func (s *X509TrustManagerExtensionsServer) IsSameTrustConfiguration(ctx context.Context, req *pb.IsSameTrustConfigurationRequest) (*pb.IsSameTrustConfigurationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -92,12 +94,12 @@ func (s *X509TrustManagerExtensionsServer) IsSameTrustConfiguration(_ context.Co
 
 	result, err := mgr.IsSameTrustConfiguration(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSameTrustConfigurationResponse{Result: result}, nil
 }
 
-func (s *X509TrustManagerExtensionsServer) IsUserAddedCertificate(_ context.Context, req *pb.IsUserAddedCertificateRequest) (*pb.IsUserAddedCertificateResponse, error) {
+func (s *X509TrustManagerExtensionsServer) IsUserAddedCertificate(ctx context.Context, req *pb.IsUserAddedCertificateRequest) (*pb.IsUserAddedCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,7 +108,7 @@ func (s *X509TrustManagerExtensionsServer) IsUserAddedCertificate(_ context.Cont
 
 	result, err := mgr.IsUserAddedCertificate(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsUserAddedCertificateResponse{Result: result}, nil
 }
@@ -118,22 +120,22 @@ type SslErrorServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SslErrorServer) NewSslError(_ context.Context, req *pb.NewSslErrorRequest) (*pb.NewSslErrorResponse, error) {
+func (s *SslErrorServer) NewSslError(ctx context.Context, req *pb.NewSslErrorRequest) (*pb.NewSslErrorResponse, error) {
 	obj, err := jnipkg.NewSslError(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSslErrorResponse{Result: handle}, nil
 }
 
-func (s *SslErrorServer) AddError(_ context.Context, req *pb.AddErrorRequest) (*pb.AddErrorResponse, error) {
+func (s *SslErrorServer) AddError(ctx context.Context, req *pb.AddErrorRequest) (*pb.AddErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -142,12 +144,12 @@ func (s *SslErrorServer) AddError(_ context.Context, req *pb.AddErrorRequest) (*
 
 	result, err := mgr.AddError(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddErrorResponse{Result: result}, nil
 }
 
-func (s *SslErrorServer) GetCertificate(_ context.Context, req *pb.GetCertificateRequest) (*pb.GetCertificateResponse, error) {
+func (s *SslErrorServer) GetCertificate(ctx context.Context, req *pb.GetCertificateRequest) (*pb.GetCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -156,21 +158,21 @@ func (s *SslErrorServer) GetCertificate(_ context.Context, req *pb.GetCertificat
 
 	result, err := mgr.GetCertificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCertificateResponse{Result: handle}, nil
 }
 
-func (s *SslErrorServer) GetPrimaryError(_ context.Context, req *pb.GetPrimaryErrorRequest) (*pb.GetPrimaryErrorResponse, error) {
+func (s *SslErrorServer) GetPrimaryError(ctx context.Context, req *pb.GetPrimaryErrorRequest) (*pb.GetPrimaryErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -179,12 +181,12 @@ func (s *SslErrorServer) GetPrimaryError(_ context.Context, req *pb.GetPrimaryEr
 
 	result, err := mgr.GetPrimaryError()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPrimaryErrorResponse{Result: result}, nil
 }
 
-func (s *SslErrorServer) GetUrl(_ context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
+func (s *SslErrorServer) GetUrl(ctx context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -193,12 +195,12 @@ func (s *SslErrorServer) GetUrl(_ context.Context, req *pb.GetUrlRequest) (*pb.G
 
 	result, err := mgr.GetUrl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUrlResponse{Result: result}, nil
 }
 
-func (s *SslErrorServer) HasError(_ context.Context, req *pb.HasErrorRequest) (*pb.HasErrorResponse, error) {
+func (s *SslErrorServer) HasError(ctx context.Context, req *pb.HasErrorRequest) (*pb.HasErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -207,12 +209,12 @@ func (s *SslErrorServer) HasError(_ context.Context, req *pb.HasErrorRequest) (*
 
 	result, err := mgr.HasError(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasErrorResponse{Result: result}, nil
 }
 
-func (s *SslErrorServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SslErrorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -221,7 +223,7 @@ func (s *SslErrorServer) ToString(_ context.Context, req *pb.ToStringRequest) (*
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -233,22 +235,22 @@ type SslCertificateServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SslCertificateServer) NewSslCertificate(_ context.Context, req *pb.NewSslCertificateRequest) (*pb.NewSslCertificateResponse, error) {
+func (s *SslCertificateServer) NewSslCertificate(ctx context.Context, req *pb.NewSslCertificateRequest) (*pb.NewSslCertificateResponse, error) {
 	obj, err := jnipkg.NewSslCertificate(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSslCertificateResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) GetIssuedBy(_ context.Context, req *pb.GetIssuedByRequest) (*pb.GetIssuedByResponse, error) {
+func (s *SslCertificateServer) GetIssuedBy(ctx context.Context, req *pb.GetIssuedByRequest) (*pb.GetIssuedByResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -257,21 +259,21 @@ func (s *SslCertificateServer) GetIssuedBy(_ context.Context, req *pb.GetIssuedB
 
 	result, err := mgr.GetIssuedBy()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIssuedByResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) GetIssuedTo(_ context.Context, req *pb.GetIssuedToRequest) (*pb.GetIssuedToResponse, error) {
+func (s *SslCertificateServer) GetIssuedTo(ctx context.Context, req *pb.GetIssuedToRequest) (*pb.GetIssuedToResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -280,21 +282,21 @@ func (s *SslCertificateServer) GetIssuedTo(_ context.Context, req *pb.GetIssuedT
 
 	result, err := mgr.GetIssuedTo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIssuedToResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) GetValidNotAfter(_ context.Context, req *pb.GetValidNotAfterRequest) (*pb.GetValidNotAfterResponse, error) {
+func (s *SslCertificateServer) GetValidNotAfter(ctx context.Context, req *pb.GetValidNotAfterRequest) (*pb.GetValidNotAfterResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -303,12 +305,12 @@ func (s *SslCertificateServer) GetValidNotAfter(_ context.Context, req *pb.GetVa
 
 	result, err := mgr.GetValidNotAfter()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetValidNotAfterResponse{Result: result}, nil
 }
 
-func (s *SslCertificateServer) GetValidNotAfterDate(_ context.Context, req *pb.GetValidNotAfterDateRequest) (*pb.GetValidNotAfterDateResponse, error) {
+func (s *SslCertificateServer) GetValidNotAfterDate(ctx context.Context, req *pb.GetValidNotAfterDateRequest) (*pb.GetValidNotAfterDateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -317,21 +319,21 @@ func (s *SslCertificateServer) GetValidNotAfterDate(_ context.Context, req *pb.G
 
 	result, err := mgr.GetValidNotAfterDate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetValidNotAfterDateResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) GetValidNotBefore(_ context.Context, req *pb.GetValidNotBeforeRequest) (*pb.GetValidNotBeforeResponse, error) {
+func (s *SslCertificateServer) GetValidNotBefore(ctx context.Context, req *pb.GetValidNotBeforeRequest) (*pb.GetValidNotBeforeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -340,12 +342,12 @@ func (s *SslCertificateServer) GetValidNotBefore(_ context.Context, req *pb.GetV
 
 	result, err := mgr.GetValidNotBefore()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetValidNotBeforeResponse{Result: result}, nil
 }
 
-func (s *SslCertificateServer) GetValidNotBeforeDate(_ context.Context, req *pb.GetValidNotBeforeDateRequest) (*pb.GetValidNotBeforeDateResponse, error) {
+func (s *SslCertificateServer) GetValidNotBeforeDate(ctx context.Context, req *pb.GetValidNotBeforeDateRequest) (*pb.GetValidNotBeforeDateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -354,21 +356,21 @@ func (s *SslCertificateServer) GetValidNotBeforeDate(_ context.Context, req *pb.
 
 	result, err := mgr.GetValidNotBeforeDate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetValidNotBeforeDateResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) GetX509Certificate(_ context.Context, req *pb.GetX509CertificateRequest) (*pb.GetX509CertificateResponse, error) {
+func (s *SslCertificateServer) GetX509Certificate(ctx context.Context, req *pb.GetX509CertificateRequest) (*pb.GetX509CertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -377,21 +379,21 @@ func (s *SslCertificateServer) GetX509Certificate(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetX509Certificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetX509CertificateResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SslCertificateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -400,12 +402,12 @@ func (s *SslCertificateServer) ToString(_ context.Context, req *pb.ToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SslCertificateServer) RestoreState(_ context.Context, req *pb.RestoreStateRequest) (*pb.RestoreStateResponse, error) {
+func (s *SslCertificateServer) RestoreState(ctx context.Context, req *pb.RestoreStateRequest) (*pb.RestoreStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -414,21 +416,21 @@ func (s *SslCertificateServer) RestoreState(_ context.Context, req *pb.RestoreSt
 
 	result, err := mgr.RestoreState(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RestoreStateResponse{Result: handle}, nil
 }
 
-func (s *SslCertificateServer) SaveState(_ context.Context, req *pb.SaveStateRequest) (*pb.SaveStateResponse, error) {
+func (s *SslCertificateServer) SaveState(ctx context.Context, req *pb.SaveStateRequest) (*pb.SaveStateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -437,15 +439,15 @@ func (s *SslCertificateServer) SaveState(_ context.Context, req *pb.SaveStateReq
 
 	result, err := mgr.SaveState(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SaveStateResponse{Result: handle}, nil

@@ -4,10 +4,12 @@ package voice
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/voice"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/voice"
@@ -22,22 +24,22 @@ type InteractionServiceServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InteractionServiceServer) NewInteractionService(_ context.Context, req *pb.NewInteractionServiceRequest) (*pb.NewInteractionServiceResponse, error) {
+func (s *InteractionServiceServer) NewInteractionService(ctx context.Context, req *pb.NewInteractionServiceRequest) (*pb.NewInteractionServiceResponse, error) {
 	obj, err := jnipkg.NewInteractionService(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInteractionServiceResponse{Result: handle}, nil
 }
 
-func (s *InteractionServiceServer) GetDisabledShowContext(_ context.Context, req *pb.GetDisabledShowContextRequest) (*pb.GetDisabledShowContextResponse, error) {
+func (s *InteractionServiceServer) GetDisabledShowContext(ctx context.Context, req *pb.GetDisabledShowContextRequest) (*pb.GetDisabledShowContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *InteractionServiceServer) GetDisabledShowContext(_ context.Context, req
 
 	result, err := mgr.GetDisabledShowContext()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisabledShowContextResponse{Result: result}, nil
 }
 
-func (s *InteractionServiceServer) OnBind(_ context.Context, req *pb.InteractionServiceOnBindRequest) (*pb.OnBindResponse, error) {
+func (s *InteractionServiceServer) OnBind(ctx context.Context, req *pb.InteractionServiceOnBindRequest) (*pb.OnBindResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *InteractionServiceServer) OnBind(_ context.Context, req *pb.Interaction
 
 	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnBindResponse{Result: handle}, nil
 }
 
-func (s *InteractionServiceServer) OnLaunchVoiceAssistFromKeyguard(_ context.Context, req *pb.OnLaunchVoiceAssistFromKeyguardRequest) (*pb.OnLaunchVoiceAssistFromKeyguardResponse, error) {
+func (s *InteractionServiceServer) OnLaunchVoiceAssistFromKeyguard(ctx context.Context, req *pb.OnLaunchVoiceAssistFromKeyguardRequest) (*pb.OnLaunchVoiceAssistFromKeyguardResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -82,12 +84,12 @@ func (s *InteractionServiceServer) OnLaunchVoiceAssistFromKeyguard(_ context.Con
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLaunchVoiceAssistFromKeyguard(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLaunchVoiceAssistFromKeyguardResponse{}, nil
 }
 
-func (s *InteractionServiceServer) OnPrepareToShowSession(_ context.Context, req *pb.OnPrepareToShowSessionRequest) (*pb.OnPrepareToShowSessionResponse, error) {
+func (s *InteractionServiceServer) OnPrepareToShowSession(ctx context.Context, req *pb.OnPrepareToShowSessionRequest) (*pb.OnPrepareToShowSessionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -95,12 +97,12 @@ func (s *InteractionServiceServer) OnPrepareToShowSession(_ context.Context, req
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPrepareToShowSession(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPrepareToShowSessionResponse{}, nil
 }
 
-func (s *InteractionServiceServer) OnReady(_ context.Context, req *pb.OnReadyRequest) (*pb.OnReadyResponse, error) {
+func (s *InteractionServiceServer) OnReady(ctx context.Context, req *pb.OnReadyRequest) (*pb.OnReadyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -108,12 +110,12 @@ func (s *InteractionServiceServer) OnReady(_ context.Context, req *pb.OnReadyReq
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReady(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReadyResponse{}, nil
 }
 
-func (s *InteractionServiceServer) OnShowSessionFailed(_ context.Context, req *pb.OnShowSessionFailedRequest) (*pb.OnShowSessionFailedResponse, error) {
+func (s *InteractionServiceServer) OnShowSessionFailed(ctx context.Context, req *pb.OnShowSessionFailedRequest) (*pb.OnShowSessionFailedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -121,12 +123,12 @@ func (s *InteractionServiceServer) OnShowSessionFailed(_ context.Context, req *p
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnShowSessionFailed(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShowSessionFailedResponse{}, nil
 }
 
-func (s *InteractionServiceServer) OnShutdown(_ context.Context, req *pb.OnShutdownRequest) (*pb.OnShutdownResponse, error) {
+func (s *InteractionServiceServer) OnShutdown(ctx context.Context, req *pb.OnShutdownRequest) (*pb.OnShutdownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *InteractionServiceServer) OnShutdown(_ context.Context, req *pb.OnShutd
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnShutdown(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShutdownResponse{}, nil
 }
 
-func (s *InteractionServiceServer) SetDisabledShowContext(_ context.Context, req *pb.SetDisabledShowContextRequest) (*pb.SetDisabledShowContextResponse, error) {
+func (s *InteractionServiceServer) SetDisabledShowContext(ctx context.Context, req *pb.SetDisabledShowContextRequest) (*pb.SetDisabledShowContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -147,12 +149,12 @@ func (s *InteractionServiceServer) SetDisabledShowContext(_ context.Context, req
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDisabledShowContext(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDisabledShowContextResponse{}, nil
 }
 
-func (s *InteractionServiceServer) SetUiHints(_ context.Context, req *pb.SetUiHintsRequest) (*pb.SetUiHintsResponse, error) {
+func (s *InteractionServiceServer) SetUiHints(ctx context.Context, req *pb.SetUiHintsRequest) (*pb.SetUiHintsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -160,12 +162,12 @@ func (s *InteractionServiceServer) SetUiHints(_ context.Context, req *pb.SetUiHi
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetUiHints(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUiHintsResponse{}, nil
 }
 
-func (s *InteractionServiceServer) ShowSession(_ context.Context, req *pb.ShowSessionRequest) (*pb.ShowSessionResponse, error) {
+func (s *InteractionServiceServer) ShowSession(ctx context.Context, req *pb.ShowSessionRequest) (*pb.ShowSessionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -173,12 +175,12 @@ func (s *InteractionServiceServer) ShowSession(_ context.Context, req *pb.ShowSe
 	mgr := &jnipkg.InteractionService{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ShowSession(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowSessionResponse{}, nil
 }
 
-func (s *InteractionServiceServer) IsActiveService(_ context.Context, req *pb.IsActiveServiceRequest) (*pb.IsActiveServiceResponse, error) {
+func (s *InteractionServiceServer) IsActiveService(ctx context.Context, req *pb.IsActiveServiceRequest) (*pb.IsActiveServiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -187,7 +189,7 @@ func (s *InteractionServiceServer) IsActiveService(_ context.Context, req *pb.Is
 
 	result, err := mgr.IsActiveService(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsActiveServiceResponse{Result: result}, nil
 }
@@ -199,22 +201,22 @@ type InteractionSessionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InteractionSessionServer) NewInteractionSession(_ context.Context, req *pb.NewInteractionSessionRequest) (*pb.NewInteractionSessionResponse, error) {
+func (s *InteractionSessionServer) NewInteractionSession(ctx context.Context, req *pb.NewInteractionSessionRequest) (*pb.NewInteractionSessionResponse, error) {
 	obj, err := jnipkg.NewInteractionSession(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInteractionSessionResponse{Result: handle}, nil
 }
 
-func (s *InteractionSessionServer) CloseSystemDialogs(_ context.Context, req *pb.CloseSystemDialogsRequest) (*pb.CloseSystemDialogsResponse, error) {
+func (s *InteractionSessionServer) CloseSystemDialogs(ctx context.Context, req *pb.CloseSystemDialogsRequest) (*pb.CloseSystemDialogsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -222,12 +224,12 @@ func (s *InteractionSessionServer) CloseSystemDialogs(_ context.Context, req *pb
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.CloseSystemDialogs(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseSystemDialogsResponse{}, nil
 }
 
-func (s *InteractionSessionServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
+func (s *InteractionSessionServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -235,12 +237,12 @@ func (s *InteractionSessionServer) Dump(_ context.Context, req *pb.DumpRequest) 
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
-func (s *InteractionSessionServer) Finish(_ context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
+func (s *InteractionSessionServer) Finish(ctx context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -248,12 +250,12 @@ func (s *InteractionSessionServer) Finish(_ context.Context, req *pb.FinishReque
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Finish(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishResponse{}, nil
 }
 
-func (s *InteractionSessionServer) GetContext(_ context.Context, req *pb.GetContextRequest) (*pb.GetContextResponse, error) {
+func (s *InteractionSessionServer) GetContext(ctx context.Context, req *pb.GetContextRequest) (*pb.GetContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -262,21 +264,21 @@ func (s *InteractionSessionServer) GetContext(_ context.Context, req *pb.GetCont
 
 	result, err := mgr.GetContext()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetContextResponse{Result: handle}, nil
 }
 
-func (s *InteractionSessionServer) GetDisabledShowContext(_ context.Context, req *pb.GetDisabledShowContextRequest) (*pb.GetDisabledShowContextResponse, error) {
+func (s *InteractionSessionServer) GetDisabledShowContext(ctx context.Context, req *pb.GetDisabledShowContextRequest) (*pb.GetDisabledShowContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -285,12 +287,12 @@ func (s *InteractionSessionServer) GetDisabledShowContext(_ context.Context, req
 
 	result, err := mgr.GetDisabledShowContext()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisabledShowContextResponse{Result: result}, nil
 }
 
-func (s *InteractionSessionServer) GetLayoutInflater(_ context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
+func (s *InteractionSessionServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -299,21 +301,21 @@ func (s *InteractionSessionServer) GetLayoutInflater(_ context.Context, req *pb.
 
 	result, err := mgr.GetLayoutInflater()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLayoutInflaterResponse{Result: handle}, nil
 }
 
-func (s *InteractionSessionServer) GetUserDisabledShowContext(_ context.Context, req *pb.GetUserDisabledShowContextRequest) (*pb.GetUserDisabledShowContextResponse, error) {
+func (s *InteractionSessionServer) GetUserDisabledShowContext(ctx context.Context, req *pb.GetUserDisabledShowContextRequest) (*pb.GetUserDisabledShowContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -322,12 +324,12 @@ func (s *InteractionSessionServer) GetUserDisabledShowContext(_ context.Context,
 
 	result, err := mgr.GetUserDisabledShowContext()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUserDisabledShowContextResponse{Result: result}, nil
 }
 
-func (s *InteractionSessionServer) GetWindow(_ context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
+func (s *InteractionSessionServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -336,21 +338,21 @@ func (s *InteractionSessionServer) GetWindow(_ context.Context, req *pb.GetWindo
 
 	result, err := mgr.GetWindow()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWindowResponse{Result: handle}, nil
 }
 
-func (s *InteractionSessionServer) Hide(_ context.Context, req *pb.HideRequest) (*pb.HideResponse, error) {
+func (s *InteractionSessionServer) Hide(ctx context.Context, req *pb.HideRequest) (*pb.HideResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -358,12 +360,12 @@ func (s *InteractionSessionServer) Hide(_ context.Context, req *pb.HideRequest) 
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Hide(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HideResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnAssistStructureFailure(_ context.Context, req *pb.OnAssistStructureFailureRequest) (*pb.OnAssistStructureFailureResponse, error) {
+func (s *InteractionSessionServer) OnAssistStructureFailure(ctx context.Context, req *pb.OnAssistStructureFailureRequest) (*pb.OnAssistStructureFailureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -371,12 +373,12 @@ func (s *InteractionSessionServer) OnAssistStructureFailure(_ context.Context, r
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnAssistStructureFailure(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAssistStructureFailureResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnBackPressed(_ context.Context, req *pb.OnBackPressedRequest) (*pb.OnBackPressedResponse, error) {
+func (s *InteractionSessionServer) OnBackPressed(ctx context.Context, req *pb.OnBackPressedRequest) (*pb.OnBackPressedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -384,12 +386,12 @@ func (s *InteractionSessionServer) OnBackPressed(_ context.Context, req *pb.OnBa
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnBackPressed(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBackPressedResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnCancelRequest(_ context.Context, req *pb.OnCancelRequestRequest) (*pb.OnCancelRequestResponse, error) {
+func (s *InteractionSessionServer) OnCancelRequest(ctx context.Context, req *pb.OnCancelRequestRequest) (*pb.OnCancelRequestResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -397,12 +399,12 @@ func (s *InteractionSessionServer) OnCancelRequest(_ context.Context, req *pb.On
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCancelRequest(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCancelRequestResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnCloseSystemDialogs(_ context.Context, req *pb.OnCloseSystemDialogsRequest) (*pb.OnCloseSystemDialogsResponse, error) {
+func (s *InteractionSessionServer) OnCloseSystemDialogs(ctx context.Context, req *pb.OnCloseSystemDialogsRequest) (*pb.OnCloseSystemDialogsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -410,12 +412,12 @@ func (s *InteractionSessionServer) OnCloseSystemDialogs(_ context.Context, req *
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCloseSystemDialogs(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCloseSystemDialogsResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnComputeInsets(_ context.Context, req *pb.OnComputeInsetsRequest) (*pb.OnComputeInsetsResponse, error) {
+func (s *InteractionSessionServer) OnComputeInsets(ctx context.Context, req *pb.OnComputeInsetsRequest) (*pb.OnComputeInsetsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -423,12 +425,12 @@ func (s *InteractionSessionServer) OnComputeInsets(_ context.Context, req *pb.On
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnComputeInsets(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnComputeInsetsResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnConfigurationChanged(_ context.Context, req *pb.InteractionSessionOnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
+func (s *InteractionSessionServer) OnConfigurationChanged(ctx context.Context, req *pb.InteractionSessionOnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -436,12 +438,12 @@ func (s *InteractionSessionServer) OnConfigurationChanged(_ context.Context, req
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConfigurationChangedResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnCreate(_ context.Context, req *pb.InteractionSessionOnCreateRequest) (*pb.OnCreateResponse, error) {
+func (s *InteractionSessionServer) OnCreate(ctx context.Context, req *pb.InteractionSessionOnCreateRequest) (*pb.OnCreateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -449,12 +451,12 @@ func (s *InteractionSessionServer) OnCreate(_ context.Context, req *pb.Interacti
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnCreate(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnCreateContentView(_ context.Context, req *pb.OnCreateContentViewRequest) (*pb.OnCreateContentViewResponse, error) {
+func (s *InteractionSessionServer) OnCreateContentView(ctx context.Context, req *pb.OnCreateContentViewRequest) (*pb.OnCreateContentViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -463,21 +465,21 @@ func (s *InteractionSessionServer) OnCreateContentView(_ context.Context, req *p
 
 	result, err := mgr.OnCreateContentView()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnCreateContentViewResponse{Result: handle}, nil
 }
 
-func (s *InteractionSessionServer) OnDestroy(_ context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
+func (s *InteractionSessionServer) OnDestroy(ctx context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -485,12 +487,12 @@ func (s *InteractionSessionServer) OnDestroy(_ context.Context, req *pb.OnDestro
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDestroy(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDestroyResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnDirectActionsInvalidated(_ context.Context, req *pb.OnDirectActionsInvalidatedRequest) (*pb.OnDirectActionsInvalidatedResponse, error) {
+func (s *InteractionSessionServer) OnDirectActionsInvalidated(ctx context.Context, req *pb.OnDirectActionsInvalidatedRequest) (*pb.OnDirectActionsInvalidatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -498,12 +500,12 @@ func (s *InteractionSessionServer) OnDirectActionsInvalidated(_ context.Context,
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDirectActionsInvalidated(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDirectActionsInvalidatedResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnGetSupportedCommands(_ context.Context, req *pb.OnGetSupportedCommandsRequest) (*pb.OnGetSupportedCommandsResponse, error) {
+func (s *InteractionSessionServer) OnGetSupportedCommands(ctx context.Context, req *pb.OnGetSupportedCommandsRequest) (*pb.OnGetSupportedCommandsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -512,21 +514,21 @@ func (s *InteractionSessionServer) OnGetSupportedCommands(_ context.Context, req
 
 	result, err := mgr.OnGetSupportedCommands(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OnGetSupportedCommandsResponse{Result: handle}, nil
 }
 
-func (s *InteractionSessionServer) OnHandleAssist3(_ context.Context, req *pb.OnHandleAssist3Request) (*pb.OnHandleAssist3Response, error) {
+func (s *InteractionSessionServer) OnHandleAssist3(ctx context.Context, req *pb.OnHandleAssist3Request) (*pb.OnHandleAssist3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -534,12 +536,12 @@ func (s *InteractionSessionServer) OnHandleAssist3(_ context.Context, req *pb.On
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnHandleAssist3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHandleAssist3Response{}, nil
 }
 
-func (s *InteractionSessionServer) OnHandleAssist1_1(_ context.Context, req *pb.OnHandleAssist1_1Request) (*pb.OnHandleAssist1_1Response, error) {
+func (s *InteractionSessionServer) OnHandleAssist1_1(ctx context.Context, req *pb.OnHandleAssist1_1Request) (*pb.OnHandleAssist1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -547,12 +549,12 @@ func (s *InteractionSessionServer) OnHandleAssist1_1(_ context.Context, req *pb.
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnHandleAssist1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHandleAssist1_1Response{}, nil
 }
 
-func (s *InteractionSessionServer) OnHandleAssistSecondary(_ context.Context, req *pb.OnHandleAssistSecondaryRequest) (*pb.OnHandleAssistSecondaryResponse, error) {
+func (s *InteractionSessionServer) OnHandleAssistSecondary(ctx context.Context, req *pb.OnHandleAssistSecondaryRequest) (*pb.OnHandleAssistSecondaryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -560,12 +562,12 @@ func (s *InteractionSessionServer) OnHandleAssistSecondary(_ context.Context, re
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnHandleAssistSecondary(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHandleAssistSecondaryResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnHandleScreenshot(_ context.Context, req *pb.OnHandleScreenshotRequest) (*pb.OnHandleScreenshotResponse, error) {
+func (s *InteractionSessionServer) OnHandleScreenshot(ctx context.Context, req *pb.OnHandleScreenshotRequest) (*pb.OnHandleScreenshotResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -573,12 +575,12 @@ func (s *InteractionSessionServer) OnHandleScreenshot(_ context.Context, req *pb
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnHandleScreenshot(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHandleScreenshotResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnHide(_ context.Context, req *pb.OnHideRequest) (*pb.OnHideResponse, error) {
+func (s *InteractionSessionServer) OnHide(ctx context.Context, req *pb.OnHideRequest) (*pb.OnHideResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -586,12 +588,12 @@ func (s *InteractionSessionServer) OnHide(_ context.Context, req *pb.OnHideReque
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnHide(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnHideResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnKeyDown(_ context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
+func (s *InteractionSessionServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -600,12 +602,12 @@ func (s *InteractionSessionServer) OnKeyDown(_ context.Context, req *pb.OnKeyDow
 
 	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyDownResponse{Result: result}, nil
 }
 
-func (s *InteractionSessionServer) OnKeyLongPress(_ context.Context, req *pb.OnKeyLongPressRequest) (*pb.OnKeyLongPressResponse, error) {
+func (s *InteractionSessionServer) OnKeyLongPress(ctx context.Context, req *pb.OnKeyLongPressRequest) (*pb.OnKeyLongPressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -614,12 +616,12 @@ func (s *InteractionSessionServer) OnKeyLongPress(_ context.Context, req *pb.OnK
 
 	result, err := mgr.OnKeyLongPress(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyLongPressResponse{Result: result}, nil
 }
 
-func (s *InteractionSessionServer) OnKeyMultiple(_ context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
+func (s *InteractionSessionServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -628,12 +630,12 @@ func (s *InteractionSessionServer) OnKeyMultiple(_ context.Context, req *pb.OnKe
 
 	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyMultipleResponse{Result: result}, nil
 }
 
-func (s *InteractionSessionServer) OnKeyUp(_ context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
+func (s *InteractionSessionServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -642,12 +644,12 @@ func (s *InteractionSessionServer) OnKeyUp(_ context.Context, req *pb.OnKeyUpReq
 
 	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnKeyUpResponse{Result: result}, nil
 }
 
-func (s *InteractionSessionServer) OnLockscreenShown(_ context.Context, req *pb.OnLockscreenShownRequest) (*pb.OnLockscreenShownResponse, error) {
+func (s *InteractionSessionServer) OnLockscreenShown(ctx context.Context, req *pb.OnLockscreenShownRequest) (*pb.OnLockscreenShownResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -655,12 +657,12 @@ func (s *InteractionSessionServer) OnLockscreenShown(_ context.Context, req *pb.
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLockscreenShown(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLockscreenShownResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnLowMemory(_ context.Context, req *pb.InteractionSessionOnLowMemoryRequest) (*pb.OnLowMemoryResponse, error) {
+func (s *InteractionSessionServer) OnLowMemory(ctx context.Context, req *pb.InteractionSessionOnLowMemoryRequest) (*pb.OnLowMemoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -668,12 +670,12 @@ func (s *InteractionSessionServer) OnLowMemory(_ context.Context, req *pb.Intera
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLowMemory(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLowMemoryResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnPrepareShow(_ context.Context, req *pb.OnPrepareShowRequest) (*pb.OnPrepareShowResponse, error) {
+func (s *InteractionSessionServer) OnPrepareShow(ctx context.Context, req *pb.OnPrepareShowRequest) (*pb.OnPrepareShowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -681,12 +683,12 @@ func (s *InteractionSessionServer) OnPrepareShow(_ context.Context, req *pb.OnPr
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnPrepareShow(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPrepareShowResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnRequestAbortVoice(_ context.Context, req *pb.OnRequestAbortVoiceRequest) (*pb.OnRequestAbortVoiceResponse, error) {
+func (s *InteractionSessionServer) OnRequestAbortVoice(ctx context.Context, req *pb.OnRequestAbortVoiceRequest) (*pb.OnRequestAbortVoiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -694,12 +696,12 @@ func (s *InteractionSessionServer) OnRequestAbortVoice(_ context.Context, req *p
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestAbortVoice(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestAbortVoiceResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnRequestCommand(_ context.Context, req *pb.OnRequestCommandRequest) (*pb.OnRequestCommandResponse, error) {
+func (s *InteractionSessionServer) OnRequestCommand(ctx context.Context, req *pb.OnRequestCommandRequest) (*pb.OnRequestCommandResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -707,12 +709,12 @@ func (s *InteractionSessionServer) OnRequestCommand(_ context.Context, req *pb.O
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestCommand(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestCommandResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnRequestCompleteVoice(_ context.Context, req *pb.OnRequestCompleteVoiceRequest) (*pb.OnRequestCompleteVoiceResponse, error) {
+func (s *InteractionSessionServer) OnRequestCompleteVoice(ctx context.Context, req *pb.OnRequestCompleteVoiceRequest) (*pb.OnRequestCompleteVoiceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -720,12 +722,12 @@ func (s *InteractionSessionServer) OnRequestCompleteVoice(_ context.Context, req
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestCompleteVoice(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestCompleteVoiceResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnRequestConfirmation(_ context.Context, req *pb.OnRequestConfirmationRequest) (*pb.OnRequestConfirmationResponse, error) {
+func (s *InteractionSessionServer) OnRequestConfirmation(ctx context.Context, req *pb.OnRequestConfirmationRequest) (*pb.OnRequestConfirmationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -733,12 +735,12 @@ func (s *InteractionSessionServer) OnRequestConfirmation(_ context.Context, req 
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestConfirmation(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestConfirmationResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnRequestPickOption(_ context.Context, req *pb.OnRequestPickOptionRequest) (*pb.OnRequestPickOptionResponse, error) {
+func (s *InteractionSessionServer) OnRequestPickOption(ctx context.Context, req *pb.OnRequestPickOptionRequest) (*pb.OnRequestPickOptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -746,12 +748,12 @@ func (s *InteractionSessionServer) OnRequestPickOption(_ context.Context, req *p
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestPickOption(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestPickOptionResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnShow(_ context.Context, req *pb.OnShowRequest) (*pb.OnShowResponse, error) {
+func (s *InteractionSessionServer) OnShow(ctx context.Context, req *pb.OnShowRequest) (*pb.OnShowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -759,12 +761,12 @@ func (s *InteractionSessionServer) OnShow(_ context.Context, req *pb.OnShowReque
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnShow(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnShowResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnTaskFinished(_ context.Context, req *pb.OnTaskFinishedRequest) (*pb.OnTaskFinishedResponse, error) {
+func (s *InteractionSessionServer) OnTaskFinished(ctx context.Context, req *pb.OnTaskFinishedRequest) (*pb.OnTaskFinishedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -772,12 +774,12 @@ func (s *InteractionSessionServer) OnTaskFinished(_ context.Context, req *pb.OnT
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnTaskFinished(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTaskFinishedResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnTaskStarted(_ context.Context, req *pb.OnTaskStartedRequest) (*pb.OnTaskStartedResponse, error) {
+func (s *InteractionSessionServer) OnTaskStarted(ctx context.Context, req *pb.OnTaskStartedRequest) (*pb.OnTaskStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -785,12 +787,12 @@ func (s *InteractionSessionServer) OnTaskStarted(_ context.Context, req *pb.OnTa
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnTaskStarted(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTaskStartedResponse{}, nil
 }
 
-func (s *InteractionSessionServer) OnTrimMemory(_ context.Context, req *pb.InteractionSessionOnTrimMemoryRequest) (*pb.OnTrimMemoryResponse, error) {
+func (s *InteractionSessionServer) OnTrimMemory(ctx context.Context, req *pb.InteractionSessionOnTrimMemoryRequest) (*pb.OnTrimMemoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -798,12 +800,12 @@ func (s *InteractionSessionServer) OnTrimMemory(_ context.Context, req *pb.Inter
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnTrimMemory(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTrimMemoryResponse{}, nil
 }
 
-func (s *InteractionSessionServer) RegisterVisibleActivityCallback(_ context.Context, req *pb.RegisterVisibleActivityCallbackRequest) (*pb.RegisterVisibleActivityCallbackResponse, error) {
+func (s *InteractionSessionServer) RegisterVisibleActivityCallback(ctx context.Context, req *pb.RegisterVisibleActivityCallbackRequest) (*pb.RegisterVisibleActivityCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -811,12 +813,12 @@ func (s *InteractionSessionServer) RegisterVisibleActivityCallback(_ context.Con
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RegisterVisibleActivityCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterVisibleActivityCallbackResponse{}, nil
 }
 
-func (s *InteractionSessionServer) SetContentView(_ context.Context, req *pb.SetContentViewRequest) (*pb.SetContentViewResponse, error) {
+func (s *InteractionSessionServer) SetContentView(ctx context.Context, req *pb.SetContentViewRequest) (*pb.SetContentViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -824,12 +826,12 @@ func (s *InteractionSessionServer) SetContentView(_ context.Context, req *pb.Set
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetContentView(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentViewResponse{}, nil
 }
 
-func (s *InteractionSessionServer) SetDisabledShowContext(_ context.Context, req *pb.SetDisabledShowContextRequest) (*pb.SetDisabledShowContextResponse, error) {
+func (s *InteractionSessionServer) SetDisabledShowContext(ctx context.Context, req *pb.SetDisabledShowContextRequest) (*pb.SetDisabledShowContextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -837,12 +839,12 @@ func (s *InteractionSessionServer) SetDisabledShowContext(_ context.Context, req
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetDisabledShowContext(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDisabledShowContextResponse{}, nil
 }
 
-func (s *InteractionSessionServer) SetKeepAwake(_ context.Context, req *pb.SetKeepAwakeRequest) (*pb.SetKeepAwakeResponse, error) {
+func (s *InteractionSessionServer) SetKeepAwake(ctx context.Context, req *pb.SetKeepAwakeRequest) (*pb.SetKeepAwakeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -850,12 +852,12 @@ func (s *InteractionSessionServer) SetKeepAwake(_ context.Context, req *pb.SetKe
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetKeepAwake(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeepAwakeResponse{}, nil
 }
 
-func (s *InteractionSessionServer) SetTheme(_ context.Context, req *pb.SetThemeRequest) (*pb.SetThemeResponse, error) {
+func (s *InteractionSessionServer) SetTheme(ctx context.Context, req *pb.SetThemeRequest) (*pb.SetThemeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -863,12 +865,12 @@ func (s *InteractionSessionServer) SetTheme(_ context.Context, req *pb.SetThemeR
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTheme(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetThemeResponse{}, nil
 }
 
-func (s *InteractionSessionServer) SetUiEnabled(_ context.Context, req *pb.SetUiEnabledRequest) (*pb.SetUiEnabledResponse, error) {
+func (s *InteractionSessionServer) SetUiEnabled(ctx context.Context, req *pb.SetUiEnabledRequest) (*pb.SetUiEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -876,12 +878,12 @@ func (s *InteractionSessionServer) SetUiEnabled(_ context.Context, req *pb.SetUi
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetUiEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUiEnabledResponse{}, nil
 }
 
-func (s *InteractionSessionServer) Show(_ context.Context, req *pb.ShowRequest) (*pb.ShowResponse, error) {
+func (s *InteractionSessionServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb.ShowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -889,12 +891,12 @@ func (s *InteractionSessionServer) Show(_ context.Context, req *pb.ShowRequest) 
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Show(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowResponse{}, nil
 }
 
-func (s *InteractionSessionServer) StartAssistantActivity1(_ context.Context, req *pb.StartAssistantActivity1Request) (*pb.StartAssistantActivity1Response, error) {
+func (s *InteractionSessionServer) StartAssistantActivity1(ctx context.Context, req *pb.StartAssistantActivity1Request) (*pb.StartAssistantActivity1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -902,12 +904,12 @@ func (s *InteractionSessionServer) StartAssistantActivity1(_ context.Context, re
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartAssistantActivity1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartAssistantActivity1Response{}, nil
 }
 
-func (s *InteractionSessionServer) StartAssistantActivity2_1(_ context.Context, req *pb.StartAssistantActivity2_1Request) (*pb.StartAssistantActivity2_1Response, error) {
+func (s *InteractionSessionServer) StartAssistantActivity2_1(ctx context.Context, req *pb.StartAssistantActivity2_1Request) (*pb.StartAssistantActivity2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -915,12 +917,12 @@ func (s *InteractionSessionServer) StartAssistantActivity2_1(_ context.Context, 
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartAssistantActivity2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartAssistantActivity2_1Response{}, nil
 }
 
-func (s *InteractionSessionServer) StartVoiceActivity(_ context.Context, req *pb.StartVoiceActivityRequest) (*pb.StartVoiceActivityResponse, error) {
+func (s *InteractionSessionServer) StartVoiceActivity(ctx context.Context, req *pb.StartVoiceActivityRequest) (*pb.StartVoiceActivityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -928,12 +930,12 @@ func (s *InteractionSessionServer) StartVoiceActivity(_ context.Context, req *pb
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartVoiceActivity(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartVoiceActivityResponse{}, nil
 }
 
-func (s *InteractionSessionServer) UnregisterVisibleActivityCallback(_ context.Context, req *pb.UnregisterVisibleActivityCallbackRequest) (*pb.UnregisterVisibleActivityCallbackResponse, error) {
+func (s *InteractionSessionServer) UnregisterVisibleActivityCallback(ctx context.Context, req *pb.UnregisterVisibleActivityCallbackRequest) (*pb.UnregisterVisibleActivityCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -941,7 +943,7 @@ func (s *InteractionSessionServer) UnregisterVisibleActivityCallback(_ context.C
 	mgr := &jnipkg.InteractionSession{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UnregisterVisibleActivityCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterVisibleActivityCallbackResponse{}, nil
 }

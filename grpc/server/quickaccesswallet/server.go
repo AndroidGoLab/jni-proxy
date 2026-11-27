@@ -4,10 +4,12 @@ package quickaccesswallet
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/quickaccesswallet"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/quickaccesswallet"
@@ -22,22 +24,22 @@ type SelectWalletCardRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SelectWalletCardRequestServer) NewSelectWalletCardRequest(_ context.Context, req *pb.NewSelectWalletCardRequestRequest) (*pb.NewSelectWalletCardRequestResponse, error) {
+func (s *SelectWalletCardRequestServer) NewSelectWalletCardRequest(ctx context.Context, req *pb.NewSelectWalletCardRequestRequest) (*pb.NewSelectWalletCardRequestResponse, error) {
 	obj, err := jnipkg.NewSelectWalletCardRequest(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSelectWalletCardRequestResponse{Result: handle}, nil
 }
 
-func (s *SelectWalletCardRequestServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SelectWalletCardRequestServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *SelectWalletCardRequestServer) DescribeContents(_ context.Context, req 
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SelectWalletCardRequestServer) GetCardId(_ context.Context, req *pb.GetCardIdRequest) (*pb.GetCardIdResponse, error) {
+func (s *SelectWalletCardRequestServer) GetCardId(ctx context.Context, req *pb.GetCardIdRequest) (*pb.GetCardIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *SelectWalletCardRequestServer) GetCardId(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetCardId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCardIdResponse{Result: result}, nil
 }
 
-func (s *SelectWalletCardRequestServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SelectWalletCardRequestServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,7 +75,7 @@ func (s *SelectWalletCardRequestServer) WriteToParcel(_ context.Context, req *pb
 	mgr := &jnipkg.SelectWalletCardRequest{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -85,22 +87,22 @@ type GetWalletCardsErrorServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *GetWalletCardsErrorServer) NewGetWalletCardsError(_ context.Context, req *pb.NewGetWalletCardsErrorRequest) (*pb.NewGetWalletCardsErrorResponse, error) {
+func (s *GetWalletCardsErrorServer) NewGetWalletCardsError(ctx context.Context, req *pb.NewGetWalletCardsErrorRequest) (*pb.NewGetWalletCardsErrorResponse, error) {
 	obj, err := jnipkg.NewGetWalletCardsError(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGetWalletCardsErrorResponse{Result: handle}, nil
 }
 
-func (s *GetWalletCardsErrorServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *GetWalletCardsErrorServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -109,12 +111,12 @@ func (s *GetWalletCardsErrorServer) DescribeContents(_ context.Context, req *pb.
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsErrorServer) GetIcon(_ context.Context, req *pb.GetIconRequest) (*pb.GetIconResponse, error) {
+func (s *GetWalletCardsErrorServer) GetIcon(ctx context.Context, req *pb.GetIconRequest) (*pb.GetIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -123,21 +125,21 @@ func (s *GetWalletCardsErrorServer) GetIcon(_ context.Context, req *pb.GetIconRe
 
 	result, err := mgr.GetIcon()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIconResponse{Result: handle}, nil
 }
 
-func (s *GetWalletCardsErrorServer) GetMessage(_ context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
+func (s *GetWalletCardsErrorServer) GetMessage(ctx context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -146,21 +148,21 @@ func (s *GetWalletCardsErrorServer) GetMessage(_ context.Context, req *pb.GetMes
 
 	result, err := mgr.GetMessage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMessageResponse{Result: handle}, nil
 }
 
-func (s *GetWalletCardsErrorServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *GetWalletCardsErrorServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -168,7 +170,7 @@ func (s *GetWalletCardsErrorServer) WriteToParcel(_ context.Context, req *pb.Wri
 	mgr := &jnipkg.GetWalletCardsError{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -180,22 +182,22 @@ type WalletServiceEventServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WalletServiceEventServer) NewWalletServiceEvent(_ context.Context, req *pb.NewWalletServiceEventRequest) (*pb.NewWalletServiceEventResponse, error) {
+func (s *WalletServiceEventServer) NewWalletServiceEvent(ctx context.Context, req *pb.NewWalletServiceEventRequest) (*pb.NewWalletServiceEventResponse, error) {
 	obj, err := jnipkg.NewWalletServiceEvent(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewWalletServiceEventResponse{Result: handle}, nil
 }
 
-func (s *WalletServiceEventServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *WalletServiceEventServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -204,12 +206,12 @@ func (s *WalletServiceEventServer) DescribeContents(_ context.Context, req *pb.D
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *WalletServiceEventServer) GetEventType(_ context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
+func (s *WalletServiceEventServer) GetEventType(ctx context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -218,12 +220,12 @@ func (s *WalletServiceEventServer) GetEventType(_ context.Context, req *pb.GetEv
 
 	result, err := mgr.GetEventType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEventTypeResponse{Result: result}, nil
 }
 
-func (s *WalletServiceEventServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *WalletServiceEventServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -231,7 +233,7 @@ func (s *WalletServiceEventServer) WriteToParcel(_ context.Context, req *pb.Writ
 	mgr := &jnipkg.WalletServiceEvent{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -243,22 +245,22 @@ type GetWalletCardsRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *GetWalletCardsRequestServer) NewGetWalletCardsRequest(_ context.Context, req *pb.NewGetWalletCardsRequestRequest) (*pb.NewGetWalletCardsRequestResponse, error) {
+func (s *GetWalletCardsRequestServer) NewGetWalletCardsRequest(ctx context.Context, req *pb.NewGetWalletCardsRequestRequest) (*pb.NewGetWalletCardsRequestResponse, error) {
 	obj, err := jnipkg.NewGetWalletCardsRequest(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGetWalletCardsRequestResponse{Result: handle}, nil
 }
 
-func (s *GetWalletCardsRequestServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *GetWalletCardsRequestServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -267,12 +269,12 @@ func (s *GetWalletCardsRequestServer) DescribeContents(_ context.Context, req *p
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsRequestServer) GetCardHeightPx(_ context.Context, req *pb.GetCardHeightPxRequest) (*pb.GetCardHeightPxResponse, error) {
+func (s *GetWalletCardsRequestServer) GetCardHeightPx(ctx context.Context, req *pb.GetCardHeightPxRequest) (*pb.GetCardHeightPxResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -281,12 +283,12 @@ func (s *GetWalletCardsRequestServer) GetCardHeightPx(_ context.Context, req *pb
 
 	result, err := mgr.GetCardHeightPx()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCardHeightPxResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsRequestServer) GetCardWidthPx(_ context.Context, req *pb.GetCardWidthPxRequest) (*pb.GetCardWidthPxResponse, error) {
+func (s *GetWalletCardsRequestServer) GetCardWidthPx(ctx context.Context, req *pb.GetCardWidthPxRequest) (*pb.GetCardWidthPxResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -295,12 +297,12 @@ func (s *GetWalletCardsRequestServer) GetCardWidthPx(_ context.Context, req *pb.
 
 	result, err := mgr.GetCardWidthPx()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCardWidthPxResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsRequestServer) GetIconSizePx(_ context.Context, req *pb.GetIconSizePxRequest) (*pb.GetIconSizePxResponse, error) {
+func (s *GetWalletCardsRequestServer) GetIconSizePx(ctx context.Context, req *pb.GetIconSizePxRequest) (*pb.GetIconSizePxResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -309,12 +311,12 @@ func (s *GetWalletCardsRequestServer) GetIconSizePx(_ context.Context, req *pb.G
 
 	result, err := mgr.GetIconSizePx()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIconSizePxResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsRequestServer) GetMaxCards(_ context.Context, req *pb.GetMaxCardsRequest) (*pb.GetMaxCardsResponse, error) {
+func (s *GetWalletCardsRequestServer) GetMaxCards(ctx context.Context, req *pb.GetMaxCardsRequest) (*pb.GetMaxCardsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -323,12 +325,12 @@ func (s *GetWalletCardsRequestServer) GetMaxCards(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetMaxCards()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxCardsResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsRequestServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *GetWalletCardsRequestServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -336,7 +338,7 @@ func (s *GetWalletCardsRequestServer) WriteToParcel(_ context.Context, req *pb.W
 	mgr := &jnipkg.GetWalletCardsRequest{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -348,22 +350,22 @@ type GetWalletCardsResponseServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *GetWalletCardsResponseServer) NewGetWalletCardsResponse(_ context.Context, req *pb.NewGetWalletCardsResponseRequest) (*pb.NewGetWalletCardsResponseResponse, error) {
+func (s *GetWalletCardsResponseServer) NewGetWalletCardsResponse(ctx context.Context, req *pb.NewGetWalletCardsResponseRequest) (*pb.NewGetWalletCardsResponseResponse, error) {
 	obj, err := jnipkg.NewGetWalletCardsResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGetWalletCardsResponseResponse{Result: handle}, nil
 }
 
-func (s *GetWalletCardsResponseServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *GetWalletCardsResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -372,12 +374,12 @@ func (s *GetWalletCardsResponseServer) DescribeContents(_ context.Context, req *
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsResponseServer) GetSelectedIndex(_ context.Context, req *pb.GetSelectedIndexRequest) (*pb.GetSelectedIndexResponse, error) {
+func (s *GetWalletCardsResponseServer) GetSelectedIndex(ctx context.Context, req *pb.GetSelectedIndexRequest) (*pb.GetSelectedIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -386,12 +388,12 @@ func (s *GetWalletCardsResponseServer) GetSelectedIndex(_ context.Context, req *
 
 	result, err := mgr.GetSelectedIndex()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSelectedIndexResponse{Result: result}, nil
 }
 
-func (s *GetWalletCardsResponseServer) GetWalletCards(_ context.Context, req *pb.GetWalletCardsRequest) (*pb.GetWalletCardsResponse, error) {
+func (s *GetWalletCardsResponseServer) GetWalletCards(ctx context.Context, req *pb.GetWalletCardsRequest) (*pb.GetWalletCardsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -400,21 +402,21 @@ func (s *GetWalletCardsResponseServer) GetWalletCards(_ context.Context, req *pb
 
 	result, err := mgr.GetWalletCards()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWalletCardsResponse{Result: handle}, nil
 }
 
-func (s *GetWalletCardsResponseServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *GetWalletCardsResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -422,7 +424,7 @@ func (s *GetWalletCardsResponseServer) WriteToParcel(_ context.Context, req *pb.
 	mgr := &jnipkg.GetWalletCardsResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

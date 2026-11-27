@@ -4,10 +4,12 @@ package euicc
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/euicc"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/telephony/euicc"
@@ -22,22 +24,22 @@ type InfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *InfoServer) NewInfo(_ context.Context, req *pb.NewInfoRequest) (*pb.NewInfoResponse, error) {
+func (s *InfoServer) NewInfo(ctx context.Context, req *pb.NewInfoRequest) (*pb.NewInfoResponse, error) {
 	obj, err := jnipkg.NewInfo(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInfoResponse{Result: handle}, nil
 }
 
-func (s *InfoServer) DescribeContents(_ context.Context, req *pb.InfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *InfoServer) DescribeContents(ctx context.Context, req *pb.InfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *InfoServer) DescribeContents(_ context.Context, req *pb.InfoDescribeCon
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *InfoServer) GetOsVersion(_ context.Context, req *pb.GetOsVersionRequest) (*pb.GetOsVersionResponse, error) {
+func (s *InfoServer) GetOsVersion(ctx context.Context, req *pb.GetOsVersionRequest) (*pb.GetOsVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *InfoServer) GetOsVersion(_ context.Context, req *pb.GetOsVersionRequest
 
 	result, err := mgr.GetOsVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOsVersionResponse{Result: result}, nil
 }
 
-func (s *InfoServer) WriteToParcel(_ context.Context, req *pb.InfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *InfoServer) WriteToParcel(ctx context.Context, req *pb.InfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -73,7 +75,7 @@ func (s *InfoServer) WriteToParcel(_ context.Context, req *pb.InfoWriteToParcelR
 	mgr := &jnipkg.Info{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -85,182 +87,182 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) CreateForCardId(_ context.Context, req *pb.CreateForCardIdRequest) (*pb.CreateForCardIdResponse, error) {
+func (s *ManagerServer) CreateForCardId(ctx context.Context, req *pb.CreateForCardIdRequest) (*pb.CreateForCardIdResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateForCardId(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateForCardIdResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) DeleteSubscription(_ context.Context, req *pb.DeleteSubscriptionRequest) (*pb.DeleteSubscriptionResponse, error) {
+func (s *ManagerServer) DeleteSubscription(ctx context.Context, req *pb.DeleteSubscriptionRequest) (*pb.DeleteSubscriptionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteSubscription(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteSubscriptionResponse{}, nil
 }
 
-func (s *ManagerServer) DownloadSubscription(_ context.Context, req *pb.DownloadSubscriptionRequest) (*pb.DownloadSubscriptionResponse, error) {
+func (s *ManagerServer) DownloadSubscription(ctx context.Context, req *pb.DownloadSubscriptionRequest) (*pb.DownloadSubscriptionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DownloadSubscription(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DownloadSubscriptionResponse{}, nil
 }
 
-func (s *ManagerServer) GetAvailableMemoryInBytes(_ context.Context, req *pb.GetAvailableMemoryInBytesRequest) (*pb.GetAvailableMemoryInBytesResponse, error) {
+func (s *ManagerServer) GetAvailableMemoryInBytes(ctx context.Context, req *pb.GetAvailableMemoryInBytesRequest) (*pb.GetAvailableMemoryInBytesResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAvailableMemoryInBytes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAvailableMemoryInBytesResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetEid(_ context.Context, req *pb.GetEidRequest) (*pb.GetEidResponse, error) {
+func (s *ManagerServer) GetEid(ctx context.Context, req *pb.GetEidRequest) (*pb.GetEidResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetEid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEidResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetEuiccInfo(_ context.Context, req *pb.GetEuiccInfoRequest) (*pb.GetEuiccInfoResponse, error) {
+func (s *ManagerServer) GetEuiccInfo(ctx context.Context, req *pb.GetEuiccInfoRequest) (*pb.GetEuiccInfoResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetEuiccInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEuiccInfoResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) IsEnabled(_ context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
+func (s *ManagerServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsSimPortAvailable(_ context.Context, req *pb.IsSimPortAvailableRequest) (*pb.IsSimPortAvailableResponse, error) {
+func (s *ManagerServer) IsSimPortAvailable(ctx context.Context, req *pb.IsSimPortAvailableRequest) (*pb.IsSimPortAvailableResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSimPortAvailable(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSimPortAvailableResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) StartResolutionActivity(_ context.Context, req *pb.StartResolutionActivityRequest) (*pb.StartResolutionActivityResponse, error) {
+func (s *ManagerServer) StartResolutionActivity(ctx context.Context, req *pb.StartResolutionActivityRequest) (*pb.StartResolutionActivityResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartResolutionActivity(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartResolutionActivityResponse{}, nil
 }
 
-func (s *ManagerServer) SwitchToSubscription2(_ context.Context, req *pb.SwitchToSubscription2Request) (*pb.SwitchToSubscription2Response, error) {
+func (s *ManagerServer) SwitchToSubscription2(ctx context.Context, req *pb.SwitchToSubscription2Request) (*pb.SwitchToSubscription2Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SwitchToSubscription2(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchToSubscription2Response{}, nil
 }
 
-func (s *ManagerServer) SwitchToSubscription3_1(_ context.Context, req *pb.SwitchToSubscription3_1Request) (*pb.SwitchToSubscription3_1Response, error) {
+func (s *ManagerServer) SwitchToSubscription3_1(ctx context.Context, req *pb.SwitchToSubscription3_1Request) (*pb.SwitchToSubscription3_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SwitchToSubscription3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchToSubscription3_1Response{}, nil
 }
 
-func (s *ManagerServer) UpdateSubscriptionNickname(_ context.Context, req *pb.UpdateSubscriptionNicknameRequest) (*pb.UpdateSubscriptionNicknameResponse, error) {
+func (s *ManagerServer) UpdateSubscriptionNickname(ctx context.Context, req *pb.UpdateSubscriptionNicknameRequest) (*pb.UpdateSubscriptionNicknameResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateSubscriptionNickname(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateSubscriptionNicknameResponse{}, nil
 }

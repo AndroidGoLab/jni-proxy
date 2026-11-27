@@ -4,10 +4,12 @@ package mediastore
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/mediastore"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/provider/media"
@@ -22,22 +24,22 @@ type MediaStoreServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaStoreServer) NewMediaStore(_ context.Context, req *pb.NewMediaStoreRequest) (*pb.NewMediaStoreResponse, error) {
+func (s *MediaStoreServer) NewMediaStore(ctx context.Context, req *pb.NewMediaStoreRequest) (*pb.NewMediaStoreResponse, error) {
 	obj, err := jnipkg.NewMediaStore(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMediaStoreResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) CanManageMedia(_ context.Context, req *pb.CanManageMediaRequest) (*pb.CanManageMediaResponse, error) {
+func (s *MediaStoreServer) CanManageMedia(ctx context.Context, req *pb.CanManageMediaRequest) (*pb.CanManageMediaResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *MediaStoreServer) CanManageMedia(_ context.Context, req *pb.CanManageMe
 
 	result, err := mgr.CanManageMedia(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanManageMediaResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) GetDocumentUri(_ context.Context, req *pb.GetDocumentUriRequest) (*pb.GetDocumentUriResponse, error) {
+func (s *MediaStoreServer) GetDocumentUri(ctx context.Context, req *pb.GetDocumentUriRequest) (*pb.GetDocumentUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *MediaStoreServer) GetDocumentUri(_ context.Context, req *pb.GetDocument
 
 	result, err := mgr.GetDocumentUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDocumentUriResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetExternalVolumeNames(_ context.Context, req *pb.GetExternalVolumeNamesRequest) (*pb.GetExternalVolumeNamesResponse, error) {
+func (s *MediaStoreServer) GetExternalVolumeNames(ctx context.Context, req *pb.GetExternalVolumeNamesRequest) (*pb.GetExternalVolumeNamesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,21 +85,21 @@ func (s *MediaStoreServer) GetExternalVolumeNames(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetExternalVolumeNames(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExternalVolumeNamesResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetGeneration(_ context.Context, req *pb.GetGenerationRequest) (*pb.GetGenerationResponse, error) {
+func (s *MediaStoreServer) GetGeneration(ctx context.Context, req *pb.GetGenerationRequest) (*pb.GetGenerationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,12 +108,12 @@ func (s *MediaStoreServer) GetGeneration(_ context.Context, req *pb.GetGeneratio
 
 	result, err := mgr.GetGeneration(s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetGenerationResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) GetMediaScannerUri(_ context.Context, req *pb.GetMediaScannerUriRequest) (*pb.GetMediaScannerUriResponse, error) {
+func (s *MediaStoreServer) GetMediaScannerUri(ctx context.Context, req *pb.GetMediaScannerUriRequest) (*pb.GetMediaScannerUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,21 +122,21 @@ func (s *MediaStoreServer) GetMediaScannerUri(_ context.Context, req *pb.GetMedi
 
 	result, err := mgr.GetMediaScannerUri()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMediaScannerUriResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetMediaUri(_ context.Context, req *pb.GetMediaUriRequest) (*pb.GetMediaUriResponse, error) {
+func (s *MediaStoreServer) GetMediaUri(ctx context.Context, req *pb.GetMediaUriRequest) (*pb.GetMediaUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -143,21 +145,21 @@ func (s *MediaStoreServer) GetMediaUri(_ context.Context, req *pb.GetMediaUriReq
 
 	result, err := mgr.GetMediaUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMediaUriResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetOriginalMediaFormatFileDescriptor(_ context.Context, req *pb.GetOriginalMediaFormatFileDescriptorRequest) (*pb.GetOriginalMediaFormatFileDescriptorResponse, error) {
+func (s *MediaStoreServer) GetOriginalMediaFormatFileDescriptor(ctx context.Context, req *pb.GetOriginalMediaFormatFileDescriptorRequest) (*pb.GetOriginalMediaFormatFileDescriptorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,21 +168,21 @@ func (s *MediaStoreServer) GetOriginalMediaFormatFileDescriptor(_ context.Contex
 
 	result, err := mgr.GetOriginalMediaFormatFileDescriptor(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOriginalMediaFormatFileDescriptorResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetPickImagesMaxLimit(_ context.Context, req *pb.GetPickImagesMaxLimitRequest) (*pb.GetPickImagesMaxLimitResponse, error) {
+func (s *MediaStoreServer) GetPickImagesMaxLimit(ctx context.Context, req *pb.GetPickImagesMaxLimitRequest) (*pb.GetPickImagesMaxLimitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -189,12 +191,12 @@ func (s *MediaStoreServer) GetPickImagesMaxLimit(_ context.Context, req *pb.GetP
 
 	result, err := mgr.GetPickImagesMaxLimit()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPickImagesMaxLimitResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) GetRecentExternalVolumeNames(_ context.Context, req *pb.GetRecentExternalVolumeNamesRequest) (*pb.GetRecentExternalVolumeNamesResponse, error) {
+func (s *MediaStoreServer) GetRecentExternalVolumeNames(ctx context.Context, req *pb.GetRecentExternalVolumeNamesRequest) (*pb.GetRecentExternalVolumeNamesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,21 +205,21 @@ func (s *MediaStoreServer) GetRecentExternalVolumeNames(_ context.Context, req *
 
 	result, err := mgr.GetRecentExternalVolumeNames(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRecentExternalVolumeNamesResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetRedactedUri(_ context.Context, req *pb.GetRedactedUriRequest) (*pb.GetRedactedUriResponse, error) {
+func (s *MediaStoreServer) GetRedactedUri(ctx context.Context, req *pb.GetRedactedUriRequest) (*pb.GetRedactedUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -226,21 +228,21 @@ func (s *MediaStoreServer) GetRedactedUri(_ context.Context, req *pb.GetRedacted
 
 	result, err := mgr.GetRedactedUri(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRedactedUriResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) GetRequireOriginal(_ context.Context, req *pb.GetRequireOriginalRequest) (*pb.GetRequireOriginalResponse, error) {
+func (s *MediaStoreServer) GetRequireOriginal(ctx context.Context, req *pb.GetRequireOriginalRequest) (*pb.GetRequireOriginalResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -249,12 +251,12 @@ func (s *MediaStoreServer) GetRequireOriginal(_ context.Context, req *pb.GetRequ
 
 	result, err := mgr.GetRequireOriginal(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRequireOriginalResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) GetVersion1(_ context.Context, req *pb.GetVersion1Request) (*pb.GetVersion1Response, error) {
+func (s *MediaStoreServer) GetVersion1(ctx context.Context, req *pb.GetVersion1Request) (*pb.GetVersion1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -263,12 +265,12 @@ func (s *MediaStoreServer) GetVersion1(_ context.Context, req *pb.GetVersion1Req
 
 	result, err := mgr.GetVersion1(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVersion1Response{Result: result}, nil
 }
 
-func (s *MediaStoreServer) GetVersion2_1(_ context.Context, req *pb.GetVersion2_1Request) (*pb.GetVersion2_1Response, error) {
+func (s *MediaStoreServer) GetVersion2_1(ctx context.Context, req *pb.GetVersion2_1Request) (*pb.GetVersion2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -277,12 +279,12 @@ func (s *MediaStoreServer) GetVersion2_1(_ context.Context, req *pb.GetVersion2_
 
 	result, err := mgr.GetVersion2_1(s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVersion2_1Response{Result: result}, nil
 }
 
-func (s *MediaStoreServer) GetVolumeName(_ context.Context, req *pb.GetVolumeNameRequest) (*pb.GetVolumeNameResponse, error) {
+func (s *MediaStoreServer) GetVolumeName(ctx context.Context, req *pb.GetVolumeNameRequest) (*pb.GetVolumeNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -291,12 +293,12 @@ func (s *MediaStoreServer) GetVolumeName(_ context.Context, req *pb.GetVolumeNam
 
 	result, err := mgr.GetVolumeName(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVolumeNameResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) IsCurrentCloudMediaProviderAuthority(_ context.Context, req *pb.IsCurrentCloudMediaProviderAuthorityRequest) (*pb.IsCurrentCloudMediaProviderAuthorityResponse, error) {
+func (s *MediaStoreServer) IsCurrentCloudMediaProviderAuthority(ctx context.Context, req *pb.IsCurrentCloudMediaProviderAuthorityRequest) (*pb.IsCurrentCloudMediaProviderAuthorityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -305,12 +307,12 @@ func (s *MediaStoreServer) IsCurrentCloudMediaProviderAuthority(_ context.Contex
 
 	result, err := mgr.IsCurrentCloudMediaProviderAuthority(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCurrentCloudMediaProviderAuthorityResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) IsCurrentSystemGallery(_ context.Context, req *pb.IsCurrentSystemGalleryRequest) (*pb.IsCurrentSystemGalleryResponse, error) {
+func (s *MediaStoreServer) IsCurrentSystemGallery(ctx context.Context, req *pb.IsCurrentSystemGalleryRequest) (*pb.IsCurrentSystemGalleryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -319,12 +321,12 @@ func (s *MediaStoreServer) IsCurrentSystemGallery(_ context.Context, req *pb.IsC
 
 	result, err := mgr.IsCurrentSystemGallery(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCurrentSystemGalleryResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) IsSupportedCloudMediaProviderAuthority(_ context.Context, req *pb.IsSupportedCloudMediaProviderAuthorityRequest) (*pb.IsSupportedCloudMediaProviderAuthorityResponse, error) {
+func (s *MediaStoreServer) IsSupportedCloudMediaProviderAuthority(ctx context.Context, req *pb.IsSupportedCloudMediaProviderAuthorityRequest) (*pb.IsSupportedCloudMediaProviderAuthorityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -333,12 +335,12 @@ func (s *MediaStoreServer) IsSupportedCloudMediaProviderAuthority(_ context.Cont
 
 	result, err := mgr.IsSupportedCloudMediaProviderAuthority(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSupportedCloudMediaProviderAuthorityResponse{Result: result}, nil
 }
 
-func (s *MediaStoreServer) NotifyCloudMediaChangedEvent(_ context.Context, req *pb.NotifyCloudMediaChangedEventRequest) (*pb.NotifyCloudMediaChangedEventResponse, error) {
+func (s *MediaStoreServer) NotifyCloudMediaChangedEvent(ctx context.Context, req *pb.NotifyCloudMediaChangedEventRequest) (*pb.NotifyCloudMediaChangedEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -346,12 +348,12 @@ func (s *MediaStoreServer) NotifyCloudMediaChangedEvent(_ context.Context, req *
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyCloudMediaChangedEvent(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyCloudMediaChangedEventResponse{}, nil
 }
 
-func (s *MediaStoreServer) OpenAssetFileDescriptor(_ context.Context, req *pb.OpenAssetFileDescriptorRequest) (*pb.OpenAssetFileDescriptorResponse, error) {
+func (s *MediaStoreServer) OpenAssetFileDescriptor(ctx context.Context, req *pb.OpenAssetFileDescriptorRequest) (*pb.OpenAssetFileDescriptorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -360,21 +362,21 @@ func (s *MediaStoreServer) OpenAssetFileDescriptor(_ context.Context, req *pb.Op
 
 	result, err := mgr.OpenAssetFileDescriptor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenAssetFileDescriptorResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) OpenFileDescriptor(_ context.Context, req *pb.OpenFileDescriptorRequest) (*pb.OpenFileDescriptorResponse, error) {
+func (s *MediaStoreServer) OpenFileDescriptor(ctx context.Context, req *pb.OpenFileDescriptorRequest) (*pb.OpenFileDescriptorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -383,21 +385,21 @@ func (s *MediaStoreServer) OpenFileDescriptor(_ context.Context, req *pb.OpenFil
 
 	result, err := mgr.OpenFileDescriptor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenFileDescriptorResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) OpenTypedAssetFileDescriptor(_ context.Context, req *pb.OpenTypedAssetFileDescriptorRequest) (*pb.OpenTypedAssetFileDescriptorResponse, error) {
+func (s *MediaStoreServer) OpenTypedAssetFileDescriptor(ctx context.Context, req *pb.OpenTypedAssetFileDescriptorRequest) (*pb.OpenTypedAssetFileDescriptorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -406,21 +408,21 @@ func (s *MediaStoreServer) OpenTypedAssetFileDescriptor(_ context.Context, req *
 
 	result, err := mgr.OpenTypedAssetFileDescriptor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenTypedAssetFileDescriptorResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) SetIncludePending(_ context.Context, req *pb.SetIncludePendingRequest) (*pb.SetIncludePendingResponse, error) {
+func (s *MediaStoreServer) SetIncludePending(ctx context.Context, req *pb.SetIncludePendingRequest) (*pb.SetIncludePendingResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -429,21 +431,21 @@ func (s *MediaStoreServer) SetIncludePending(_ context.Context, req *pb.SetInclu
 
 	result, err := mgr.SetIncludePending(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SetIncludePendingResponse{Result: handle}, nil
 }
 
-func (s *MediaStoreServer) SetRequireOriginal(_ context.Context, req *pb.SetRequireOriginalRequest) (*pb.SetRequireOriginalResponse, error) {
+func (s *MediaStoreServer) SetRequireOriginal(ctx context.Context, req *pb.SetRequireOriginalRequest) (*pb.SetRequireOriginalResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -452,15 +454,15 @@ func (s *MediaStoreServer) SetRequireOriginal(_ context.Context, req *pb.SetRequ
 
 	result, err := mgr.SetRequireOriginal(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SetRequireOriginalResponse{Result: handle}, nil

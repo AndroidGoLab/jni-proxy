@@ -4,10 +4,12 @@ package system
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/system"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/system"
@@ -22,22 +24,22 @@ type ErrnoExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ErrnoExceptionServer) NewErrnoException(_ context.Context, req *pb.NewErrnoExceptionRequest) (*pb.NewErrnoExceptionResponse, error) {
+func (s *ErrnoExceptionServer) NewErrnoException(ctx context.Context, req *pb.NewErrnoExceptionRequest) (*pb.NewErrnoExceptionResponse, error) {
 	obj, err := jnipkg.NewErrnoException(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewErrnoExceptionResponse{Result: handle}, nil
 }
 
-func (s *ErrnoExceptionServer) GetMessage(_ context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
+func (s *ErrnoExceptionServer) GetMessage(ctx context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *ErrnoExceptionServer) GetMessage(_ context.Context, req *pb.GetMessageR
 
 	result, err := mgr.GetMessage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMessageResponse{Result: result}, nil
 }
 
-func (s *ErrnoExceptionServer) RethrowAsIOException(_ context.Context, req *pb.RethrowAsIOExceptionRequest) (*pb.RethrowAsIOExceptionResponse, error) {
+func (s *ErrnoExceptionServer) RethrowAsIOException(ctx context.Context, req *pb.RethrowAsIOExceptionRequest) (*pb.RethrowAsIOExceptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *ErrnoExceptionServer) RethrowAsIOException(_ context.Context, req *pb.R
 
 	result, err := mgr.RethrowAsIOException()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RethrowAsIOExceptionResponse{Result: handle}, nil
 }
 
-func (s *ErrnoExceptionServer) RethrowAsSocketException(_ context.Context, req *pb.RethrowAsSocketExceptionRequest) (*pb.RethrowAsSocketExceptionResponse, error) {
+func (s *ErrnoExceptionServer) RethrowAsSocketException(ctx context.Context, req *pb.RethrowAsSocketExceptionRequest) (*pb.RethrowAsSocketExceptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,15 +85,15 @@ func (s *ErrnoExceptionServer) RethrowAsSocketException(_ context.Context, req *
 
 	result, err := mgr.RethrowAsSocketException()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.RethrowAsSocketExceptionResponse{Result: handle}, nil
@@ -104,22 +106,22 @@ type StructPollfdServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StructPollfdServer) NewStructPollfd(_ context.Context, req *pb.NewStructPollfdRequest) (*pb.NewStructPollfdResponse, error) {
+func (s *StructPollfdServer) NewStructPollfd(ctx context.Context, req *pb.NewStructPollfdRequest) (*pb.NewStructPollfdResponse, error) {
 	obj, err := jnipkg.NewStructPollfd(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStructPollfdResponse{Result: handle}, nil
 }
 
-func (s *StructPollfdServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *StructPollfdServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -128,7 +130,7 @@ func (s *StructPollfdServer) ToString(_ context.Context, req *pb.ToStringRequest
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -140,22 +142,22 @@ type Int64RefServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Int64RefServer) NewInt64Ref(_ context.Context, req *pb.NewInt64RefRequest) (*pb.NewInt64RefResponse, error) {
+func (s *Int64RefServer) NewInt64Ref(ctx context.Context, req *pb.NewInt64RefRequest) (*pb.NewInt64RefResponse, error) {
 	obj, err := jnipkg.NewInt64Ref(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewInt64RefResponse{Result: handle}, nil
 }
 
-func (s *Int64RefServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *Int64RefServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -164,7 +166,7 @@ func (s *Int64RefServer) ToString(_ context.Context, req *pb.ToStringRequest) (*
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -176,22 +178,22 @@ type StructUtsnameServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StructUtsnameServer) NewStructUtsname(_ context.Context, req *pb.NewStructUtsnameRequest) (*pb.NewStructUtsnameResponse, error) {
+func (s *StructUtsnameServer) NewStructUtsname(ctx context.Context, req *pb.NewStructUtsnameRequest) (*pb.NewStructUtsnameResponse, error) {
 	obj, err := jnipkg.NewStructUtsname(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStructUtsnameResponse{Result: handle}, nil
 }
 
-func (s *StructUtsnameServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *StructUtsnameServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -200,7 +202,7 @@ func (s *StructUtsnameServer) ToString(_ context.Context, req *pb.ToStringReques
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -212,22 +214,22 @@ type StructTimespecServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StructTimespecServer) NewStructTimespec(_ context.Context, req *pb.NewStructTimespecRequest) (*pb.NewStructTimespecResponse, error) {
+func (s *StructTimespecServer) NewStructTimespec(ctx context.Context, req *pb.NewStructTimespecRequest) (*pb.NewStructTimespecResponse, error) {
 	obj, err := jnipkg.NewStructTimespec(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStructTimespecResponse{Result: handle}, nil
 }
 
-func (s *StructTimespecServer) CompareTo1(_ context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
+func (s *StructTimespecServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -236,12 +238,12 @@ func (s *StructTimespecServer) CompareTo1(_ context.Context, req *pb.CompareTo1R
 
 	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1Response{Result: result}, nil
 }
 
-func (s *StructTimespecServer) Equals(_ context.Context, req *pb.StructTimespecEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *StructTimespecServer) Equals(ctx context.Context, req *pb.StructTimespecEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -250,12 +252,12 @@ func (s *StructTimespecServer) Equals(_ context.Context, req *pb.StructTimespecE
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *StructTimespecServer) HashCode(_ context.Context, req *pb.StructTimespecHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *StructTimespecServer) HashCode(ctx context.Context, req *pb.StructTimespecHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -264,12 +266,12 @@ func (s *StructTimespecServer) HashCode(_ context.Context, req *pb.StructTimespe
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *StructTimespecServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *StructTimespecServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -278,12 +280,12 @@ func (s *StructTimespecServer) ToString(_ context.Context, req *pb.ToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *StructTimespecServer) CompareTo1_1(_ context.Context, req *pb.CompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
+func (s *StructTimespecServer) CompareTo1_1(ctx context.Context, req *pb.CompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -292,7 +294,7 @@ func (s *StructTimespecServer) CompareTo1_1(_ context.Context, req *pb.CompareTo
 
 	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_1Response{Result: result}, nil
 }
@@ -304,22 +306,22 @@ type VmSocketAddressServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *VmSocketAddressServer) NewVmSocketAddress(_ context.Context, req *pb.NewVmSocketAddressRequest) (*pb.NewVmSocketAddressResponse, error) {
+func (s *VmSocketAddressServer) NewVmSocketAddress(ctx context.Context, req *pb.NewVmSocketAddressRequest) (*pb.NewVmSocketAddressResponse, error) {
 	obj, err := jnipkg.NewVmSocketAddress(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewVmSocketAddressResponse{Result: handle}, nil
 }
 
-func (s *VmSocketAddressServer) GetSvmCid(_ context.Context, req *pb.GetSvmCidRequest) (*pb.GetSvmCidResponse, error) {
+func (s *VmSocketAddressServer) GetSvmCid(ctx context.Context, req *pb.GetSvmCidRequest) (*pb.GetSvmCidResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -328,12 +330,12 @@ func (s *VmSocketAddressServer) GetSvmCid(_ context.Context, req *pb.GetSvmCidRe
 
 	result, err := mgr.GetSvmCid()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSvmCidResponse{Result: result}, nil
 }
 
-func (s *VmSocketAddressServer) GetSvmPort(_ context.Context, req *pb.GetSvmPortRequest) (*pb.GetSvmPortResponse, error) {
+func (s *VmSocketAddressServer) GetSvmPort(ctx context.Context, req *pb.GetSvmPortRequest) (*pb.GetSvmPortResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -342,7 +344,7 @@ func (s *VmSocketAddressServer) GetSvmPort(_ context.Context, req *pb.GetSvmPort
 
 	result, err := mgr.GetSvmPort()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSvmPortResponse{Result: result}, nil
 }
@@ -354,22 +356,22 @@ type StructStatVfsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StructStatVfsServer) NewStructStatVfs(_ context.Context, req *pb.NewStructStatVfsRequest) (*pb.NewStructStatVfsResponse, error) {
+func (s *StructStatVfsServer) NewStructStatVfs(ctx context.Context, req *pb.NewStructStatVfsRequest) (*pb.NewStructStatVfsResponse, error) {
 	obj, err := jnipkg.NewStructStatVfs(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), req.GetArg10())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStructStatVfsResponse{Result: handle}, nil
 }
 
-func (s *StructStatVfsServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *StructStatVfsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -378,7 +380,7 @@ func (s *StructStatVfsServer) ToString(_ context.Context, req *pb.ToStringReques
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -390,22 +392,22 @@ type StructStatServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StructStatServer) NewStructStat(_ context.Context, req *pb.NewStructStatRequest) (*pb.NewStructStatResponse, error) {
+func (s *StructStatServer) NewStructStat(ctx context.Context, req *pb.NewStructStatRequest) (*pb.NewStructStatResponse, error) {
 	obj, err := jnipkg.NewStructStat(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8()), s.Handles.Get(req.GetArg9()), s.Handles.Get(req.GetArg10()), req.GetArg11(), req.GetArg12())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStructStatResponse{Result: handle}, nil
 }
 
-func (s *StructStatServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *StructStatServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -414,7 +416,7 @@ func (s *StructStatServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

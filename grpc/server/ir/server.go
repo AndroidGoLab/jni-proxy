@@ -4,15 +4,15 @@ package ir
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/ir"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/hardware/ir"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ConsumerIrManagerServer implements pb.ConsumerIrManagerServiceServer.
@@ -22,52 +22,52 @@ type ConsumerIrManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ConsumerIrManagerServer) GetCarrierFrequencies(_ context.Context, req *pb.GetCarrierFrequenciesRequest) (*pb.GetCarrierFrequenciesResponse, error) {
+func (s *ConsumerIrManagerServer) GetCarrierFrequencies(ctx context.Context, req *pb.GetCarrierFrequenciesRequest) (*pb.GetCarrierFrequenciesResponse, error) {
 	mgr, err := jnipkg.NewConsumerIrManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCarrierFrequencies()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCarrierFrequenciesResponse{Result: handle}, nil
 }
 
-func (s *ConsumerIrManagerServer) HasIrEmitter(_ context.Context, req *pb.HasIrEmitterRequest) (*pb.HasIrEmitterResponse, error) {
+func (s *ConsumerIrManagerServer) HasIrEmitter(ctx context.Context, req *pb.HasIrEmitterRequest) (*pb.HasIrEmitterResponse, error) {
 	mgr, err := jnipkg.NewConsumerIrManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasIrEmitter()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasIrEmitterResponse{Result: result}, nil
 }
 
-func (s *ConsumerIrManagerServer) Transmit(_ context.Context, req *pb.TransmitRequest) (*pb.TransmitResponse, error) {
+func (s *ConsumerIrManagerServer) Transmit(ctx context.Context, req *pb.TransmitRequest) (*pb.TransmitResponse, error) {
 	mgr, err := jnipkg.NewConsumerIrManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Transmit(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransmitResponse{}, nil
 }

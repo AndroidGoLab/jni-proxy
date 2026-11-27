@@ -4,15 +4,15 @@ package power
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/power"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/power"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,377 +22,377 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) AddThermalHeadroomListener1(_ context.Context, req *pb.AddThermalHeadroomListener1Request) (*pb.AddThermalHeadroomListener1Response, error) {
+func (s *ManagerServer) AddThermalHeadroomListener1(ctx context.Context, req *pb.AddThermalHeadroomListener1Request) (*pb.AddThermalHeadroomListener1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddThermalHeadroomListener1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalHeadroomListener1Response{}, nil
 }
 
-func (s *ManagerServer) AddThermalHeadroomListener2_1(_ context.Context, req *pb.AddThermalHeadroomListener2_1Request) (*pb.AddThermalHeadroomListener2_1Response, error) {
+func (s *ManagerServer) AddThermalHeadroomListener2_1(ctx context.Context, req *pb.AddThermalHeadroomListener2_1Request) (*pb.AddThermalHeadroomListener2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddThermalHeadroomListener2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalHeadroomListener2_1Response{}, nil
 }
 
-func (s *ManagerServer) AddThermalStatusListener1(_ context.Context, req *pb.AddThermalStatusListener1Request) (*pb.AddThermalStatusListener1Response, error) {
+func (s *ManagerServer) AddThermalStatusListener1(ctx context.Context, req *pb.AddThermalStatusListener1Request) (*pb.AddThermalStatusListener1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddThermalStatusListener1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalStatusListener1Response{}, nil
 }
 
-func (s *ManagerServer) AddThermalStatusListener2_1(_ context.Context, req *pb.AddThermalStatusListener2_1Request) (*pb.AddThermalStatusListener2_1Response, error) {
+func (s *ManagerServer) AddThermalStatusListener2_1(ctx context.Context, req *pb.AddThermalStatusListener2_1Request) (*pb.AddThermalStatusListener2_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AddThermalStatusListener2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalStatusListener2_1Response{}, nil
 }
 
-func (s *ManagerServer) GetBatteryDischargePrediction(_ context.Context, req *pb.GetBatteryDischargePredictionRequest) (*pb.GetBatteryDischargePredictionResponse, error) {
+func (s *ManagerServer) GetBatteryDischargePrediction(ctx context.Context, req *pb.GetBatteryDischargePredictionRequest) (*pb.GetBatteryDischargePredictionResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetBatteryDischargePrediction()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetBatteryDischargePredictionResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetCurrentThermalStatus(_ context.Context, req *pb.GetCurrentThermalStatusRequest) (*pb.GetCurrentThermalStatusResponse, error) {
+func (s *ManagerServer) GetCurrentThermalStatus(ctx context.Context, req *pb.GetCurrentThermalStatusRequest) (*pb.GetCurrentThermalStatusResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetCurrentThermalStatus()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCurrentThermalStatusResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetLocationPowerSaveMode(_ context.Context, req *pb.GetLocationPowerSaveModeRequest) (*pb.GetLocationPowerSaveModeResponse, error) {
+func (s *ManagerServer) GetLocationPowerSaveMode(ctx context.Context, req *pb.GetLocationPowerSaveModeRequest) (*pb.GetLocationPowerSaveModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLocationPowerSaveMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLocationPowerSaveModeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) GetThermalHeadroom(_ context.Context, req *pb.GetThermalHeadroomRequest) (*pb.GetThermalHeadroomResponse, error) {
+func (s *ManagerServer) GetThermalHeadroom(ctx context.Context, req *pb.GetThermalHeadroomRequest) (*pb.GetThermalHeadroomResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetThermalHeadroom(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetThermalHeadroomResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsAllowedInLowPowerStandby1(_ context.Context, req *pb.IsAllowedInLowPowerStandby1Request) (*pb.IsAllowedInLowPowerStandby1Response, error) {
+func (s *ManagerServer) IsAllowedInLowPowerStandby1(ctx context.Context, req *pb.IsAllowedInLowPowerStandby1Request) (*pb.IsAllowedInLowPowerStandby1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAllowedInLowPowerStandby1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAllowedInLowPowerStandby1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) IsAllowedInLowPowerStandby1_1(_ context.Context, req *pb.IsAllowedInLowPowerStandby1_1Request) (*pb.IsAllowedInLowPowerStandby1_1Response, error) {
+func (s *ManagerServer) IsAllowedInLowPowerStandby1_1(ctx context.Context, req *pb.IsAllowedInLowPowerStandby1_1Request) (*pb.IsAllowedInLowPowerStandby1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAllowedInLowPowerStandby1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAllowedInLowPowerStandby1_1Response{Result: result}, nil
 }
 
-func (s *ManagerServer) IsBatteryDischargePredictionPersonalized(_ context.Context, req *pb.IsBatteryDischargePredictionPersonalizedRequest) (*pb.IsBatteryDischargePredictionPersonalizedResponse, error) {
+func (s *ManagerServer) IsBatteryDischargePredictionPersonalized(ctx context.Context, req *pb.IsBatteryDischargePredictionPersonalizedRequest) (*pb.IsBatteryDischargePredictionPersonalizedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsBatteryDischargePredictionPersonalized()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsBatteryDischargePredictionPersonalizedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDeviceIdleMode(_ context.Context, req *pb.IsDeviceIdleModeRequest) (*pb.IsDeviceIdleModeResponse, error) {
+func (s *ManagerServer) IsDeviceIdleMode(ctx context.Context, req *pb.IsDeviceIdleModeRequest) (*pb.IsDeviceIdleModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceIdleMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceIdleModeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsDeviceLightIdleMode(_ context.Context, req *pb.IsDeviceLightIdleModeRequest) (*pb.IsDeviceLightIdleModeResponse, error) {
+func (s *ManagerServer) IsDeviceLightIdleMode(ctx context.Context, req *pb.IsDeviceLightIdleModeRequest) (*pb.IsDeviceLightIdleModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsDeviceLightIdleMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsDeviceLightIdleModeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsExemptFromLowPowerStandby(_ context.Context, req *pb.IsExemptFromLowPowerStandbyRequest) (*pb.IsExemptFromLowPowerStandbyResponse, error) {
+func (s *ManagerServer) IsExemptFromLowPowerStandby(ctx context.Context, req *pb.IsExemptFromLowPowerStandbyRequest) (*pb.IsExemptFromLowPowerStandbyResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsExemptFromLowPowerStandby()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsExemptFromLowPowerStandbyResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsIgnoringBatteryOptimizations(_ context.Context, req *pb.IsIgnoringBatteryOptimizationsRequest) (*pb.IsIgnoringBatteryOptimizationsResponse, error) {
+func (s *ManagerServer) IsIgnoringBatteryOptimizations(ctx context.Context, req *pb.IsIgnoringBatteryOptimizationsRequest) (*pb.IsIgnoringBatteryOptimizationsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsIgnoringBatteryOptimizations(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsIgnoringBatteryOptimizationsResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsInteractive(_ context.Context, req *pb.IsInteractiveRequest) (*pb.IsInteractiveResponse, error) {
+func (s *ManagerServer) IsInteractive(ctx context.Context, req *pb.IsInteractiveRequest) (*pb.IsInteractiveResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsInteractive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInteractiveResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsLowPowerStandbyEnabled(_ context.Context, req *pb.IsLowPowerStandbyEnabledRequest) (*pb.IsLowPowerStandbyEnabledResponse, error) {
+func (s *ManagerServer) IsLowPowerStandbyEnabled(ctx context.Context, req *pb.IsLowPowerStandbyEnabledRequest) (*pb.IsLowPowerStandbyEnabledResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsLowPowerStandbyEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLowPowerStandbyEnabledResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsPowerSaveMode(_ context.Context, req *pb.IsPowerSaveModeRequest) (*pb.IsPowerSaveModeResponse, error) {
+func (s *ManagerServer) IsPowerSaveMode(ctx context.Context, req *pb.IsPowerSaveModeRequest) (*pb.IsPowerSaveModeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsPowerSaveMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsPowerSaveModeResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsRebootingUserspaceSupported(_ context.Context, req *pb.IsRebootingUserspaceSupportedRequest) (*pb.IsRebootingUserspaceSupportedResponse, error) {
+func (s *ManagerServer) IsRebootingUserspaceSupported(ctx context.Context, req *pb.IsRebootingUserspaceSupportedRequest) (*pb.IsRebootingUserspaceSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsRebootingUserspaceSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRebootingUserspaceSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsScreenOn(_ context.Context, req *pb.IsScreenOnRequest) (*pb.IsScreenOnResponse, error) {
+func (s *ManagerServer) IsScreenOn(ctx context.Context, req *pb.IsScreenOnRequest) (*pb.IsScreenOnResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsScreenOn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsScreenOnResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsSustainedPerformanceModeSupported(_ context.Context, req *pb.IsSustainedPerformanceModeSupportedRequest) (*pb.IsSustainedPerformanceModeSupportedResponse, error) {
+func (s *ManagerServer) IsSustainedPerformanceModeSupported(ctx context.Context, req *pb.IsSustainedPerformanceModeSupportedRequest) (*pb.IsSustainedPerformanceModeSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSustainedPerformanceModeSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSustainedPerformanceModeSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) IsWakeLockLevelSupported(_ context.Context, req *pb.IsWakeLockLevelSupportedRequest) (*pb.IsWakeLockLevelSupportedResponse, error) {
+func (s *ManagerServer) IsWakeLockLevelSupported(ctx context.Context, req *pb.IsWakeLockLevelSupportedRequest) (*pb.IsWakeLockLevelSupportedResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsWakeLockLevelSupported(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWakeLockLevelSupportedResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) NewWakeLock(_ context.Context, req *pb.NewWakeLockRequest) (*pb.NewWakeLockResponse, error) {
+func (s *ManagerServer) NewWakeLock(ctx context.Context, req *pb.NewWakeLockRequest) (*pb.NewWakeLockResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.NewWakeLock(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NewWakeLockResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) Reboot(_ context.Context, req *pb.RebootRequest) (*pb.RebootResponse, error) {
+func (s *ManagerServer) Reboot(ctx context.Context, req *pb.RebootRequest) (*pb.RebootResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Reboot(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RebootResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveThermalHeadroomListener(_ context.Context, req *pb.RemoveThermalHeadroomListenerRequest) (*pb.RemoveThermalHeadroomListenerResponse, error) {
+func (s *ManagerServer) RemoveThermalHeadroomListener(ctx context.Context, req *pb.RemoveThermalHeadroomListenerRequest) (*pb.RemoveThermalHeadroomListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveThermalHeadroomListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveThermalHeadroomListenerResponse{}, nil
 }
 
-func (s *ManagerServer) RemoveThermalStatusListener(_ context.Context, req *pb.RemoveThermalStatusListenerRequest) (*pb.RemoveThermalStatusListenerResponse, error) {
+func (s *ManagerServer) RemoveThermalStatusListener(ctx context.Context, req *pb.RemoveThermalStatusListenerRequest) (*pb.RemoveThermalStatusListenerResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveThermalStatusListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveThermalStatusListenerResponse{}, nil
 }

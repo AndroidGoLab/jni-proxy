@@ -4,10 +4,12 @@ package interactive
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/interactive"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/media/tv/interactive"
@@ -22,22 +24,22 @@ type TvInteractiveAppServiceInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TvInteractiveAppServiceInfoServer) NewTvInteractiveAppServiceInfo(_ context.Context, req *pb.NewTvInteractiveAppServiceInfoRequest) (*pb.NewTvInteractiveAppServiceInfoResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) NewTvInteractiveAppServiceInfo(ctx context.Context, req *pb.NewTvInteractiveAppServiceInfoRequest) (*pb.NewTvInteractiveAppServiceInfoResponse, error) {
 	obj, err := jnipkg.NewTvInteractiveAppServiceInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTvInteractiveAppServiceInfoResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppServiceInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *TvInteractiveAppServiceInfoServer) DescribeContents(_ context.Context, 
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppServiceInfoServer) GetCustomSupportedTypes(_ context.Context, req *pb.GetCustomSupportedTypesRequest) (*pb.GetCustomSupportedTypesResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) GetCustomSupportedTypes(ctx context.Context, req *pb.GetCustomSupportedTypesRequest) (*pb.GetCustomSupportedTypesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *TvInteractiveAppServiceInfoServer) GetCustomSupportedTypes(_ context.Co
 
 	result, err := mgr.GetCustomSupportedTypes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCustomSupportedTypesResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppServiceInfoServer) GetId(_ context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,12 +85,12 @@ func (s *TvInteractiveAppServiceInfoServer) GetId(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppServiceInfoServer) GetServiceInfo(_ context.Context, req *pb.GetServiceInfoRequest) (*pb.GetServiceInfoResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) GetServiceInfo(ctx context.Context, req *pb.GetServiceInfoRequest) (*pb.GetServiceInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,21 +99,21 @@ func (s *TvInteractiveAppServiceInfoServer) GetServiceInfo(_ context.Context, re
 
 	result, err := mgr.GetServiceInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetServiceInfoResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppServiceInfoServer) GetSupportedTypes(_ context.Context, req *pb.GetSupportedTypesRequest) (*pb.GetSupportedTypesResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) GetSupportedTypes(ctx context.Context, req *pb.GetSupportedTypesRequest) (*pb.GetSupportedTypesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,12 +122,12 @@ func (s *TvInteractiveAppServiceInfoServer) GetSupportedTypes(_ context.Context,
 
 	result, err := mgr.GetSupportedTypes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSupportedTypesResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppServiceInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *TvInteractiveAppServiceInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -133,7 +135,7 @@ func (s *TvInteractiveAppServiceInfoServer) WriteToParcel(_ context.Context, req
 	mgr := &jnipkg.TvInteractiveAppServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -145,22 +147,22 @@ type TvInteractiveAppViewServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TvInteractiveAppViewServer) NewTvInteractiveAppView(_ context.Context, req *pb.NewTvInteractiveAppViewRequest) (*pb.NewTvInteractiveAppViewResponse, error) {
+func (s *TvInteractiveAppViewServer) NewTvInteractiveAppView(ctx context.Context, req *pb.NewTvInteractiveAppViewRequest) (*pb.NewTvInteractiveAppViewResponse, error) {
 	obj, err := jnipkg.NewTvInteractiveAppView(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTvInteractiveAppViewResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppViewServer) ClearCallback(_ context.Context, req *pb.ClearCallbackRequest) (*pb.ClearCallbackResponse, error) {
+func (s *TvInteractiveAppViewServer) ClearCallback(ctx context.Context, req *pb.ClearCallbackRequest) (*pb.ClearCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -168,12 +170,12 @@ func (s *TvInteractiveAppViewServer) ClearCallback(_ context.Context, req *pb.Cl
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearCallback(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearCallbackResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) ClearOnUnhandledInputEventListener(_ context.Context, req *pb.ClearOnUnhandledInputEventListenerRequest) (*pb.ClearOnUnhandledInputEventListenerResponse, error) {
+func (s *TvInteractiveAppViewServer) ClearOnUnhandledInputEventListener(ctx context.Context, req *pb.ClearOnUnhandledInputEventListenerRequest) (*pb.ClearOnUnhandledInputEventListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -181,12 +183,12 @@ func (s *TvInteractiveAppViewServer) ClearOnUnhandledInputEventListener(_ contex
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearOnUnhandledInputEventListener(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearOnUnhandledInputEventListenerResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) CreateBiInteractiveApp(_ context.Context, req *pb.CreateBiInteractiveAppRequest) (*pb.CreateBiInteractiveAppResponse, error) {
+func (s *TvInteractiveAppViewServer) CreateBiInteractiveApp(ctx context.Context, req *pb.CreateBiInteractiveAppRequest) (*pb.CreateBiInteractiveAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -194,12 +196,12 @@ func (s *TvInteractiveAppViewServer) CreateBiInteractiveApp(_ context.Context, r
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.CreateBiInteractiveApp(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateBiInteractiveAppResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) DestroyBiInteractiveApp(_ context.Context, req *pb.DestroyBiInteractiveAppRequest) (*pb.DestroyBiInteractiveAppResponse, error) {
+func (s *TvInteractiveAppViewServer) DestroyBiInteractiveApp(ctx context.Context, req *pb.DestroyBiInteractiveAppRequest) (*pb.DestroyBiInteractiveAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -207,12 +209,12 @@ func (s *TvInteractiveAppViewServer) DestroyBiInteractiveApp(_ context.Context, 
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DestroyBiInteractiveApp(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DestroyBiInteractiveAppResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) DispatchKeyEvent(_ context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
+func (s *TvInteractiveAppViewServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -221,12 +223,12 @@ func (s *TvInteractiveAppViewServer) DispatchKeyEvent(_ context.Context, req *pb
 
 	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchKeyEventResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppViewServer) DispatchUnhandledInputEvent(_ context.Context, req *pb.DispatchUnhandledInputEventRequest) (*pb.DispatchUnhandledInputEventResponse, error) {
+func (s *TvInteractiveAppViewServer) DispatchUnhandledInputEvent(ctx context.Context, req *pb.DispatchUnhandledInputEventRequest) (*pb.DispatchUnhandledInputEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -235,12 +237,12 @@ func (s *TvInteractiveAppViewServer) DispatchUnhandledInputEvent(_ context.Conte
 
 	result, err := mgr.DispatchUnhandledInputEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchUnhandledInputEventResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppViewServer) GetOnUnhandledInputEventListener(_ context.Context, req *pb.GetOnUnhandledInputEventListenerRequest) (*pb.GetOnUnhandledInputEventListenerResponse, error) {
+func (s *TvInteractiveAppViewServer) GetOnUnhandledInputEventListener(ctx context.Context, req *pb.GetOnUnhandledInputEventListenerRequest) (*pb.GetOnUnhandledInputEventListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -249,21 +251,21 @@ func (s *TvInteractiveAppViewServer) GetOnUnhandledInputEventListener(_ context.
 
 	result, err := mgr.GetOnUnhandledInputEventListener()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOnUnhandledInputEventListenerResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyError(_ context.Context, req *pb.NotifyErrorRequest) (*pb.NotifyErrorResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyError(ctx context.Context, req *pb.NotifyErrorRequest) (*pb.NotifyErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -271,12 +273,12 @@ func (s *TvInteractiveAppViewServer) NotifyError(_ context.Context, req *pb.Noti
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyError(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyErrorResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyRecordingScheduled(_ context.Context, req *pb.NotifyRecordingScheduledRequest) (*pb.NotifyRecordingScheduledResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyRecordingScheduled(ctx context.Context, req *pb.NotifyRecordingScheduledRequest) (*pb.NotifyRecordingScheduledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -284,12 +286,12 @@ func (s *TvInteractiveAppViewServer) NotifyRecordingScheduled(_ context.Context,
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyRecordingScheduled(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyRecordingScheduledResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyRecordingStarted(_ context.Context, req *pb.NotifyRecordingStartedRequest) (*pb.NotifyRecordingStartedResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyRecordingStarted(ctx context.Context, req *pb.NotifyRecordingStartedRequest) (*pb.NotifyRecordingStartedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -297,12 +299,12 @@ func (s *TvInteractiveAppViewServer) NotifyRecordingStarted(_ context.Context, r
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyRecordingStarted(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyRecordingStartedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyRecordingStopped(_ context.Context, req *pb.NotifyRecordingStoppedRequest) (*pb.NotifyRecordingStoppedResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyRecordingStopped(ctx context.Context, req *pb.NotifyRecordingStoppedRequest) (*pb.NotifyRecordingStoppedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -310,12 +312,12 @@ func (s *TvInteractiveAppViewServer) NotifyRecordingStopped(_ context.Context, r
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyRecordingStopped(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyRecordingStoppedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyTimeShiftCurrentPositionChanged(_ context.Context, req *pb.NotifyTimeShiftCurrentPositionChangedRequest) (*pb.NotifyTimeShiftCurrentPositionChangedResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyTimeShiftCurrentPositionChanged(ctx context.Context, req *pb.NotifyTimeShiftCurrentPositionChangedRequest) (*pb.NotifyTimeShiftCurrentPositionChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -323,12 +325,12 @@ func (s *TvInteractiveAppViewServer) NotifyTimeShiftCurrentPositionChanged(_ con
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyTimeShiftCurrentPositionChanged(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyTimeShiftCurrentPositionChangedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyTimeShiftPlaybackParams(_ context.Context, req *pb.NotifyTimeShiftPlaybackParamsRequest) (*pb.NotifyTimeShiftPlaybackParamsResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyTimeShiftPlaybackParams(ctx context.Context, req *pb.NotifyTimeShiftPlaybackParamsRequest) (*pb.NotifyTimeShiftPlaybackParamsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -336,12 +338,12 @@ func (s *TvInteractiveAppViewServer) NotifyTimeShiftPlaybackParams(_ context.Con
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyTimeShiftPlaybackParams(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyTimeShiftPlaybackParamsResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyTimeShiftStartPositionChanged(_ context.Context, req *pb.NotifyTimeShiftStartPositionChangedRequest) (*pb.NotifyTimeShiftStartPositionChangedResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyTimeShiftStartPositionChanged(ctx context.Context, req *pb.NotifyTimeShiftStartPositionChangedRequest) (*pb.NotifyTimeShiftStartPositionChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -349,12 +351,12 @@ func (s *TvInteractiveAppViewServer) NotifyTimeShiftStartPositionChanged(_ conte
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyTimeShiftStartPositionChanged(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyTimeShiftStartPositionChangedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyTimeShiftStatusChanged(_ context.Context, req *pb.NotifyTimeShiftStatusChangedRequest) (*pb.NotifyTimeShiftStatusChangedResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyTimeShiftStatusChanged(ctx context.Context, req *pb.NotifyTimeShiftStatusChangedRequest) (*pb.NotifyTimeShiftStatusChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -362,12 +364,12 @@ func (s *TvInteractiveAppViewServer) NotifyTimeShiftStatusChanged(_ context.Cont
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyTimeShiftStatusChanged(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyTimeShiftStatusChangedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyTvMessage(_ context.Context, req *pb.NotifyTvMessageRequest) (*pb.NotifyTvMessageResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyTvMessage(ctx context.Context, req *pb.NotifyTvMessageRequest) (*pb.NotifyTvMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -375,12 +377,12 @@ func (s *TvInteractiveAppViewServer) NotifyTvMessage(_ context.Context, req *pb.
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyTvMessage(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyTvMessageResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) NotifyVideoFreezeUpdated(_ context.Context, req *pb.NotifyVideoFreezeUpdatedRequest) (*pb.NotifyVideoFreezeUpdatedResponse, error) {
+func (s *TvInteractiveAppViewServer) NotifyVideoFreezeUpdated(ctx context.Context, req *pb.NotifyVideoFreezeUpdatedRequest) (*pb.NotifyVideoFreezeUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -388,12 +390,12 @@ func (s *TvInteractiveAppViewServer) NotifyVideoFreezeUpdated(_ context.Context,
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NotifyVideoFreezeUpdated(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyVideoFreezeUpdatedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) OnAttachedToWindow(_ context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
+func (s *TvInteractiveAppViewServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -401,12 +403,12 @@ func (s *TvInteractiveAppViewServer) OnAttachedToWindow(_ context.Context, req *
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnAttachedToWindow(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAttachedToWindowResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) OnDetachedFromWindow(_ context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
+func (s *TvInteractiveAppViewServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -414,12 +416,12 @@ func (s *TvInteractiveAppViewServer) OnDetachedFromWindow(_ context.Context, req
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDetachedFromWindow(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDetachedFromWindowResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) OnLayout(_ context.Context, req *pb.OnLayoutRequest) (*pb.OnLayoutResponse, error) {
+func (s *TvInteractiveAppViewServer) OnLayout(ctx context.Context, req *pb.OnLayoutRequest) (*pb.OnLayoutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -427,12 +429,12 @@ func (s *TvInteractiveAppViewServer) OnLayout(_ context.Context, req *pb.OnLayou
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnLayout(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLayoutResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) OnMeasure(_ context.Context, req *pb.OnMeasureRequest) (*pb.OnMeasureResponse, error) {
+func (s *TvInteractiveAppViewServer) OnMeasure(ctx context.Context, req *pb.OnMeasureRequest) (*pb.OnMeasureResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -440,12 +442,12 @@ func (s *TvInteractiveAppViewServer) OnMeasure(_ context.Context, req *pb.OnMeas
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnMeasure(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMeasureResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) OnUnhandledInputEvent(_ context.Context, req *pb.OnUnhandledInputEventRequest) (*pb.OnUnhandledInputEventResponse, error) {
+func (s *TvInteractiveAppViewServer) OnUnhandledInputEvent(ctx context.Context, req *pb.OnUnhandledInputEventRequest) (*pb.OnUnhandledInputEventResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -454,12 +456,12 @@ func (s *TvInteractiveAppViewServer) OnUnhandledInputEvent(_ context.Context, re
 
 	result, err := mgr.OnUnhandledInputEvent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUnhandledInputEventResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppViewServer) OnVisibilityChanged(_ context.Context, req *pb.OnVisibilityChangedRequest) (*pb.OnVisibilityChangedResponse, error) {
+func (s *TvInteractiveAppViewServer) OnVisibilityChanged(ctx context.Context, req *pb.OnVisibilityChangedRequest) (*pb.OnVisibilityChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -467,12 +469,12 @@ func (s *TvInteractiveAppViewServer) OnVisibilityChanged(_ context.Context, req 
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnVisibilityChanged(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnVisibilityChangedResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) PrepareInteractiveApp(_ context.Context, req *pb.PrepareInteractiveAppRequest) (*pb.PrepareInteractiveAppResponse, error) {
+func (s *TvInteractiveAppViewServer) PrepareInteractiveApp(ctx context.Context, req *pb.PrepareInteractiveAppRequest) (*pb.PrepareInteractiveAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -480,12 +482,12 @@ func (s *TvInteractiveAppViewServer) PrepareInteractiveApp(_ context.Context, re
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.PrepareInteractiveApp(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrepareInteractiveAppResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) Reset(_ context.Context, req *pb.ResetRequest) (*pb.ResetResponse, error) {
+func (s *TvInteractiveAppViewServer) Reset(ctx context.Context, req *pb.ResetRequest) (*pb.ResetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -493,12 +495,12 @@ func (s *TvInteractiveAppViewServer) Reset(_ context.Context, req *pb.ResetReque
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) ResetInteractiveApp(_ context.Context, req *pb.ResetInteractiveAppRequest) (*pb.ResetInteractiveAppResponse, error) {
+func (s *TvInteractiveAppViewServer) ResetInteractiveApp(ctx context.Context, req *pb.ResetInteractiveAppRequest) (*pb.ResetInteractiveAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -506,12 +508,12 @@ func (s *TvInteractiveAppViewServer) ResetInteractiveApp(_ context.Context, req 
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ResetInteractiveApp(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetInteractiveAppResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendAvailableSpeeds(_ context.Context, req *pb.SendAvailableSpeedsRequest) (*pb.SendAvailableSpeedsResponse, error) {
+func (s *TvInteractiveAppViewServer) SendAvailableSpeeds(ctx context.Context, req *pb.SendAvailableSpeedsRequest) (*pb.SendAvailableSpeedsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -519,12 +521,12 @@ func (s *TvInteractiveAppViewServer) SendAvailableSpeeds(_ context.Context, req 
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendAvailableSpeeds(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendAvailableSpeedsResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendCertificate(_ context.Context, req *pb.SendCertificateRequest) (*pb.SendCertificateResponse, error) {
+func (s *TvInteractiveAppViewServer) SendCertificate(ctx context.Context, req *pb.SendCertificateRequest) (*pb.SendCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -532,12 +534,12 @@ func (s *TvInteractiveAppViewServer) SendCertificate(_ context.Context, req *pb.
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendCertificate(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendCertificateResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendCurrentChannelLcn(_ context.Context, req *pb.SendCurrentChannelLcnRequest) (*pb.SendCurrentChannelLcnResponse, error) {
+func (s *TvInteractiveAppViewServer) SendCurrentChannelLcn(ctx context.Context, req *pb.SendCurrentChannelLcnRequest) (*pb.SendCurrentChannelLcnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -545,12 +547,12 @@ func (s *TvInteractiveAppViewServer) SendCurrentChannelLcn(_ context.Context, re
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendCurrentChannelLcn(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendCurrentChannelLcnResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendCurrentChannelUri(_ context.Context, req *pb.SendCurrentChannelUriRequest) (*pb.SendCurrentChannelUriResponse, error) {
+func (s *TvInteractiveAppViewServer) SendCurrentChannelUri(ctx context.Context, req *pb.SendCurrentChannelUriRequest) (*pb.SendCurrentChannelUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -558,12 +560,12 @@ func (s *TvInteractiveAppViewServer) SendCurrentChannelUri(_ context.Context, re
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendCurrentChannelUri(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendCurrentChannelUriResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendCurrentTvInputId(_ context.Context, req *pb.SendCurrentTvInputIdRequest) (*pb.SendCurrentTvInputIdResponse, error) {
+func (s *TvInteractiveAppViewServer) SendCurrentTvInputId(ctx context.Context, req *pb.SendCurrentTvInputIdRequest) (*pb.SendCurrentTvInputIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -571,12 +573,12 @@ func (s *TvInteractiveAppViewServer) SendCurrentTvInputId(_ context.Context, req
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendCurrentTvInputId(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendCurrentTvInputIdResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendCurrentVideoBounds(_ context.Context, req *pb.SendCurrentVideoBoundsRequest) (*pb.SendCurrentVideoBoundsResponse, error) {
+func (s *TvInteractiveAppViewServer) SendCurrentVideoBounds(ctx context.Context, req *pb.SendCurrentVideoBoundsRequest) (*pb.SendCurrentVideoBoundsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -584,12 +586,12 @@ func (s *TvInteractiveAppViewServer) SendCurrentVideoBounds(_ context.Context, r
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendCurrentVideoBounds(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendCurrentVideoBoundsResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendSigningResult(_ context.Context, req *pb.SendSigningResultRequest) (*pb.SendSigningResultResponse, error) {
+func (s *TvInteractiveAppViewServer) SendSigningResult(ctx context.Context, req *pb.SendSigningResultRequest) (*pb.SendSigningResultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -597,12 +599,12 @@ func (s *TvInteractiveAppViewServer) SendSigningResult(_ context.Context, req *p
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendSigningResult(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendSigningResultResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendStreamVolume(_ context.Context, req *pb.SendStreamVolumeRequest) (*pb.SendStreamVolumeResponse, error) {
+func (s *TvInteractiveAppViewServer) SendStreamVolume(ctx context.Context, req *pb.SendStreamVolumeRequest) (*pb.SendStreamVolumeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -610,12 +612,12 @@ func (s *TvInteractiveAppViewServer) SendStreamVolume(_ context.Context, req *pb
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendStreamVolume(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendStreamVolumeResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendTimeShiftMode(_ context.Context, req *pb.SendTimeShiftModeRequest) (*pb.SendTimeShiftModeResponse, error) {
+func (s *TvInteractiveAppViewServer) SendTimeShiftMode(ctx context.Context, req *pb.SendTimeShiftModeRequest) (*pb.SendTimeShiftModeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -623,12 +625,12 @@ func (s *TvInteractiveAppViewServer) SendTimeShiftMode(_ context.Context, req *p
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendTimeShiftMode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendTimeShiftModeResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SendTvRecordingInfo(_ context.Context, req *pb.SendTvRecordingInfoRequest) (*pb.SendTvRecordingInfoResponse, error) {
+func (s *TvInteractiveAppViewServer) SendTvRecordingInfo(ctx context.Context, req *pb.SendTvRecordingInfoRequest) (*pb.SendTvRecordingInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -636,12 +638,12 @@ func (s *TvInteractiveAppViewServer) SendTvRecordingInfo(_ context.Context, req 
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendTvRecordingInfo(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendTvRecordingInfoResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SetCallback(_ context.Context, req *pb.SetCallbackRequest) (*pb.SetCallbackResponse, error) {
+func (s *TvInteractiveAppViewServer) SetCallback(ctx context.Context, req *pb.SetCallbackRequest) (*pb.SetCallbackResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -649,12 +651,12 @@ func (s *TvInteractiveAppViewServer) SetCallback(_ context.Context, req *pb.SetC
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCallbackResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SetOnUnhandledInputEventListener(_ context.Context, req *pb.SetOnUnhandledInputEventListenerRequest) (*pb.SetOnUnhandledInputEventListenerResponse, error) {
+func (s *TvInteractiveAppViewServer) SetOnUnhandledInputEventListener(ctx context.Context, req *pb.SetOnUnhandledInputEventListenerRequest) (*pb.SetOnUnhandledInputEventListenerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -662,12 +664,12 @@ func (s *TvInteractiveAppViewServer) SetOnUnhandledInputEventListener(_ context.
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOnUnhandledInputEventListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnUnhandledInputEventListenerResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SetTeletextAppEnabled(_ context.Context, req *pb.SetTeletextAppEnabledRequest) (*pb.SetTeletextAppEnabledResponse, error) {
+func (s *TvInteractiveAppViewServer) SetTeletextAppEnabled(ctx context.Context, req *pb.SetTeletextAppEnabledRequest) (*pb.SetTeletextAppEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -675,12 +677,12 @@ func (s *TvInteractiveAppViewServer) SetTeletextAppEnabled(_ context.Context, re
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTeletextAppEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTeletextAppEnabledResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SetTvView(_ context.Context, req *pb.SetTvViewRequest) (*pb.SetTvViewResponse, error) {
+func (s *TvInteractiveAppViewServer) SetTvView(ctx context.Context, req *pb.SetTvViewRequest) (*pb.SetTvViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -689,12 +691,12 @@ func (s *TvInteractiveAppViewServer) SetTvView(_ context.Context, req *pb.SetTvV
 
 	result, err := mgr.SetTvView(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTvViewResponse{Result: result}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SetZOrderMediaOverlay(_ context.Context, req *pb.SetZOrderMediaOverlayRequest) (*pb.SetZOrderMediaOverlayResponse, error) {
+func (s *TvInteractiveAppViewServer) SetZOrderMediaOverlay(ctx context.Context, req *pb.SetZOrderMediaOverlayRequest) (*pb.SetZOrderMediaOverlayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -702,12 +704,12 @@ func (s *TvInteractiveAppViewServer) SetZOrderMediaOverlay(_ context.Context, re
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetZOrderMediaOverlay(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetZOrderMediaOverlayResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) SetZOrderOnTop(_ context.Context, req *pb.SetZOrderOnTopRequest) (*pb.SetZOrderOnTopResponse, error) {
+func (s *TvInteractiveAppViewServer) SetZOrderOnTop(ctx context.Context, req *pb.SetZOrderOnTopRequest) (*pb.SetZOrderOnTopResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -715,12 +717,12 @@ func (s *TvInteractiveAppViewServer) SetZOrderOnTop(_ context.Context, req *pb.S
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetZOrderOnTop(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetZOrderOnTopResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) StartInteractiveApp(_ context.Context, req *pb.StartInteractiveAppRequest) (*pb.StartInteractiveAppResponse, error) {
+func (s *TvInteractiveAppViewServer) StartInteractiveApp(ctx context.Context, req *pb.StartInteractiveAppRequest) (*pb.StartInteractiveAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -728,12 +730,12 @@ func (s *TvInteractiveAppViewServer) StartInteractiveApp(_ context.Context, req 
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartInteractiveApp(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartInteractiveAppResponse{}, nil
 }
 
-func (s *TvInteractiveAppViewServer) StopInteractiveApp(_ context.Context, req *pb.StopInteractiveAppRequest) (*pb.StopInteractiveAppResponse, error) {
+func (s *TvInteractiveAppViewServer) StopInteractiveApp(ctx context.Context, req *pb.StopInteractiveAppRequest) (*pb.StopInteractiveAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -741,7 +743,7 @@ func (s *TvInteractiveAppViewServer) StopInteractiveApp(_ context.Context, req *
 	mgr := &jnipkg.TvInteractiveAppView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StopInteractiveApp(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopInteractiveAppResponse{}, nil
 }
@@ -753,113 +755,113 @@ type TvInteractiveAppManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TvInteractiveAppManagerServer) GetAppLinkInfoList(_ context.Context, req *pb.GetAppLinkInfoListRequest) (*pb.GetAppLinkInfoListResponse, error) {
+func (s *TvInteractiveAppManagerServer) GetAppLinkInfoList(ctx context.Context, req *pb.GetAppLinkInfoListRequest) (*pb.GetAppLinkInfoListResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAppLinkInfoList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAppLinkInfoListResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppManagerServer) GetTvInteractiveAppServiceList(_ context.Context, req *pb.GetTvInteractiveAppServiceListRequest) (*pb.GetTvInteractiveAppServiceListResponse, error) {
+func (s *TvInteractiveAppManagerServer) GetTvInteractiveAppServiceList(ctx context.Context, req *pb.GetTvInteractiveAppServiceListRequest) (*pb.GetTvInteractiveAppServiceListResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetTvInteractiveAppServiceList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTvInteractiveAppServiceListResponse{Result: handle}, nil
 }
 
-func (s *TvInteractiveAppManagerServer) RegisterAppLinkInfo(_ context.Context, req *pb.RegisterAppLinkInfoRequest) (*pb.RegisterAppLinkInfoResponse, error) {
+func (s *TvInteractiveAppManagerServer) RegisterAppLinkInfo(ctx context.Context, req *pb.RegisterAppLinkInfoRequest) (*pb.RegisterAppLinkInfoResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterAppLinkInfo(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAppLinkInfoResponse{}, nil
 }
 
-func (s *TvInteractiveAppManagerServer) RegisterCallback(_ context.Context, req *pb.RegisterCallbackRequest) (*pb.RegisterCallbackResponse, error) {
+func (s *TvInteractiveAppManagerServer) RegisterCallback(ctx context.Context, req *pb.RegisterCallbackRequest) (*pb.RegisterCallbackResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterCallbackResponse{}, nil
 }
 
-func (s *TvInteractiveAppManagerServer) SendAppLinkCommand(_ context.Context, req *pb.SendAppLinkCommandRequest) (*pb.SendAppLinkCommandResponse, error) {
+func (s *TvInteractiveAppManagerServer) SendAppLinkCommand(ctx context.Context, req *pb.SendAppLinkCommandRequest) (*pb.SendAppLinkCommandResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SendAppLinkCommand(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendAppLinkCommandResponse{}, nil
 }
 
-func (s *TvInteractiveAppManagerServer) UnregisterAppLinkInfo(_ context.Context, req *pb.UnregisterAppLinkInfoRequest) (*pb.UnregisterAppLinkInfoResponse, error) {
+func (s *TvInteractiveAppManagerServer) UnregisterAppLinkInfo(ctx context.Context, req *pb.UnregisterAppLinkInfoRequest) (*pb.UnregisterAppLinkInfoResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterAppLinkInfo(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAppLinkInfoResponse{}, nil
 }
 
-func (s *TvInteractiveAppManagerServer) UnregisterCallback(_ context.Context, req *pb.UnregisterCallbackRequest) (*pb.UnregisterCallbackResponse, error) {
+func (s *TvInteractiveAppManagerServer) UnregisterCallback(ctx context.Context, req *pb.UnregisterCallbackRequest) (*pb.UnregisterCallbackResponse, error) {
 	mgr, err := jnipkg.NewTvInteractiveAppManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCallbackResponse{}, nil
 }
@@ -871,22 +873,22 @@ type AppLinkInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppLinkInfoServer) NewAppLinkInfo(_ context.Context, req *pb.NewAppLinkInfoRequest) (*pb.NewAppLinkInfoResponse, error) {
+func (s *AppLinkInfoServer) NewAppLinkInfo(ctx context.Context, req *pb.NewAppLinkInfoRequest) (*pb.NewAppLinkInfoResponse, error) {
 	obj, err := jnipkg.NewAppLinkInfo(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppLinkInfoResponse{Result: handle}, nil
 }
 
-func (s *AppLinkInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AppLinkInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -895,12 +897,12 @@ func (s *AppLinkInfoServer) DescribeContents(_ context.Context, req *pb.Describe
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AppLinkInfoServer) GetComponentName(_ context.Context, req *pb.GetComponentNameRequest) (*pb.GetComponentNameResponse, error) {
+func (s *AppLinkInfoServer) GetComponentName(ctx context.Context, req *pb.GetComponentNameRequest) (*pb.GetComponentNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -909,21 +911,21 @@ func (s *AppLinkInfoServer) GetComponentName(_ context.Context, req *pb.GetCompo
 
 	result, err := mgr.GetComponentName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetComponentNameResponse{Result: handle}, nil
 }
 
-func (s *AppLinkInfoServer) GetUri(_ context.Context, req *pb.GetUriRequest) (*pb.GetUriResponse, error) {
+func (s *AppLinkInfoServer) GetUri(ctx context.Context, req *pb.GetUriRequest) (*pb.GetUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -932,21 +934,21 @@ func (s *AppLinkInfoServer) GetUri(_ context.Context, req *pb.GetUriRequest) (*p
 
 	result, err := mgr.GetUri()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUriResponse{Result: handle}, nil
 }
 
-func (s *AppLinkInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AppLinkInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -955,12 +957,12 @@ func (s *AppLinkInfoServer) ToString(_ context.Context, req *pb.ToStringRequest)
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AppLinkInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AppLinkInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -968,7 +970,7 @@ func (s *AppLinkInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParc
 	mgr := &jnipkg.AppLinkInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

@@ -4,10 +4,12 @@ package inspector
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/inspector"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/view/inspector"
@@ -22,22 +24,22 @@ type IntFlagMappingServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *IntFlagMappingServer) NewIntFlagMapping(_ context.Context, req *pb.NewIntFlagMappingRequest) (*pb.NewIntFlagMappingResponse, error) {
+func (s *IntFlagMappingServer) NewIntFlagMapping(ctx context.Context, req *pb.NewIntFlagMappingRequest) (*pb.NewIntFlagMappingResponse, error) {
 	obj, err := jnipkg.NewIntFlagMapping(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIntFlagMappingResponse{Result: handle}, nil
 }
 
-func (s *IntFlagMappingServer) Add(_ context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
+func (s *IntFlagMappingServer) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *IntFlagMappingServer) Add(_ context.Context, req *pb.AddRequest) (*pb.A
 	mgr := &jnipkg.IntFlagMapping{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Add(req.GetArg0(), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
-func (s *IntFlagMappingServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
+func (s *IntFlagMappingServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,15 +61,15 @@ func (s *IntFlagMappingServer) Get(_ context.Context, req *pb.GetRequest) (*pb.G
 
 	result, err := mgr.Get(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetResponse{Result: handle}, nil

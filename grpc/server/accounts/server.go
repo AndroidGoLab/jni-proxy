@@ -4,10 +4,12 @@ package accounts
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/accounts"
 	jnipkg "github.com/AndroidGoLab/jni/accounts"
 	"github.com/AndroidGoLab/jni/app"
@@ -22,22 +24,22 @@ type AccountAuthenticatorResponseServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AccountAuthenticatorResponseServer) NewAccountAuthenticatorResponse(_ context.Context, req *pb.NewAccountAuthenticatorResponseRequest) (*pb.NewAccountAuthenticatorResponseResponse, error) {
+func (s *AccountAuthenticatorResponseServer) NewAccountAuthenticatorResponse(ctx context.Context, req *pb.NewAccountAuthenticatorResponseRequest) (*pb.NewAccountAuthenticatorResponseResponse, error) {
 	obj, err := jnipkg.NewAccountAuthenticatorResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAccountAuthenticatorResponseResponse{Result: handle}, nil
 }
 
-func (s *AccountAuthenticatorResponseServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AccountAuthenticatorResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AccountAuthenticatorResponseServer) DescribeContents(_ context.Context,
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AccountAuthenticatorResponseServer) OnError(_ context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
+func (s *AccountAuthenticatorResponseServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,12 +61,12 @@ func (s *AccountAuthenticatorResponseServer) OnError(_ context.Context, req *pb.
 	mgr := &jnipkg.AccountAuthenticatorResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnError(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnErrorResponse{}, nil
 }
 
-func (s *AccountAuthenticatorResponseServer) OnRequestContinued(_ context.Context, req *pb.OnRequestContinuedRequest) (*pb.OnRequestContinuedResponse, error) {
+func (s *AccountAuthenticatorResponseServer) OnRequestContinued(ctx context.Context, req *pb.OnRequestContinuedRequest) (*pb.OnRequestContinuedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -72,12 +74,12 @@ func (s *AccountAuthenticatorResponseServer) OnRequestContinued(_ context.Contex
 	mgr := &jnipkg.AccountAuthenticatorResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRequestContinued(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestContinuedResponse{}, nil
 }
 
-func (s *AccountAuthenticatorResponseServer) OnResult(_ context.Context, req *pb.OnResultRequest) (*pb.OnResultResponse, error) {
+func (s *AccountAuthenticatorResponseServer) OnResult(ctx context.Context, req *pb.OnResultRequest) (*pb.OnResultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -85,12 +87,12 @@ func (s *AccountAuthenticatorResponseServer) OnResult(_ context.Context, req *pb
 	mgr := &jnipkg.AccountAuthenticatorResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnResult(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnResultResponse{}, nil
 }
 
-func (s *AccountAuthenticatorResponseServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AccountAuthenticatorResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -98,7 +100,7 @@ func (s *AccountAuthenticatorResponseServer) WriteToParcel(_ context.Context, re
 	mgr := &jnipkg.AccountAuthenticatorResponse{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -110,22 +112,22 @@ type AuthenticatorDescriptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AuthenticatorDescriptionServer) NewAuthenticatorDescription(_ context.Context, req *pb.NewAuthenticatorDescriptionRequest) (*pb.NewAuthenticatorDescriptionResponse, error) {
+func (s *AuthenticatorDescriptionServer) NewAuthenticatorDescription(ctx context.Context, req *pb.NewAuthenticatorDescriptionRequest) (*pb.NewAuthenticatorDescriptionResponse, error) {
 	obj, err := jnipkg.NewAuthenticatorDescription(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAuthenticatorDescriptionResponse{Result: handle}, nil
 }
 
-func (s *AuthenticatorDescriptionServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AuthenticatorDescriptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,12 +136,12 @@ func (s *AuthenticatorDescriptionServer) DescribeContents(_ context.Context, req
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AuthenticatorDescriptionServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AuthenticatorDescriptionServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -148,12 +150,12 @@ func (s *AuthenticatorDescriptionServer) Equals(_ context.Context, req *pb.Equal
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AuthenticatorDescriptionServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AuthenticatorDescriptionServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -162,12 +164,12 @@ func (s *AuthenticatorDescriptionServer) HashCode(_ context.Context, req *pb.Has
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AuthenticatorDescriptionServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AuthenticatorDescriptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -176,12 +178,12 @@ func (s *AuthenticatorDescriptionServer) ToString(_ context.Context, req *pb.ToS
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AuthenticatorDescriptionServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AuthenticatorDescriptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -189,12 +191,12 @@ func (s *AuthenticatorDescriptionServer) WriteToParcel(_ context.Context, req *p
 	mgr := &jnipkg.AuthenticatorDescription{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
-func (s *AuthenticatorDescriptionServer) NewKey(_ context.Context, req *pb.NewKeyRequest) (*pb.NewKeyResponse, error) {
+func (s *AuthenticatorDescriptionServer) NewKey(ctx context.Context, req *pb.NewKeyRequest) (*pb.NewKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -203,15 +205,15 @@ func (s *AuthenticatorDescriptionServer) NewKey(_ context.Context, req *pb.NewKe
 
 	result, err := mgr.NewKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NewKeyResponse{Result: handle}, nil
@@ -224,22 +226,22 @@ type AccountAuthenticatorActivityServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AccountAuthenticatorActivityServer) NewAccountAuthenticatorActivity(_ context.Context, req *pb.NewAccountAuthenticatorActivityRequest) (*pb.NewAccountAuthenticatorActivityResponse, error) {
+func (s *AccountAuthenticatorActivityServer) NewAccountAuthenticatorActivity(ctx context.Context, req *pb.NewAccountAuthenticatorActivityRequest) (*pb.NewAccountAuthenticatorActivityResponse, error) {
 	obj, err := jnipkg.NewAccountAuthenticatorActivity(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAccountAuthenticatorActivityResponse{Result: handle}, nil
 }
 
-func (s *AccountAuthenticatorActivityServer) Finish(_ context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
+func (s *AccountAuthenticatorActivityServer) Finish(ctx context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -247,12 +249,12 @@ func (s *AccountAuthenticatorActivityServer) Finish(_ context.Context, req *pb.F
 	mgr := &jnipkg.AccountAuthenticatorActivity{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Finish(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishResponse{}, nil
 }
 
-func (s *AccountAuthenticatorActivityServer) SetAccountAuthenticatorResult(_ context.Context, req *pb.SetAccountAuthenticatorResultRequest) (*pb.SetAccountAuthenticatorResultResponse, error) {
+func (s *AccountAuthenticatorActivityServer) SetAccountAuthenticatorResult(ctx context.Context, req *pb.SetAccountAuthenticatorResultRequest) (*pb.SetAccountAuthenticatorResultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -260,7 +262,7 @@ func (s *AccountAuthenticatorActivityServer) SetAccountAuthenticatorResult(_ con
 	mgr := &jnipkg.AccountAuthenticatorActivity{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAccountAuthenticatorResult(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccountAuthenticatorResultResponse{}, nil
 }
@@ -272,22 +274,22 @@ type AccountServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AccountServer) NewAccount(_ context.Context, req *pb.NewAccountRequest) (*pb.NewAccountResponse, error) {
+func (s *AccountServer) NewAccount(ctx context.Context, req *pb.NewAccountRequest) (*pb.NewAccountResponse, error) {
 	obj, err := jnipkg.NewAccount(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAccountResponse{Result: handle}, nil
 }
 
-func (s *AccountServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AccountServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -296,12 +298,12 @@ func (s *AccountServer) DescribeContents(_ context.Context, req *pb.DescribeCont
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AccountServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AccountServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -310,12 +312,12 @@ func (s *AccountServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.Eq
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AccountServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AccountServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -324,12 +326,12 @@ func (s *AccountServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*p
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AccountServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AccountServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -338,12 +340,12 @@ func (s *AccountServer) ToString(_ context.Context, req *pb.ToStringRequest) (*p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AccountServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AccountServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -351,7 +353,7 @@ func (s *AccountServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRe
 	mgr := &jnipkg.Account{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -363,334 +365,334 @@ type AccountManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AccountManagerServer) AddAccountExplicitly(_ context.Context, req *pb.AddAccountExplicitlyRequest) (*pb.AddAccountExplicitlyResponse, error) {
+func (s *AccountManagerServer) AddAccountExplicitly(ctx context.Context, req *pb.AddAccountExplicitlyRequest) (*pb.AddAccountExplicitlyResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AddAccountExplicitly(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddAccountExplicitlyResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) BlockingGetAuthToken(_ context.Context, req *pb.BlockingGetAuthTokenRequest) (*pb.BlockingGetAuthTokenResponse, error) {
+func (s *AccountManagerServer) BlockingGetAuthToken(ctx context.Context, req *pb.BlockingGetAuthTokenRequest) (*pb.BlockingGetAuthTokenResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BlockingGetAuthToken(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BlockingGetAuthTokenResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) ClearPassword(_ context.Context, req *pb.ClearPasswordRequest) (*pb.ClearPasswordResponse, error) {
+func (s *AccountManagerServer) ClearPassword(ctx context.Context, req *pb.ClearPasswordRequest) (*pb.ClearPasswordResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ClearPassword(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearPasswordResponse{}, nil
 }
 
-func (s *AccountManagerServer) GetAccountVisibility(_ context.Context, req *pb.GetAccountVisibilityRequest) (*pb.GetAccountVisibilityResponse, error) {
+func (s *AccountManagerServer) GetAccountVisibility(ctx context.Context, req *pb.GetAccountVisibilityRequest) (*pb.GetAccountVisibilityResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAccountVisibility(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAccountVisibilityResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) GetAccounts(_ context.Context, req *pb.GetAccountsRequest) (*pb.GetAccountsResponse, error) {
+func (s *AccountManagerServer) GetAccounts(ctx context.Context, req *pb.GetAccountsRequest) (*pb.GetAccountsResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAccounts()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccountsResponse{Result: handle}, nil
 }
 
-func (s *AccountManagerServer) GetAccountsByType(_ context.Context, req *pb.GetAccountsByTypeRequest) (*pb.GetAccountsByTypeResponse, error) {
+func (s *AccountManagerServer) GetAccountsByType(ctx context.Context, req *pb.GetAccountsByTypeRequest) (*pb.GetAccountsByTypeResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAccountsByType(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccountsByTypeResponse{Result: handle}, nil
 }
 
-func (s *AccountManagerServer) GetAccountsByTypeForPackage(_ context.Context, req *pb.GetAccountsByTypeForPackageRequest) (*pb.GetAccountsByTypeForPackageResponse, error) {
+func (s *AccountManagerServer) GetAccountsByTypeForPackage(ctx context.Context, req *pb.GetAccountsByTypeForPackageRequest) (*pb.GetAccountsByTypeForPackageResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAccountsByTypeForPackage(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAccountsByTypeForPackageResponse{Result: handle}, nil
 }
 
-func (s *AccountManagerServer) GetAuthenticatorTypes(_ context.Context, req *pb.GetAuthenticatorTypesRequest) (*pb.GetAuthenticatorTypesResponse, error) {
+func (s *AccountManagerServer) GetAuthenticatorTypes(ctx context.Context, req *pb.GetAuthenticatorTypesRequest) (*pb.GetAuthenticatorTypesResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAuthenticatorTypes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAuthenticatorTypesResponse{Result: handle}, nil
 }
 
-func (s *AccountManagerServer) GetPassword(_ context.Context, req *pb.GetPasswordRequest) (*pb.GetPasswordResponse, error) {
+func (s *AccountManagerServer) GetPassword(ctx context.Context, req *pb.GetPasswordRequest) (*pb.GetPasswordResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPassword(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPasswordResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) GetPreviousName(_ context.Context, req *pb.GetPreviousNameRequest) (*pb.GetPreviousNameResponse, error) {
+func (s *AccountManagerServer) GetPreviousName(ctx context.Context, req *pb.GetPreviousNameRequest) (*pb.GetPreviousNameResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPreviousName(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPreviousNameResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) GetUserData(_ context.Context, req *pb.GetUserDataRequest) (*pb.GetUserDataResponse, error) {
+func (s *AccountManagerServer) GetUserData(ctx context.Context, req *pb.GetUserDataRequest) (*pb.GetUserDataResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetUserData(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUserDataResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) InvalidateAuthToken(_ context.Context, req *pb.InvalidateAuthTokenRequest) (*pb.InvalidateAuthTokenResponse, error) {
+func (s *AccountManagerServer) InvalidateAuthToken(ctx context.Context, req *pb.InvalidateAuthTokenRequest) (*pb.InvalidateAuthTokenResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.InvalidateAuthToken(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InvalidateAuthTokenResponse{}, nil
 }
 
-func (s *AccountManagerServer) NotifyAccountAuthenticated(_ context.Context, req *pb.NotifyAccountAuthenticatedRequest) (*pb.NotifyAccountAuthenticatedResponse, error) {
+func (s *AccountManagerServer) NotifyAccountAuthenticated(ctx context.Context, req *pb.NotifyAccountAuthenticatedRequest) (*pb.NotifyAccountAuthenticatedResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.NotifyAccountAuthenticated(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyAccountAuthenticatedResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) PeekAuthToken(_ context.Context, req *pb.PeekAuthTokenRequest) (*pb.PeekAuthTokenResponse, error) {
+func (s *AccountManagerServer) PeekAuthToken(ctx context.Context, req *pb.PeekAuthTokenRequest) (*pb.PeekAuthTokenResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.PeekAuthToken(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PeekAuthTokenResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) RemoveAccountExplicitly(_ context.Context, req *pb.RemoveAccountExplicitlyRequest) (*pb.RemoveAccountExplicitlyResponse, error) {
+func (s *AccountManagerServer) RemoveAccountExplicitly(ctx context.Context, req *pb.RemoveAccountExplicitlyRequest) (*pb.RemoveAccountExplicitlyResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RemoveAccountExplicitly(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAccountExplicitlyResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) RemoveOnAccountsUpdatedListener(_ context.Context, req *pb.RemoveOnAccountsUpdatedListenerRequest) (*pb.RemoveOnAccountsUpdatedListenerResponse, error) {
+func (s *AccountManagerServer) RemoveOnAccountsUpdatedListener(ctx context.Context, req *pb.RemoveOnAccountsUpdatedListenerRequest) (*pb.RemoveOnAccountsUpdatedListenerResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveOnAccountsUpdatedListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnAccountsUpdatedListenerResponse{}, nil
 }
 
-func (s *AccountManagerServer) SetAccountVisibility(_ context.Context, req *pb.SetAccountVisibilityRequest) (*pb.SetAccountVisibilityResponse, error) {
+func (s *AccountManagerServer) SetAccountVisibility(ctx context.Context, req *pb.SetAccountVisibilityRequest) (*pb.SetAccountVisibilityResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetAccountVisibility(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccountVisibilityResponse{Result: result}, nil
 }
 
-func (s *AccountManagerServer) SetAuthToken(_ context.Context, req *pb.SetAuthTokenRequest) (*pb.SetAuthTokenResponse, error) {
+func (s *AccountManagerServer) SetAuthToken(ctx context.Context, req *pb.SetAuthTokenRequest) (*pb.SetAuthTokenResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAuthToken(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAuthTokenResponse{}, nil
 }
 
-func (s *AccountManagerServer) SetPassword(_ context.Context, req *pb.SetPasswordRequest) (*pb.SetPasswordResponse, error) {
+func (s *AccountManagerServer) SetPassword(ctx context.Context, req *pb.SetPasswordRequest) (*pb.SetPasswordResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetPassword(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordResponse{}, nil
 }
 
-func (s *AccountManagerServer) SetUserData(_ context.Context, req *pb.SetUserDataRequest) (*pb.SetUserDataResponse, error) {
+func (s *AccountManagerServer) SetUserData(ctx context.Context, req *pb.SetUserDataRequest) (*pb.SetUserDataResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetUserData(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUserDataResponse{}, nil
 }
 
-func (s *AccountManagerServer) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
+func (s *AccountManagerServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
 	mgr, err := jnipkg.NewAccountManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.Get(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetResponse{Result: handle}, nil

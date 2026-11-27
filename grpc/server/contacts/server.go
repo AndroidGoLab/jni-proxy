@@ -4,10 +4,12 @@ package contacts
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/contacts"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/provider/contacts"
@@ -22,22 +24,22 @@ type ContractServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ContractServer) NewContract(_ context.Context, req *pb.NewContractRequest) (*pb.NewContractResponse, error) {
+func (s *ContractServer) NewContract(ctx context.Context, req *pb.NewContractRequest) (*pb.NewContractResponse, error) {
 	obj, err := jnipkg.NewContract(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewContractResponse{Result: handle}, nil
 }
 
-func (s *ContractServer) IsProfileId(_ context.Context, req *pb.IsProfileIdRequest) (*pb.IsProfileIdResponse, error) {
+func (s *ContractServer) IsProfileId(ctx context.Context, req *pb.IsProfileIdRequest) (*pb.IsProfileIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,7 +48,7 @@ func (s *ContractServer) IsProfileId(_ context.Context, req *pb.IsProfileIdReque
 
 	result, err := mgr.IsProfileId(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsProfileIdResponse{Result: result}, nil
 }

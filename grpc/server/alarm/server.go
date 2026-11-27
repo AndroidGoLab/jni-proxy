@@ -4,15 +4,15 @@ package alarm
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/alarm"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/alarm"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // ManagerServer implements pb.ManagerServiceServer.
@@ -22,221 +22,221 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) CanScheduleExactAlarms(_ context.Context, req *pb.CanScheduleExactAlarmsRequest) (*pb.CanScheduleExactAlarmsResponse, error) {
+func (s *ManagerServer) CanScheduleExactAlarms(ctx context.Context, req *pb.CanScheduleExactAlarmsRequest) (*pb.CanScheduleExactAlarmsResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CanScheduleExactAlarms()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanScheduleExactAlarmsResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) Cancel1(_ context.Context, req *pb.Cancel1Request) (*pb.Cancel1Response, error) {
+func (s *ManagerServer) Cancel1(ctx context.Context, req *pb.Cancel1Request) (*pb.Cancel1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Cancel1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Cancel1Response{}, nil
 }
 
-func (s *ManagerServer) Cancel1_1(_ context.Context, req *pb.Cancel1_1Request) (*pb.Cancel1_1Response, error) {
+func (s *ManagerServer) Cancel1_1(ctx context.Context, req *pb.Cancel1_1Request) (*pb.Cancel1_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Cancel1_1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Cancel1_1Response{}, nil
 }
 
-func (s *ManagerServer) CancelAll(_ context.Context, req *pb.CancelAllRequest) (*pb.CancelAllResponse, error) {
+func (s *ManagerServer) CancelAll(ctx context.Context, req *pb.CancelAllRequest) (*pb.CancelAllResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CancelAll(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelAllResponse{}, nil
 }
 
-func (s *ManagerServer) GetNextAlarmClock(_ context.Context, req *pb.GetNextAlarmClockRequest) (*pb.GetNextAlarmClockResponse, error) {
+func (s *ManagerServer) GetNextAlarmClock(ctx context.Context, req *pb.GetNextAlarmClockRequest) (*pb.GetNextAlarmClockResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetNextAlarmClock()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNextAlarmClockResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) Set(_ context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
+func (s *ManagerServer) Set(ctx context.Context, req *pb.SetRequest) (*pb.SetResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Set(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
 }
 
-func (s *ManagerServer) SetAlarmClock(_ context.Context, req *pb.SetAlarmClockRequest) (*pb.SetAlarmClockResponse, error) {
+func (s *ManagerServer) SetAlarmClock(ctx context.Context, req *pb.SetAlarmClockRequest) (*pb.SetAlarmClockResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAlarmClock(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAlarmClockResponse{}, nil
 }
 
-func (s *ManagerServer) SetAndAllowWhileIdle(_ context.Context, req *pb.SetAndAllowWhileIdleRequest) (*pb.SetAndAllowWhileIdleResponse, error) {
+func (s *ManagerServer) SetAndAllowWhileIdle(ctx context.Context, req *pb.SetAndAllowWhileIdleRequest) (*pb.SetAndAllowWhileIdleResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAndAllowWhileIdle(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAndAllowWhileIdleResponse{}, nil
 }
 
-func (s *ManagerServer) SetExact(_ context.Context, req *pb.SetExactRequest) (*pb.SetExactResponse, error) {
+func (s *ManagerServer) SetExact(ctx context.Context, req *pb.SetExactRequest) (*pb.SetExactResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetExact(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExactResponse{}, nil
 }
 
-func (s *ManagerServer) SetExactAndAllowWhileIdle(_ context.Context, req *pb.SetExactAndAllowWhileIdleRequest) (*pb.SetExactAndAllowWhileIdleResponse, error) {
+func (s *ManagerServer) SetExactAndAllowWhileIdle(ctx context.Context, req *pb.SetExactAndAllowWhileIdleRequest) (*pb.SetExactAndAllowWhileIdleResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetExactAndAllowWhileIdle(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExactAndAllowWhileIdleResponse{}, nil
 }
 
-func (s *ManagerServer) SetInexactRepeating(_ context.Context, req *pb.SetInexactRepeatingRequest) (*pb.SetInexactRepeatingResponse, error) {
+func (s *ManagerServer) SetInexactRepeating(ctx context.Context, req *pb.SetInexactRepeatingRequest) (*pb.SetInexactRepeatingResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetInexactRepeating(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInexactRepeatingResponse{}, nil
 }
 
-func (s *ManagerServer) SetRepeating(_ context.Context, req *pb.SetRepeatingRequest) (*pb.SetRepeatingResponse, error) {
+func (s *ManagerServer) SetRepeating(ctx context.Context, req *pb.SetRepeatingRequest) (*pb.SetRepeatingResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetRepeating(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRepeatingResponse{}, nil
 }
 
-func (s *ManagerServer) SetTime(_ context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
+func (s *ManagerServer) SetTime(ctx context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTime(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeResponse{}, nil
 }
 
-func (s *ManagerServer) SetTimeZone(_ context.Context, req *pb.SetTimeZoneRequest) (*pb.SetTimeZoneResponse, error) {
+func (s *ManagerServer) SetTimeZone(ctx context.Context, req *pb.SetTimeZoneRequest) (*pb.SetTimeZoneResponse, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetTimeZone(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTimeZoneResponse{}, nil
 }
 
-func (s *ManagerServer) SetWindow4(_ context.Context, req *pb.SetWindow4Request) (*pb.SetWindow4Response, error) {
+func (s *ManagerServer) SetWindow4(ctx context.Context, req *pb.SetWindow4Request) (*pb.SetWindow4Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetWindow4(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindow4Response{}, nil
 }
 
-func (s *ManagerServer) SetWindow6_1(_ context.Context, req *pb.SetWindow6_1Request) (*pb.SetWindow6_1Response, error) {
+func (s *ManagerServer) SetWindow6_1(ctx context.Context, req *pb.SetWindow6_1Request) (*pb.SetWindow6_1Response, error) {
 	mgr, err := jnipkg.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetWindow6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()), s.Handles.Get(req.GetArg5())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindow6_1Response{}, nil
 }

@@ -4,12 +4,12 @@ package persistentdata
 
 import (
 	"context"
+	"fmt"
 
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/persistentdata"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/persistentdata"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // PersistentDataBlockManagerServer implements pb.PersistentDataBlockManagerServiceServer.
@@ -18,16 +18,16 @@ type PersistentDataBlockManagerServer struct {
 	Ctx *app.Context
 }
 
-func (s *PersistentDataBlockManagerServer) IsFactoryResetProtectionActive(_ context.Context, req *pb.IsFactoryResetProtectionActiveRequest) (*pb.IsFactoryResetProtectionActiveResponse, error) {
+func (s *PersistentDataBlockManagerServer) IsFactoryResetProtectionActive(ctx context.Context, req *pb.IsFactoryResetProtectionActiveRequest) (*pb.IsFactoryResetProtectionActiveResponse, error) {
 	mgr, err := jnipkg.NewPersistentDataBlockManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsFactoryResetProtectionActive()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFactoryResetProtectionActiveResponse{Result: result}, nil
 }

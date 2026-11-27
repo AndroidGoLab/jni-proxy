@@ -4,16 +4,16 @@ package display
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/display"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg2 "github.com/AndroidGoLab/jni/hardware/display"
 	jnipkg "github.com/AndroidGoLab/jni/view/display"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // WindowManagerServer implements pb.WindowManagerServiceServer.
@@ -23,38 +23,38 @@ type WindowManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WindowManagerServer) GetDefaultDisplay(_ context.Context, req *pb.GetDefaultDisplayRequest) (*pb.GetDefaultDisplayResponse, error) {
+func (s *WindowManagerServer) GetDefaultDisplay(ctx context.Context, req *pb.GetDefaultDisplayRequest) (*pb.GetDefaultDisplayResponse, error) {
 	mgr, err := jnipkg.NewWindowManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDefaultDisplay()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultDisplayResponse{Result: handle}, nil
 }
 
-func (s *WindowManagerServer) RemoveViewImmediate(_ context.Context, req *pb.RemoveViewImmediateRequest) (*pb.RemoveViewImmediateResponse, error) {
+func (s *WindowManagerServer) RemoveViewImmediate(ctx context.Context, req *pb.RemoveViewImmediateRequest) (*pb.RemoveViewImmediateResponse, error) {
 	mgr, err := jnipkg.NewWindowManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveViewImmediate(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveViewImmediateResponse{}, nil
 }
@@ -66,180 +66,180 @@ type ManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ManagerServer) CreateVirtualDisplay1(_ context.Context, req *pb.CreateVirtualDisplay1Request) (*pb.CreateVirtualDisplay1Response, error) {
+func (s *ManagerServer) CreateVirtualDisplay1(ctx context.Context, req *pb.CreateVirtualDisplay1Request) (*pb.CreateVirtualDisplay1Response, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateVirtualDisplay1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateVirtualDisplay1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) CreateVirtualDisplay6_1(_ context.Context, req *pb.CreateVirtualDisplay6_1Request) (*pb.CreateVirtualDisplay6_1Response, error) {
+func (s *ManagerServer) CreateVirtualDisplay6_1(ctx context.Context, req *pb.CreateVirtualDisplay6_1Request) (*pb.CreateVirtualDisplay6_1Response, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateVirtualDisplay6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()), req.GetArg5())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateVirtualDisplay6_1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetDisplay(_ context.Context, req *pb.ManagerGetDisplayRequest) (*pb.GetDisplayResponse, error) {
+func (s *ManagerServer) GetDisplay(ctx context.Context, req *pb.ManagerGetDisplayRequest) (*pb.GetDisplayResponse, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDisplay(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDisplayResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetDisplays0(_ context.Context, req *pb.GetDisplays0Request) (*pb.GetDisplays0Response, error) {
+func (s *ManagerServer) GetDisplays0(ctx context.Context, req *pb.GetDisplays0Request) (*pb.GetDisplays0Response, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDisplays0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDisplays0Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetDisplays1_1(_ context.Context, req *pb.GetDisplays1_1Request) (*pb.GetDisplays1_1Response, error) {
+func (s *ManagerServer) GetDisplays1_1(ctx context.Context, req *pb.GetDisplays1_1Request) (*pb.GetDisplays1_1Response, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetDisplays1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDisplays1_1Response{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetHdrConversionMode(_ context.Context, req *pb.GetHdrConversionModeRequest) (*pb.GetHdrConversionModeResponse, error) {
+func (s *ManagerServer) GetHdrConversionMode(ctx context.Context, req *pb.GetHdrConversionModeRequest) (*pb.GetHdrConversionModeResponse, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetHdrConversionMode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetHdrConversionModeResponse{Result: handle}, nil
 }
 
-func (s *ManagerServer) GetMatchContentFrameRateUserPreference(_ context.Context, req *pb.GetMatchContentFrameRateUserPreferenceRequest) (*pb.GetMatchContentFrameRateUserPreferenceResponse, error) {
+func (s *ManagerServer) GetMatchContentFrameRateUserPreference(ctx context.Context, req *pb.GetMatchContentFrameRateUserPreferenceRequest) (*pb.GetMatchContentFrameRateUserPreferenceResponse, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetMatchContentFrameRateUserPreference()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMatchContentFrameRateUserPreferenceResponse{Result: result}, nil
 }
 
-func (s *ManagerServer) RegisterDisplayListener(_ context.Context, req *pb.RegisterDisplayListenerRequest) (*pb.RegisterDisplayListenerResponse, error) {
+func (s *ManagerServer) RegisterDisplayListener(ctx context.Context, req *pb.RegisterDisplayListenerRequest) (*pb.RegisterDisplayListenerResponse, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterDisplayListener(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDisplayListenerResponse{}, nil
 }
 
-func (s *ManagerServer) UnregisterDisplayListener(_ context.Context, req *pb.UnregisterDisplayListenerRequest) (*pb.UnregisterDisplayListenerResponse, error) {
+func (s *ManagerServer) UnregisterDisplayListener(ctx context.Context, req *pb.UnregisterDisplayListenerRequest) (*pb.UnregisterDisplayListenerResponse, error) {
 	mgr, err := jnipkg2.NewManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterDisplayListener(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDisplayListenerResponse{}, nil
 }

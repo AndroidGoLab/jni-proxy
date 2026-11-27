@@ -1,6 +1,7 @@
 package jni_raw
 
 import (
+	"context"
 	"errors"
 	"testing"
 
@@ -17,7 +18,22 @@ func (directEnvRunner) Do(fn func(env *jni.Env) error) error {
 	return fn(nil)
 }
 
-func TestPinCleanupPinsObjectAndObjectArgs(t *testing.T) {
+// recordingCleanupCaller records the order of cleanup calls and fails the
+// ones listed in fail.
+type recordingCleanupCaller struct {
+	order []*pinnedCleanup
+	fail  *pinnedCleanup
+}
+
+func (r *recordingCleanupCaller) callCleanup(_ context.Context, _ *jni.Env, c *pinnedCleanup) error {
+	r.order = append(r.order, c)
+	if c == r.fail {
+		return errors.New("unregister failed")
+	}
+	return nil
+}
+
+func TestCleanupPinnerPinsObjectAndObjectArgs(t *testing.T) {
 	obj := newTestJNIObject(1)
 	arg := newTestJNIObject(2)
 	handles := &recordingCallbackHandleStore{
@@ -25,7 +41,7 @@ func TestPinCleanupPinsObjectAndObjectArgs(t *testing.T) {
 		nextHandles: []int64{11, 21},
 	}
 
-	c, err := pinCleanup(nil, handles, &pb.RegisterCleanupRequest{
+	c, err := cleanupPinner{handles: handles}.cleanup(&pb.RegisterCleanupRequest{
 		ObjectHandle: 10,
 		MethodId:     7,
 		ReturnType:   pb.JType_VOID,
@@ -46,21 +62,21 @@ func TestPinCleanupPinsObjectAndObjectArgs(t *testing.T) {
 	assert.Equal(t, pb.JType_VOID, c.returnType)
 }
 
-func TestPinCleanupRejectsUnknownObjectHandle(t *testing.T) {
+func TestCleanupPinnerRejectsUnknownObjectHandle(t *testing.T) {
 	handles := &recordingCallbackHandleStore{}
 
-	_, err := pinCleanup(nil, handles, &pb.RegisterCleanupRequest{ObjectHandle: 99})
+	_, err := cleanupPinner{handles: handles}.cleanup(&pb.RegisterCleanupRequest{ObjectHandle: 99})
 
 	require.ErrorContains(t, err, "handle 99 not found")
 	assert.Empty(t, handles.putHandles)
 }
 
-func TestPinCleanupRejectsUnknownArgHandle(t *testing.T) {
+func TestCleanupPinnerRejectsUnknownArgHandle(t *testing.T) {
 	handles := &recordingCallbackHandleStore{
 		objects: map[int64]*jni.Object{10: newTestJNIObject(1)},
 	}
 
-	_, err := pinCleanup(nil, handles, &pb.RegisterCleanupRequest{
+	_, err := cleanupPinner{handles: handles}.cleanup(&pb.RegisterCleanupRequest{
 		ObjectHandle: 10,
 		Args:         []*pb.JValue{{Value: &pb.JValue_L{L: 42}}},
 	})
@@ -72,16 +88,9 @@ func TestRunStreamCleanupsRunsLastFirstAndContinuesAfterFailure(t *testing.T) {
 	first := &pinnedCleanup{}
 	second := &pinnedCleanup{}
 	third := &pinnedCleanup{}
-	var order []*pinnedCleanup
+	caller := &recordingCleanupCaller{fail: third}
 
-	runStreamCleanups(directEnvRunner{}, []*pinnedCleanup{first, second, third},
-		func(_ *jni.Env, c *pinnedCleanup) error {
-			order = append(order, c)
-			if c == third {
-				return errors.New("unregister failed")
-			}
-			return nil
-		})
+	runStreamCleanups(context.Background(), directEnvRunner{}, caller, []*pinnedCleanup{first, second, third})
 
-	assert.Equal(t, []*pinnedCleanup{third, second, first}, order)
+	assert.Equal(t, []*pinnedCleanup{third, second, first}, caller.order)
 }

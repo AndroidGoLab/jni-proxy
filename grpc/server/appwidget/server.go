@@ -4,10 +4,12 @@ package appwidget
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/appwidget"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/appwidget"
@@ -22,22 +24,22 @@ type AppWidgetProviderServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppWidgetProviderServer) NewAppWidgetProvider(_ context.Context, req *pb.NewAppWidgetProviderRequest) (*pb.NewAppWidgetProviderResponse, error) {
+func (s *AppWidgetProviderServer) NewAppWidgetProvider(ctx context.Context, req *pb.NewAppWidgetProviderRequest) (*pb.NewAppWidgetProviderResponse, error) {
 	obj, err := jnipkg.NewAppWidgetProvider(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppWidgetProviderResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderServer) OnAppWidgetOptionsChanged(_ context.Context, req *pb.OnAppWidgetOptionsChangedRequest) (*pb.OnAppWidgetOptionsChangedResponse, error) {
+func (s *AppWidgetProviderServer) OnAppWidgetOptionsChanged(ctx context.Context, req *pb.OnAppWidgetOptionsChangedRequest) (*pb.OnAppWidgetOptionsChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *AppWidgetProviderServer) OnAppWidgetOptionsChanged(_ context.Context, r
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnAppWidgetOptionsChanged(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAppWidgetOptionsChangedResponse{}, nil
 }
 
-func (s *AppWidgetProviderServer) OnDeleted(_ context.Context, req *pb.OnDeletedRequest) (*pb.OnDeletedResponse, error) {
+func (s *AppWidgetProviderServer) OnDeleted(ctx context.Context, req *pb.OnDeletedRequest) (*pb.OnDeletedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,12 +60,12 @@ func (s *AppWidgetProviderServer) OnDeleted(_ context.Context, req *pb.OnDeleted
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDeleted(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDeletedResponse{}, nil
 }
 
-func (s *AppWidgetProviderServer) OnDisabled(_ context.Context, req *pb.OnDisabledRequest) (*pb.OnDisabledResponse, error) {
+func (s *AppWidgetProviderServer) OnDisabled(ctx context.Context, req *pb.OnDisabledRequest) (*pb.OnDisabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -71,12 +73,12 @@ func (s *AppWidgetProviderServer) OnDisabled(_ context.Context, req *pb.OnDisabl
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnDisabled(s.Ctx.Obj); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDisabledResponse{}, nil
 }
 
-func (s *AppWidgetProviderServer) OnEnabled(_ context.Context, req *pb.OnEnabledRequest) (*pb.OnEnabledResponse, error) {
+func (s *AppWidgetProviderServer) OnEnabled(ctx context.Context, req *pb.OnEnabledRequest) (*pb.OnEnabledResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -84,12 +86,12 @@ func (s *AppWidgetProviderServer) OnEnabled(_ context.Context, req *pb.OnEnabled
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnEnabled(s.Ctx.Obj); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnEnabledResponse{}, nil
 }
 
-func (s *AppWidgetProviderServer) OnReceive(_ context.Context, req *pb.OnReceiveRequest) (*pb.OnReceiveResponse, error) {
+func (s *AppWidgetProviderServer) OnReceive(ctx context.Context, req *pb.OnReceiveRequest) (*pb.OnReceiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *AppWidgetProviderServer) OnReceive(_ context.Context, req *pb.OnReceive
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
 }
 
-func (s *AppWidgetProviderServer) OnRestored(_ context.Context, req *pb.OnRestoredRequest) (*pb.OnRestoredResponse, error) {
+func (s *AppWidgetProviderServer) OnRestored(ctx context.Context, req *pb.OnRestoredRequest) (*pb.OnRestoredResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -110,12 +112,12 @@ func (s *AppWidgetProviderServer) OnRestored(_ context.Context, req *pb.OnRestor
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnRestored(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoredResponse{}, nil
 }
 
-func (s *AppWidgetProviderServer) OnUpdate(_ context.Context, req *pb.OnUpdateRequest) (*pb.OnUpdateResponse, error) {
+func (s *AppWidgetProviderServer) OnUpdate(ctx context.Context, req *pb.OnUpdateRequest) (*pb.OnUpdateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -123,7 +125,7 @@ func (s *AppWidgetProviderServer) OnUpdate(_ context.Context, req *pb.OnUpdateRe
 	mgr := &jnipkg.AppWidgetProvider{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnUpdate(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUpdateResponse{}, nil
 }
@@ -135,22 +137,22 @@ type AppWidgetHostViewServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppWidgetHostViewServer) NewAppWidgetHostView(_ context.Context, req *pb.NewAppWidgetHostViewRequest) (*pb.NewAppWidgetHostViewResponse, error) {
+func (s *AppWidgetHostViewServer) NewAppWidgetHostView(ctx context.Context, req *pb.NewAppWidgetHostViewRequest) (*pb.NewAppWidgetHostViewResponse, error) {
 	obj, err := jnipkg.NewAppWidgetHostView(s.Ctx.VM, s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppWidgetHostViewResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetHostViewServer) GenerateLayoutParams1(_ context.Context, req *pb.GenerateLayoutParams1Request) (*pb.GenerateLayoutParams1Response, error) {
+func (s *AppWidgetHostViewServer) GenerateLayoutParams1(ctx context.Context, req *pb.GenerateLayoutParams1Request) (*pb.GenerateLayoutParams1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -159,21 +161,21 @@ func (s *AppWidgetHostViewServer) GenerateLayoutParams1(_ context.Context, req *
 
 	result, err := mgr.GenerateLayoutParams1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GenerateLayoutParams1Response{Result: handle}, nil
 }
 
-func (s *AppWidgetHostViewServer) GetAppWidgetId(_ context.Context, req *pb.GetAppWidgetIdRequest) (*pb.GetAppWidgetIdResponse, error) {
+func (s *AppWidgetHostViewServer) GetAppWidgetId(ctx context.Context, req *pb.GetAppWidgetIdRequest) (*pb.GetAppWidgetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -182,12 +184,12 @@ func (s *AppWidgetHostViewServer) GetAppWidgetId(_ context.Context, req *pb.GetA
 
 	result, err := mgr.GetAppWidgetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAppWidgetIdResponse{Result: result}, nil
 }
 
-func (s *AppWidgetHostViewServer) GetAppWidgetInfo(_ context.Context, req *pb.GetAppWidgetInfoRequest) (*pb.GetAppWidgetInfoResponse, error) {
+func (s *AppWidgetHostViewServer) GetAppWidgetInfo(ctx context.Context, req *pb.GetAppWidgetInfoRequest) (*pb.GetAppWidgetInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -196,21 +198,21 @@ func (s *AppWidgetHostViewServer) GetAppWidgetInfo(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetAppWidgetInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAppWidgetInfoResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetHostViewServer) OnWindowFocusChanged(_ context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
+func (s *AppWidgetHostViewServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -218,12 +220,12 @@ func (s *AppWidgetHostViewServer) OnWindowFocusChanged(_ context.Context, req *p
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnWindowFocusChanged(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowFocusChangedResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) ResetColorResources(_ context.Context, req *pb.ResetColorResourcesRequest) (*pb.ResetColorResourcesResponse, error) {
+func (s *AppWidgetHostViewServer) ResetColorResources(ctx context.Context, req *pb.ResetColorResourcesRequest) (*pb.ResetColorResourcesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -231,12 +233,12 @@ func (s *AppWidgetHostViewServer) ResetColorResources(_ context.Context, req *pb
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ResetColorResources(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetColorResourcesResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) SetAppWidget(_ context.Context, req *pb.SetAppWidgetRequest) (*pb.SetAppWidgetResponse, error) {
+func (s *AppWidgetHostViewServer) SetAppWidget(ctx context.Context, req *pb.SetAppWidgetRequest) (*pb.SetAppWidgetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -244,12 +246,12 @@ func (s *AppWidgetHostViewServer) SetAppWidget(_ context.Context, req *pb.SetApp
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAppWidget(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAppWidgetResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) SetColorResources(_ context.Context, req *pb.SetColorResourcesRequest) (*pb.SetColorResourcesResponse, error) {
+func (s *AppWidgetHostViewServer) SetColorResources(ctx context.Context, req *pb.SetColorResourcesRequest) (*pb.SetColorResourcesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -257,12 +259,12 @@ func (s *AppWidgetHostViewServer) SetColorResources(_ context.Context, req *pb.S
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetColorResources(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetColorResourcesResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) SetExecutor(_ context.Context, req *pb.SetExecutorRequest) (*pb.SetExecutorResponse, error) {
+func (s *AppWidgetHostViewServer) SetExecutor(ctx context.Context, req *pb.SetExecutorRequest) (*pb.SetExecutorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -270,12 +272,12 @@ func (s *AppWidgetHostViewServer) SetExecutor(_ context.Context, req *pb.SetExec
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetExecutor(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExecutorResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) SetOnLightBackground(_ context.Context, req *pb.SetOnLightBackgroundRequest) (*pb.SetOnLightBackgroundResponse, error) {
+func (s *AppWidgetHostViewServer) SetOnLightBackground(ctx context.Context, req *pb.SetOnLightBackgroundRequest) (*pb.SetOnLightBackgroundResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -283,12 +285,12 @@ func (s *AppWidgetHostViewServer) SetOnLightBackground(_ context.Context, req *p
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetOnLightBackground(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnLightBackgroundResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) UpdateAppWidget(_ context.Context, req *pb.UpdateAppWidgetRequest) (*pb.UpdateAppWidgetResponse, error) {
+func (s *AppWidgetHostViewServer) UpdateAppWidget(ctx context.Context, req *pb.UpdateAppWidgetRequest) (*pb.UpdateAppWidgetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -296,12 +298,12 @@ func (s *AppWidgetHostViewServer) UpdateAppWidget(_ context.Context, req *pb.Upd
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UpdateAppWidget(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidgetResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) UpdateAppWidgetOptions(_ context.Context, req *pb.UpdateAppWidgetOptionsRequest) (*pb.UpdateAppWidgetOptionsResponse, error) {
+func (s *AppWidgetHostViewServer) UpdateAppWidgetOptions(ctx context.Context, req *pb.UpdateAppWidgetOptionsRequest) (*pb.UpdateAppWidgetOptionsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -309,12 +311,12 @@ func (s *AppWidgetHostViewServer) UpdateAppWidgetOptions(_ context.Context, req 
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UpdateAppWidgetOptions(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidgetOptionsResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) UpdateAppWidgetSize(_ context.Context, req *pb.UpdateAppWidgetSizeRequest) (*pb.UpdateAppWidgetSizeResponse, error) {
+func (s *AppWidgetHostViewServer) UpdateAppWidgetSize(ctx context.Context, req *pb.UpdateAppWidgetSizeRequest) (*pb.UpdateAppWidgetSizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -322,12 +324,12 @@ func (s *AppWidgetHostViewServer) UpdateAppWidgetSize(_ context.Context, req *pb
 	mgr := &jnipkg.AppWidgetHostView{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.UpdateAppWidgetSize(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidgetSizeResponse{}, nil
 }
 
-func (s *AppWidgetHostViewServer) GenerateLayoutParams1_1(_ context.Context, req *pb.GenerateLayoutParams1_1Request) (*pb.GenerateLayoutParams1_1Response, error) {
+func (s *AppWidgetHostViewServer) GenerateLayoutParams1_1(ctx context.Context, req *pb.GenerateLayoutParams1_1Request) (*pb.GenerateLayoutParams1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -336,21 +338,21 @@ func (s *AppWidgetHostViewServer) GenerateLayoutParams1_1(_ context.Context, req
 
 	result, err := mgr.GenerateLayoutParams1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GenerateLayoutParams1_1Response{Result: handle}, nil
 }
 
-func (s *AppWidgetHostViewServer) GetDefaultPaddingForWidget(_ context.Context, req *pb.GetDefaultPaddingForWidgetRequest) (*pb.GetDefaultPaddingForWidgetResponse, error) {
+func (s *AppWidgetHostViewServer) GetDefaultPaddingForWidget(ctx context.Context, req *pb.GetDefaultPaddingForWidgetRequest) (*pb.GetDefaultPaddingForWidgetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -359,15 +361,15 @@ func (s *AppWidgetHostViewServer) GetDefaultPaddingForWidget(_ context.Context, 
 
 	result, err := mgr.GetDefaultPaddingForWidget(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefaultPaddingForWidgetResponse{Result: handle}, nil
@@ -380,22 +382,22 @@ type AppWidgetHostServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppWidgetHostServer) NewAppWidgetHost(_ context.Context, req *pb.NewAppWidgetHostRequest) (*pb.NewAppWidgetHostResponse, error) {
+func (s *AppWidgetHostServer) NewAppWidgetHost(ctx context.Context, req *pb.NewAppWidgetHostRequest) (*pb.NewAppWidgetHostResponse, error) {
 	obj, err := jnipkg.NewAppWidgetHost(s.Ctx.VM, s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppWidgetHostResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetHostServer) AllocateAppWidgetId(_ context.Context, req *pb.AllocateAppWidgetIdRequest) (*pb.AllocateAppWidgetIdResponse, error) {
+func (s *AppWidgetHostServer) AllocateAppWidgetId(ctx context.Context, req *pb.AllocateAppWidgetIdRequest) (*pb.AllocateAppWidgetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -404,12 +406,12 @@ func (s *AppWidgetHostServer) AllocateAppWidgetId(_ context.Context, req *pb.All
 
 	result, err := mgr.AllocateAppWidgetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AllocateAppWidgetIdResponse{Result: result}, nil
 }
 
-func (s *AppWidgetHostServer) CreateView(_ context.Context, req *pb.CreateViewRequest) (*pb.CreateViewResponse, error) {
+func (s *AppWidgetHostServer) CreateView(ctx context.Context, req *pb.CreateViewRequest) (*pb.CreateViewResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -418,21 +420,21 @@ func (s *AppWidgetHostServer) CreateView(_ context.Context, req *pb.CreateViewRe
 
 	result, err := mgr.CreateView(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateViewResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetHostServer) DeleteAppWidgetId(_ context.Context, req *pb.DeleteAppWidgetIdRequest) (*pb.DeleteAppWidgetIdResponse, error) {
+func (s *AppWidgetHostServer) DeleteAppWidgetId(ctx context.Context, req *pb.DeleteAppWidgetIdRequest) (*pb.DeleteAppWidgetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -440,12 +442,12 @@ func (s *AppWidgetHostServer) DeleteAppWidgetId(_ context.Context, req *pb.Delet
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DeleteAppWidgetId(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteAppWidgetIdResponse{}, nil
 }
 
-func (s *AppWidgetHostServer) DeleteHost(_ context.Context, req *pb.DeleteHostRequest) (*pb.DeleteHostResponse, error) {
+func (s *AppWidgetHostServer) DeleteHost(ctx context.Context, req *pb.DeleteHostRequest) (*pb.DeleteHostResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -453,12 +455,12 @@ func (s *AppWidgetHostServer) DeleteHost(_ context.Context, req *pb.DeleteHostRe
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DeleteHost(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteHostResponse{}, nil
 }
 
-func (s *AppWidgetHostServer) GetAppWidgetIds(_ context.Context, req *pb.GetAppWidgetIdsRequest) (*pb.GetAppWidgetIdsResponse, error) {
+func (s *AppWidgetHostServer) GetAppWidgetIds(ctx context.Context, req *pb.GetAppWidgetIdsRequest) (*pb.GetAppWidgetIdsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -467,21 +469,21 @@ func (s *AppWidgetHostServer) GetAppWidgetIds(_ context.Context, req *pb.GetAppW
 
 	result, err := mgr.GetAppWidgetIds()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAppWidgetIdsResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetHostServer) OnAppWidgetRemoved(_ context.Context, req *pb.OnAppWidgetRemovedRequest) (*pb.OnAppWidgetRemovedResponse, error) {
+func (s *AppWidgetHostServer) OnAppWidgetRemoved(ctx context.Context, req *pb.OnAppWidgetRemovedRequest) (*pb.OnAppWidgetRemovedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -489,12 +491,12 @@ func (s *AppWidgetHostServer) OnAppWidgetRemoved(_ context.Context, req *pb.OnAp
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnAppWidgetRemoved(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAppWidgetRemovedResponse{}, nil
 }
 
-func (s *AppWidgetHostServer) StartAppWidgetConfigureActivityForResult(_ context.Context, req *pb.StartAppWidgetConfigureActivityForResultRequest) (*pb.StartAppWidgetConfigureActivityForResultResponse, error) {
+func (s *AppWidgetHostServer) StartAppWidgetConfigureActivityForResult(ctx context.Context, req *pb.StartAppWidgetConfigureActivityForResultRequest) (*pb.StartAppWidgetConfigureActivityForResultResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -502,12 +504,12 @@ func (s *AppWidgetHostServer) StartAppWidgetConfigureActivityForResult(_ context
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartAppWidgetConfigureActivityForResult(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartAppWidgetConfigureActivityForResultResponse{}, nil
 }
 
-func (s *AppWidgetHostServer) StartListening(_ context.Context, req *pb.StartListeningRequest) (*pb.StartListeningResponse, error) {
+func (s *AppWidgetHostServer) StartListening(ctx context.Context, req *pb.StartListeningRequest) (*pb.StartListeningResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -515,12 +517,12 @@ func (s *AppWidgetHostServer) StartListening(_ context.Context, req *pb.StartLis
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StartListening(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartListeningResponse{}, nil
 }
 
-func (s *AppWidgetHostServer) StopListening(_ context.Context, req *pb.StopListeningRequest) (*pb.StopListeningResponse, error) {
+func (s *AppWidgetHostServer) StopListening(ctx context.Context, req *pb.StopListeningRequest) (*pb.StopListeningResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -528,12 +530,12 @@ func (s *AppWidgetHostServer) StopListening(_ context.Context, req *pb.StopListe
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.StopListening(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopListeningResponse{}, nil
 }
 
-func (s *AppWidgetHostServer) DeleteAllHosts(_ context.Context, req *pb.DeleteAllHostsRequest) (*pb.DeleteAllHostsResponse, error) {
+func (s *AppWidgetHostServer) DeleteAllHosts(ctx context.Context, req *pb.DeleteAllHostsRequest) (*pb.DeleteAllHostsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -541,7 +543,7 @@ func (s *AppWidgetHostServer) DeleteAllHosts(_ context.Context, req *pb.DeleteAl
 	mgr := &jnipkg.AppWidgetHost{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DeleteAllHosts(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteAllHostsResponse{}, nil
 }
@@ -553,399 +555,399 @@ type AppWidgetManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppWidgetManagerServer) BindAppWidgetIdIfAllowed2(_ context.Context, req *pb.BindAppWidgetIdIfAllowed2Request) (*pb.BindAppWidgetIdIfAllowed2Response, error) {
+func (s *AppWidgetManagerServer) BindAppWidgetIdIfAllowed2(ctx context.Context, req *pb.BindAppWidgetIdIfAllowed2Request) (*pb.BindAppWidgetIdIfAllowed2Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BindAppWidgetIdIfAllowed2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindAppWidgetIdIfAllowed2Response{Result: result}, nil
 }
 
-func (s *AppWidgetManagerServer) BindAppWidgetIdIfAllowed3_1(_ context.Context, req *pb.BindAppWidgetIdIfAllowed3_1Request) (*pb.BindAppWidgetIdIfAllowed3_1Response, error) {
+func (s *AppWidgetManagerServer) BindAppWidgetIdIfAllowed3_1(ctx context.Context, req *pb.BindAppWidgetIdIfAllowed3_1Request) (*pb.BindAppWidgetIdIfAllowed3_1Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BindAppWidgetIdIfAllowed3_1(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindAppWidgetIdIfAllowed3_1Response{Result: result}, nil
 }
 
-func (s *AppWidgetManagerServer) BindAppWidgetIdIfAllowed4_2(_ context.Context, req *pb.BindAppWidgetIdIfAllowed4_2Request) (*pb.BindAppWidgetIdIfAllowed4_2Response, error) {
+func (s *AppWidgetManagerServer) BindAppWidgetIdIfAllowed4_2(ctx context.Context, req *pb.BindAppWidgetIdIfAllowed4_2Request) (*pb.BindAppWidgetIdIfAllowed4_2Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.BindAppWidgetIdIfAllowed4_2(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindAppWidgetIdIfAllowed4_2Response{Result: result}, nil
 }
 
-func (s *AppWidgetManagerServer) GetAppWidgetIds(_ context.Context, req *pb.AppWidgetManagerGetAppWidgetIdsRequest) (*pb.GetAppWidgetIdsResponse, error) {
+func (s *AppWidgetManagerServer) GetAppWidgetIds(ctx context.Context, req *pb.AppWidgetManagerGetAppWidgetIdsRequest) (*pb.GetAppWidgetIdsResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAppWidgetIds(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAppWidgetIdsResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) GetAppWidgetInfo(_ context.Context, req *pb.AppWidgetManagerGetAppWidgetInfoRequest) (*pb.GetAppWidgetInfoResponse, error) {
+func (s *AppWidgetManagerServer) GetAppWidgetInfo(ctx context.Context, req *pb.AppWidgetManagerGetAppWidgetInfoRequest) (*pb.GetAppWidgetInfoResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAppWidgetInfo(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAppWidgetInfoResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) GetAppWidgetOptions(_ context.Context, req *pb.GetAppWidgetOptionsRequest) (*pb.GetAppWidgetOptionsResponse, error) {
+func (s *AppWidgetManagerServer) GetAppWidgetOptions(ctx context.Context, req *pb.GetAppWidgetOptionsRequest) (*pb.GetAppWidgetOptionsResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAppWidgetOptions(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAppWidgetOptionsResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) GetInstalledProviders(_ context.Context, req *pb.GetInstalledProvidersRequest) (*pb.GetInstalledProvidersResponse, error) {
+func (s *AppWidgetManagerServer) GetInstalledProviders(ctx context.Context, req *pb.GetInstalledProvidersRequest) (*pb.GetInstalledProvidersResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInstalledProviders()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInstalledProvidersResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) GetInstalledProvidersForPackage(_ context.Context, req *pb.GetInstalledProvidersForPackageRequest) (*pb.GetInstalledProvidersForPackageResponse, error) {
+func (s *AppWidgetManagerServer) GetInstalledProvidersForPackage(ctx context.Context, req *pb.GetInstalledProvidersForPackageRequest) (*pb.GetInstalledProvidersForPackageResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInstalledProvidersForPackage(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInstalledProvidersForPackageResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) GetInstalledProvidersForProfile(_ context.Context, req *pb.GetInstalledProvidersForProfileRequest) (*pb.GetInstalledProvidersForProfileResponse, error) {
+func (s *AppWidgetManagerServer) GetInstalledProvidersForProfile(ctx context.Context, req *pb.GetInstalledProvidersForProfileRequest) (*pb.GetInstalledProvidersForProfileResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInstalledProvidersForProfile(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInstalledProvidersForProfileResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) GetWidgetPreview(_ context.Context, req *pb.GetWidgetPreviewRequest) (*pb.GetWidgetPreviewResponse, error) {
+func (s *AppWidgetManagerServer) GetWidgetPreview(ctx context.Context, req *pb.GetWidgetPreviewRequest) (*pb.GetWidgetPreviewResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetWidgetPreview(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetWidgetPreviewResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetManagerServer) IsRequestPinAppWidgetSupported(_ context.Context, req *pb.IsRequestPinAppWidgetSupportedRequest) (*pb.IsRequestPinAppWidgetSupportedResponse, error) {
+func (s *AppWidgetManagerServer) IsRequestPinAppWidgetSupported(ctx context.Context, req *pb.IsRequestPinAppWidgetSupportedRequest) (*pb.IsRequestPinAppWidgetSupportedResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsRequestPinAppWidgetSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRequestPinAppWidgetSupportedResponse{Result: result}, nil
 }
 
-func (s *AppWidgetManagerServer) NotifyAppWidgetViewDataChanged2(_ context.Context, req *pb.NotifyAppWidgetViewDataChanged2Request) (*pb.NotifyAppWidgetViewDataChanged2Response, error) {
+func (s *AppWidgetManagerServer) NotifyAppWidgetViewDataChanged2(ctx context.Context, req *pb.NotifyAppWidgetViewDataChanged2Request) (*pb.NotifyAppWidgetViewDataChanged2Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.NotifyAppWidgetViewDataChanged2(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyAppWidgetViewDataChanged2Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) NotifyAppWidgetViewDataChanged2_1(_ context.Context, req *pb.NotifyAppWidgetViewDataChanged2_1Request) (*pb.NotifyAppWidgetViewDataChanged2_1Response, error) {
+func (s *AppWidgetManagerServer) NotifyAppWidgetViewDataChanged2_1(ctx context.Context, req *pb.NotifyAppWidgetViewDataChanged2_1Request) (*pb.NotifyAppWidgetViewDataChanged2_1Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.NotifyAppWidgetViewDataChanged2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyAppWidgetViewDataChanged2_1Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) PartiallyUpdateAppWidget2(_ context.Context, req *pb.PartiallyUpdateAppWidget2Request) (*pb.PartiallyUpdateAppWidget2Response, error) {
+func (s *AppWidgetManagerServer) PartiallyUpdateAppWidget2(ctx context.Context, req *pb.PartiallyUpdateAppWidget2Request) (*pb.PartiallyUpdateAppWidget2Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.PartiallyUpdateAppWidget2(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PartiallyUpdateAppWidget2Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) PartiallyUpdateAppWidget2_1(_ context.Context, req *pb.PartiallyUpdateAppWidget2_1Request) (*pb.PartiallyUpdateAppWidget2_1Response, error) {
+func (s *AppWidgetManagerServer) PartiallyUpdateAppWidget2_1(ctx context.Context, req *pb.PartiallyUpdateAppWidget2_1Request) (*pb.PartiallyUpdateAppWidget2_1Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.PartiallyUpdateAppWidget2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PartiallyUpdateAppWidget2_1Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) RemoveWidgetPreview(_ context.Context, req *pb.RemoveWidgetPreviewRequest) (*pb.RemoveWidgetPreviewResponse, error) {
+func (s *AppWidgetManagerServer) RemoveWidgetPreview(ctx context.Context, req *pb.RemoveWidgetPreviewRequest) (*pb.RemoveWidgetPreviewResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveWidgetPreview(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveWidgetPreviewResponse{}, nil
 }
 
-func (s *AppWidgetManagerServer) RequestPinAppWidget(_ context.Context, req *pb.RequestPinAppWidgetRequest) (*pb.RequestPinAppWidgetResponse, error) {
+func (s *AppWidgetManagerServer) RequestPinAppWidget(ctx context.Context, req *pb.RequestPinAppWidgetRequest) (*pb.RequestPinAppWidgetResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.RequestPinAppWidget(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPinAppWidgetResponse{Result: result}, nil
 }
 
-func (s *AppWidgetManagerServer) SetWidgetPreview(_ context.Context, req *pb.SetWidgetPreviewRequest) (*pb.SetWidgetPreviewResponse, error) {
+func (s *AppWidgetManagerServer) SetWidgetPreview(ctx context.Context, req *pb.SetWidgetPreviewRequest) (*pb.SetWidgetPreviewResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.SetWidgetPreview(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWidgetPreviewResponse{Result: result}, nil
 }
 
-func (s *AppWidgetManagerServer) UpdateAppWidget2(_ context.Context, req *pb.UpdateAppWidget2Request) (*pb.UpdateAppWidget2Response, error) {
+func (s *AppWidgetManagerServer) UpdateAppWidget2(ctx context.Context, req *pb.UpdateAppWidget2Request) (*pb.UpdateAppWidget2Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateAppWidget2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidget2Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) UpdateAppWidget2_1(_ context.Context, req *pb.UpdateAppWidget2_1Request) (*pb.UpdateAppWidget2_1Response, error) {
+func (s *AppWidgetManagerServer) UpdateAppWidget2_1(ctx context.Context, req *pb.UpdateAppWidget2_1Request) (*pb.UpdateAppWidget2_1Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateAppWidget2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidget2_1Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) UpdateAppWidget2_2(_ context.Context, req *pb.UpdateAppWidget2_2Request) (*pb.UpdateAppWidget2_2Response, error) {
+func (s *AppWidgetManagerServer) UpdateAppWidget2_2(ctx context.Context, req *pb.UpdateAppWidget2_2Request) (*pb.UpdateAppWidget2_2Response, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateAppWidget2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidget2_2Response{}, nil
 }
 
-func (s *AppWidgetManagerServer) UpdateAppWidgetOptions(_ context.Context, req *pb.AppWidgetManagerUpdateAppWidgetOptionsRequest) (*pb.UpdateAppWidgetOptionsResponse, error) {
+func (s *AppWidgetManagerServer) UpdateAppWidgetOptions(ctx context.Context, req *pb.AppWidgetManagerUpdateAppWidgetOptionsRequest) (*pb.UpdateAppWidgetOptionsResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateAppWidgetOptions(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidgetOptionsResponse{}, nil
 }
 
-func (s *AppWidgetManagerServer) UpdateAppWidgetProviderInfo(_ context.Context, req *pb.UpdateAppWidgetProviderInfoRequest) (*pb.UpdateAppWidgetProviderInfoResponse, error) {
+func (s *AppWidgetManagerServer) UpdateAppWidgetProviderInfo(ctx context.Context, req *pb.UpdateAppWidgetProviderInfoRequest) (*pb.UpdateAppWidgetProviderInfoResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateAppWidgetProviderInfo(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateAppWidgetProviderInfoResponse{}, nil
 }
 
-func (s *AppWidgetManagerServer) GetInstance(_ context.Context, req *pb.GetInstanceRequest) (*pb.GetInstanceResponse, error) {
+func (s *AppWidgetManagerServer) GetInstance(ctx context.Context, req *pb.GetInstanceRequest) (*pb.GetInstanceResponse, error) {
 	mgr, err := jnipkg.NewAppWidgetManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetInstance(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetInstanceResponse{Result: handle}, nil
@@ -958,22 +960,22 @@ type AppWidgetProviderInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AppWidgetProviderInfoServer) NewAppWidgetProviderInfo(_ context.Context, req *pb.NewAppWidgetProviderInfoRequest) (*pb.NewAppWidgetProviderInfoResponse, error) {
+func (s *AppWidgetProviderInfoServer) NewAppWidgetProviderInfo(ctx context.Context, req *pb.NewAppWidgetProviderInfoRequest) (*pb.NewAppWidgetProviderInfoResponse, error) {
 	obj, err := jnipkg.NewAppWidgetProviderInfo(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAppWidgetProviderInfoResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) Clone0(_ context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
+func (s *AppWidgetProviderInfoServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -982,21 +984,21 @@ func (s *AppWidgetProviderInfoServer) Clone0(_ context.Context, req *pb.Clone0Re
 
 	result, err := mgr.Clone0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0Response{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AppWidgetProviderInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1005,12 +1007,12 @@ func (s *AppWidgetProviderInfoServer) DescribeContents(_ context.Context, req *p
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) GetActivityInfo(_ context.Context, req *pb.GetActivityInfoRequest) (*pb.GetActivityInfoResponse, error) {
+func (s *AppWidgetProviderInfoServer) GetActivityInfo(ctx context.Context, req *pb.GetActivityInfoRequest) (*pb.GetActivityInfoResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1019,21 +1021,21 @@ func (s *AppWidgetProviderInfoServer) GetActivityInfo(_ context.Context, req *pb
 
 	result, err := mgr.GetActivityInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetActivityInfoResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) GetProfile(_ context.Context, req *pb.GetProfileRequest) (*pb.GetProfileResponse, error) {
+func (s *AppWidgetProviderInfoServer) GetProfile(ctx context.Context, req *pb.GetProfileRequest) (*pb.GetProfileResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1042,21 +1044,21 @@ func (s *AppWidgetProviderInfoServer) GetProfile(_ context.Context, req *pb.GetP
 
 	result, err := mgr.GetProfile()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetProfileResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) LoadDescription(_ context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
+func (s *AppWidgetProviderInfoServer) LoadDescription(ctx context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1065,21 +1067,21 @@ func (s *AppWidgetProviderInfoServer) LoadDescription(_ context.Context, req *pb
 
 	result, err := mgr.LoadDescription(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.LoadDescriptionResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) LoadIcon(_ context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
+func (s *AppWidgetProviderInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1088,21 +1090,21 @@ func (s *AppWidgetProviderInfoServer) LoadIcon(_ context.Context, req *pb.LoadIc
 
 	result, err := mgr.LoadIcon(s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.LoadIconResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) LoadLabel(_ context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
+func (s *AppWidgetProviderInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1111,12 +1113,12 @@ func (s *AppWidgetProviderInfoServer) LoadLabel(_ context.Context, req *pb.LoadL
 
 	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadLabelResponse{Result: result}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) LoadPreviewImage(_ context.Context, req *pb.LoadPreviewImageRequest) (*pb.LoadPreviewImageResponse, error) {
+func (s *AppWidgetProviderInfoServer) LoadPreviewImage(ctx context.Context, req *pb.LoadPreviewImageRequest) (*pb.LoadPreviewImageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1125,21 +1127,21 @@ func (s *AppWidgetProviderInfoServer) LoadPreviewImage(_ context.Context, req *p
 
 	result, err := mgr.LoadPreviewImage(s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.LoadPreviewImageResponse{Result: handle}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AppWidgetProviderInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1148,12 +1150,12 @@ func (s *AppWidgetProviderInfoServer) ToString(_ context.Context, req *pb.ToStri
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AppWidgetProviderInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1161,12 +1163,12 @@ func (s *AppWidgetProviderInfoServer) WriteToParcel(_ context.Context, req *pb.W
 	mgr := &jnipkg.AppWidgetProviderInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
-func (s *AppWidgetProviderInfoServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
+func (s *AppWidgetProviderInfoServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1175,15 +1177,15 @@ func (s *AppWidgetProviderInfoServer) Clone0_1(_ context.Context, req *pb.Clone0
 
 	result, err := mgr.Clone0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil

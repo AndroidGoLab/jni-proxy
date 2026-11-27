@@ -4,10 +4,12 @@ package preferences
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/preferences"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/service/settings/preferences"
@@ -22,22 +24,22 @@ type SettingsPreferenceServiceClientServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SettingsPreferenceServiceClientServer) NewSettingsPreferenceServiceClient(_ context.Context, req *pb.NewSettingsPreferenceServiceClientRequest) (*pb.NewSettingsPreferenceServiceClientResponse, error) {
+func (s *SettingsPreferenceServiceClientServer) NewSettingsPreferenceServiceClient(ctx context.Context, req *pb.NewSettingsPreferenceServiceClientRequest) (*pb.NewSettingsPreferenceServiceClientResponse, error) {
 	obj, err := jnipkg.NewSettingsPreferenceServiceClient(s.Ctx.VM, s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSettingsPreferenceServiceClientResponse{Result: handle}, nil
 }
 
-func (s *SettingsPreferenceServiceClientServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *SettingsPreferenceServiceClientServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,7 +47,7 @@ func (s *SettingsPreferenceServiceClientServer) Close(_ context.Context, req *pb
 	mgr := &jnipkg.SettingsPreferenceServiceClient{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }

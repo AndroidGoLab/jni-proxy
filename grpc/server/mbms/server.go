@@ -4,10 +4,12 @@ package mbms
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/mbms"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/telephony/mbms"
@@ -22,22 +24,22 @@ type StreamingSessionCallbackServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StreamingSessionCallbackServer) NewStreamingSessionCallback(_ context.Context, req *pb.NewStreamingSessionCallbackRequest) (*pb.NewStreamingSessionCallbackResponse, error) {
+func (s *StreamingSessionCallbackServer) NewStreamingSessionCallback(ctx context.Context, req *pb.NewStreamingSessionCallbackRequest) (*pb.NewStreamingSessionCallbackResponse, error) {
 	obj, err := jnipkg.NewStreamingSessionCallback(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStreamingSessionCallbackResponse{Result: handle}, nil
 }
 
-func (s *StreamingSessionCallbackServer) OnError(_ context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
+func (s *StreamingSessionCallbackServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *StreamingSessionCallbackServer) OnError(_ context.Context, req *pb.OnEr
 	mgr := &jnipkg.StreamingSessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnError(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnErrorResponse{}, nil
 }
 
-func (s *StreamingSessionCallbackServer) OnMiddlewareReady(_ context.Context, req *pb.OnMiddlewareReadyRequest) (*pb.OnMiddlewareReadyResponse, error) {
+func (s *StreamingSessionCallbackServer) OnMiddlewareReady(ctx context.Context, req *pb.OnMiddlewareReadyRequest) (*pb.OnMiddlewareReadyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,7 +60,7 @@ func (s *StreamingSessionCallbackServer) OnMiddlewareReady(_ context.Context, re
 	mgr := &jnipkg.StreamingSessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnMiddlewareReady(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMiddlewareReadyResponse{}, nil
 }
@@ -70,22 +72,22 @@ type DownloadProgressListenerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DownloadProgressListenerServer) NewDownloadProgressListener(_ context.Context, req *pb.NewDownloadProgressListenerRequest) (*pb.NewDownloadProgressListenerResponse, error) {
+func (s *DownloadProgressListenerServer) NewDownloadProgressListener(ctx context.Context, req *pb.NewDownloadProgressListenerRequest) (*pb.NewDownloadProgressListenerResponse, error) {
 	obj, err := jnipkg.NewDownloadProgressListener(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDownloadProgressListenerResponse{Result: handle}, nil
 }
 
-func (s *DownloadProgressListenerServer) OnProgressUpdated(_ context.Context, req *pb.OnProgressUpdatedRequest) (*pb.OnProgressUpdatedResponse, error) {
+func (s *DownloadProgressListenerServer) OnProgressUpdated(ctx context.Context, req *pb.OnProgressUpdatedRequest) (*pb.OnProgressUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -93,7 +95,7 @@ func (s *DownloadProgressListenerServer) OnProgressUpdated(_ context.Context, re
 	mgr := &jnipkg.DownloadProgressListener{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnProgressUpdated(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProgressUpdatedResponse{}, nil
 }
@@ -105,22 +107,22 @@ type DownloadReceiverServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DownloadReceiverServer) NewDownloadReceiver(_ context.Context, req *pb.NewDownloadReceiverRequest) (*pb.NewDownloadReceiverResponse, error) {
+func (s *DownloadReceiverServer) NewDownloadReceiver(ctx context.Context, req *pb.NewDownloadReceiverRequest) (*pb.NewDownloadReceiverResponse, error) {
 	obj, err := jnipkg.NewDownloadReceiver(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDownloadReceiverResponse{Result: handle}, nil
 }
 
-func (s *DownloadReceiverServer) OnReceive(_ context.Context, req *pb.OnReceiveRequest) (*pb.OnReceiveResponse, error) {
+func (s *DownloadReceiverServer) OnReceive(ctx context.Context, req *pb.OnReceiveRequest) (*pb.OnReceiveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -128,7 +130,7 @@ func (s *DownloadReceiverServer) OnReceive(_ context.Context, req *pb.OnReceiveR
 	mgr := &jnipkg.DownloadReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
 }
@@ -140,22 +142,22 @@ type DownloadSessionCallbackServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DownloadSessionCallbackServer) NewDownloadSessionCallback(_ context.Context, req *pb.NewDownloadSessionCallbackRequest) (*pb.NewDownloadSessionCallbackResponse, error) {
+func (s *DownloadSessionCallbackServer) NewDownloadSessionCallback(ctx context.Context, req *pb.NewDownloadSessionCallbackRequest) (*pb.NewDownloadSessionCallbackResponse, error) {
 	obj, err := jnipkg.NewDownloadSessionCallback(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDownloadSessionCallbackResponse{Result: handle}, nil
 }
 
-func (s *DownloadSessionCallbackServer) OnError(_ context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
+func (s *DownloadSessionCallbackServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -163,12 +165,12 @@ func (s *DownloadSessionCallbackServer) OnError(_ context.Context, req *pb.OnErr
 	mgr := &jnipkg.DownloadSessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnError(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnErrorResponse{}, nil
 }
 
-func (s *DownloadSessionCallbackServer) OnMiddlewareReady(_ context.Context, req *pb.OnMiddlewareReadyRequest) (*pb.OnMiddlewareReadyResponse, error) {
+func (s *DownloadSessionCallbackServer) OnMiddlewareReady(ctx context.Context, req *pb.OnMiddlewareReadyRequest) (*pb.OnMiddlewareReadyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -176,7 +178,7 @@ func (s *DownloadSessionCallbackServer) OnMiddlewareReady(_ context.Context, req
 	mgr := &jnipkg.DownloadSessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnMiddlewareReady(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMiddlewareReadyResponse{}, nil
 }
@@ -188,22 +190,22 @@ type DownloadStatusListenerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DownloadStatusListenerServer) NewDownloadStatusListener(_ context.Context, req *pb.NewDownloadStatusListenerRequest) (*pb.NewDownloadStatusListenerResponse, error) {
+func (s *DownloadStatusListenerServer) NewDownloadStatusListener(ctx context.Context, req *pb.NewDownloadStatusListenerRequest) (*pb.NewDownloadStatusListenerResponse, error) {
 	obj, err := jnipkg.NewDownloadStatusListener(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDownloadStatusListenerResponse{Result: handle}, nil
 }
 
-func (s *DownloadStatusListenerServer) OnStatusUpdated(_ context.Context, req *pb.OnStatusUpdatedRequest) (*pb.OnStatusUpdatedResponse, error) {
+func (s *DownloadStatusListenerServer) OnStatusUpdated(ctx context.Context, req *pb.OnStatusUpdatedRequest) (*pb.OnStatusUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -211,7 +213,7 @@ func (s *DownloadStatusListenerServer) OnStatusUpdated(_ context.Context, req *p
 	mgr := &jnipkg.DownloadStatusListener{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStatusUpdated(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStatusUpdatedResponse{}, nil
 }
@@ -223,22 +225,22 @@ type StreamingServiceCallbackServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StreamingServiceCallbackServer) NewStreamingServiceCallback(_ context.Context, req *pb.NewStreamingServiceCallbackRequest) (*pb.NewStreamingServiceCallbackResponse, error) {
+func (s *StreamingServiceCallbackServer) NewStreamingServiceCallback(ctx context.Context, req *pb.NewStreamingServiceCallbackRequest) (*pb.NewStreamingServiceCallbackResponse, error) {
 	obj, err := jnipkg.NewStreamingServiceCallback(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStreamingServiceCallbackResponse{Result: handle}, nil
 }
 
-func (s *StreamingServiceCallbackServer) OnBroadcastSignalStrengthUpdated(_ context.Context, req *pb.OnBroadcastSignalStrengthUpdatedRequest) (*pb.OnBroadcastSignalStrengthUpdatedResponse, error) {
+func (s *StreamingServiceCallbackServer) OnBroadcastSignalStrengthUpdated(ctx context.Context, req *pb.OnBroadcastSignalStrengthUpdatedRequest) (*pb.OnBroadcastSignalStrengthUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -246,12 +248,12 @@ func (s *StreamingServiceCallbackServer) OnBroadcastSignalStrengthUpdated(_ cont
 	mgr := &jnipkg.StreamingServiceCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnBroadcastSignalStrengthUpdated(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBroadcastSignalStrengthUpdatedResponse{}, nil
 }
 
-func (s *StreamingServiceCallbackServer) OnError(_ context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
+func (s *StreamingServiceCallbackServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -259,12 +261,12 @@ func (s *StreamingServiceCallbackServer) OnError(_ context.Context, req *pb.OnEr
 	mgr := &jnipkg.StreamingServiceCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnError(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnErrorResponse{}, nil
 }
 
-func (s *StreamingServiceCallbackServer) OnMediaDescriptionUpdated(_ context.Context, req *pb.OnMediaDescriptionUpdatedRequest) (*pb.OnMediaDescriptionUpdatedResponse, error) {
+func (s *StreamingServiceCallbackServer) OnMediaDescriptionUpdated(ctx context.Context, req *pb.OnMediaDescriptionUpdatedRequest) (*pb.OnMediaDescriptionUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -272,12 +274,12 @@ func (s *StreamingServiceCallbackServer) OnMediaDescriptionUpdated(_ context.Con
 	mgr := &jnipkg.StreamingServiceCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnMediaDescriptionUpdated(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMediaDescriptionUpdatedResponse{}, nil
 }
 
-func (s *StreamingServiceCallbackServer) OnStreamMethodUpdated(_ context.Context, req *pb.OnStreamMethodUpdatedRequest) (*pb.OnStreamMethodUpdatedResponse, error) {
+func (s *StreamingServiceCallbackServer) OnStreamMethodUpdated(ctx context.Context, req *pb.OnStreamMethodUpdatedRequest) (*pb.OnStreamMethodUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -285,12 +287,12 @@ func (s *StreamingServiceCallbackServer) OnStreamMethodUpdated(_ context.Context
 	mgr := &jnipkg.StreamingServiceCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStreamMethodUpdated(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStreamMethodUpdatedResponse{}, nil
 }
 
-func (s *StreamingServiceCallbackServer) OnStreamStateUpdated(_ context.Context, req *pb.OnStreamStateUpdatedRequest) (*pb.OnStreamStateUpdatedResponse, error) {
+func (s *StreamingServiceCallbackServer) OnStreamStateUpdated(ctx context.Context, req *pb.OnStreamStateUpdatedRequest) (*pb.OnStreamStateUpdatedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -298,7 +300,7 @@ func (s *StreamingServiceCallbackServer) OnStreamStateUpdated(_ context.Context,
 	mgr := &jnipkg.StreamingServiceCallback{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OnStreamStateUpdated(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStreamStateUpdatedResponse{}, nil
 }

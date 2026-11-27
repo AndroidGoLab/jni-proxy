@@ -4,10 +4,12 @@ package ike
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/ike"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/ipsec/ike"
@@ -22,22 +24,22 @@ type SessionConnectionInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SessionConnectionInfoServer) NewSessionConnectionInfo(_ context.Context, req *pb.NewSessionConnectionInfoRequest) (*pb.NewSessionConnectionInfoResponse, error) {
+func (s *SessionConnectionInfoServer) NewSessionConnectionInfo(ctx context.Context, req *pb.NewSessionConnectionInfoRequest) (*pb.NewSessionConnectionInfoResponse, error) {
 	obj, err := jnipkg.NewSessionConnectionInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSessionConnectionInfoResponse{Result: handle}, nil
 }
 
-func (s *SessionConnectionInfoServer) GetLocalAddress(_ context.Context, req *pb.GetLocalAddressRequest) (*pb.GetLocalAddressResponse, error) {
+func (s *SessionConnectionInfoServer) GetLocalAddress(ctx context.Context, req *pb.GetLocalAddressRequest) (*pb.GetLocalAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *SessionConnectionInfoServer) GetLocalAddress(_ context.Context, req *pb
 
 	result, err := mgr.GetLocalAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLocalAddressResponse{Result: handle}, nil
 }
 
-func (s *SessionConnectionInfoServer) GetNetwork(_ context.Context, req *pb.GetNetworkRequest) (*pb.GetNetworkResponse, error) {
+func (s *SessionConnectionInfoServer) GetNetwork(ctx context.Context, req *pb.GetNetworkRequest) (*pb.GetNetworkResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,21 +71,21 @@ func (s *SessionConnectionInfoServer) GetNetwork(_ context.Context, req *pb.GetN
 
 	result, err := mgr.GetNetwork()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNetworkResponse{Result: handle}, nil
 }
 
-func (s *SessionConnectionInfoServer) GetRemoteAddress(_ context.Context, req *pb.GetRemoteAddressRequest) (*pb.GetRemoteAddressResponse, error) {
+func (s *SessionConnectionInfoServer) GetRemoteAddress(ctx context.Context, req *pb.GetRemoteAddressRequest) (*pb.GetRemoteAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -92,15 +94,15 @@ func (s *SessionConnectionInfoServer) GetRemoteAddress(_ context.Context, req *p
 
 	result, err := mgr.GetRemoteAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRemoteAddressResponse{Result: handle}, nil
@@ -113,22 +115,22 @@ type DerAsn1DnIdentificationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DerAsn1DnIdentificationServer) NewDerAsn1DnIdentification(_ context.Context, req *pb.NewDerAsn1DnIdentificationRequest) (*pb.NewDerAsn1DnIdentificationResponse, error) {
+func (s *DerAsn1DnIdentificationServer) NewDerAsn1DnIdentification(ctx context.Context, req *pb.NewDerAsn1DnIdentificationRequest) (*pb.NewDerAsn1DnIdentificationResponse, error) {
 	obj, err := jnipkg.NewDerAsn1DnIdentification(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDerAsn1DnIdentificationResponse{Result: handle}, nil
 }
 
-func (s *DerAsn1DnIdentificationServer) Equals(_ context.Context, req *pb.DerAsn1DnIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *DerAsn1DnIdentificationServer) Equals(ctx context.Context, req *pb.DerAsn1DnIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -137,12 +139,12 @@ func (s *DerAsn1DnIdentificationServer) Equals(_ context.Context, req *pb.DerAsn
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *DerAsn1DnIdentificationServer) HashCode(_ context.Context, req *pb.DerAsn1DnIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *DerAsn1DnIdentificationServer) HashCode(ctx context.Context, req *pb.DerAsn1DnIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -151,7 +153,7 @@ func (s *DerAsn1DnIdentificationServer) HashCode(_ context.Context, req *pb.DerA
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -163,22 +165,22 @@ type Rfc822AddrIdentificationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Rfc822AddrIdentificationServer) NewRfc822AddrIdentification(_ context.Context, req *pb.NewRfc822AddrIdentificationRequest) (*pb.NewRfc822AddrIdentificationResponse, error) {
+func (s *Rfc822AddrIdentificationServer) NewRfc822AddrIdentification(ctx context.Context, req *pb.NewRfc822AddrIdentificationRequest) (*pb.NewRfc822AddrIdentificationResponse, error) {
 	obj, err := jnipkg.NewRfc822AddrIdentification(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRfc822AddrIdentificationResponse{Result: handle}, nil
 }
 
-func (s *Rfc822AddrIdentificationServer) Equals(_ context.Context, req *pb.Rfc822AddrIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *Rfc822AddrIdentificationServer) Equals(ctx context.Context, req *pb.Rfc822AddrIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -187,12 +189,12 @@ func (s *Rfc822AddrIdentificationServer) Equals(_ context.Context, req *pb.Rfc82
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *Rfc822AddrIdentificationServer) HashCode(_ context.Context, req *pb.Rfc822AddrIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *Rfc822AddrIdentificationServer) HashCode(ctx context.Context, req *pb.Rfc822AddrIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -201,7 +203,7 @@ func (s *Rfc822AddrIdentificationServer) HashCode(_ context.Context, req *pb.Rfc
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -213,22 +215,22 @@ type TrafficSelectorServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TrafficSelectorServer) NewTrafficSelector(_ context.Context, req *pb.NewTrafficSelectorRequest) (*pb.NewTrafficSelectorResponse, error) {
+func (s *TrafficSelectorServer) NewTrafficSelector(ctx context.Context, req *pb.NewTrafficSelectorRequest) (*pb.NewTrafficSelectorResponse, error) {
 	obj, err := jnipkg.NewTrafficSelector(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTrafficSelectorResponse{Result: handle}, nil
 }
 
-func (s *TrafficSelectorServer) Equals(_ context.Context, req *pb.TrafficSelectorEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *TrafficSelectorServer) Equals(ctx context.Context, req *pb.TrafficSelectorEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -237,12 +239,12 @@ func (s *TrafficSelectorServer) Equals(_ context.Context, req *pb.TrafficSelecto
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *TrafficSelectorServer) HashCode(_ context.Context, req *pb.TrafficSelectorHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *TrafficSelectorServer) HashCode(ctx context.Context, req *pb.TrafficSelectorHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -251,7 +253,7 @@ func (s *TrafficSelectorServer) HashCode(_ context.Context, req *pb.TrafficSelec
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -263,22 +265,22 @@ type SessionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SessionServer) NewSession(_ context.Context, req *pb.NewSessionRequest) (*pb.NewSessionResponse, error) {
+func (s *SessionServer) NewSession(ctx context.Context, req *pb.NewSessionRequest) (*pb.NewSessionResponse, error) {
 	obj, err := jnipkg.NewSession(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()), s.Handles.Get(req.GetArg5()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSessionResponse{Result: handle}, nil
 }
 
-func (s *SessionServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *SessionServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -286,12 +288,12 @@ func (s *SessionServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.Clos
 	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *SessionServer) CloseChildSession(_ context.Context, req *pb.CloseChildSessionRequest) (*pb.CloseChildSessionResponse, error) {
+func (s *SessionServer) CloseChildSession(ctx context.Context, req *pb.CloseChildSessionRequest) (*pb.CloseChildSessionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -299,12 +301,12 @@ func (s *SessionServer) CloseChildSession(_ context.Context, req *pb.CloseChildS
 	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.CloseChildSession(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseChildSessionResponse{}, nil
 }
 
-func (s *SessionServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
+func (s *SessionServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -312,12 +314,12 @@ func (s *SessionServer) Dump(_ context.Context, req *pb.DumpRequest) (*pb.DumpRe
 	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Dump(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
-func (s *SessionServer) Finalize(_ context.Context, req *pb.FinalizeRequest) (*pb.FinalizeResponse, error) {
+func (s *SessionServer) Finalize(ctx context.Context, req *pb.FinalizeRequest) (*pb.FinalizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -325,12 +327,12 @@ func (s *SessionServer) Finalize(_ context.Context, req *pb.FinalizeRequest) (*p
 	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Finalize(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinalizeResponse{}, nil
 }
 
-func (s *SessionServer) Kill(_ context.Context, req *pb.KillRequest) (*pb.KillResponse, error) {
+func (s *SessionServer) Kill(ctx context.Context, req *pb.KillRequest) (*pb.KillResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -338,12 +340,12 @@ func (s *SessionServer) Kill(_ context.Context, req *pb.KillRequest) (*pb.KillRe
 	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Kill(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.KillResponse{}, nil
 }
 
-func (s *SessionServer) OpenChildSession(_ context.Context, req *pb.OpenChildSessionRequest) (*pb.OpenChildSessionResponse, error) {
+func (s *SessionServer) OpenChildSession(ctx context.Context, req *pb.OpenChildSessionRequest) (*pb.OpenChildSessionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -351,7 +353,7 @@ func (s *SessionServer) OpenChildSession(_ context.Context, req *pb.OpenChildSes
 	mgr := &jnipkg.Session{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.OpenChildSession(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenChildSessionResponse{}, nil
 }
@@ -363,22 +365,22 @@ type Ipv4AddrIdentificationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Ipv4AddrIdentificationServer) NewIpv4AddrIdentification(_ context.Context, req *pb.NewIpv4AddrIdentificationRequest) (*pb.NewIpv4AddrIdentificationResponse, error) {
+func (s *Ipv4AddrIdentificationServer) NewIpv4AddrIdentification(ctx context.Context, req *pb.NewIpv4AddrIdentificationRequest) (*pb.NewIpv4AddrIdentificationResponse, error) {
 	obj, err := jnipkg.NewIpv4AddrIdentification(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIpv4AddrIdentificationResponse{Result: handle}, nil
 }
 
-func (s *Ipv4AddrIdentificationServer) Equals(_ context.Context, req *pb.Ipv4AddrIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *Ipv4AddrIdentificationServer) Equals(ctx context.Context, req *pb.Ipv4AddrIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -387,12 +389,12 @@ func (s *Ipv4AddrIdentificationServer) Equals(_ context.Context, req *pb.Ipv4Add
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *Ipv4AddrIdentificationServer) HashCode(_ context.Context, req *pb.Ipv4AddrIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *Ipv4AddrIdentificationServer) HashCode(ctx context.Context, req *pb.Ipv4AddrIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -401,7 +403,7 @@ func (s *Ipv4AddrIdentificationServer) HashCode(_ context.Context, req *pb.Ipv4A
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -413,22 +415,22 @@ type Ipv6AddrIdentificationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Ipv6AddrIdentificationServer) NewIpv6AddrIdentification(_ context.Context, req *pb.NewIpv6AddrIdentificationRequest) (*pb.NewIpv6AddrIdentificationResponse, error) {
+func (s *Ipv6AddrIdentificationServer) NewIpv6AddrIdentification(ctx context.Context, req *pb.NewIpv6AddrIdentificationRequest) (*pb.NewIpv6AddrIdentificationResponse, error) {
 	obj, err := jnipkg.NewIpv6AddrIdentification(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIpv6AddrIdentificationResponse{Result: handle}, nil
 }
 
-func (s *Ipv6AddrIdentificationServer) Equals(_ context.Context, req *pb.Ipv6AddrIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *Ipv6AddrIdentificationServer) Equals(ctx context.Context, req *pb.Ipv6AddrIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -437,12 +439,12 @@ func (s *Ipv6AddrIdentificationServer) Equals(_ context.Context, req *pb.Ipv6Add
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *Ipv6AddrIdentificationServer) HashCode(_ context.Context, req *pb.Ipv6AddrIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *Ipv6AddrIdentificationServer) HashCode(ctx context.Context, req *pb.Ipv6AddrIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -451,7 +453,7 @@ func (s *Ipv6AddrIdentificationServer) HashCode(_ context.Context, req *pb.Ipv6A
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -463,22 +465,22 @@ type TunnelConnectionParamsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TunnelConnectionParamsServer) NewTunnelConnectionParams(_ context.Context, req *pb.NewTunnelConnectionParamsRequest) (*pb.NewTunnelConnectionParamsResponse, error) {
+func (s *TunnelConnectionParamsServer) NewTunnelConnectionParams(ctx context.Context, req *pb.NewTunnelConnectionParamsRequest) (*pb.NewTunnelConnectionParamsResponse, error) {
 	obj, err := jnipkg.NewTunnelConnectionParams(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTunnelConnectionParamsResponse{Result: handle}, nil
 }
 
-func (s *TunnelConnectionParamsServer) Equals(_ context.Context, req *pb.TunnelConnectionParamsEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *TunnelConnectionParamsServer) Equals(ctx context.Context, req *pb.TunnelConnectionParamsEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -487,12 +489,12 @@ func (s *TunnelConnectionParamsServer) Equals(_ context.Context, req *pb.TunnelC
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *TunnelConnectionParamsServer) GetIkeSessionParams(_ context.Context, req *pb.GetIkeSessionParamsRequest) (*pb.GetIkeSessionParamsResponse, error) {
+func (s *TunnelConnectionParamsServer) GetIkeSessionParams(ctx context.Context, req *pb.GetIkeSessionParamsRequest) (*pb.GetIkeSessionParamsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -501,21 +503,21 @@ func (s *TunnelConnectionParamsServer) GetIkeSessionParams(_ context.Context, re
 
 	result, err := mgr.GetIkeSessionParams()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetIkeSessionParamsResponse{Result: handle}, nil
 }
 
-func (s *TunnelConnectionParamsServer) GetTunnelModeChildSessionParams(_ context.Context, req *pb.GetTunnelModeChildSessionParamsRequest) (*pb.GetTunnelModeChildSessionParamsResponse, error) {
+func (s *TunnelConnectionParamsServer) GetTunnelModeChildSessionParams(ctx context.Context, req *pb.GetTunnelModeChildSessionParamsRequest) (*pb.GetTunnelModeChildSessionParamsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -524,21 +526,21 @@ func (s *TunnelConnectionParamsServer) GetTunnelModeChildSessionParams(_ context
 
 	result, err := mgr.GetTunnelModeChildSessionParams()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetTunnelModeChildSessionParamsResponse{Result: handle}, nil
 }
 
-func (s *TunnelConnectionParamsServer) HashCode(_ context.Context, req *pb.TunnelConnectionParamsHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *TunnelConnectionParamsServer) HashCode(ctx context.Context, req *pb.TunnelConnectionParamsHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -547,7 +549,7 @@ func (s *TunnelConnectionParamsServer) HashCode(_ context.Context, req *pb.Tunne
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -559,22 +561,22 @@ type KeyIdIdentificationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *KeyIdIdentificationServer) NewKeyIdIdentification(_ context.Context, req *pb.NewKeyIdIdentificationRequest) (*pb.NewKeyIdIdentificationResponse, error) {
+func (s *KeyIdIdentificationServer) NewKeyIdIdentification(ctx context.Context, req *pb.NewKeyIdIdentificationRequest) (*pb.NewKeyIdIdentificationResponse, error) {
 	obj, err := jnipkg.NewKeyIdIdentification(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewKeyIdIdentificationResponse{Result: handle}, nil
 }
 
-func (s *KeyIdIdentificationServer) Equals(_ context.Context, req *pb.KeyIdIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *KeyIdIdentificationServer) Equals(ctx context.Context, req *pb.KeyIdIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -583,12 +585,12 @@ func (s *KeyIdIdentificationServer) Equals(_ context.Context, req *pb.KeyIdIdent
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *KeyIdIdentificationServer) HashCode(_ context.Context, req *pb.KeyIdIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *KeyIdIdentificationServer) HashCode(ctx context.Context, req *pb.KeyIdIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -597,7 +599,7 @@ func (s *KeyIdIdentificationServer) HashCode(_ context.Context, req *pb.KeyIdIde
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
@@ -609,22 +611,22 @@ type FqdnIdentificationServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FqdnIdentificationServer) NewFqdnIdentification(_ context.Context, req *pb.NewFqdnIdentificationRequest) (*pb.NewFqdnIdentificationResponse, error) {
+func (s *FqdnIdentificationServer) NewFqdnIdentification(ctx context.Context, req *pb.NewFqdnIdentificationRequest) (*pb.NewFqdnIdentificationResponse, error) {
 	obj, err := jnipkg.NewFqdnIdentification(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFqdnIdentificationResponse{Result: handle}, nil
 }
 
-func (s *FqdnIdentificationServer) Equals(_ context.Context, req *pb.FqdnIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *FqdnIdentificationServer) Equals(ctx context.Context, req *pb.FqdnIdentificationEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -633,12 +635,12 @@ func (s *FqdnIdentificationServer) Equals(_ context.Context, req *pb.FqdnIdentif
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *FqdnIdentificationServer) HashCode(_ context.Context, req *pb.FqdnIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *FqdnIdentificationServer) HashCode(ctx context.Context, req *pb.FqdnIdentificationHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -647,7 +649,7 @@ func (s *FqdnIdentificationServer) HashCode(_ context.Context, req *pb.FqdnIdent
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }

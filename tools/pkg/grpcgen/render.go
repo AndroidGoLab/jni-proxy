@@ -19,6 +19,7 @@ package {{.Package}}
 
 import (
 	"context"
+	"fmt"
 {{- if .NeedsJNI}}
 
 	"{{.JniModule}}"
@@ -28,6 +29,7 @@ import (
 {{- if .NeedsHandles}}
 	"{{.GoModule}}/handlestore"
 {{- end}}
+	"{{.GoModule}}/jnistatus"
 {{- range uniqueImports .Services}}
 	{{.Alias}} "{{.Path}}"
 {{- end}}
@@ -45,18 +47,18 @@ type {{export $svc.GoType}}Server struct {
 {{- end}}
 }
 {{range $m := $svc.Methods}}
-func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.{{$m.RequestType}}) (*pb.{{$m.ResponseType}}, error) {
+func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(ctx context.Context, req *pb.{{$m.RequestType}}) (*pb.{{$m.ResponseType}}, error) {
 {{- if and $m.IsConstructor (eq $svc.InstantiationKind "constructor")}}
 	obj, err := {{$svc.ImportAlias}}.New{{export $svc.GoType}}(s.Ctx.VM{{if $m.CallArgs}}, {{$m.CallArgs}}{{end}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
 {{- else if and (not $m.IsConstructor) (eq $svc.InstantiationKind "constructor")}}
@@ -70,7 +72,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 
 	result, err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	if result == nil {
 		return &pb.{{$m.ResponseType}}{}, nil
@@ -81,7 +83,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 		extracted, extractErr = {{$svc.ImportAlias}}.Extract{{$m.DataClass}}(env, result)
 		return extractErr
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "extract {{$m.DataClass | lower}}: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("extract {{$m.DataClass | lower}}: %w", doErr))
 	}
 	return &pb.{{$m.ResponseType}}{
 		Result: {{$m.DataClassConversion}},
@@ -90,15 +92,15 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 
 	result, err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
@@ -106,14 +108,14 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 
 	result, err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.{{$m.ResponseType}}{Result: {{$m.ResultExpr}}}, nil
 {{- end}}
 {{- else if $m.HasError}}
 
 	if err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.{{$m.ResponseType}}{}, nil
 {{- else if $m.HasResult}}
@@ -123,10 +125,10 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
@@ -143,7 +145,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 {{- else}}
 	mgr, err := {{$svc.ImportAlias}}.New{{$svc.GoType}}(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 {{- if $svc.Close}}
 	defer mgr.Close()
@@ -153,7 +155,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 
 	result, err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	if result == nil {
 		return &pb.{{$m.ResponseType}}{}, nil
@@ -164,7 +166,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 		extracted, extractErr = {{$svc.ImportAlias}}.Extract{{$m.DataClass}}(env, result)
 		return extractErr
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "extract {{$m.DataClass | lower}}: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("extract {{$m.DataClass | lower}}: %w", doErr))
 	}
 	return &pb.{{$m.ResponseType}}{
 		Result: {{$m.DataClassConversion}},
@@ -173,15 +175,15 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 
 	result, err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
@@ -189,14 +191,14 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 
 	result, err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}})
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.{{$m.ResponseType}}{Result: {{$m.ResultExpr}}}, nil
 {{- end}}
 {{- else if $m.HasError}}
 
 	if err := mgr.{{$m.SpecGoName}}({{$m.CallArgs}}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.{{$m.ResponseType}}{}, nil
 {{- else if $m.HasResult}}
@@ -206,10 +208,10 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(_ context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
@@ -263,12 +265,18 @@ func lower(s string) string {
 }
 
 // renderServer renders a ServerData to Go source code written to outputPath.
+// The template imports every package any method shape may use; imports a
+// particular file leaves unused are pruned before formatting.
 func renderServer(data *ServerData, outputPath string) error {
 	src, err := renderServerToString(data)
 	if err != nil {
 		return err
 	}
-	return writeFormattedGo(outputPath, []byte(src))
+	pruned, err := pruneUnusedImports([]byte(src))
+	if err != nil {
+		return fmt.Errorf("prune imports of %s: %w", outputPath, err)
+	}
+	return writeFormattedGo(outputPath, pruned)
 }
 
 // renderServerToString renders a ServerData to Go source code as a string.

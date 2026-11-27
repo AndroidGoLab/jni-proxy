@@ -4,10 +4,12 @@ package quality
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/quality"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/media/quality"
@@ -22,22 +24,22 @@ type AmbientBacklightSettingsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AmbientBacklightSettingsServer) NewAmbientBacklightSettings(_ context.Context, req *pb.NewAmbientBacklightSettingsRequest) (*pb.NewAmbientBacklightSettingsResponse, error) {
+func (s *AmbientBacklightSettingsServer) NewAmbientBacklightSettings(ctx context.Context, req *pb.NewAmbientBacklightSettingsRequest) (*pb.NewAmbientBacklightSettingsResponse, error) {
 	obj, err := jnipkg.NewAmbientBacklightSettings(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAmbientBacklightSettingsResponse{Result: handle}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AmbientBacklightSettingsServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *AmbientBacklightSettingsServer) DescribeContents(_ context.Context, req
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) GetColorFormat(_ context.Context, req *pb.GetColorFormatRequest) (*pb.GetColorFormatResponse, error) {
+func (s *AmbientBacklightSettingsServer) GetColorFormat(ctx context.Context, req *pb.GetColorFormatRequest) (*pb.GetColorFormatResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *AmbientBacklightSettingsServer) GetColorFormat(_ context.Context, req *
 
 	result, err := mgr.GetColorFormat()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetColorFormatResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) GetHorizontalZonesCount(_ context.Context, req *pb.GetHorizontalZonesCountRequest) (*pb.GetHorizontalZonesCountResponse, error) {
+func (s *AmbientBacklightSettingsServer) GetHorizontalZonesCount(ctx context.Context, req *pb.GetHorizontalZonesCountRequest) (*pb.GetHorizontalZonesCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *AmbientBacklightSettingsServer) GetHorizontalZonesCount(_ context.Conte
 
 	result, err := mgr.GetHorizontalZonesCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHorizontalZonesCountResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) GetMaxFps(_ context.Context, req *pb.GetMaxFpsRequest) (*pb.GetMaxFpsResponse, error) {
+func (s *AmbientBacklightSettingsServer) GetMaxFps(ctx context.Context, req *pb.GetMaxFpsRequest) (*pb.GetMaxFpsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *AmbientBacklightSettingsServer) GetMaxFps(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetMaxFps()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMaxFpsResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) GetSource(_ context.Context, req *pb.GetSourceRequest) (*pb.GetSourceResponse, error) {
+func (s *AmbientBacklightSettingsServer) GetSource(ctx context.Context, req *pb.GetSourceRequest) (*pb.GetSourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,12 +104,12 @@ func (s *AmbientBacklightSettingsServer) GetSource(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetSource()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSourceResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) GetThreshold(_ context.Context, req *pb.GetThresholdRequest) (*pb.GetThresholdResponse, error) {
+func (s *AmbientBacklightSettingsServer) GetThreshold(ctx context.Context, req *pb.GetThresholdRequest) (*pb.GetThresholdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -116,12 +118,12 @@ func (s *AmbientBacklightSettingsServer) GetThreshold(_ context.Context, req *pb
 
 	result, err := mgr.GetThreshold()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetThresholdResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) GetVerticalZonesCount(_ context.Context, req *pb.GetVerticalZonesCountRequest) (*pb.GetVerticalZonesCountResponse, error) {
+func (s *AmbientBacklightSettingsServer) GetVerticalZonesCount(ctx context.Context, req *pb.GetVerticalZonesCountRequest) (*pb.GetVerticalZonesCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -130,12 +132,12 @@ func (s *AmbientBacklightSettingsServer) GetVerticalZonesCount(_ context.Context
 
 	result, err := mgr.GetVerticalZonesCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVerticalZonesCountResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) IsLetterboxOmitted(_ context.Context, req *pb.IsLetterboxOmittedRequest) (*pb.IsLetterboxOmittedResponse, error) {
+func (s *AmbientBacklightSettingsServer) IsLetterboxOmitted(ctx context.Context, req *pb.IsLetterboxOmittedRequest) (*pb.IsLetterboxOmittedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -144,12 +146,12 @@ func (s *AmbientBacklightSettingsServer) IsLetterboxOmitted(_ context.Context, r
 
 	result, err := mgr.IsLetterboxOmitted()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLetterboxOmittedResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AmbientBacklightSettingsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -158,12 +160,12 @@ func (s *AmbientBacklightSettingsServer) ToString(_ context.Context, req *pb.ToS
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightSettingsServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AmbientBacklightSettingsServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -171,7 +173,7 @@ func (s *AmbientBacklightSettingsServer) WriteToParcel(_ context.Context, req *p
 	mgr := &jnipkg.AmbientBacklightSettings{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -183,22 +185,22 @@ type AmbientBacklightMetadataServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AmbientBacklightMetadataServer) NewAmbientBacklightMetadata(_ context.Context, req *pb.NewAmbientBacklightMetadataRequest) (*pb.NewAmbientBacklightMetadataResponse, error) {
+func (s *AmbientBacklightMetadataServer) NewAmbientBacklightMetadata(ctx context.Context, req *pb.NewAmbientBacklightMetadataRequest) (*pb.NewAmbientBacklightMetadataResponse, error) {
 	obj, err := jnipkg.NewAmbientBacklightMetadata(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAmbientBacklightMetadataResponse{Result: handle}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AmbientBacklightMetadataServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -207,12 +209,12 @@ func (s *AmbientBacklightMetadataServer) DescribeContents(_ context.Context, req
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetColorFormat(_ context.Context, req *pb.GetColorFormatRequest) (*pb.GetColorFormatResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetColorFormat(ctx context.Context, req *pb.GetColorFormatRequest) (*pb.GetColorFormatResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -221,12 +223,12 @@ func (s *AmbientBacklightMetadataServer) GetColorFormat(_ context.Context, req *
 
 	result, err := mgr.GetColorFormat()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetColorFormatResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetCompressionAlgorithm(_ context.Context, req *pb.GetCompressionAlgorithmRequest) (*pb.GetCompressionAlgorithmResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetCompressionAlgorithm(ctx context.Context, req *pb.GetCompressionAlgorithmRequest) (*pb.GetCompressionAlgorithmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -235,12 +237,12 @@ func (s *AmbientBacklightMetadataServer) GetCompressionAlgorithm(_ context.Conte
 
 	result, err := mgr.GetCompressionAlgorithm()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCompressionAlgorithmResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetHorizontalZonesCount(_ context.Context, req *pb.GetHorizontalZonesCountRequest) (*pb.GetHorizontalZonesCountResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetHorizontalZonesCount(ctx context.Context, req *pb.GetHorizontalZonesCountRequest) (*pb.GetHorizontalZonesCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -249,12 +251,12 @@ func (s *AmbientBacklightMetadataServer) GetHorizontalZonesCount(_ context.Conte
 
 	result, err := mgr.GetHorizontalZonesCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetHorizontalZonesCountResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetPackageName(_ context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -263,12 +265,12 @@ func (s *AmbientBacklightMetadataServer) GetPackageName(_ context.Context, req *
 
 	result, err := mgr.GetPackageName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetPackageNameResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetSource(_ context.Context, req *pb.GetSourceRequest) (*pb.GetSourceResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetSource(ctx context.Context, req *pb.GetSourceRequest) (*pb.GetSourceResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -277,12 +279,12 @@ func (s *AmbientBacklightMetadataServer) GetSource(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetSource()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSourceResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetVerticalZonesCount(_ context.Context, req *pb.GetVerticalZonesCountRequest) (*pb.GetVerticalZonesCountResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetVerticalZonesCount(ctx context.Context, req *pb.GetVerticalZonesCountRequest) (*pb.GetVerticalZonesCountResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -291,12 +293,12 @@ func (s *AmbientBacklightMetadataServer) GetVerticalZonesCount(_ context.Context
 
 	result, err := mgr.GetVerticalZonesCount()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVerticalZonesCountResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) GetZoneColors(_ context.Context, req *pb.GetZoneColorsRequest) (*pb.GetZoneColorsResponse, error) {
+func (s *AmbientBacklightMetadataServer) GetZoneColors(ctx context.Context, req *pb.GetZoneColorsRequest) (*pb.GetZoneColorsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -305,21 +307,21 @@ func (s *AmbientBacklightMetadataServer) GetZoneColors(_ context.Context, req *p
 
 	result, err := mgr.GetZoneColors()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetZoneColorsResponse{Result: handle}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AmbientBacklightMetadataServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -328,12 +330,12 @@ func (s *AmbientBacklightMetadataServer) ToString(_ context.Context, req *pb.ToS
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightMetadataServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AmbientBacklightMetadataServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -341,7 +343,7 @@ func (s *AmbientBacklightMetadataServer) WriteToParcel(_ context.Context, req *p
 	mgr := &jnipkg.AmbientBacklightMetadata{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -353,22 +355,22 @@ type AmbientBacklightEventServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AmbientBacklightEventServer) NewAmbientBacklightEvent(_ context.Context, req *pb.NewAmbientBacklightEventRequest) (*pb.NewAmbientBacklightEventResponse, error) {
+func (s *AmbientBacklightEventServer) NewAmbientBacklightEvent(ctx context.Context, req *pb.NewAmbientBacklightEventRequest) (*pb.NewAmbientBacklightEventResponse, error) {
 	obj, err := jnipkg.NewAmbientBacklightEvent(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAmbientBacklightEventResponse{Result: handle}, nil
 }
 
-func (s *AmbientBacklightEventServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *AmbientBacklightEventServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -377,12 +379,12 @@ func (s *AmbientBacklightEventServer) DescribeContents(_ context.Context, req *p
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightEventServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *AmbientBacklightEventServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -391,12 +393,12 @@ func (s *AmbientBacklightEventServer) Equals(_ context.Context, req *pb.EqualsRe
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightEventServer) GetEventType(_ context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
+func (s *AmbientBacklightEventServer) GetEventType(ctx context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -405,12 +407,12 @@ func (s *AmbientBacklightEventServer) GetEventType(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetEventType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetEventTypeResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightEventServer) GetMetadata(_ context.Context, req *pb.GetMetadataRequest) (*pb.GetMetadataResponse, error) {
+func (s *AmbientBacklightEventServer) GetMetadata(ctx context.Context, req *pb.GetMetadataRequest) (*pb.GetMetadataResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -419,21 +421,21 @@ func (s *AmbientBacklightEventServer) GetMetadata(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetMetadata()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMetadataResponse{Result: handle}, nil
 }
 
-func (s *AmbientBacklightEventServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *AmbientBacklightEventServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -442,12 +444,12 @@ func (s *AmbientBacklightEventServer) HashCode(_ context.Context, req *pb.HashCo
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightEventServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AmbientBacklightEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -456,12 +458,12 @@ func (s *AmbientBacklightEventServer) ToString(_ context.Context, req *pb.ToStri
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *AmbientBacklightEventServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *AmbientBacklightEventServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -469,7 +471,7 @@ func (s *AmbientBacklightEventServer) WriteToParcel(_ context.Context, req *pb.W
 	mgr := &jnipkg.AmbientBacklightEvent{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -481,22 +483,22 @@ type ActiveProcessingPictureServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ActiveProcessingPictureServer) NewActiveProcessingPicture(_ context.Context, req *pb.NewActiveProcessingPictureRequest) (*pb.NewActiveProcessingPictureResponse, error) {
+func (s *ActiveProcessingPictureServer) NewActiveProcessingPicture(ctx context.Context, req *pb.NewActiveProcessingPictureRequest) (*pb.NewActiveProcessingPictureResponse, error) {
 	obj, err := jnipkg.NewActiveProcessingPicture(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewActiveProcessingPictureResponse{Result: handle}, nil
 }
 
-func (s *ActiveProcessingPictureServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ActiveProcessingPictureServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -505,12 +507,12 @@ func (s *ActiveProcessingPictureServer) DescribeContents(_ context.Context, req 
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ActiveProcessingPictureServer) GetId(_ context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
+func (s *ActiveProcessingPictureServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -519,12 +521,12 @@ func (s *ActiveProcessingPictureServer) GetId(_ context.Context, req *pb.GetIdRe
 
 	result, err := mgr.GetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdResponse{Result: result}, nil
 }
 
-func (s *ActiveProcessingPictureServer) GetProfileId(_ context.Context, req *pb.ActiveProcessingPictureGetProfileIdRequest) (*pb.GetProfileIdResponse, error) {
+func (s *ActiveProcessingPictureServer) GetProfileId(ctx context.Context, req *pb.ActiveProcessingPictureGetProfileIdRequest) (*pb.GetProfileIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -533,12 +535,12 @@ func (s *ActiveProcessingPictureServer) GetProfileId(_ context.Context, req *pb.
 
 	result, err := mgr.GetProfileId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetProfileIdResponse{Result: result}, nil
 }
 
-func (s *ActiveProcessingPictureServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ActiveProcessingPictureServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -546,7 +548,7 @@ func (s *ActiveProcessingPictureServer) WriteToParcel(_ context.Context, req *pb
 	mgr := &jnipkg.ActiveProcessingPicture{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -558,332 +560,332 @@ type MediaQualityManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaQualityManagerServer) CreatePictureProfile(_ context.Context, req *pb.CreatePictureProfileRequest) (*pb.CreatePictureProfileResponse, error) {
+func (s *MediaQualityManagerServer) CreatePictureProfile(ctx context.Context, req *pb.CreatePictureProfileRequest) (*pb.CreatePictureProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreatePictureProfile(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreatePictureProfileResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) CreateSoundProfile(_ context.Context, req *pb.CreateSoundProfileRequest) (*pb.CreateSoundProfileResponse, error) {
+func (s *MediaQualityManagerServer) CreateSoundProfile(ctx context.Context, req *pb.CreateSoundProfileRequest) (*pb.CreateSoundProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreateSoundProfile(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateSoundProfileResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) GetAvailablePictureProfiles(_ context.Context, req *pb.GetAvailablePictureProfilesRequest) (*pb.GetAvailablePictureProfilesResponse, error) {
+func (s *MediaQualityManagerServer) GetAvailablePictureProfiles(ctx context.Context, req *pb.GetAvailablePictureProfilesRequest) (*pb.GetAvailablePictureProfilesResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAvailablePictureProfiles(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAvailablePictureProfilesResponse{Result: handle}, nil
 }
 
-func (s *MediaQualityManagerServer) GetAvailableSoundProfiles(_ context.Context, req *pb.GetAvailableSoundProfilesRequest) (*pb.GetAvailableSoundProfilesResponse, error) {
+func (s *MediaQualityManagerServer) GetAvailableSoundProfiles(ctx context.Context, req *pb.GetAvailableSoundProfilesRequest) (*pb.GetAvailableSoundProfilesResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetAvailableSoundProfiles(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAvailableSoundProfilesResponse{Result: handle}, nil
 }
 
-func (s *MediaQualityManagerServer) GetPictureProfile(_ context.Context, req *pb.GetPictureProfileRequest) (*pb.GetPictureProfileResponse, error) {
+func (s *MediaQualityManagerServer) GetPictureProfile(ctx context.Context, req *pb.GetPictureProfileRequest) (*pb.GetPictureProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPictureProfile(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPictureProfileResponse{Result: handle}, nil
 }
 
-func (s *MediaQualityManagerServer) GetSoundProfile(_ context.Context, req *pb.GetSoundProfileRequest) (*pb.GetSoundProfileResponse, error) {
+func (s *MediaQualityManagerServer) GetSoundProfile(ctx context.Context, req *pb.GetSoundProfileRequest) (*pb.GetSoundProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetSoundProfile(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSoundProfileResponse{Result: handle}, nil
 }
 
-func (s *MediaQualityManagerServer) IsAmbientBacklightEnabled(_ context.Context, req *pb.IsAmbientBacklightEnabledRequest) (*pb.IsAmbientBacklightEnabledResponse, error) {
+func (s *MediaQualityManagerServer) IsAmbientBacklightEnabled(ctx context.Context, req *pb.IsAmbientBacklightEnabledRequest) (*pb.IsAmbientBacklightEnabledResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAmbientBacklightEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAmbientBacklightEnabledResponse{Result: result}, nil
 }
 
-func (s *MediaQualityManagerServer) IsAutoPictureQualityEnabled(_ context.Context, req *pb.IsAutoPictureQualityEnabledRequest) (*pb.IsAutoPictureQualityEnabledResponse, error) {
+func (s *MediaQualityManagerServer) IsAutoPictureQualityEnabled(ctx context.Context, req *pb.IsAutoPictureQualityEnabledRequest) (*pb.IsAutoPictureQualityEnabledResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAutoPictureQualityEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAutoPictureQualityEnabledResponse{Result: result}, nil
 }
 
-func (s *MediaQualityManagerServer) IsAutoSoundQualityEnabled(_ context.Context, req *pb.IsAutoSoundQualityEnabledRequest) (*pb.IsAutoSoundQualityEnabledResponse, error) {
+func (s *MediaQualityManagerServer) IsAutoSoundQualityEnabled(ctx context.Context, req *pb.IsAutoSoundQualityEnabledRequest) (*pb.IsAutoSoundQualityEnabledResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAutoSoundQualityEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAutoSoundQualityEnabledResponse{Result: result}, nil
 }
 
-func (s *MediaQualityManagerServer) IsSuperResolutionEnabled(_ context.Context, req *pb.IsSuperResolutionEnabledRequest) (*pb.IsSuperResolutionEnabledResponse, error) {
+func (s *MediaQualityManagerServer) IsSuperResolutionEnabled(ctx context.Context, req *pb.IsSuperResolutionEnabledRequest) (*pb.IsSuperResolutionEnabledResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsSuperResolutionEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsSuperResolutionEnabledResponse{Result: result}, nil
 }
 
-func (s *MediaQualityManagerServer) RegisterAmbientBacklightCallback(_ context.Context, req *pb.RegisterAmbientBacklightCallbackRequest) (*pb.RegisterAmbientBacklightCallbackResponse, error) {
+func (s *MediaQualityManagerServer) RegisterAmbientBacklightCallback(ctx context.Context, req *pb.RegisterAmbientBacklightCallbackRequest) (*pb.RegisterAmbientBacklightCallbackResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterAmbientBacklightCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAmbientBacklightCallbackResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) RegisterPictureProfileCallback(_ context.Context, req *pb.RegisterPictureProfileCallbackRequest) (*pb.RegisterPictureProfileCallbackResponse, error) {
+func (s *MediaQualityManagerServer) RegisterPictureProfileCallback(ctx context.Context, req *pb.RegisterPictureProfileCallbackRequest) (*pb.RegisterPictureProfileCallbackResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterPictureProfileCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterPictureProfileCallbackResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) RegisterSoundProfileCallback(_ context.Context, req *pb.RegisterSoundProfileCallbackRequest) (*pb.RegisterSoundProfileCallbackResponse, error) {
+func (s *MediaQualityManagerServer) RegisterSoundProfileCallback(ctx context.Context, req *pb.RegisterSoundProfileCallbackRequest) (*pb.RegisterSoundProfileCallbackResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterSoundProfileCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterSoundProfileCallbackResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) RemovePictureProfile(_ context.Context, req *pb.RemovePictureProfileRequest) (*pb.RemovePictureProfileResponse, error) {
+func (s *MediaQualityManagerServer) RemovePictureProfile(ctx context.Context, req *pb.RemovePictureProfileRequest) (*pb.RemovePictureProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemovePictureProfile(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemovePictureProfileResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) RemoveSoundProfile(_ context.Context, req *pb.RemoveSoundProfileRequest) (*pb.RemoveSoundProfileResponse, error) {
+func (s *MediaQualityManagerServer) RemoveSoundProfile(ctx context.Context, req *pb.RemoveSoundProfileRequest) (*pb.RemoveSoundProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RemoveSoundProfile(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSoundProfileResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) SetAmbientBacklightEnabled(_ context.Context, req *pb.SetAmbientBacklightEnabledRequest) (*pb.SetAmbientBacklightEnabledResponse, error) {
+func (s *MediaQualityManagerServer) SetAmbientBacklightEnabled(ctx context.Context, req *pb.SetAmbientBacklightEnabledRequest) (*pb.SetAmbientBacklightEnabledResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAmbientBacklightEnabled(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAmbientBacklightEnabledResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) SetAmbientBacklightSettings(_ context.Context, req *pb.SetAmbientBacklightSettingsRequest) (*pb.SetAmbientBacklightSettingsResponse, error) {
+func (s *MediaQualityManagerServer) SetAmbientBacklightSettings(ctx context.Context, req *pb.SetAmbientBacklightSettingsRequest) (*pb.SetAmbientBacklightSettingsResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.SetAmbientBacklightSettings(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAmbientBacklightSettingsResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) UnregisterAmbientBacklightCallback(_ context.Context, req *pb.UnregisterAmbientBacklightCallbackRequest) (*pb.UnregisterAmbientBacklightCallbackResponse, error) {
+func (s *MediaQualityManagerServer) UnregisterAmbientBacklightCallback(ctx context.Context, req *pb.UnregisterAmbientBacklightCallbackRequest) (*pb.UnregisterAmbientBacklightCallbackResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterAmbientBacklightCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAmbientBacklightCallbackResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) UnregisterPictureProfileCallback(_ context.Context, req *pb.UnregisterPictureProfileCallbackRequest) (*pb.UnregisterPictureProfileCallbackResponse, error) {
+func (s *MediaQualityManagerServer) UnregisterPictureProfileCallback(ctx context.Context, req *pb.UnregisterPictureProfileCallbackRequest) (*pb.UnregisterPictureProfileCallbackResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterPictureProfileCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterPictureProfileCallbackResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) UnregisterSoundProfileCallback(_ context.Context, req *pb.UnregisterSoundProfileCallbackRequest) (*pb.UnregisterSoundProfileCallbackResponse, error) {
+func (s *MediaQualityManagerServer) UnregisterSoundProfileCallback(ctx context.Context, req *pb.UnregisterSoundProfileCallbackRequest) (*pb.UnregisterSoundProfileCallbackResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterSoundProfileCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterSoundProfileCallbackResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) UpdatePictureProfile(_ context.Context, req *pb.UpdatePictureProfileRequest) (*pb.UpdatePictureProfileResponse, error) {
+func (s *MediaQualityManagerServer) UpdatePictureProfile(ctx context.Context, req *pb.UpdatePictureProfileRequest) (*pb.UpdatePictureProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdatePictureProfile(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdatePictureProfileResponse{}, nil
 }
 
-func (s *MediaQualityManagerServer) UpdateSoundProfile(_ context.Context, req *pb.UpdateSoundProfileRequest) (*pb.UpdateSoundProfileResponse, error) {
+func (s *MediaQualityManagerServer) UpdateSoundProfile(ctx context.Context, req *pb.UpdateSoundProfileRequest) (*pb.UpdateSoundProfileResponse, error) {
 	mgr, err := jnipkg.NewMediaQualityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateSoundProfile(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateSoundProfileResponse{}, nil
 }

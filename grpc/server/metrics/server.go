@@ -4,15 +4,15 @@ package metrics
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/metrics"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/media/metrics"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // MediaMetricsManagerServer implements pb.MediaMetricsManagerServiceServer.
@@ -22,130 +22,130 @@ type MediaMetricsManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MediaMetricsManagerServer) CreateBundleSession(_ context.Context, req *pb.CreateBundleSessionRequest) (*pb.CreateBundleSessionResponse, error) {
+func (s *MediaMetricsManagerServer) CreateBundleSession(ctx context.Context, req *pb.CreateBundleSessionRequest) (*pb.CreateBundleSessionResponse, error) {
 	mgr, err := jnipkg.NewMediaMetricsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateBundleSession()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateBundleSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaMetricsManagerServer) CreateEditingSession(_ context.Context, req *pb.CreateEditingSessionRequest) (*pb.CreateEditingSessionResponse, error) {
+func (s *MediaMetricsManagerServer) CreateEditingSession(ctx context.Context, req *pb.CreateEditingSessionRequest) (*pb.CreateEditingSessionResponse, error) {
 	mgr, err := jnipkg.NewMediaMetricsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateEditingSession()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateEditingSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaMetricsManagerServer) CreatePlaybackSession(_ context.Context, req *pb.CreatePlaybackSessionRequest) (*pb.CreatePlaybackSessionResponse, error) {
+func (s *MediaMetricsManagerServer) CreatePlaybackSession(ctx context.Context, req *pb.CreatePlaybackSessionRequest) (*pb.CreatePlaybackSessionResponse, error) {
 	mgr, err := jnipkg.NewMediaMetricsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreatePlaybackSession()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreatePlaybackSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaMetricsManagerServer) CreateRecordingSession(_ context.Context, req *pb.CreateRecordingSessionRequest) (*pb.CreateRecordingSessionResponse, error) {
+func (s *MediaMetricsManagerServer) CreateRecordingSession(ctx context.Context, req *pb.CreateRecordingSessionRequest) (*pb.CreateRecordingSessionResponse, error) {
 	mgr, err := jnipkg.NewMediaMetricsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateRecordingSession()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateRecordingSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaMetricsManagerServer) CreateTranscodingSession(_ context.Context, req *pb.CreateTranscodingSessionRequest) (*pb.CreateTranscodingSessionResponse, error) {
+func (s *MediaMetricsManagerServer) CreateTranscodingSession(ctx context.Context, req *pb.CreateTranscodingSessionRequest) (*pb.CreateTranscodingSessionResponse, error) {
 	mgr, err := jnipkg.NewMediaMetricsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateTranscodingSession()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateTranscodingSessionResponse{Result: handle}, nil
 }
 
-func (s *MediaMetricsManagerServer) ReleaseSessionId(_ context.Context, req *pb.ReleaseSessionIdRequest) (*pb.ReleaseSessionIdResponse, error) {
+func (s *MediaMetricsManagerServer) ReleaseSessionId(ctx context.Context, req *pb.ReleaseSessionIdRequest) (*pb.ReleaseSessionIdResponse, error) {
 	mgr, err := jnipkg.NewMediaMetricsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ReleaseSessionId(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReleaseSessionIdResponse{}, nil
 }

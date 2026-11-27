@@ -4,15 +4,15 @@ package content
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/content"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/content"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // RestrictionsManagerServer implements pb.RestrictionsManagerServiceServer.
@@ -22,134 +22,134 @@ type RestrictionsManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RestrictionsManagerServer) CreateLocalApprovalIntent(_ context.Context, req *pb.CreateLocalApprovalIntentRequest) (*pb.CreateLocalApprovalIntentResponse, error) {
+func (s *RestrictionsManagerServer) CreateLocalApprovalIntent(ctx context.Context, req *pb.CreateLocalApprovalIntentRequest) (*pb.CreateLocalApprovalIntentResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateLocalApprovalIntent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateLocalApprovalIntentResponse{Result: handle}, nil
 }
 
-func (s *RestrictionsManagerServer) GetApplicationRestrictions(_ context.Context, req *pb.GetApplicationRestrictionsRequest) (*pb.GetApplicationRestrictionsResponse, error) {
+func (s *RestrictionsManagerServer) GetApplicationRestrictions(ctx context.Context, req *pb.GetApplicationRestrictionsRequest) (*pb.GetApplicationRestrictionsResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetApplicationRestrictions()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetApplicationRestrictionsResponse{Result: handle}, nil
 }
 
-func (s *RestrictionsManagerServer) GetApplicationRestrictionsPerAdmin(_ context.Context, req *pb.GetApplicationRestrictionsPerAdminRequest) (*pb.GetApplicationRestrictionsPerAdminResponse, error) {
+func (s *RestrictionsManagerServer) GetApplicationRestrictionsPerAdmin(ctx context.Context, req *pb.GetApplicationRestrictionsPerAdminRequest) (*pb.GetApplicationRestrictionsPerAdminResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetApplicationRestrictionsPerAdmin()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetApplicationRestrictionsPerAdminResponse{Result: handle}, nil
 }
 
-func (s *RestrictionsManagerServer) GetManifestRestrictions(_ context.Context, req *pb.GetManifestRestrictionsRequest) (*pb.GetManifestRestrictionsResponse, error) {
+func (s *RestrictionsManagerServer) GetManifestRestrictions(ctx context.Context, req *pb.GetManifestRestrictionsRequest) (*pb.GetManifestRestrictionsResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetManifestRestrictions(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetManifestRestrictionsResponse{Result: handle}, nil
 }
 
-func (s *RestrictionsManagerServer) HasRestrictionsProvider(_ context.Context, req *pb.HasRestrictionsProviderRequest) (*pb.HasRestrictionsProviderResponse, error) {
+func (s *RestrictionsManagerServer) HasRestrictionsProvider(ctx context.Context, req *pb.HasRestrictionsProviderRequest) (*pb.HasRestrictionsProviderResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasRestrictionsProvider()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasRestrictionsProviderResponse{Result: result}, nil
 }
 
-func (s *RestrictionsManagerServer) NotifyPermissionResponse(_ context.Context, req *pb.NotifyPermissionResponseRequest) (*pb.NotifyPermissionResponseResponse, error) {
+func (s *RestrictionsManagerServer) NotifyPermissionResponse(ctx context.Context, req *pb.NotifyPermissionResponseRequest) (*pb.NotifyPermissionResponseResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.NotifyPermissionResponse(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyPermissionResponseResponse{}, nil
 }
 
-func (s *RestrictionsManagerServer) RequestPermission(_ context.Context, req *pb.RequestPermissionRequest) (*pb.RequestPermissionResponse, error) {
+func (s *RestrictionsManagerServer) RequestPermission(ctx context.Context, req *pb.RequestPermissionRequest) (*pb.RequestPermissionResponse, error) {
 	mgr, err := jnipkg.NewRestrictionsManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RequestPermission(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermissionResponse{}, nil
 }

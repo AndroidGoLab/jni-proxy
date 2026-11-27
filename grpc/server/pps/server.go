@@ -4,10 +4,12 @@ package pps
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/pps"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/wifi/hotspot2/pps"
@@ -22,22 +24,22 @@ type HomeSpServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *HomeSpServer) NewHomeSp(_ context.Context, req *pb.NewHomeSpRequest) (*pb.NewHomeSpResponse, error) {
+func (s *HomeSpServer) NewHomeSp(ctx context.Context, req *pb.NewHomeSpRequest) (*pb.NewHomeSpResponse, error) {
 	obj, err := jnipkg.NewHomeSp(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewHomeSpResponse{Result: handle}, nil
 }
 
-func (s *HomeSpServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *HomeSpServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *HomeSpServer) DescribeContents(_ context.Context, req *pb.DescribeConte
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *HomeSpServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *HomeSpServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *HomeSpServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.Equ
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *HomeSpServer) GetFqdn(_ context.Context, req *pb.GetFqdnRequest) (*pb.GetFqdnResponse, error) {
+func (s *HomeSpServer) GetFqdn(ctx context.Context, req *pb.GetFqdnRequest) (*pb.GetFqdnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *HomeSpServer) GetFqdn(_ context.Context, req *pb.GetFqdnRequest) (*pb.G
 
 	result, err := mgr.GetFqdn()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFqdnResponse{Result: result}, nil
 }
 
-func (s *HomeSpServer) GetFriendlyName(_ context.Context, req *pb.GetFriendlyNameRequest) (*pb.GetFriendlyNameResponse, error) {
+func (s *HomeSpServer) GetFriendlyName(ctx context.Context, req *pb.GetFriendlyNameRequest) (*pb.GetFriendlyNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *HomeSpServer) GetFriendlyName(_ context.Context, req *pb.GetFriendlyNam
 
 	result, err := mgr.GetFriendlyName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFriendlyNameResponse{Result: result}, nil
 }
 
-func (s *HomeSpServer) GetMatchAllOis(_ context.Context, req *pb.GetMatchAllOisRequest) (*pb.GetMatchAllOisResponse, error) {
+func (s *HomeSpServer) GetMatchAllOis(ctx context.Context, req *pb.GetMatchAllOisRequest) (*pb.GetMatchAllOisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,21 +104,21 @@ func (s *HomeSpServer) GetMatchAllOis(_ context.Context, req *pb.GetMatchAllOisR
 
 	result, err := mgr.GetMatchAllOis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMatchAllOisResponse{Result: handle}, nil
 }
 
-func (s *HomeSpServer) GetMatchAnyOis(_ context.Context, req *pb.GetMatchAnyOisRequest) (*pb.GetMatchAnyOisResponse, error) {
+func (s *HomeSpServer) GetMatchAnyOis(ctx context.Context, req *pb.GetMatchAnyOisRequest) (*pb.GetMatchAnyOisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -125,21 +127,21 @@ func (s *HomeSpServer) GetMatchAnyOis(_ context.Context, req *pb.GetMatchAnyOisR
 
 	result, err := mgr.GetMatchAnyOis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetMatchAnyOisResponse{Result: handle}, nil
 }
 
-func (s *HomeSpServer) GetOtherHomePartnersList(_ context.Context, req *pb.GetOtherHomePartnersListRequest) (*pb.GetOtherHomePartnersListResponse, error) {
+func (s *HomeSpServer) GetOtherHomePartnersList(ctx context.Context, req *pb.GetOtherHomePartnersListRequest) (*pb.GetOtherHomePartnersListResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -148,21 +150,21 @@ func (s *HomeSpServer) GetOtherHomePartnersList(_ context.Context, req *pb.GetOt
 
 	result, err := mgr.GetOtherHomePartnersList()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetOtherHomePartnersListResponse{Result: handle}, nil
 }
 
-func (s *HomeSpServer) GetRoamingConsortiumOis(_ context.Context, req *pb.GetRoamingConsortiumOisRequest) (*pb.GetRoamingConsortiumOisResponse, error) {
+func (s *HomeSpServer) GetRoamingConsortiumOis(ctx context.Context, req *pb.GetRoamingConsortiumOisRequest) (*pb.GetRoamingConsortiumOisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -171,21 +173,21 @@ func (s *HomeSpServer) GetRoamingConsortiumOis(_ context.Context, req *pb.GetRoa
 
 	result, err := mgr.GetRoamingConsortiumOis()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRoamingConsortiumOisResponse{Result: handle}, nil
 }
 
-func (s *HomeSpServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *HomeSpServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -194,12 +196,12 @@ func (s *HomeSpServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *HomeSpServer) SetFqdn(_ context.Context, req *pb.SetFqdnRequest) (*pb.SetFqdnResponse, error) {
+func (s *HomeSpServer) SetFqdn(ctx context.Context, req *pb.SetFqdnRequest) (*pb.SetFqdnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -207,12 +209,12 @@ func (s *HomeSpServer) SetFqdn(_ context.Context, req *pb.SetFqdnRequest) (*pb.S
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFqdn(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFqdnResponse{}, nil
 }
 
-func (s *HomeSpServer) SetFriendlyName(_ context.Context, req *pb.SetFriendlyNameRequest) (*pb.SetFriendlyNameResponse, error) {
+func (s *HomeSpServer) SetFriendlyName(ctx context.Context, req *pb.SetFriendlyNameRequest) (*pb.SetFriendlyNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -220,12 +222,12 @@ func (s *HomeSpServer) SetFriendlyName(_ context.Context, req *pb.SetFriendlyNam
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetFriendlyName(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFriendlyNameResponse{}, nil
 }
 
-func (s *HomeSpServer) SetMatchAllOis(_ context.Context, req *pb.SetMatchAllOisRequest) (*pb.SetMatchAllOisResponse, error) {
+func (s *HomeSpServer) SetMatchAllOis(ctx context.Context, req *pb.SetMatchAllOisRequest) (*pb.SetMatchAllOisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -233,12 +235,12 @@ func (s *HomeSpServer) SetMatchAllOis(_ context.Context, req *pb.SetMatchAllOisR
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMatchAllOis(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMatchAllOisResponse{}, nil
 }
 
-func (s *HomeSpServer) SetMatchAnyOis(_ context.Context, req *pb.SetMatchAnyOisRequest) (*pb.SetMatchAnyOisResponse, error) {
+func (s *HomeSpServer) SetMatchAnyOis(ctx context.Context, req *pb.SetMatchAnyOisRequest) (*pb.SetMatchAnyOisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -246,12 +248,12 @@ func (s *HomeSpServer) SetMatchAnyOis(_ context.Context, req *pb.SetMatchAnyOisR
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMatchAnyOis(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMatchAnyOisResponse{}, nil
 }
 
-func (s *HomeSpServer) SetRoamingConsortiumOis(_ context.Context, req *pb.SetRoamingConsortiumOisRequest) (*pb.SetRoamingConsortiumOisResponse, error) {
+func (s *HomeSpServer) SetRoamingConsortiumOis(ctx context.Context, req *pb.SetRoamingConsortiumOisRequest) (*pb.SetRoamingConsortiumOisResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -259,12 +261,12 @@ func (s *HomeSpServer) SetRoamingConsortiumOis(_ context.Context, req *pb.SetRoa
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRoamingConsortiumOis(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRoamingConsortiumOisResponse{}, nil
 }
 
-func (s *HomeSpServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *HomeSpServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -273,12 +275,12 @@ func (s *HomeSpServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *HomeSpServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *HomeSpServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -286,7 +288,7 @@ func (s *HomeSpServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelReq
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
@@ -298,22 +300,22 @@ type CredentialServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CredentialServer) NewCredential(_ context.Context, req *pb.NewCredentialRequest) (*pb.NewCredentialResponse, error) {
+func (s *CredentialServer) NewCredential(ctx context.Context, req *pb.NewCredentialRequest) (*pb.NewCredentialResponse, error) {
 	obj, err := jnipkg.NewCredential(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCredentialResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *CredentialServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -322,12 +324,12 @@ func (s *CredentialServer) DescribeContents(_ context.Context, req *pb.DescribeC
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *CredentialServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *CredentialServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -336,12 +338,12 @@ func (s *CredentialServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *CredentialServer) GetCaCertificate(_ context.Context, req *pb.GetCaCertificateRequest) (*pb.GetCaCertificateResponse, error) {
+func (s *CredentialServer) GetCaCertificate(ctx context.Context, req *pb.GetCaCertificateRequest) (*pb.GetCaCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -350,21 +352,21 @@ func (s *CredentialServer) GetCaCertificate(_ context.Context, req *pb.GetCaCert
 
 	result, err := mgr.GetCaCertificate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCaCertificateResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) GetCertCredential(_ context.Context, req *pb.GetCertCredentialRequest) (*pb.GetCertCredentialResponse, error) {
+func (s *CredentialServer) GetCertCredential(ctx context.Context, req *pb.GetCertCredentialRequest) (*pb.GetCertCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -373,21 +375,21 @@ func (s *CredentialServer) GetCertCredential(_ context.Context, req *pb.GetCertC
 
 	result, err := mgr.GetCertCredential()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCertCredentialResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) GetClientCertificateChain(_ context.Context, req *pb.GetClientCertificateChainRequest) (*pb.GetClientCertificateChainResponse, error) {
+func (s *CredentialServer) GetClientCertificateChain(ctx context.Context, req *pb.GetClientCertificateChainRequest) (*pb.GetClientCertificateChainResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -396,21 +398,21 @@ func (s *CredentialServer) GetClientCertificateChain(_ context.Context, req *pb.
 
 	result, err := mgr.GetClientCertificateChain()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientCertificateChainResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) GetClientPrivateKey(_ context.Context, req *pb.GetClientPrivateKeyRequest) (*pb.GetClientPrivateKeyResponse, error) {
+func (s *CredentialServer) GetClientPrivateKey(ctx context.Context, req *pb.GetClientPrivateKeyRequest) (*pb.GetClientPrivateKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -419,21 +421,21 @@ func (s *CredentialServer) GetClientPrivateKey(_ context.Context, req *pb.GetCli
 
 	result, err := mgr.GetClientPrivateKey()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetClientPrivateKeyResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) GetMinimumTlsVersion(_ context.Context, req *pb.GetMinimumTlsVersionRequest) (*pb.GetMinimumTlsVersionResponse, error) {
+func (s *CredentialServer) GetMinimumTlsVersion(ctx context.Context, req *pb.GetMinimumTlsVersionRequest) (*pb.GetMinimumTlsVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -442,12 +444,12 @@ func (s *CredentialServer) GetMinimumTlsVersion(_ context.Context, req *pb.GetMi
 
 	result, err := mgr.GetMinimumTlsVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinimumTlsVersionResponse{Result: result}, nil
 }
 
-func (s *CredentialServer) GetRealm(_ context.Context, req *pb.GetRealmRequest) (*pb.GetRealmResponse, error) {
+func (s *CredentialServer) GetRealm(ctx context.Context, req *pb.GetRealmRequest) (*pb.GetRealmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -456,12 +458,12 @@ func (s *CredentialServer) GetRealm(_ context.Context, req *pb.GetRealmRequest) 
 
 	result, err := mgr.GetRealm()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRealmResponse{Result: result}, nil
 }
 
-func (s *CredentialServer) GetSimCredential(_ context.Context, req *pb.GetSimCredentialRequest) (*pb.GetSimCredentialResponse, error) {
+func (s *CredentialServer) GetSimCredential(ctx context.Context, req *pb.GetSimCredentialRequest) (*pb.GetSimCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -470,21 +472,21 @@ func (s *CredentialServer) GetSimCredential(_ context.Context, req *pb.GetSimCre
 
 	result, err := mgr.GetSimCredential()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetSimCredentialResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) GetUserCredential(_ context.Context, req *pb.GetUserCredentialRequest) (*pb.GetUserCredentialResponse, error) {
+func (s *CredentialServer) GetUserCredential(ctx context.Context, req *pb.GetUserCredentialRequest) (*pb.GetUserCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -493,21 +495,21 @@ func (s *CredentialServer) GetUserCredential(_ context.Context, req *pb.GetUserC
 
 	result, err := mgr.GetUserCredential()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUserCredentialResponse{Result: handle}, nil
 }
 
-func (s *CredentialServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *CredentialServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -516,12 +518,12 @@ func (s *CredentialServer) HashCode(_ context.Context, req *pb.HashCodeRequest) 
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *CredentialServer) SetCaCertificate(_ context.Context, req *pb.SetCaCertificateRequest) (*pb.SetCaCertificateResponse, error) {
+func (s *CredentialServer) SetCaCertificate(ctx context.Context, req *pb.SetCaCertificateRequest) (*pb.SetCaCertificateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -529,12 +531,12 @@ func (s *CredentialServer) SetCaCertificate(_ context.Context, req *pb.SetCaCert
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCaCertificate(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCaCertificateResponse{}, nil
 }
 
-func (s *CredentialServer) SetCertCredential(_ context.Context, req *pb.SetCertCredentialRequest) (*pb.SetCertCredentialResponse, error) {
+func (s *CredentialServer) SetCertCredential(ctx context.Context, req *pb.SetCertCredentialRequest) (*pb.SetCertCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -542,12 +544,12 @@ func (s *CredentialServer) SetCertCredential(_ context.Context, req *pb.SetCertC
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCertCredential(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCertCredentialResponse{}, nil
 }
 
-func (s *CredentialServer) SetClientCertificateChain(_ context.Context, req *pb.SetClientCertificateChainRequest) (*pb.SetClientCertificateChainResponse, error) {
+func (s *CredentialServer) SetClientCertificateChain(ctx context.Context, req *pb.SetClientCertificateChainRequest) (*pb.SetClientCertificateChainResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -555,12 +557,12 @@ func (s *CredentialServer) SetClientCertificateChain(_ context.Context, req *pb.
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetClientCertificateChain(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientCertificateChainResponse{}, nil
 }
 
-func (s *CredentialServer) SetClientPrivateKey(_ context.Context, req *pb.SetClientPrivateKeyRequest) (*pb.SetClientPrivateKeyResponse, error) {
+func (s *CredentialServer) SetClientPrivateKey(ctx context.Context, req *pb.SetClientPrivateKeyRequest) (*pb.SetClientPrivateKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -568,12 +570,12 @@ func (s *CredentialServer) SetClientPrivateKey(_ context.Context, req *pb.SetCli
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetClientPrivateKey(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientPrivateKeyResponse{}, nil
 }
 
-func (s *CredentialServer) SetMinimumTlsVersion(_ context.Context, req *pb.SetMinimumTlsVersionRequest) (*pb.SetMinimumTlsVersionResponse, error) {
+func (s *CredentialServer) SetMinimumTlsVersion(ctx context.Context, req *pb.SetMinimumTlsVersionRequest) (*pb.SetMinimumTlsVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -581,12 +583,12 @@ func (s *CredentialServer) SetMinimumTlsVersion(_ context.Context, req *pb.SetMi
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetMinimumTlsVersion(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMinimumTlsVersionResponse{}, nil
 }
 
-func (s *CredentialServer) SetRealm(_ context.Context, req *pb.SetRealmRequest) (*pb.SetRealmResponse, error) {
+func (s *CredentialServer) SetRealm(ctx context.Context, req *pb.SetRealmRequest) (*pb.SetRealmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -594,12 +596,12 @@ func (s *CredentialServer) SetRealm(_ context.Context, req *pb.SetRealmRequest) 
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetRealm(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRealmResponse{}, nil
 }
 
-func (s *CredentialServer) SetSimCredential(_ context.Context, req *pb.SetSimCredentialRequest) (*pb.SetSimCredentialResponse, error) {
+func (s *CredentialServer) SetSimCredential(ctx context.Context, req *pb.SetSimCredentialRequest) (*pb.SetSimCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -607,12 +609,12 @@ func (s *CredentialServer) SetSimCredential(_ context.Context, req *pb.SetSimCre
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetSimCredential(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSimCredentialResponse{}, nil
 }
 
-func (s *CredentialServer) SetUserCredential(_ context.Context, req *pb.SetUserCredentialRequest) (*pb.SetUserCredentialResponse, error) {
+func (s *CredentialServer) SetUserCredential(ctx context.Context, req *pb.SetUserCredentialRequest) (*pb.SetUserCredentialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -620,12 +622,12 @@ func (s *CredentialServer) SetUserCredential(_ context.Context, req *pb.SetUserC
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetUserCredential(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUserCredentialResponse{}, nil
 }
 
-func (s *CredentialServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *CredentialServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -634,12 +636,12 @@ func (s *CredentialServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *CredentialServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *CredentialServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -647,7 +649,7 @@ func (s *CredentialServer) WriteToParcel(_ context.Context, req *pb.WriteToParce
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

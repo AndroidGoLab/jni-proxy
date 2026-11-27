@@ -4,10 +4,12 @@ package topics
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/topics"
 	jnipkg "github.com/AndroidGoLab/jni/adservices/topics"
 	"github.com/AndroidGoLab/jni/app"
@@ -22,22 +24,22 @@ type EncryptedTopicServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *EncryptedTopicServer) NewEncryptedTopic(_ context.Context, req *pb.NewEncryptedTopicRequest) (*pb.NewEncryptedTopicResponse, error) {
+func (s *EncryptedTopicServer) NewEncryptedTopic(ctx context.Context, req *pb.NewEncryptedTopicRequest) (*pb.NewEncryptedTopicResponse, error) {
 	obj, err := jnipkg.NewEncryptedTopic(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewEncryptedTopicResponse{Result: handle}, nil
 }
 
-func (s *EncryptedTopicServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *EncryptedTopicServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *EncryptedTopicServer) Equals(_ context.Context, req *pb.EqualsRequest) 
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *EncryptedTopicServer) GetEncapsulatedKey(_ context.Context, req *pb.GetEncapsulatedKeyRequest) (*pb.GetEncapsulatedKeyResponse, error) {
+func (s *EncryptedTopicServer) GetEncapsulatedKey(ctx context.Context, req *pb.GetEncapsulatedKeyRequest) (*pb.GetEncapsulatedKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,21 +62,21 @@ func (s *EncryptedTopicServer) GetEncapsulatedKey(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetEncapsulatedKey()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEncapsulatedKeyResponse{Result: handle}, nil
 }
 
-func (s *EncryptedTopicServer) GetEncryptedTopic(_ context.Context, req *pb.GetEncryptedTopicRequest) (*pb.GetEncryptedTopicResponse, error) {
+func (s *EncryptedTopicServer) GetEncryptedTopic(ctx context.Context, req *pb.GetEncryptedTopicRequest) (*pb.GetEncryptedTopicResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,21 +85,21 @@ func (s *EncryptedTopicServer) GetEncryptedTopic(_ context.Context, req *pb.GetE
 
 	result, err := mgr.GetEncryptedTopic()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEncryptedTopicResponse{Result: handle}, nil
 }
 
-func (s *EncryptedTopicServer) GetKeyIdentifier(_ context.Context, req *pb.GetKeyIdentifierRequest) (*pb.GetKeyIdentifierResponse, error) {
+func (s *EncryptedTopicServer) GetKeyIdentifier(ctx context.Context, req *pb.GetKeyIdentifierRequest) (*pb.GetKeyIdentifierResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -106,12 +108,12 @@ func (s *EncryptedTopicServer) GetKeyIdentifier(_ context.Context, req *pb.GetKe
 
 	result, err := mgr.GetKeyIdentifier()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetKeyIdentifierResponse{Result: result}, nil
 }
 
-func (s *EncryptedTopicServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *EncryptedTopicServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -120,12 +122,12 @@ func (s *EncryptedTopicServer) HashCode(_ context.Context, req *pb.HashCodeReque
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *EncryptedTopicServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *EncryptedTopicServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -134,7 +136,7 @@ func (s *EncryptedTopicServer) ToString(_ context.Context, req *pb.ToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -146,22 +148,22 @@ type TopicServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TopicServer) NewTopic(_ context.Context, req *pb.NewTopicRequest) (*pb.NewTopicResponse, error) {
+func (s *TopicServer) NewTopic(ctx context.Context, req *pb.NewTopicRequest) (*pb.NewTopicResponse, error) {
 	obj, err := jnipkg.NewTopic(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTopicResponse{Result: handle}, nil
 }
 
-func (s *TopicServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *TopicServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -170,12 +172,12 @@ func (s *TopicServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.Equa
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *TopicServer) GetModelVersion(_ context.Context, req *pb.GetModelVersionRequest) (*pb.GetModelVersionResponse, error) {
+func (s *TopicServer) GetModelVersion(ctx context.Context, req *pb.GetModelVersionRequest) (*pb.GetModelVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -184,12 +186,12 @@ func (s *TopicServer) GetModelVersion(_ context.Context, req *pb.GetModelVersion
 
 	result, err := mgr.GetModelVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetModelVersionResponse{Result: result}, nil
 }
 
-func (s *TopicServer) GetTaxonomyVersion(_ context.Context, req *pb.GetTaxonomyVersionRequest) (*pb.GetTaxonomyVersionResponse, error) {
+func (s *TopicServer) GetTaxonomyVersion(ctx context.Context, req *pb.GetTaxonomyVersionRequest) (*pb.GetTaxonomyVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -198,12 +200,12 @@ func (s *TopicServer) GetTaxonomyVersion(_ context.Context, req *pb.GetTaxonomyV
 
 	result, err := mgr.GetTaxonomyVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTaxonomyVersionResponse{Result: result}, nil
 }
 
-func (s *TopicServer) GetTopicId(_ context.Context, req *pb.GetTopicIdRequest) (*pb.GetTopicIdResponse, error) {
+func (s *TopicServer) GetTopicId(ctx context.Context, req *pb.GetTopicIdRequest) (*pb.GetTopicIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -212,12 +214,12 @@ func (s *TopicServer) GetTopicId(_ context.Context, req *pb.GetTopicIdRequest) (
 
 	result, err := mgr.GetTopicId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTopicIdResponse{Result: result}, nil
 }
 
-func (s *TopicServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *TopicServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -226,12 +228,12 @@ func (s *TopicServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *TopicServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *TopicServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -240,7 +242,7 @@ func (s *TopicServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

@@ -4,13 +4,13 @@ package advancedprotection
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/advancedprotection"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/security/advancedprotection"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // AdvancedProtectionManagerServer implements pb.AdvancedProtectionManagerServiceServer.
@@ -20,42 +20,42 @@ type AdvancedProtectionManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AdvancedProtectionManagerServer) IsAdvancedProtectionEnabled(_ context.Context, req *pb.IsAdvancedProtectionEnabledRequest) (*pb.IsAdvancedProtectionEnabledResponse, error) {
+func (s *AdvancedProtectionManagerServer) IsAdvancedProtectionEnabled(ctx context.Context, req *pb.IsAdvancedProtectionEnabledRequest) (*pb.IsAdvancedProtectionEnabledResponse, error) {
 	mgr, err := jnipkg.NewAdvancedProtectionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAdvancedProtectionEnabled()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAdvancedProtectionEnabledResponse{Result: result}, nil
 }
 
-func (s *AdvancedProtectionManagerServer) RegisterAdvancedProtectionCallback(_ context.Context, req *pb.RegisterAdvancedProtectionCallbackRequest) (*pb.RegisterAdvancedProtectionCallbackResponse, error) {
+func (s *AdvancedProtectionManagerServer) RegisterAdvancedProtectionCallback(ctx context.Context, req *pb.RegisterAdvancedProtectionCallbackRequest) (*pb.RegisterAdvancedProtectionCallbackResponse, error) {
 	mgr, err := jnipkg.NewAdvancedProtectionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.RegisterAdvancedProtectionCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAdvancedProtectionCallbackResponse{}, nil
 }
 
-func (s *AdvancedProtectionManagerServer) UnregisterAdvancedProtectionCallback(_ context.Context, req *pb.UnregisterAdvancedProtectionCallbackRequest) (*pb.UnregisterAdvancedProtectionCallbackResponse, error) {
+func (s *AdvancedProtectionManagerServer) UnregisterAdvancedProtectionCallback(ctx context.Context, req *pb.UnregisterAdvancedProtectionCallbackRequest) (*pb.UnregisterAdvancedProtectionCallbackResponse, error) {
 	mgr, err := jnipkg.NewAdvancedProtectionManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UnregisterAdvancedProtectionCallback(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAdvancedProtectionCallbackResponse{}, nil
 }

@@ -4,15 +4,15 @@ package blob
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/blob"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/app/blob"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // StoreManagerServer implements pb.StoreManagerServiceServer.
@@ -22,177 +22,177 @@ type StoreManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StoreManagerServer) AbandonSession(_ context.Context, req *pb.AbandonSessionRequest) (*pb.AbandonSessionResponse, error) {
+func (s *StoreManagerServer) AbandonSession(ctx context.Context, req *pb.AbandonSessionRequest) (*pb.AbandonSessionResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AbandonSession(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AbandonSessionResponse{}, nil
 }
 
-func (s *StoreManagerServer) AcquireLease2(_ context.Context, req *pb.AcquireLease2Request) (*pb.AcquireLease2Response, error) {
+func (s *StoreManagerServer) AcquireLease2(ctx context.Context, req *pb.AcquireLease2Request) (*pb.AcquireLease2Response, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AcquireLease2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease2Response{}, nil
 }
 
-func (s *StoreManagerServer) AcquireLease3_1(_ context.Context, req *pb.AcquireLease3_1Request) (*pb.AcquireLease3_1Response, error) {
+func (s *StoreManagerServer) AcquireLease3_1(ctx context.Context, req *pb.AcquireLease3_1Request) (*pb.AcquireLease3_1Response, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AcquireLease3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease3_1Response{}, nil
 }
 
-func (s *StoreManagerServer) AcquireLease2_2(_ context.Context, req *pb.AcquireLease2_2Request) (*pb.AcquireLease2_2Response, error) {
+func (s *StoreManagerServer) AcquireLease2_2(ctx context.Context, req *pb.AcquireLease2_2Request) (*pb.AcquireLease2_2Response, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AcquireLease2_2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease2_2Response{}, nil
 }
 
-func (s *StoreManagerServer) AcquireLease3_3(_ context.Context, req *pb.AcquireLease3_3Request) (*pb.AcquireLease3_3Response, error) {
+func (s *StoreManagerServer) AcquireLease3_3(ctx context.Context, req *pb.AcquireLease3_3Request) (*pb.AcquireLease3_3Response, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.AcquireLease3_3(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease3_3Response{}, nil
 }
 
-func (s *StoreManagerServer) CreateSession(_ context.Context, req *pb.CreateSessionRequest) (*pb.CreateSessionResponse, error) {
+func (s *StoreManagerServer) CreateSession(ctx context.Context, req *pb.CreateSessionRequest) (*pb.CreateSessionResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.CreateSession(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateSessionResponse{Result: result}, nil
 }
 
-func (s *StoreManagerServer) GetLeasedBlobs(_ context.Context, req *pb.GetLeasedBlobsRequest) (*pb.GetLeasedBlobsResponse, error) {
+func (s *StoreManagerServer) GetLeasedBlobs(ctx context.Context, req *pb.GetLeasedBlobsRequest) (*pb.GetLeasedBlobsResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetLeasedBlobs()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetLeasedBlobsResponse{Result: handle}, nil
 }
 
-func (s *StoreManagerServer) GetRemainingLeaseQuotaBytes(_ context.Context, req *pb.GetRemainingLeaseQuotaBytesRequest) (*pb.GetRemainingLeaseQuotaBytesResponse, error) {
+func (s *StoreManagerServer) GetRemainingLeaseQuotaBytes(ctx context.Context, req *pb.GetRemainingLeaseQuotaBytesRequest) (*pb.GetRemainingLeaseQuotaBytesResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetRemainingLeaseQuotaBytes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRemainingLeaseQuotaBytesResponse{Result: result}, nil
 }
 
-func (s *StoreManagerServer) OpenBlob(_ context.Context, req *pb.OpenBlobRequest) (*pb.OpenBlobResponse, error) {
+func (s *StoreManagerServer) OpenBlob(ctx context.Context, req *pb.OpenBlobRequest) (*pb.OpenBlobResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.OpenBlob(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenBlobResponse{Result: handle}, nil
 }
 
-func (s *StoreManagerServer) OpenSession(_ context.Context, req *pb.OpenSessionRequest) (*pb.OpenSessionResponse, error) {
+func (s *StoreManagerServer) OpenSession(ctx context.Context, req *pb.OpenSessionRequest) (*pb.OpenSessionResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.OpenSession(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenSessionResponse{Result: handle}, nil
 }
 
-func (s *StoreManagerServer) ReleaseLease(_ context.Context, req *pb.ReleaseLeaseRequest) (*pb.ReleaseLeaseResponse, error) {
+func (s *StoreManagerServer) ReleaseLease(ctx context.Context, req *pb.ReleaseLeaseRequest) (*pb.ReleaseLeaseResponse, error) {
 	mgr, err := jnipkg.NewStoreManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ReleaseLease(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReleaseLeaseResponse{}, nil
 }

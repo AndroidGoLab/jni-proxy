@@ -4,10 +4,12 @@ package common
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/common"
 	jnipkg "github.com/AndroidGoLab/jni/adservices/common"
 	"github.com/AndroidGoLab/jni/app"
@@ -22,22 +24,22 @@ type ComponentAdDataServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ComponentAdDataServer) NewComponentAdData(_ context.Context, req *pb.NewComponentAdDataRequest) (*pb.NewComponentAdDataResponse, error) {
+func (s *ComponentAdDataServer) NewComponentAdData(ctx context.Context, req *pb.NewComponentAdDataRequest) (*pb.NewComponentAdDataResponse, error) {
 	obj, err := jnipkg.NewComponentAdData(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewComponentAdDataResponse{Result: handle}, nil
 }
 
-func (s *ComponentAdDataServer) DescribeContents(_ context.Context, req *pb.ComponentAdDataDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ComponentAdDataServer) DescribeContents(ctx context.Context, req *pb.ComponentAdDataDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *ComponentAdDataServer) DescribeContents(_ context.Context, req *pb.Comp
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ComponentAdDataServer) Equals(_ context.Context, req *pb.ComponentAdDataEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *ComponentAdDataServer) Equals(ctx context.Context, req *pb.ComponentAdDataEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *ComponentAdDataServer) Equals(_ context.Context, req *pb.ComponentAdDat
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *ComponentAdDataServer) GetAdRenderId(_ context.Context, req *pb.GetAdRenderIdRequest) (*pb.GetAdRenderIdResponse, error) {
+func (s *ComponentAdDataServer) GetAdRenderId(ctx context.Context, req *pb.GetAdRenderIdRequest) (*pb.GetAdRenderIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *ComponentAdDataServer) GetAdRenderId(_ context.Context, req *pb.GetAdRe
 
 	result, err := mgr.GetAdRenderId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAdRenderIdResponse{Result: result}, nil
 }
 
-func (s *ComponentAdDataServer) GetRenderUri(_ context.Context, req *pb.GetRenderUriRequest) (*pb.GetRenderUriResponse, error) {
+func (s *ComponentAdDataServer) GetRenderUri(ctx context.Context, req *pb.GetRenderUriRequest) (*pb.GetRenderUriResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,21 +90,21 @@ func (s *ComponentAdDataServer) GetRenderUri(_ context.Context, req *pb.GetRende
 
 	result, err := mgr.GetRenderUri()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRenderUriResponse{Result: handle}, nil
 }
 
-func (s *ComponentAdDataServer) HashCode(_ context.Context, req *pb.ComponentAdDataHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *ComponentAdDataServer) HashCode(ctx context.Context, req *pb.ComponentAdDataHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,12 +113,12 @@ func (s *ComponentAdDataServer) HashCode(_ context.Context, req *pb.ComponentAdD
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *ComponentAdDataServer) ToString(_ context.Context, req *pb.ComponentAdDataToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ComponentAdDataServer) ToString(ctx context.Context, req *pb.ComponentAdDataToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -125,12 +127,12 @@ func (s *ComponentAdDataServer) ToString(_ context.Context, req *pb.ComponentAdD
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ComponentAdDataServer) WriteToParcel(_ context.Context, req *pb.ComponentAdDataWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ComponentAdDataServer) WriteToParcel(ctx context.Context, req *pb.ComponentAdDataWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -138,7 +140,7 @@ func (s *ComponentAdDataServer) WriteToParcel(_ context.Context, req *pb.Compone
 	mgr := &jnipkg.ComponentAdData{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

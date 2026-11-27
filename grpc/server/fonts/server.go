@@ -4,10 +4,12 @@ package fonts
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/fonts"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/graphics/fonts"
@@ -22,22 +24,22 @@ type FontStyleServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FontStyleServer) NewFontStyle(_ context.Context, req *pb.NewFontStyleRequest) (*pb.NewFontStyleResponse, error) {
+func (s *FontStyleServer) NewFontStyle(ctx context.Context, req *pb.NewFontStyleRequest) (*pb.NewFontStyleResponse, error) {
 	obj, err := jnipkg.NewFontStyle(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFontStyleResponse{Result: handle}, nil
 }
 
-func (s *FontStyleServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *FontStyleServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *FontStyleServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *FontStyleServer) GetSlant(_ context.Context, req *pb.GetSlantRequest) (*pb.GetSlantResponse, error) {
+func (s *FontStyleServer) GetSlant(ctx context.Context, req *pb.GetSlantRequest) (*pb.GetSlantResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *FontStyleServer) GetSlant(_ context.Context, req *pb.GetSlantRequest) (
 
 	result, err := mgr.GetSlant()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSlantResponse{Result: result}, nil
 }
 
-func (s *FontStyleServer) GetWeight(_ context.Context, req *pb.GetWeightRequest) (*pb.GetWeightResponse, error) {
+func (s *FontStyleServer) GetWeight(ctx context.Context, req *pb.GetWeightRequest) (*pb.GetWeightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *FontStyleServer) GetWeight(_ context.Context, req *pb.GetWeightRequest)
 
 	result, err := mgr.GetWeight()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWeightResponse{Result: result}, nil
 }
 
-func (s *FontStyleServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *FontStyleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *FontStyleServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *FontStyleServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *FontStyleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,7 +104,7 @@ func (s *FontStyleServer) ToString(_ context.Context, req *pb.ToStringRequest) (
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -114,22 +116,22 @@ type FontVariationAxisServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FontVariationAxisServer) NewFontVariationAxis(_ context.Context, req *pb.NewFontVariationAxisRequest) (*pb.NewFontVariationAxisResponse, error) {
+func (s *FontVariationAxisServer) NewFontVariationAxis(ctx context.Context, req *pb.NewFontVariationAxisRequest) (*pb.NewFontVariationAxisResponse, error) {
 	obj, err := jnipkg.NewFontVariationAxis(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFontVariationAxisResponse{Result: handle}, nil
 }
 
-func (s *FontVariationAxisServer) Equals(_ context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
+func (s *FontVariationAxisServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -138,12 +140,12 @@ func (s *FontVariationAxisServer) Equals(_ context.Context, req *pb.EqualsReques
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *FontVariationAxisServer) GetStyleValue(_ context.Context, req *pb.GetStyleValueRequest) (*pb.GetStyleValueResponse, error) {
+func (s *FontVariationAxisServer) GetStyleValue(ctx context.Context, req *pb.GetStyleValueRequest) (*pb.GetStyleValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -152,12 +154,12 @@ func (s *FontVariationAxisServer) GetStyleValue(_ context.Context, req *pb.GetSt
 
 	result, err := mgr.GetStyleValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStyleValueResponse{Result: result}, nil
 }
 
-func (s *FontVariationAxisServer) GetTag(_ context.Context, req *pb.GetTagRequest) (*pb.GetTagResponse, error) {
+func (s *FontVariationAxisServer) GetTag(ctx context.Context, req *pb.GetTagRequest) (*pb.GetTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,12 +168,12 @@ func (s *FontVariationAxisServer) GetTag(_ context.Context, req *pb.GetTagReques
 
 	result, err := mgr.GetTag()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTagResponse{Result: result}, nil
 }
 
-func (s *FontVariationAxisServer) HashCode(_ context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *FontVariationAxisServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -180,12 +182,12 @@ func (s *FontVariationAxisServer) HashCode(_ context.Context, req *pb.HashCodeRe
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *FontVariationAxisServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *FontVariationAxisServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -194,12 +196,12 @@ func (s *FontVariationAxisServer) ToString(_ context.Context, req *pb.ToStringRe
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *FontVariationAxisServer) FromFontVariationSettings(_ context.Context, req *pb.FromFontVariationSettingsRequest) (*pb.FromFontVariationSettingsResponse, error) {
+func (s *FontVariationAxisServer) FromFontVariationSettings(ctx context.Context, req *pb.FromFontVariationSettingsRequest) (*pb.FromFontVariationSettingsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -208,21 +210,21 @@ func (s *FontVariationAxisServer) FromFontVariationSettings(_ context.Context, r
 
 	result, err := mgr.FromFontVariationSettings(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.FromFontVariationSettingsResponse{Result: handle}, nil
 }
 
-func (s *FontVariationAxisServer) ToFontVariationSettings(_ context.Context, req *pb.ToFontVariationSettingsRequest) (*pb.ToFontVariationSettingsResponse, error) {
+func (s *FontVariationAxisServer) ToFontVariationSettings(ctx context.Context, req *pb.ToFontVariationSettingsRequest) (*pb.ToFontVariationSettingsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -231,7 +233,7 @@ func (s *FontVariationAxisServer) ToFontVariationSettings(_ context.Context, req
 
 	result, err := mgr.ToFontVariationSettings(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToFontVariationSettingsResponse{Result: result}, nil
 }

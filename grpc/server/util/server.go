@@ -4,10 +4,12 @@ package util
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/util"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/icu/util"
@@ -24,22 +26,22 @@ type CurrencyAmountServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CurrencyAmountServer) NewCurrencyAmount(_ context.Context, req *pb.NewCurrencyAmountRequest) (*pb.NewCurrencyAmountResponse, error) {
+func (s *CurrencyAmountServer) NewCurrencyAmount(ctx context.Context, req *pb.NewCurrencyAmountRequest) (*pb.NewCurrencyAmountResponse, error) {
 	obj, err := jnipkg.NewCurrencyAmount(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCurrencyAmountResponse{Result: handle}, nil
 }
 
-func (s *CurrencyAmountServer) GetCurrency(_ context.Context, req *pb.GetCurrencyRequest) (*pb.GetCurrencyResponse, error) {
+func (s *CurrencyAmountServer) GetCurrency(ctx context.Context, req *pb.GetCurrencyRequest) (*pb.GetCurrencyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -48,15 +50,15 @@ func (s *CurrencyAmountServer) GetCurrency(_ context.Context, req *pb.GetCurrenc
 
 	result, err := mgr.GetCurrency()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCurrencyResponse{Result: handle}, nil
@@ -69,22 +71,22 @@ type IndianCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *IndianCalendarServer) NewIndianCalendar(_ context.Context, req *pb.NewIndianCalendarRequest) (*pb.NewIndianCalendarResponse, error) {
+func (s *IndianCalendarServer) NewIndianCalendar(ctx context.Context, req *pb.NewIndianCalendarRequest) (*pb.NewIndianCalendarResponse, error) {
 	obj, err := jnipkg.NewIndianCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIndianCalendarResponse{Result: handle}, nil
 }
 
-func (s *IndianCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *IndianCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -93,7 +95,7 @@ func (s *IndianCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
@@ -105,22 +107,22 @@ type OutputServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *OutputServer) NewOutput(_ context.Context, req *pb.NewOutputRequest) (*pb.NewOutputResponse, error) {
+func (s *OutputServer) NewOutput(ctx context.Context, req *pb.NewOutputRequest) (*pb.NewOutputResponse, error) {
 	obj, err := jnipkg.NewOutput(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewOutputResponse{Result: handle}, nil
 }
 
-func (s *OutputServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *OutputServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -129,7 +131,7 @@ func (s *OutputServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -141,22 +143,22 @@ type IllformedLocaleExceptionServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *IllformedLocaleExceptionServer) NewIllformedLocaleException(_ context.Context, req *pb.NewIllformedLocaleExceptionRequest) (*pb.NewIllformedLocaleExceptionResponse, error) {
+func (s *IllformedLocaleExceptionServer) NewIllformedLocaleException(ctx context.Context, req *pb.NewIllformedLocaleExceptionRequest) (*pb.NewIllformedLocaleExceptionResponse, error) {
 	obj, err := jnipkg.NewIllformedLocaleException(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIllformedLocaleExceptionResponse{Result: handle}, nil
 }
 
-func (s *IllformedLocaleExceptionServer) GetErrorIndex(_ context.Context, req *pb.GetErrorIndexRequest) (*pb.GetErrorIndexResponse, error) {
+func (s *IllformedLocaleExceptionServer) GetErrorIndex(ctx context.Context, req *pb.GetErrorIndexRequest) (*pb.GetErrorIndexResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -165,7 +167,7 @@ func (s *IllformedLocaleExceptionServer) GetErrorIndex(_ context.Context, req *p
 
 	result, err := mgr.GetErrorIndex()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetErrorIndexResponse{Result: result}, nil
 }
@@ -177,22 +179,22 @@ type CopticCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CopticCalendarServer) NewCopticCalendar(_ context.Context, req *pb.NewCopticCalendarRequest) (*pb.NewCopticCalendarResponse, error) {
+func (s *CopticCalendarServer) NewCopticCalendar(ctx context.Context, req *pb.NewCopticCalendarRequest) (*pb.NewCopticCalendarResponse, error) {
 	obj, err := jnipkg.NewCopticCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCopticCalendarResponse{Result: handle}, nil
 }
 
-func (s *CopticCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.CopticCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
+func (s *CopticCalendarServer) GetTemporalMonthCode(ctx context.Context, req *pb.CopticCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -201,12 +203,12 @@ func (s *CopticCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.C
 
 	result, err := mgr.GetTemporalMonthCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemporalMonthCodeResponse{Result: result}, nil
 }
 
-func (s *CopticCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *CopticCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -215,12 +217,12 @@ func (s *CopticCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *CopticCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.CopticCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
+func (s *CopticCalendarServer) SetTemporalMonthCode(ctx context.Context, req *pb.CopticCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -228,7 +230,7 @@ func (s *CopticCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.C
 	mgr := &jnipkg.CopticCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTemporalMonthCode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
@@ -240,22 +242,22 @@ type BuddhistCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BuddhistCalendarServer) NewBuddhistCalendar(_ context.Context, req *pb.NewBuddhistCalendarRequest) (*pb.NewBuddhistCalendarResponse, error) {
+func (s *BuddhistCalendarServer) NewBuddhistCalendar(ctx context.Context, req *pb.NewBuddhistCalendarRequest) (*pb.NewBuddhistCalendarResponse, error) {
 	obj, err := jnipkg.NewBuddhistCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBuddhistCalendarResponse{Result: handle}, nil
 }
 
-func (s *BuddhistCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *BuddhistCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -264,7 +266,7 @@ func (s *BuddhistCalendarServer) GetType(_ context.Context, req *pb.GetTypeReque
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
@@ -276,22 +278,22 @@ type ChineseCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ChineseCalendarServer) NewChineseCalendar(_ context.Context, req *pb.NewChineseCalendarRequest) (*pb.NewChineseCalendarResponse, error) {
+func (s *ChineseCalendarServer) NewChineseCalendar(ctx context.Context, req *pb.NewChineseCalendarRequest) (*pb.NewChineseCalendarResponse, error) {
 	obj, err := jnipkg.NewChineseCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewChineseCalendarResponse{Result: handle}, nil
 }
 
-func (s *ChineseCalendarServer) Add(_ context.Context, req *pb.ChineseCalendarAddRequest) (*pb.AddResponse, error) {
+func (s *ChineseCalendarServer) Add(ctx context.Context, req *pb.ChineseCalendarAddRequest) (*pb.AddResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -299,12 +301,12 @@ func (s *ChineseCalendarServer) Add(_ context.Context, req *pb.ChineseCalendarAd
 	mgr := &jnipkg.ChineseCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Add(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
-func (s *ChineseCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.ChineseCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
+func (s *ChineseCalendarServer) GetTemporalMonthCode(ctx context.Context, req *pb.ChineseCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -313,12 +315,12 @@ func (s *ChineseCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.
 
 	result, err := mgr.GetTemporalMonthCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemporalMonthCodeResponse{Result: result}, nil
 }
 
-func (s *ChineseCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *ChineseCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -327,12 +329,12 @@ func (s *ChineseCalendarServer) GetType(_ context.Context, req *pb.GetTypeReques
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *ChineseCalendarServer) InTemporalLeapYear(_ context.Context, req *pb.ChineseCalendarInTemporalLeapYearRequest) (*pb.InTemporalLeapYearResponse, error) {
+func (s *ChineseCalendarServer) InTemporalLeapYear(ctx context.Context, req *pb.ChineseCalendarInTemporalLeapYearRequest) (*pb.InTemporalLeapYearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -341,12 +343,12 @@ func (s *ChineseCalendarServer) InTemporalLeapYear(_ context.Context, req *pb.Ch
 
 	result, err := mgr.InTemporalLeapYear()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InTemporalLeapYearResponse{Result: result}, nil
 }
 
-func (s *ChineseCalendarServer) Roll(_ context.Context, req *pb.RollRequest) (*pb.RollResponse, error) {
+func (s *ChineseCalendarServer) Roll(ctx context.Context, req *pb.RollRequest) (*pb.RollResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -354,12 +356,12 @@ func (s *ChineseCalendarServer) Roll(_ context.Context, req *pb.RollRequest) (*p
 	mgr := &jnipkg.ChineseCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Roll(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RollResponse{}, nil
 }
 
-func (s *ChineseCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.ChineseCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
+func (s *ChineseCalendarServer) SetTemporalMonthCode(ctx context.Context, req *pb.ChineseCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -367,7 +369,7 @@ func (s *ChineseCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.
 	mgr := &jnipkg.ChineseCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTemporalMonthCode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
@@ -379,22 +381,22 @@ type JapaneseCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *JapaneseCalendarServer) NewJapaneseCalendar(_ context.Context, req *pb.NewJapaneseCalendarRequest) (*pb.NewJapaneseCalendarResponse, error) {
+func (s *JapaneseCalendarServer) NewJapaneseCalendar(ctx context.Context, req *pb.NewJapaneseCalendarRequest) (*pb.NewJapaneseCalendarResponse, error) {
 	obj, err := jnipkg.NewJapaneseCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewJapaneseCalendarResponse{Result: handle}, nil
 }
 
-func (s *JapaneseCalendarServer) GetActualMaximum(_ context.Context, req *pb.JapaneseCalendarGetActualMaximumRequest) (*pb.GetActualMaximumResponse, error) {
+func (s *JapaneseCalendarServer) GetActualMaximum(ctx context.Context, req *pb.JapaneseCalendarGetActualMaximumRequest) (*pb.GetActualMaximumResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -403,12 +405,12 @@ func (s *JapaneseCalendarServer) GetActualMaximum(_ context.Context, req *pb.Jap
 
 	result, err := mgr.GetActualMaximum(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActualMaximumResponse{Result: result}, nil
 }
 
-func (s *JapaneseCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *JapaneseCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -417,7 +419,7 @@ func (s *JapaneseCalendarServer) GetType(_ context.Context, req *pb.GetTypeReque
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
@@ -429,22 +431,22 @@ type HebrewCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *HebrewCalendarServer) NewHebrewCalendar(_ context.Context, req *pb.NewHebrewCalendarRequest) (*pb.NewHebrewCalendarResponse, error) {
+func (s *HebrewCalendarServer) NewHebrewCalendar(ctx context.Context, req *pb.NewHebrewCalendarRequest) (*pb.NewHebrewCalendarResponse, error) {
 	obj, err := jnipkg.NewHebrewCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewHebrewCalendarResponse{Result: handle}, nil
 }
 
-func (s *HebrewCalendarServer) Add(_ context.Context, req *pb.HebrewCalendarAddRequest) (*pb.AddResponse, error) {
+func (s *HebrewCalendarServer) Add(ctx context.Context, req *pb.HebrewCalendarAddRequest) (*pb.AddResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -452,12 +454,12 @@ func (s *HebrewCalendarServer) Add(_ context.Context, req *pb.HebrewCalendarAddR
 	mgr := &jnipkg.HebrewCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Add(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
-func (s *HebrewCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.HebrewCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
+func (s *HebrewCalendarServer) GetTemporalMonthCode(ctx context.Context, req *pb.HebrewCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -466,12 +468,12 @@ func (s *HebrewCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.H
 
 	result, err := mgr.GetTemporalMonthCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemporalMonthCodeResponse{Result: result}, nil
 }
 
-func (s *HebrewCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *HebrewCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -480,12 +482,12 @@ func (s *HebrewCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *HebrewCalendarServer) InTemporalLeapYear(_ context.Context, req *pb.HebrewCalendarInTemporalLeapYearRequest) (*pb.InTemporalLeapYearResponse, error) {
+func (s *HebrewCalendarServer) InTemporalLeapYear(ctx context.Context, req *pb.HebrewCalendarInTemporalLeapYearRequest) (*pb.InTemporalLeapYearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -494,12 +496,12 @@ func (s *HebrewCalendarServer) InTemporalLeapYear(_ context.Context, req *pb.Heb
 
 	result, err := mgr.InTemporalLeapYear()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InTemporalLeapYearResponse{Result: result}, nil
 }
 
-func (s *HebrewCalendarServer) Roll(_ context.Context, req *pb.RollRequest) (*pb.RollResponse, error) {
+func (s *HebrewCalendarServer) Roll(ctx context.Context, req *pb.RollRequest) (*pb.RollResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -507,12 +509,12 @@ func (s *HebrewCalendarServer) Roll(_ context.Context, req *pb.RollRequest) (*pb
 	mgr := &jnipkg.HebrewCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Roll(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RollResponse{}, nil
 }
 
-func (s *HebrewCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.HebrewCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
+func (s *HebrewCalendarServer) SetTemporalMonthCode(ctx context.Context, req *pb.HebrewCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -520,7 +522,7 @@ func (s *HebrewCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.H
 	mgr := &jnipkg.HebrewCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTemporalMonthCode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
@@ -532,22 +534,22 @@ type EthiopicCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *EthiopicCalendarServer) NewEthiopicCalendar(_ context.Context, req *pb.NewEthiopicCalendarRequest) (*pb.NewEthiopicCalendarResponse, error) {
+func (s *EthiopicCalendarServer) NewEthiopicCalendar(ctx context.Context, req *pb.NewEthiopicCalendarRequest) (*pb.NewEthiopicCalendarResponse, error) {
 	obj, err := jnipkg.NewEthiopicCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewEthiopicCalendarResponse{Result: handle}, nil
 }
 
-func (s *EthiopicCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb.EthiopicCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
+func (s *EthiopicCalendarServer) GetTemporalMonthCode(ctx context.Context, req *pb.EthiopicCalendarGetTemporalMonthCodeRequest) (*pb.GetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -556,12 +558,12 @@ func (s *EthiopicCalendarServer) GetTemporalMonthCode(_ context.Context, req *pb
 
 	result, err := mgr.GetTemporalMonthCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTemporalMonthCodeResponse{Result: result}, nil
 }
 
-func (s *EthiopicCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *EthiopicCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -570,12 +572,12 @@ func (s *EthiopicCalendarServer) GetType(_ context.Context, req *pb.GetTypeReque
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *EthiopicCalendarServer) IsAmeteAlemEra(_ context.Context, req *pb.IsAmeteAlemEraRequest) (*pb.IsAmeteAlemEraResponse, error) {
+func (s *EthiopicCalendarServer) IsAmeteAlemEra(ctx context.Context, req *pb.IsAmeteAlemEraRequest) (*pb.IsAmeteAlemEraResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -584,12 +586,12 @@ func (s *EthiopicCalendarServer) IsAmeteAlemEra(_ context.Context, req *pb.IsAme
 
 	result, err := mgr.IsAmeteAlemEra()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAmeteAlemEraResponse{Result: result}, nil
 }
 
-func (s *EthiopicCalendarServer) SetAmeteAlemEra(_ context.Context, req *pb.SetAmeteAlemEraRequest) (*pb.SetAmeteAlemEraResponse, error) {
+func (s *EthiopicCalendarServer) SetAmeteAlemEra(ctx context.Context, req *pb.SetAmeteAlemEraRequest) (*pb.SetAmeteAlemEraResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -597,12 +599,12 @@ func (s *EthiopicCalendarServer) SetAmeteAlemEra(_ context.Context, req *pb.SetA
 	mgr := &jnipkg.EthiopicCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAmeteAlemEra(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAmeteAlemEraResponse{}, nil
 }
 
-func (s *EthiopicCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb.EthiopicCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
+func (s *EthiopicCalendarServer) SetTemporalMonthCode(ctx context.Context, req *pb.EthiopicCalendarSetTemporalMonthCodeRequest) (*pb.SetTemporalMonthCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -610,7 +612,7 @@ func (s *EthiopicCalendarServer) SetTemporalMonthCode(_ context.Context, req *pb
 	mgr := &jnipkg.EthiopicCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTemporalMonthCode(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTemporalMonthCodeResponse{}, nil
 }
@@ -622,22 +624,22 @@ type IslamicCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *IslamicCalendarServer) NewIslamicCalendar(_ context.Context, req *pb.NewIslamicCalendarRequest) (*pb.NewIslamicCalendarResponse, error) {
+func (s *IslamicCalendarServer) NewIslamicCalendar(ctx context.Context, req *pb.NewIslamicCalendarRequest) (*pb.NewIslamicCalendarResponse, error) {
 	obj, err := jnipkg.NewIslamicCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewIslamicCalendarResponse{Result: handle}, nil
 }
 
-func (s *IslamicCalendarServer) GetCalculationType(_ context.Context, req *pb.GetCalculationTypeRequest) (*pb.GetCalculationTypeResponse, error) {
+func (s *IslamicCalendarServer) GetCalculationType(ctx context.Context, req *pb.GetCalculationTypeRequest) (*pb.GetCalculationTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -646,21 +648,21 @@ func (s *IslamicCalendarServer) GetCalculationType(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetCalculationType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCalculationTypeResponse{Result: handle}, nil
 }
 
-func (s *IslamicCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *IslamicCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -669,12 +671,12 @@ func (s *IslamicCalendarServer) GetType(_ context.Context, req *pb.GetTypeReques
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *IslamicCalendarServer) InTemporalLeapYear(_ context.Context, req *pb.IslamicCalendarInTemporalLeapYearRequest) (*pb.InTemporalLeapYearResponse, error) {
+func (s *IslamicCalendarServer) InTemporalLeapYear(ctx context.Context, req *pb.IslamicCalendarInTemporalLeapYearRequest) (*pb.InTemporalLeapYearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -683,12 +685,12 @@ func (s *IslamicCalendarServer) InTemporalLeapYear(_ context.Context, req *pb.Is
 
 	result, err := mgr.InTemporalLeapYear()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InTemporalLeapYearResponse{Result: result}, nil
 }
 
-func (s *IslamicCalendarServer) SetCalculationType(_ context.Context, req *pb.SetCalculationTypeRequest) (*pb.SetCalculationTypeResponse, error) {
+func (s *IslamicCalendarServer) SetCalculationType(ctx context.Context, req *pb.SetCalculationTypeRequest) (*pb.SetCalculationTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -696,7 +698,7 @@ func (s *IslamicCalendarServer) SetCalculationType(_ context.Context, req *pb.Se
 	mgr := &jnipkg.IslamicCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetCalculationType(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCalculationTypeResponse{}, nil
 }
@@ -708,22 +710,22 @@ type MeasureServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MeasureServer) NewMeasure(_ context.Context, req *pb.NewMeasureRequest) (*pb.NewMeasureResponse, error) {
+func (s *MeasureServer) NewMeasure(ctx context.Context, req *pb.NewMeasureRequest) (*pb.NewMeasureResponse, error) {
 	obj, err := jnipkg.NewMeasure(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMeasureResponse{Result: handle}, nil
 }
 
-func (s *MeasureServer) Equals(_ context.Context, req *pb.MeasureEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *MeasureServer) Equals(ctx context.Context, req *pb.MeasureEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -732,12 +734,12 @@ func (s *MeasureServer) Equals(_ context.Context, req *pb.MeasureEqualsRequest) 
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *MeasureServer) GetNumber(_ context.Context, req *pb.GetNumberRequest) (*pb.GetNumberResponse, error) {
+func (s *MeasureServer) GetNumber(ctx context.Context, req *pb.GetNumberRequest) (*pb.GetNumberResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -746,21 +748,21 @@ func (s *MeasureServer) GetNumber(_ context.Context, req *pb.GetNumberRequest) (
 
 	result, err := mgr.GetNumber()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetNumberResponse{Result: handle}, nil
 }
 
-func (s *MeasureServer) GetUnit(_ context.Context, req *pb.GetUnitRequest) (*pb.GetUnitResponse, error) {
+func (s *MeasureServer) GetUnit(ctx context.Context, req *pb.GetUnitRequest) (*pb.GetUnitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -769,21 +771,21 @@ func (s *MeasureServer) GetUnit(_ context.Context, req *pb.GetUnitRequest) (*pb.
 
 	result, err := mgr.GetUnit()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUnitResponse{Result: handle}, nil
 }
 
-func (s *MeasureServer) HashCode(_ context.Context, req *pb.MeasureHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *MeasureServer) HashCode(ctx context.Context, req *pb.MeasureHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -792,12 +794,12 @@ func (s *MeasureServer) HashCode(_ context.Context, req *pb.MeasureHashCodeReque
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *MeasureServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *MeasureServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -806,7 +808,7 @@ func (s *MeasureServer) ToString(_ context.Context, req *pb.ToStringRequest) (*p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -818,22 +820,22 @@ type GregorianCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *GregorianCalendarServer) NewGregorianCalendar(_ context.Context, req *pb.NewGregorianCalendarRequest) (*pb.NewGregorianCalendarResponse, error) {
+func (s *GregorianCalendarServer) NewGregorianCalendar(ctx context.Context, req *pb.NewGregorianCalendarRequest) (*pb.NewGregorianCalendarResponse, error) {
 	obj, err := jnipkg.NewGregorianCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewGregorianCalendarResponse{Result: handle}, nil
 }
 
-func (s *GregorianCalendarServer) GetActualMaximum(_ context.Context, req *pb.GregorianCalendarGetActualMaximumRequest) (*pb.GetActualMaximumResponse, error) {
+func (s *GregorianCalendarServer) GetActualMaximum(ctx context.Context, req *pb.GregorianCalendarGetActualMaximumRequest) (*pb.GetActualMaximumResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -842,12 +844,12 @@ func (s *GregorianCalendarServer) GetActualMaximum(_ context.Context, req *pb.Gr
 
 	result, err := mgr.GetActualMaximum(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActualMaximumResponse{Result: result}, nil
 }
 
-func (s *GregorianCalendarServer) GetActualMinimum(_ context.Context, req *pb.GregorianCalendarGetActualMinimumRequest) (*pb.GetActualMinimumResponse, error) {
+func (s *GregorianCalendarServer) GetActualMinimum(ctx context.Context, req *pb.GregorianCalendarGetActualMinimumRequest) (*pb.GetActualMinimumResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -856,12 +858,12 @@ func (s *GregorianCalendarServer) GetActualMinimum(_ context.Context, req *pb.Gr
 
 	result, err := mgr.GetActualMinimum(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetActualMinimumResponse{Result: result}, nil
 }
 
-func (s *GregorianCalendarServer) GetGregorianChange(_ context.Context, req *pb.GetGregorianChangeRequest) (*pb.GetGregorianChangeResponse, error) {
+func (s *GregorianCalendarServer) GetGregorianChange(ctx context.Context, req *pb.GetGregorianChangeRequest) (*pb.GetGregorianChangeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -870,21 +872,21 @@ func (s *GregorianCalendarServer) GetGregorianChange(_ context.Context, req *pb.
 
 	result, err := mgr.GetGregorianChange()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetGregorianChangeResponse{Result: handle}, nil
 }
 
-func (s *GregorianCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *GregorianCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -893,12 +895,12 @@ func (s *GregorianCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequ
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
 
-func (s *GregorianCalendarServer) HashCode(_ context.Context, req *pb.GregorianCalendarHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *GregorianCalendarServer) HashCode(ctx context.Context, req *pb.GregorianCalendarHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -907,12 +909,12 @@ func (s *GregorianCalendarServer) HashCode(_ context.Context, req *pb.GregorianC
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *GregorianCalendarServer) IsEquivalentTo(_ context.Context, req *pb.GregorianCalendarIsEquivalentToRequest) (*pb.IsEquivalentToResponse, error) {
+func (s *GregorianCalendarServer) IsEquivalentTo(ctx context.Context, req *pb.GregorianCalendarIsEquivalentToRequest) (*pb.IsEquivalentToResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -921,12 +923,12 @@ func (s *GregorianCalendarServer) IsEquivalentTo(_ context.Context, req *pb.Greg
 
 	result, err := mgr.IsEquivalentTo(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEquivalentToResponse{Result: result}, nil
 }
 
-func (s *GregorianCalendarServer) IsLeapYear(_ context.Context, req *pb.IsLeapYearRequest) (*pb.IsLeapYearResponse, error) {
+func (s *GregorianCalendarServer) IsLeapYear(ctx context.Context, req *pb.IsLeapYearRequest) (*pb.IsLeapYearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -935,12 +937,12 @@ func (s *GregorianCalendarServer) IsLeapYear(_ context.Context, req *pb.IsLeapYe
 
 	result, err := mgr.IsLeapYear(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLeapYearResponse{Result: result}, nil
 }
 
-func (s *GregorianCalendarServer) Roll(_ context.Context, req *pb.RollRequest) (*pb.RollResponse, error) {
+func (s *GregorianCalendarServer) Roll(ctx context.Context, req *pb.RollRequest) (*pb.RollResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -948,12 +950,12 @@ func (s *GregorianCalendarServer) Roll(_ context.Context, req *pb.RollRequest) (
 	mgr := &jnipkg.GregorianCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Roll(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RollResponse{}, nil
 }
 
-func (s *GregorianCalendarServer) SetGregorianChange(_ context.Context, req *pb.SetGregorianChangeRequest) (*pb.SetGregorianChangeResponse, error) {
+func (s *GregorianCalendarServer) SetGregorianChange(ctx context.Context, req *pb.SetGregorianChangeRequest) (*pb.SetGregorianChangeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -961,7 +963,7 @@ func (s *GregorianCalendarServer) SetGregorianChange(_ context.Context, req *pb.
 	mgr := &jnipkg.GregorianCalendar{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetGregorianChange(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGregorianChangeResponse{}, nil
 }
@@ -973,22 +975,22 @@ type ULocaleServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ULocaleServer) NewULocale(_ context.Context, req *pb.NewULocaleRequest) (*pb.NewULocaleResponse, error) {
+func (s *ULocaleServer) NewULocale(ctx context.Context, req *pb.NewULocaleRequest) (*pb.NewULocaleResponse, error) {
 	obj, err := jnipkg.NewULocale(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewULocaleResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) Clone(_ context.Context, req *pb.ULocaleCloneRequest) (*pb.CloneResponse, error) {
+func (s *ULocaleServer) Clone(ctx context.Context, req *pb.ULocaleCloneRequest) (*pb.CloneResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -997,21 +999,21 @@ func (s *ULocaleServer) Clone(_ context.Context, req *pb.ULocaleCloneRequest) (*
 
 	result, err := mgr.Clone()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CloneResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) CompareTo1(_ context.Context, req *pb.ULocaleCompareTo1Request) (*pb.CompareTo1Response, error) {
+func (s *ULocaleServer) CompareTo1(ctx context.Context, req *pb.ULocaleCompareTo1Request) (*pb.CompareTo1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1020,12 +1022,12 @@ func (s *ULocaleServer) CompareTo1(_ context.Context, req *pb.ULocaleCompareTo1R
 
 	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) Equals(_ context.Context, req *pb.ULocaleEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *ULocaleServer) Equals(ctx context.Context, req *pb.ULocaleEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1034,12 +1036,12 @@ func (s *ULocaleServer) Equals(_ context.Context, req *pb.ULocaleEqualsRequest) 
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetBaseName0(_ context.Context, req *pb.GetBaseName0Request) (*pb.GetBaseName0Response, error) {
+func (s *ULocaleServer) GetBaseName0(ctx context.Context, req *pb.GetBaseName0Request) (*pb.GetBaseName0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1048,12 +1050,12 @@ func (s *ULocaleServer) GetBaseName0(_ context.Context, req *pb.GetBaseName0Requ
 
 	result, err := mgr.GetBaseName0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBaseName0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetCharacterOrientation(_ context.Context, req *pb.GetCharacterOrientationRequest) (*pb.GetCharacterOrientationResponse, error) {
+func (s *ULocaleServer) GetCharacterOrientation(ctx context.Context, req *pb.GetCharacterOrientationRequest) (*pb.GetCharacterOrientationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1062,12 +1064,12 @@ func (s *ULocaleServer) GetCharacterOrientation(_ context.Context, req *pb.GetCh
 
 	result, err := mgr.GetCharacterOrientation()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCharacterOrientationResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetCountry0(_ context.Context, req *pb.GetCountry0Request) (*pb.GetCountry0Response, error) {
+func (s *ULocaleServer) GetCountry0(ctx context.Context, req *pb.GetCountry0Request) (*pb.GetCountry0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1076,12 +1078,12 @@ func (s *ULocaleServer) GetCountry0(_ context.Context, req *pb.GetCountry0Reques
 
 	result, err := mgr.GetCountry0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountry0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayCountry0(_ context.Context, req *pb.GetDisplayCountry0Request) (*pb.GetDisplayCountry0Response, error) {
+func (s *ULocaleServer) GetDisplayCountry0(ctx context.Context, req *pb.GetDisplayCountry0Request) (*pb.GetDisplayCountry0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1090,12 +1092,12 @@ func (s *ULocaleServer) GetDisplayCountry0(_ context.Context, req *pb.GetDisplay
 
 	result, err := mgr.GetDisplayCountry0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayCountry0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayCountry1_1(_ context.Context, req *pb.GetDisplayCountry1_1Request) (*pb.GetDisplayCountry1_1Response, error) {
+func (s *ULocaleServer) GetDisplayCountry1_1(ctx context.Context, req *pb.GetDisplayCountry1_1Request) (*pb.GetDisplayCountry1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1104,12 +1106,12 @@ func (s *ULocaleServer) GetDisplayCountry1_1(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayCountry1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayCountry1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeywordValue1(_ context.Context, req *pb.GetDisplayKeywordValue1Request) (*pb.GetDisplayKeywordValue1Response, error) {
+func (s *ULocaleServer) GetDisplayKeywordValue1(ctx context.Context, req *pb.GetDisplayKeywordValue1Request) (*pb.GetDisplayKeywordValue1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1118,12 +1120,12 @@ func (s *ULocaleServer) GetDisplayKeywordValue1(_ context.Context, req *pb.GetDi
 
 	result, err := mgr.GetDisplayKeywordValue1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeywordValue1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeywordValue2_1(_ context.Context, req *pb.GetDisplayKeywordValue2_1Request) (*pb.GetDisplayKeywordValue2_1Response, error) {
+func (s *ULocaleServer) GetDisplayKeywordValue2_1(ctx context.Context, req *pb.GetDisplayKeywordValue2_1Request) (*pb.GetDisplayKeywordValue2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1132,12 +1134,12 @@ func (s *ULocaleServer) GetDisplayKeywordValue2_1(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetDisplayKeywordValue2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeywordValue2_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguage0(_ context.Context, req *pb.GetDisplayLanguage0Request) (*pb.GetDisplayLanguage0Response, error) {
+func (s *ULocaleServer) GetDisplayLanguage0(ctx context.Context, req *pb.GetDisplayLanguage0Request) (*pb.GetDisplayLanguage0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1146,12 +1148,12 @@ func (s *ULocaleServer) GetDisplayLanguage0(_ context.Context, req *pb.GetDispla
 
 	result, err := mgr.GetDisplayLanguage0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguage0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguage1_1(_ context.Context, req *pb.GetDisplayLanguage1_1Request) (*pb.GetDisplayLanguage1_1Response, error) {
+func (s *ULocaleServer) GetDisplayLanguage1_1(ctx context.Context, req *pb.GetDisplayLanguage1_1Request) (*pb.GetDisplayLanguage1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1160,12 +1162,12 @@ func (s *ULocaleServer) GetDisplayLanguage1_1(_ context.Context, req *pb.GetDisp
 
 	result, err := mgr.GetDisplayLanguage1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguage1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguageWithDialect0(_ context.Context, req *pb.GetDisplayLanguageWithDialect0Request) (*pb.GetDisplayLanguageWithDialect0Response, error) {
+func (s *ULocaleServer) GetDisplayLanguageWithDialect0(ctx context.Context, req *pb.GetDisplayLanguageWithDialect0Request) (*pb.GetDisplayLanguageWithDialect0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1174,12 +1176,12 @@ func (s *ULocaleServer) GetDisplayLanguageWithDialect0(_ context.Context, req *p
 
 	result, err := mgr.GetDisplayLanguageWithDialect0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguageWithDialect0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguageWithDialect1_1(_ context.Context, req *pb.GetDisplayLanguageWithDialect1_1Request) (*pb.GetDisplayLanguageWithDialect1_1Response, error) {
+func (s *ULocaleServer) GetDisplayLanguageWithDialect1_1(ctx context.Context, req *pb.GetDisplayLanguageWithDialect1_1Request) (*pb.GetDisplayLanguageWithDialect1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1188,12 +1190,12 @@ func (s *ULocaleServer) GetDisplayLanguageWithDialect1_1(_ context.Context, req 
 
 	result, err := mgr.GetDisplayLanguageWithDialect1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguageWithDialect1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayName0(_ context.Context, req *pb.ULocaleGetDisplayName0Request) (*pb.GetDisplayName0Response, error) {
+func (s *ULocaleServer) GetDisplayName0(ctx context.Context, req *pb.ULocaleGetDisplayName0Request) (*pb.GetDisplayName0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1202,12 +1204,12 @@ func (s *ULocaleServer) GetDisplayName0(_ context.Context, req *pb.ULocaleGetDis
 
 	result, err := mgr.GetDisplayName0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayName0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayName1_1(_ context.Context, req *pb.ULocaleGetDisplayName1_1Request) (*pb.GetDisplayName1_1Response, error) {
+func (s *ULocaleServer) GetDisplayName1_1(ctx context.Context, req *pb.ULocaleGetDisplayName1_1Request) (*pb.GetDisplayName1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1216,12 +1218,12 @@ func (s *ULocaleServer) GetDisplayName1_1(_ context.Context, req *pb.ULocaleGetD
 
 	result, err := mgr.GetDisplayName1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayName1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayNameWithDialect0(_ context.Context, req *pb.GetDisplayNameWithDialect0Request) (*pb.GetDisplayNameWithDialect0Response, error) {
+func (s *ULocaleServer) GetDisplayNameWithDialect0(ctx context.Context, req *pb.GetDisplayNameWithDialect0Request) (*pb.GetDisplayNameWithDialect0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1230,12 +1232,12 @@ func (s *ULocaleServer) GetDisplayNameWithDialect0(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetDisplayNameWithDialect0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayNameWithDialect0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayNameWithDialect1_1(_ context.Context, req *pb.GetDisplayNameWithDialect1_1Request) (*pb.GetDisplayNameWithDialect1_1Response, error) {
+func (s *ULocaleServer) GetDisplayNameWithDialect1_1(ctx context.Context, req *pb.GetDisplayNameWithDialect1_1Request) (*pb.GetDisplayNameWithDialect1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1244,12 +1246,12 @@ func (s *ULocaleServer) GetDisplayNameWithDialect1_1(_ context.Context, req *pb.
 
 	result, err := mgr.GetDisplayNameWithDialect1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayNameWithDialect1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayScript0(_ context.Context, req *pb.GetDisplayScript0Request) (*pb.GetDisplayScript0Response, error) {
+func (s *ULocaleServer) GetDisplayScript0(ctx context.Context, req *pb.GetDisplayScript0Request) (*pb.GetDisplayScript0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1258,12 +1260,12 @@ func (s *ULocaleServer) GetDisplayScript0(_ context.Context, req *pb.GetDisplayS
 
 	result, err := mgr.GetDisplayScript0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayScript0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayScript1_1(_ context.Context, req *pb.GetDisplayScript1_1Request) (*pb.GetDisplayScript1_1Response, error) {
+func (s *ULocaleServer) GetDisplayScript1_1(ctx context.Context, req *pb.GetDisplayScript1_1Request) (*pb.GetDisplayScript1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1272,12 +1274,12 @@ func (s *ULocaleServer) GetDisplayScript1_1(_ context.Context, req *pb.GetDispla
 
 	result, err := mgr.GetDisplayScript1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayScript1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayVariant0(_ context.Context, req *pb.GetDisplayVariant0Request) (*pb.GetDisplayVariant0Response, error) {
+func (s *ULocaleServer) GetDisplayVariant0(ctx context.Context, req *pb.GetDisplayVariant0Request) (*pb.GetDisplayVariant0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1286,12 +1288,12 @@ func (s *ULocaleServer) GetDisplayVariant0(_ context.Context, req *pb.GetDisplay
 
 	result, err := mgr.GetDisplayVariant0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayVariant0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayVariant1_1(_ context.Context, req *pb.GetDisplayVariant1_1Request) (*pb.GetDisplayVariant1_1Response, error) {
+func (s *ULocaleServer) GetDisplayVariant1_1(ctx context.Context, req *pb.GetDisplayVariant1_1Request) (*pb.GetDisplayVariant1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1300,12 +1302,12 @@ func (s *ULocaleServer) GetDisplayVariant1_1(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayVariant1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayVariant1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetExtension(_ context.Context, req *pb.GetExtensionRequest) (*pb.GetExtensionResponse, error) {
+func (s *ULocaleServer) GetExtension(ctx context.Context, req *pb.GetExtensionRequest) (*pb.GetExtensionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1314,12 +1316,12 @@ func (s *ULocaleServer) GetExtension(_ context.Context, req *pb.GetExtensionRequ
 
 	result, err := mgr.GetExtension(uint16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetExtensionResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetExtensionKeys(_ context.Context, req *pb.GetExtensionKeysRequest) (*pb.GetExtensionKeysResponse, error) {
+func (s *ULocaleServer) GetExtensionKeys(ctx context.Context, req *pb.GetExtensionKeysRequest) (*pb.GetExtensionKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1328,21 +1330,21 @@ func (s *ULocaleServer) GetExtensionKeys(_ context.Context, req *pb.GetExtension
 
 	result, err := mgr.GetExtensionKeys()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetExtensionKeysResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetFallback0(_ context.Context, req *pb.GetFallback0Request) (*pb.GetFallback0Response, error) {
+func (s *ULocaleServer) GetFallback0(ctx context.Context, req *pb.GetFallback0Request) (*pb.GetFallback0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1351,21 +1353,21 @@ func (s *ULocaleServer) GetFallback0(_ context.Context, req *pb.GetFallback0Requ
 
 	result, err := mgr.GetFallback0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFallback0Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetISO3Country0(_ context.Context, req *pb.GetISO3Country0Request) (*pb.GetISO3Country0Response, error) {
+func (s *ULocaleServer) GetISO3Country0(ctx context.Context, req *pb.GetISO3Country0Request) (*pb.GetISO3Country0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1374,12 +1376,12 @@ func (s *ULocaleServer) GetISO3Country0(_ context.Context, req *pb.GetISO3Countr
 
 	result, err := mgr.GetISO3Country0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetISO3Country0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetISO3Language0(_ context.Context, req *pb.GetISO3Language0Request) (*pb.GetISO3Language0Response, error) {
+func (s *ULocaleServer) GetISO3Language0(ctx context.Context, req *pb.GetISO3Language0Request) (*pb.GetISO3Language0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1388,12 +1390,12 @@ func (s *ULocaleServer) GetISO3Language0(_ context.Context, req *pb.GetISO3Langu
 
 	result, err := mgr.GetISO3Language0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetISO3Language0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetKeywordValue1(_ context.Context, req *pb.GetKeywordValue1Request) (*pb.GetKeywordValue1Response, error) {
+func (s *ULocaleServer) GetKeywordValue1(ctx context.Context, req *pb.GetKeywordValue1Request) (*pb.GetKeywordValue1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1402,12 +1404,12 @@ func (s *ULocaleServer) GetKeywordValue1(_ context.Context, req *pb.GetKeywordVa
 
 	result, err := mgr.GetKeywordValue1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetKeywordValue1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetKeywords0(_ context.Context, req *pb.GetKeywords0Request) (*pb.GetKeywords0Response, error) {
+func (s *ULocaleServer) GetKeywords0(ctx context.Context, req *pb.GetKeywords0Request) (*pb.GetKeywords0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1416,21 +1418,21 @@ func (s *ULocaleServer) GetKeywords0(_ context.Context, req *pb.GetKeywords0Requ
 
 	result, err := mgr.GetKeywords0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetKeywords0Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetLanguage0(_ context.Context, req *pb.GetLanguage0Request) (*pb.GetLanguage0Response, error) {
+func (s *ULocaleServer) GetLanguage0(ctx context.Context, req *pb.GetLanguage0Request) (*pb.GetLanguage0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1439,12 +1441,12 @@ func (s *ULocaleServer) GetLanguage0(_ context.Context, req *pb.GetLanguage0Requ
 
 	result, err := mgr.GetLanguage0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLanguage0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetLineOrientation(_ context.Context, req *pb.GetLineOrientationRequest) (*pb.GetLineOrientationResponse, error) {
+func (s *ULocaleServer) GetLineOrientation(ctx context.Context, req *pb.GetLineOrientationRequest) (*pb.GetLineOrientationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1453,12 +1455,12 @@ func (s *ULocaleServer) GetLineOrientation(_ context.Context, req *pb.GetLineOri
 
 	result, err := mgr.GetLineOrientation()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLineOrientationResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetName0(_ context.Context, req *pb.GetName0Request) (*pb.GetName0Response, error) {
+func (s *ULocaleServer) GetName0(ctx context.Context, req *pb.GetName0Request) (*pb.GetName0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1467,12 +1469,12 @@ func (s *ULocaleServer) GetName0(_ context.Context, req *pb.GetName0Request) (*p
 
 	result, err := mgr.GetName0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetName0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetScript0(_ context.Context, req *pb.GetScript0Request) (*pb.GetScript0Response, error) {
+func (s *ULocaleServer) GetScript0(ctx context.Context, req *pb.GetScript0Request) (*pb.GetScript0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1481,12 +1483,12 @@ func (s *ULocaleServer) GetScript0(_ context.Context, req *pb.GetScript0Request)
 
 	result, err := mgr.GetScript0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetScript0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetUnicodeLocaleAttributes(_ context.Context, req *pb.GetUnicodeLocaleAttributesRequest) (*pb.GetUnicodeLocaleAttributesResponse, error) {
+func (s *ULocaleServer) GetUnicodeLocaleAttributes(ctx context.Context, req *pb.GetUnicodeLocaleAttributesRequest) (*pb.GetUnicodeLocaleAttributesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1495,21 +1497,21 @@ func (s *ULocaleServer) GetUnicodeLocaleAttributes(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetUnicodeLocaleAttributes()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUnicodeLocaleAttributesResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetUnicodeLocaleKeys(_ context.Context, req *pb.GetUnicodeLocaleKeysRequest) (*pb.GetUnicodeLocaleKeysResponse, error) {
+func (s *ULocaleServer) GetUnicodeLocaleKeys(ctx context.Context, req *pb.GetUnicodeLocaleKeysRequest) (*pb.GetUnicodeLocaleKeysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1518,21 +1520,21 @@ func (s *ULocaleServer) GetUnicodeLocaleKeys(_ context.Context, req *pb.GetUnico
 
 	result, err := mgr.GetUnicodeLocaleKeys()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetUnicodeLocaleKeysResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetUnicodeLocaleType(_ context.Context, req *pb.GetUnicodeLocaleTypeRequest) (*pb.GetUnicodeLocaleTypeResponse, error) {
+func (s *ULocaleServer) GetUnicodeLocaleType(ctx context.Context, req *pb.GetUnicodeLocaleTypeRequest) (*pb.GetUnicodeLocaleTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1541,12 +1543,12 @@ func (s *ULocaleServer) GetUnicodeLocaleType(_ context.Context, req *pb.GetUnico
 
 	result, err := mgr.GetUnicodeLocaleType(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetUnicodeLocaleTypeResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetVariant0(_ context.Context, req *pb.GetVariant0Request) (*pb.GetVariant0Response, error) {
+func (s *ULocaleServer) GetVariant0(ctx context.Context, req *pb.GetVariant0Request) (*pb.GetVariant0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1555,12 +1557,12 @@ func (s *ULocaleServer) GetVariant0(_ context.Context, req *pb.GetVariant0Reques
 
 	result, err := mgr.GetVariant0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVariant0Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) HashCode(_ context.Context, req *pb.ULocaleHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *ULocaleServer) HashCode(ctx context.Context, req *pb.ULocaleHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1569,12 +1571,12 @@ func (s *ULocaleServer) HashCode(_ context.Context, req *pb.ULocaleHashCodeReque
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) IsRightToLeft(_ context.Context, req *pb.IsRightToLeftRequest) (*pb.IsRightToLeftResponse, error) {
+func (s *ULocaleServer) IsRightToLeft(ctx context.Context, req *pb.IsRightToLeftRequest) (*pb.IsRightToLeftResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1583,12 +1585,12 @@ func (s *ULocaleServer) IsRightToLeft(_ context.Context, req *pb.IsRightToLeftRe
 
 	result, err := mgr.IsRightToLeft()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsRightToLeftResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) SetKeywordValue2(_ context.Context, req *pb.SetKeywordValue2Request) (*pb.SetKeywordValue2Response, error) {
+func (s *ULocaleServer) SetKeywordValue2(ctx context.Context, req *pb.SetKeywordValue2Request) (*pb.SetKeywordValue2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1597,21 +1599,21 @@ func (s *ULocaleServer) SetKeywordValue2(_ context.Context, req *pb.SetKeywordVa
 
 	result, err := mgr.SetKeywordValue2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.SetKeywordValue2Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) ToLanguageTag(_ context.Context, req *pb.ToLanguageTagRequest) (*pb.ToLanguageTagResponse, error) {
+func (s *ULocaleServer) ToLanguageTag(ctx context.Context, req *pb.ToLanguageTagRequest) (*pb.ToLanguageTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1620,12 +1622,12 @@ func (s *ULocaleServer) ToLanguageTag(_ context.Context, req *pb.ToLanguageTagRe
 
 	result, err := mgr.ToLanguageTag()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToLanguageTagResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) ToLocale(_ context.Context, req *pb.ToLocaleRequest) (*pb.ToLocaleResponse, error) {
+func (s *ULocaleServer) ToLocale(ctx context.Context, req *pb.ToLocaleRequest) (*pb.ToLocaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1634,21 +1636,21 @@ func (s *ULocaleServer) ToLocale(_ context.Context, req *pb.ToLocaleRequest) (*p
 
 	result, err := mgr.ToLocale()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ToLocaleResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ULocaleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1657,12 +1659,12 @@ func (s *ULocaleServer) ToString(_ context.Context, req *pb.ToStringRequest) (*p
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) CompareTo1_1(_ context.Context, req *pb.ULocaleCompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
+func (s *ULocaleServer) CompareTo1_1(ctx context.Context, req *pb.ULocaleCompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1671,12 +1673,12 @@ func (s *ULocaleServer) CompareTo1_1(_ context.Context, req *pb.ULocaleCompareTo
 
 	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) AcceptLanguage3(_ context.Context, req *pb.AcceptLanguage3Request) (*pb.AcceptLanguage3Response, error) {
+func (s *ULocaleServer) AcceptLanguage3(ctx context.Context, req *pb.AcceptLanguage3Request) (*pb.AcceptLanguage3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1685,21 +1687,21 @@ func (s *ULocaleServer) AcceptLanguage3(_ context.Context, req *pb.AcceptLanguag
 
 	result, err := mgr.AcceptLanguage3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AcceptLanguage3Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) AcceptLanguage2_1(_ context.Context, req *pb.AcceptLanguage2_1Request) (*pb.AcceptLanguage2_1Response, error) {
+func (s *ULocaleServer) AcceptLanguage2_1(ctx context.Context, req *pb.AcceptLanguage2_1Request) (*pb.AcceptLanguage2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1708,21 +1710,21 @@ func (s *ULocaleServer) AcceptLanguage2_1(_ context.Context, req *pb.AcceptLangu
 
 	result, err := mgr.AcceptLanguage2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AcceptLanguage2_1Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) AcceptLanguage3_2(_ context.Context, req *pb.AcceptLanguage3_2Request) (*pb.AcceptLanguage3_2Response, error) {
+func (s *ULocaleServer) AcceptLanguage3_2(ctx context.Context, req *pb.AcceptLanguage3_2Request) (*pb.AcceptLanguage3_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1731,21 +1733,21 @@ func (s *ULocaleServer) AcceptLanguage3_2(_ context.Context, req *pb.AcceptLangu
 
 	result, err := mgr.AcceptLanguage3_2(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AcceptLanguage3_2Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) AcceptLanguage2_3(_ context.Context, req *pb.AcceptLanguage2_3Request) (*pb.AcceptLanguage2_3Response, error) {
+func (s *ULocaleServer) AcceptLanguage2_3(ctx context.Context, req *pb.AcceptLanguage2_3Request) (*pb.AcceptLanguage2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1754,21 +1756,21 @@ func (s *ULocaleServer) AcceptLanguage2_3(_ context.Context, req *pb.AcceptLangu
 
 	result, err := mgr.AcceptLanguage2_3(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AcceptLanguage2_3Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) AddLikelySubtags(_ context.Context, req *pb.AddLikelySubtagsRequest) (*pb.AddLikelySubtagsResponse, error) {
+func (s *ULocaleServer) AddLikelySubtags(ctx context.Context, req *pb.AddLikelySubtagsRequest) (*pb.AddLikelySubtagsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1777,21 +1779,21 @@ func (s *ULocaleServer) AddLikelySubtags(_ context.Context, req *pb.AddLikelySub
 
 	result, err := mgr.AddLikelySubtags(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AddLikelySubtagsResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) Canonicalize(_ context.Context, req *pb.CanonicalizeRequest) (*pb.CanonicalizeResponse, error) {
+func (s *ULocaleServer) Canonicalize(ctx context.Context, req *pb.CanonicalizeRequest) (*pb.CanonicalizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1800,12 +1802,12 @@ func (s *ULocaleServer) Canonicalize(_ context.Context, req *pb.CanonicalizeRequ
 
 	result, err := mgr.Canonicalize(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanonicalizeResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) CreateCanonical1(_ context.Context, req *pb.CreateCanonical1Request) (*pb.CreateCanonical1Response, error) {
+func (s *ULocaleServer) CreateCanonical1(ctx context.Context, req *pb.CreateCanonical1Request) (*pb.CreateCanonical1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1814,21 +1816,21 @@ func (s *ULocaleServer) CreateCanonical1(_ context.Context, req *pb.CreateCanoni
 
 	result, err := mgr.CreateCanonical1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateCanonical1Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) CreateCanonical1_1(_ context.Context, req *pb.CreateCanonical1_1Request) (*pb.CreateCanonical1_1Response, error) {
+func (s *ULocaleServer) CreateCanonical1_1(ctx context.Context, req *pb.CreateCanonical1_1Request) (*pb.CreateCanonical1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1837,21 +1839,21 @@ func (s *ULocaleServer) CreateCanonical1_1(_ context.Context, req *pb.CreateCano
 
 	result, err := mgr.CreateCanonical1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateCanonical1_1Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) ForLanguageTag(_ context.Context, req *pb.ForLanguageTagRequest) (*pb.ForLanguageTagResponse, error) {
+func (s *ULocaleServer) ForLanguageTag(ctx context.Context, req *pb.ForLanguageTagRequest) (*pb.ForLanguageTagResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1860,21 +1862,21 @@ func (s *ULocaleServer) ForLanguageTag(_ context.Context, req *pb.ForLanguageTag
 
 	result, err := mgr.ForLanguageTag(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ForLanguageTagResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) ForLocale(_ context.Context, req *pb.ForLocaleRequest) (*pb.ForLocaleResponse, error) {
+func (s *ULocaleServer) ForLocale(ctx context.Context, req *pb.ForLocaleRequest) (*pb.ForLocaleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1883,21 +1885,21 @@ func (s *ULocaleServer) ForLocale(_ context.Context, req *pb.ForLocaleRequest) (
 
 	result, err := mgr.ForLocale(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ForLocaleResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetAvailableLocales(_ context.Context, req *pb.ULocaleGetAvailableLocalesRequest) (*pb.GetAvailableLocalesResponse, error) {
+func (s *ULocaleServer) GetAvailableLocales(ctx context.Context, req *pb.ULocaleGetAvailableLocalesRequest) (*pb.GetAvailableLocalesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1906,21 +1908,21 @@ func (s *ULocaleServer) GetAvailableLocales(_ context.Context, req *pb.ULocaleGe
 
 	result, err := mgr.GetAvailableLocales()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAvailableLocalesResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetAvailableLocalesByType(_ context.Context, req *pb.GetAvailableLocalesByTypeRequest) (*pb.GetAvailableLocalesByTypeResponse, error) {
+func (s *ULocaleServer) GetAvailableLocalesByType(ctx context.Context, req *pb.GetAvailableLocalesByTypeRequest) (*pb.GetAvailableLocalesByTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1929,21 +1931,21 @@ func (s *ULocaleServer) GetAvailableLocalesByType(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetAvailableLocalesByType(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAvailableLocalesByTypeResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetBaseName1_1(_ context.Context, req *pb.GetBaseName1_1Request) (*pb.GetBaseName1_1Response, error) {
+func (s *ULocaleServer) GetBaseName1_1(ctx context.Context, req *pb.GetBaseName1_1Request) (*pb.GetBaseName1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1952,12 +1954,12 @@ func (s *ULocaleServer) GetBaseName1_1(_ context.Context, req *pb.GetBaseName1_1
 
 	result, err := mgr.GetBaseName1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetBaseName1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetCountry1_1(_ context.Context, req *pb.GetCountry1_1Request) (*pb.GetCountry1_1Response, error) {
+func (s *ULocaleServer) GetCountry1_1(ctx context.Context, req *pb.GetCountry1_1Request) (*pb.GetCountry1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1966,12 +1968,12 @@ func (s *ULocaleServer) GetCountry1_1(_ context.Context, req *pb.GetCountry1_1Re
 
 	result, err := mgr.GetCountry1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCountry1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDefault0(_ context.Context, req *pb.GetDefault0Request) (*pb.GetDefault0Response, error) {
+func (s *ULocaleServer) GetDefault0(ctx context.Context, req *pb.GetDefault0Request) (*pb.GetDefault0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -1980,21 +1982,21 @@ func (s *ULocaleServer) GetDefault0(_ context.Context, req *pb.GetDefault0Reques
 
 	result, err := mgr.GetDefault0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefault0Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetDefault1_1(_ context.Context, req *pb.GetDefault1_1Request) (*pb.GetDefault1_1Response, error) {
+func (s *ULocaleServer) GetDefault1_1(ctx context.Context, req *pb.GetDefault1_1Request) (*pb.GetDefault1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2003,21 +2005,21 @@ func (s *ULocaleServer) GetDefault1_1(_ context.Context, req *pb.GetDefault1_1Re
 
 	result, err := mgr.GetDefault1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDefault1_1Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetDisplayCountry2_2(_ context.Context, req *pb.GetDisplayCountry2_2Request) (*pb.GetDisplayCountry2_2Response, error) {
+func (s *ULocaleServer) GetDisplayCountry2_2(ctx context.Context, req *pb.GetDisplayCountry2_2Request) (*pb.GetDisplayCountry2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2026,12 +2028,12 @@ func (s *ULocaleServer) GetDisplayCountry2_2(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayCountry2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayCountry2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayCountry2_3(_ context.Context, req *pb.GetDisplayCountry2_3Request) (*pb.GetDisplayCountry2_3Response, error) {
+func (s *ULocaleServer) GetDisplayCountry2_3(ctx context.Context, req *pb.GetDisplayCountry2_3Request) (*pb.GetDisplayCountry2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2040,12 +2042,12 @@ func (s *ULocaleServer) GetDisplayCountry2_3(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayCountry2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayCountry2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeyword1(_ context.Context, req *pb.GetDisplayKeyword1Request) (*pb.GetDisplayKeyword1Response, error) {
+func (s *ULocaleServer) GetDisplayKeyword1(ctx context.Context, req *pb.GetDisplayKeyword1Request) (*pb.GetDisplayKeyword1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2054,12 +2056,12 @@ func (s *ULocaleServer) GetDisplayKeyword1(_ context.Context, req *pb.GetDisplay
 
 	result, err := mgr.GetDisplayKeyword1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeyword1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeyword2_1(_ context.Context, req *pb.GetDisplayKeyword2_1Request) (*pb.GetDisplayKeyword2_1Response, error) {
+func (s *ULocaleServer) GetDisplayKeyword2_1(ctx context.Context, req *pb.GetDisplayKeyword2_1Request) (*pb.GetDisplayKeyword2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2068,12 +2070,12 @@ func (s *ULocaleServer) GetDisplayKeyword2_1(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayKeyword2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeyword2_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeyword2_2(_ context.Context, req *pb.GetDisplayKeyword2_2Request) (*pb.GetDisplayKeyword2_2Response, error) {
+func (s *ULocaleServer) GetDisplayKeyword2_2(ctx context.Context, req *pb.GetDisplayKeyword2_2Request) (*pb.GetDisplayKeyword2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2082,12 +2084,12 @@ func (s *ULocaleServer) GetDisplayKeyword2_2(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayKeyword2_2(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeyword2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeywordValue3_2(_ context.Context, req *pb.GetDisplayKeywordValue3_2Request) (*pb.GetDisplayKeywordValue3_2Response, error) {
+func (s *ULocaleServer) GetDisplayKeywordValue3_2(ctx context.Context, req *pb.GetDisplayKeywordValue3_2Request) (*pb.GetDisplayKeywordValue3_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2096,12 +2098,12 @@ func (s *ULocaleServer) GetDisplayKeywordValue3_2(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetDisplayKeywordValue3_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeywordValue3_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayKeywordValue3_3(_ context.Context, req *pb.GetDisplayKeywordValue3_3Request) (*pb.GetDisplayKeywordValue3_3Response, error) {
+func (s *ULocaleServer) GetDisplayKeywordValue3_3(ctx context.Context, req *pb.GetDisplayKeywordValue3_3Request) (*pb.GetDisplayKeywordValue3_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2110,12 +2112,12 @@ func (s *ULocaleServer) GetDisplayKeywordValue3_3(_ context.Context, req *pb.Get
 
 	result, err := mgr.GetDisplayKeywordValue3_3(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayKeywordValue3_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguage2_2(_ context.Context, req *pb.GetDisplayLanguage2_2Request) (*pb.GetDisplayLanguage2_2Response, error) {
+func (s *ULocaleServer) GetDisplayLanguage2_2(ctx context.Context, req *pb.GetDisplayLanguage2_2Request) (*pb.GetDisplayLanguage2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2124,12 +2126,12 @@ func (s *ULocaleServer) GetDisplayLanguage2_2(_ context.Context, req *pb.GetDisp
 
 	result, err := mgr.GetDisplayLanguage2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguage2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguage2_3(_ context.Context, req *pb.GetDisplayLanguage2_3Request) (*pb.GetDisplayLanguage2_3Response, error) {
+func (s *ULocaleServer) GetDisplayLanguage2_3(ctx context.Context, req *pb.GetDisplayLanguage2_3Request) (*pb.GetDisplayLanguage2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2138,12 +2140,12 @@ func (s *ULocaleServer) GetDisplayLanguage2_3(_ context.Context, req *pb.GetDisp
 
 	result, err := mgr.GetDisplayLanguage2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguage2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguageWithDialect2_2(_ context.Context, req *pb.GetDisplayLanguageWithDialect2_2Request) (*pb.GetDisplayLanguageWithDialect2_2Response, error) {
+func (s *ULocaleServer) GetDisplayLanguageWithDialect2_2(ctx context.Context, req *pb.GetDisplayLanguageWithDialect2_2Request) (*pb.GetDisplayLanguageWithDialect2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2152,12 +2154,12 @@ func (s *ULocaleServer) GetDisplayLanguageWithDialect2_2(_ context.Context, req 
 
 	result, err := mgr.GetDisplayLanguageWithDialect2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguageWithDialect2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayLanguageWithDialect2_3(_ context.Context, req *pb.GetDisplayLanguageWithDialect2_3Request) (*pb.GetDisplayLanguageWithDialect2_3Response, error) {
+func (s *ULocaleServer) GetDisplayLanguageWithDialect2_3(ctx context.Context, req *pb.GetDisplayLanguageWithDialect2_3Request) (*pb.GetDisplayLanguageWithDialect2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2166,12 +2168,12 @@ func (s *ULocaleServer) GetDisplayLanguageWithDialect2_3(_ context.Context, req 
 
 	result, err := mgr.GetDisplayLanguageWithDialect2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayLanguageWithDialect2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayName2_2(_ context.Context, req *pb.ULocaleGetDisplayName2_2Request) (*pb.GetDisplayName2_2Response, error) {
+func (s *ULocaleServer) GetDisplayName2_2(ctx context.Context, req *pb.ULocaleGetDisplayName2_2Request) (*pb.GetDisplayName2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2180,12 +2182,12 @@ func (s *ULocaleServer) GetDisplayName2_2(_ context.Context, req *pb.ULocaleGetD
 
 	result, err := mgr.GetDisplayName2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayName2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayName2_3(_ context.Context, req *pb.GetDisplayName2_3Request) (*pb.GetDisplayName2_3Response, error) {
+func (s *ULocaleServer) GetDisplayName2_3(ctx context.Context, req *pb.GetDisplayName2_3Request) (*pb.GetDisplayName2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2194,12 +2196,12 @@ func (s *ULocaleServer) GetDisplayName2_3(_ context.Context, req *pb.GetDisplayN
 
 	result, err := mgr.GetDisplayName2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayName2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayNameWithDialect2_2(_ context.Context, req *pb.GetDisplayNameWithDialect2_2Request) (*pb.GetDisplayNameWithDialect2_2Response, error) {
+func (s *ULocaleServer) GetDisplayNameWithDialect2_2(ctx context.Context, req *pb.GetDisplayNameWithDialect2_2Request) (*pb.GetDisplayNameWithDialect2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2208,12 +2210,12 @@ func (s *ULocaleServer) GetDisplayNameWithDialect2_2(_ context.Context, req *pb.
 
 	result, err := mgr.GetDisplayNameWithDialect2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayNameWithDialect2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayNameWithDialect2_3(_ context.Context, req *pb.GetDisplayNameWithDialect2_3Request) (*pb.GetDisplayNameWithDialect2_3Response, error) {
+func (s *ULocaleServer) GetDisplayNameWithDialect2_3(ctx context.Context, req *pb.GetDisplayNameWithDialect2_3Request) (*pb.GetDisplayNameWithDialect2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2222,12 +2224,12 @@ func (s *ULocaleServer) GetDisplayNameWithDialect2_3(_ context.Context, req *pb.
 
 	result, err := mgr.GetDisplayNameWithDialect2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayNameWithDialect2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayScript2_2(_ context.Context, req *pb.GetDisplayScript2_2Request) (*pb.GetDisplayScript2_2Response, error) {
+func (s *ULocaleServer) GetDisplayScript2_2(ctx context.Context, req *pb.GetDisplayScript2_2Request) (*pb.GetDisplayScript2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2236,12 +2238,12 @@ func (s *ULocaleServer) GetDisplayScript2_2(_ context.Context, req *pb.GetDispla
 
 	result, err := mgr.GetDisplayScript2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayScript2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayScript2_3(_ context.Context, req *pb.GetDisplayScript2_3Request) (*pb.GetDisplayScript2_3Response, error) {
+func (s *ULocaleServer) GetDisplayScript2_3(ctx context.Context, req *pb.GetDisplayScript2_3Request) (*pb.GetDisplayScript2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2250,12 +2252,12 @@ func (s *ULocaleServer) GetDisplayScript2_3(_ context.Context, req *pb.GetDispla
 
 	result, err := mgr.GetDisplayScript2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayScript2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayVariant2_2(_ context.Context, req *pb.GetDisplayVariant2_2Request) (*pb.GetDisplayVariant2_2Response, error) {
+func (s *ULocaleServer) GetDisplayVariant2_2(ctx context.Context, req *pb.GetDisplayVariant2_2Request) (*pb.GetDisplayVariant2_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2264,12 +2266,12 @@ func (s *ULocaleServer) GetDisplayVariant2_2(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayVariant2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayVariant2_2Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetDisplayVariant2_3(_ context.Context, req *pb.GetDisplayVariant2_3Request) (*pb.GetDisplayVariant2_3Response, error) {
+func (s *ULocaleServer) GetDisplayVariant2_3(ctx context.Context, req *pb.GetDisplayVariant2_3Request) (*pb.GetDisplayVariant2_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2278,12 +2280,12 @@ func (s *ULocaleServer) GetDisplayVariant2_3(_ context.Context, req *pb.GetDispl
 
 	result, err := mgr.GetDisplayVariant2_3(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDisplayVariant2_3Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetFallback1_1(_ context.Context, req *pb.GetFallback1_1Request) (*pb.GetFallback1_1Response, error) {
+func (s *ULocaleServer) GetFallback1_1(ctx context.Context, req *pb.GetFallback1_1Request) (*pb.GetFallback1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2292,12 +2294,12 @@ func (s *ULocaleServer) GetFallback1_1(_ context.Context, req *pb.GetFallback1_1
 
 	result, err := mgr.GetFallback1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFallback1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetISO3Country1_1(_ context.Context, req *pb.GetISO3Country1_1Request) (*pb.GetISO3Country1_1Response, error) {
+func (s *ULocaleServer) GetISO3Country1_1(ctx context.Context, req *pb.GetISO3Country1_1Request) (*pb.GetISO3Country1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2306,12 +2308,12 @@ func (s *ULocaleServer) GetISO3Country1_1(_ context.Context, req *pb.GetISO3Coun
 
 	result, err := mgr.GetISO3Country1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetISO3Country1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetISO3Language1_1(_ context.Context, req *pb.GetISO3Language1_1Request) (*pb.GetISO3Language1_1Response, error) {
+func (s *ULocaleServer) GetISO3Language1_1(ctx context.Context, req *pb.GetISO3Language1_1Request) (*pb.GetISO3Language1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2320,12 +2322,12 @@ func (s *ULocaleServer) GetISO3Language1_1(_ context.Context, req *pb.GetISO3Lan
 
 	result, err := mgr.GetISO3Language1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetISO3Language1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetISOCountries(_ context.Context, req *pb.GetISOCountriesRequest) (*pb.GetISOCountriesResponse, error) {
+func (s *ULocaleServer) GetISOCountries(ctx context.Context, req *pb.GetISOCountriesRequest) (*pb.GetISOCountriesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2334,21 +2336,21 @@ func (s *ULocaleServer) GetISOCountries(_ context.Context, req *pb.GetISOCountri
 
 	result, err := mgr.GetISOCountries()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetISOCountriesResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetISOLanguages(_ context.Context, req *pb.GetISOLanguagesRequest) (*pb.GetISOLanguagesResponse, error) {
+func (s *ULocaleServer) GetISOLanguages(ctx context.Context, req *pb.GetISOLanguagesRequest) (*pb.GetISOLanguagesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2357,21 +2359,21 @@ func (s *ULocaleServer) GetISOLanguages(_ context.Context, req *pb.GetISOLanguag
 
 	result, err := mgr.GetISOLanguages()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetISOLanguagesResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetKeywordValue2_1(_ context.Context, req *pb.GetKeywordValue2_1Request) (*pb.GetKeywordValue2_1Response, error) {
+func (s *ULocaleServer) GetKeywordValue2_1(ctx context.Context, req *pb.GetKeywordValue2_1Request) (*pb.GetKeywordValue2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2380,12 +2382,12 @@ func (s *ULocaleServer) GetKeywordValue2_1(_ context.Context, req *pb.GetKeyword
 
 	result, err := mgr.GetKeywordValue2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetKeywordValue2_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetKeywords1_1(_ context.Context, req *pb.GetKeywords1_1Request) (*pb.GetKeywords1_1Response, error) {
+func (s *ULocaleServer) GetKeywords1_1(ctx context.Context, req *pb.GetKeywords1_1Request) (*pb.GetKeywords1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2394,21 +2396,21 @@ func (s *ULocaleServer) GetKeywords1_1(_ context.Context, req *pb.GetKeywords1_1
 
 	result, err := mgr.GetKeywords1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetKeywords1_1Response{Result: handle}, nil
 }
 
-func (s *ULocaleServer) GetLanguage1_1(_ context.Context, req *pb.GetLanguage1_1Request) (*pb.GetLanguage1_1Response, error) {
+func (s *ULocaleServer) GetLanguage1_1(ctx context.Context, req *pb.GetLanguage1_1Request) (*pb.GetLanguage1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2417,12 +2419,12 @@ func (s *ULocaleServer) GetLanguage1_1(_ context.Context, req *pb.GetLanguage1_1
 
 	result, err := mgr.GetLanguage1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLanguage1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetName1_1(_ context.Context, req *pb.GetName1_1Request) (*pb.GetName1_1Response, error) {
+func (s *ULocaleServer) GetName1_1(ctx context.Context, req *pb.GetName1_1Request) (*pb.GetName1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2431,12 +2433,12 @@ func (s *ULocaleServer) GetName1_1(_ context.Context, req *pb.GetName1_1Request)
 
 	result, err := mgr.GetName1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetName1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetScript1_1(_ context.Context, req *pb.GetScript1_1Request) (*pb.GetScript1_1Response, error) {
+func (s *ULocaleServer) GetScript1_1(ctx context.Context, req *pb.GetScript1_1Request) (*pb.GetScript1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2445,12 +2447,12 @@ func (s *ULocaleServer) GetScript1_1(_ context.Context, req *pb.GetScript1_1Requ
 
 	result, err := mgr.GetScript1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetScript1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) GetVariant1_1(_ context.Context, req *pb.GetVariant1_1Request) (*pb.GetVariant1_1Response, error) {
+func (s *ULocaleServer) GetVariant1_1(ctx context.Context, req *pb.GetVariant1_1Request) (*pb.GetVariant1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2459,12 +2461,12 @@ func (s *ULocaleServer) GetVariant1_1(_ context.Context, req *pb.GetVariant1_1Re
 
 	result, err := mgr.GetVariant1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetVariant1_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) MinimizeSubtags(_ context.Context, req *pb.MinimizeSubtagsRequest) (*pb.MinimizeSubtagsResponse, error) {
+func (s *ULocaleServer) MinimizeSubtags(ctx context.Context, req *pb.MinimizeSubtagsRequest) (*pb.MinimizeSubtagsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2473,21 +2475,21 @@ func (s *ULocaleServer) MinimizeSubtags(_ context.Context, req *pb.MinimizeSubta
 
 	result, err := mgr.MinimizeSubtags(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.MinimizeSubtagsResponse{Result: handle}, nil
 }
 
-func (s *ULocaleServer) SetKeywordValue3_1(_ context.Context, req *pb.SetKeywordValue3_1Request) (*pb.SetKeywordValue3_1Response, error) {
+func (s *ULocaleServer) SetKeywordValue3_1(ctx context.Context, req *pb.SetKeywordValue3_1Request) (*pb.SetKeywordValue3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2496,12 +2498,12 @@ func (s *ULocaleServer) SetKeywordValue3_1(_ context.Context, req *pb.SetKeyword
 
 	result, err := mgr.SetKeywordValue3_1(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeywordValue3_1Response{Result: result}, nil
 }
 
-func (s *ULocaleServer) ToLegacyKey(_ context.Context, req *pb.ToLegacyKeyRequest) (*pb.ToLegacyKeyResponse, error) {
+func (s *ULocaleServer) ToLegacyKey(ctx context.Context, req *pb.ToLegacyKeyRequest) (*pb.ToLegacyKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2510,12 +2512,12 @@ func (s *ULocaleServer) ToLegacyKey(_ context.Context, req *pb.ToLegacyKeyReques
 
 	result, err := mgr.ToLegacyKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToLegacyKeyResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) ToLegacyType(_ context.Context, req *pb.ToLegacyTypeRequest) (*pb.ToLegacyTypeResponse, error) {
+func (s *ULocaleServer) ToLegacyType(ctx context.Context, req *pb.ToLegacyTypeRequest) (*pb.ToLegacyTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2524,12 +2526,12 @@ func (s *ULocaleServer) ToLegacyType(_ context.Context, req *pb.ToLegacyTypeRequ
 
 	result, err := mgr.ToLegacyType(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToLegacyTypeResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) ToUnicodeLocaleKey(_ context.Context, req *pb.ToUnicodeLocaleKeyRequest) (*pb.ToUnicodeLocaleKeyResponse, error) {
+func (s *ULocaleServer) ToUnicodeLocaleKey(ctx context.Context, req *pb.ToUnicodeLocaleKeyRequest) (*pb.ToUnicodeLocaleKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2538,12 +2540,12 @@ func (s *ULocaleServer) ToUnicodeLocaleKey(_ context.Context, req *pb.ToUnicodeL
 
 	result, err := mgr.ToUnicodeLocaleKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToUnicodeLocaleKeyResponse{Result: result}, nil
 }
 
-func (s *ULocaleServer) ToUnicodeLocaleType(_ context.Context, req *pb.ToUnicodeLocaleTypeRequest) (*pb.ToUnicodeLocaleTypeResponse, error) {
+func (s *ULocaleServer) ToUnicodeLocaleType(ctx context.Context, req *pb.ToUnicodeLocaleTypeRequest) (*pb.ToUnicodeLocaleTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2552,7 +2554,7 @@ func (s *ULocaleServer) ToUnicodeLocaleType(_ context.Context, req *pb.ToUnicode
 
 	result, err := mgr.ToUnicodeLocaleType(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToUnicodeLocaleTypeResponse{Result: result}, nil
 }
@@ -2564,22 +2566,22 @@ type DateIntervalServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *DateIntervalServer) NewDateInterval(_ context.Context, req *pb.NewDateIntervalRequest) (*pb.NewDateIntervalResponse, error) {
+func (s *DateIntervalServer) NewDateInterval(ctx context.Context, req *pb.NewDateIntervalRequest) (*pb.NewDateIntervalResponse, error) {
 	obj, err := jnipkg.NewDateInterval(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewDateIntervalResponse{Result: handle}, nil
 }
 
-func (s *DateIntervalServer) Equals(_ context.Context, req *pb.DateIntervalEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *DateIntervalServer) Equals(ctx context.Context, req *pb.DateIntervalEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2588,12 +2590,12 @@ func (s *DateIntervalServer) Equals(_ context.Context, req *pb.DateIntervalEqual
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *DateIntervalServer) GetFromDate(_ context.Context, req *pb.GetFromDateRequest) (*pb.GetFromDateResponse, error) {
+func (s *DateIntervalServer) GetFromDate(ctx context.Context, req *pb.GetFromDateRequest) (*pb.GetFromDateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2602,12 +2604,12 @@ func (s *DateIntervalServer) GetFromDate(_ context.Context, req *pb.GetFromDateR
 
 	result, err := mgr.GetFromDate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFromDateResponse{Result: result}, nil
 }
 
-func (s *DateIntervalServer) GetToDate(_ context.Context, req *pb.GetToDateRequest) (*pb.GetToDateResponse, error) {
+func (s *DateIntervalServer) GetToDate(ctx context.Context, req *pb.GetToDateRequest) (*pb.GetToDateResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2616,12 +2618,12 @@ func (s *DateIntervalServer) GetToDate(_ context.Context, req *pb.GetToDateReque
 
 	result, err := mgr.GetToDate()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetToDateResponse{Result: result}, nil
 }
 
-func (s *DateIntervalServer) HashCode(_ context.Context, req *pb.DateIntervalHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *DateIntervalServer) HashCode(ctx context.Context, req *pb.DateIntervalHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2630,12 +2632,12 @@ func (s *DateIntervalServer) HashCode(_ context.Context, req *pb.DateIntervalHas
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *DateIntervalServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *DateIntervalServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2644,7 +2646,7 @@ func (s *DateIntervalServer) ToString(_ context.Context, req *pb.ToStringRequest
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -2656,22 +2658,22 @@ type TaiwanCalendarServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TaiwanCalendarServer) NewTaiwanCalendar(_ context.Context, req *pb.NewTaiwanCalendarRequest) (*pb.NewTaiwanCalendarResponse, error) {
+func (s *TaiwanCalendarServer) NewTaiwanCalendar(ctx context.Context, req *pb.NewTaiwanCalendarRequest) (*pb.NewTaiwanCalendarResponse, error) {
 	obj, err := jnipkg.NewTaiwanCalendar(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTaiwanCalendarResponse{Result: handle}, nil
 }
 
-func (s *TaiwanCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
+func (s *TaiwanCalendarServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2680,7 +2682,7 @@ func (s *TaiwanCalendarServer) GetType(_ context.Context, req *pb.GetTypeRequest
 
 	result, err := mgr.GetType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetTypeResponse{Result: result}, nil
 }
@@ -2692,22 +2694,22 @@ type LinkifyServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *LinkifyServer) NewLinkify(_ context.Context, req *pb.NewLinkifyRequest) (*pb.NewLinkifyResponse, error) {
+func (s *LinkifyServer) NewLinkify(ctx context.Context, req *pb.NewLinkifyRequest) (*pb.NewLinkifyResponse, error) {
 	obj, err := jnipkg2.NewLinkify(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewLinkifyResponse{Result: handle}, nil
 }
 
-func (s *LinkifyServer) AddLinks2(_ context.Context, req *pb.AddLinks2Request) (*pb.AddLinks2Response, error) {
+func (s *LinkifyServer) AddLinks2(ctx context.Context, req *pb.AddLinks2Request) (*pb.AddLinks2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2716,12 +2718,12 @@ func (s *LinkifyServer) AddLinks2(_ context.Context, req *pb.AddLinks2Request) (
 
 	result, err := mgr.AddLinks2(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks2Response{Result: result}, nil
 }
 
-func (s *LinkifyServer) AddLinks3_1(_ context.Context, req *pb.AddLinks3_1Request) (*pb.AddLinks3_1Response, error) {
+func (s *LinkifyServer) AddLinks3_1(ctx context.Context, req *pb.AddLinks3_1Request) (*pb.AddLinks3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2730,12 +2732,12 @@ func (s *LinkifyServer) AddLinks3_1(_ context.Context, req *pb.AddLinks3_1Reques
 
 	result, err := mgr.AddLinks3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks3_1Response{Result: result}, nil
 }
 
-func (s *LinkifyServer) AddLinks5_2(_ context.Context, req *pb.AddLinks5_2Request) (*pb.AddLinks5_2Response, error) {
+func (s *LinkifyServer) AddLinks5_2(ctx context.Context, req *pb.AddLinks5_2Request) (*pb.AddLinks5_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2744,12 +2746,12 @@ func (s *LinkifyServer) AddLinks5_2(_ context.Context, req *pb.AddLinks5_2Reques
 
 	result, err := mgr.AddLinks5_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks5_2Response{Result: result}, nil
 }
 
-func (s *LinkifyServer) AddLinks6_3(_ context.Context, req *pb.AddLinks6_3Request) (*pb.AddLinks6_3Response, error) {
+func (s *LinkifyServer) AddLinks6_3(ctx context.Context, req *pb.AddLinks6_3Request) (*pb.AddLinks6_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2758,12 +2760,12 @@ func (s *LinkifyServer) AddLinks6_3(_ context.Context, req *pb.AddLinks6_3Reques
 
 	result, err := mgr.AddLinks6_3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()), s.Handles.Get(req.GetArg5()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks6_3Response{Result: result}, nil
 }
 
-func (s *LinkifyServer) AddLinks2_4(_ context.Context, req *pb.AddLinks2_4Request) (*pb.AddLinks2_4Response, error) {
+func (s *LinkifyServer) AddLinks2_4(ctx context.Context, req *pb.AddLinks2_4Request) (*pb.AddLinks2_4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2772,12 +2774,12 @@ func (s *LinkifyServer) AddLinks2_4(_ context.Context, req *pb.AddLinks2_4Reques
 
 	result, err := mgr.AddLinks2_4(s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks2_4Response{Result: result}, nil
 }
 
-func (s *LinkifyServer) AddLinks3_5(_ context.Context, req *pb.AddLinks3_5Request) (*pb.AddLinks3_5Response, error) {
+func (s *LinkifyServer) AddLinks3_5(ctx context.Context, req *pb.AddLinks3_5Request) (*pb.AddLinks3_5Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2785,12 +2787,12 @@ func (s *LinkifyServer) AddLinks3_5(_ context.Context, req *pb.AddLinks3_5Reques
 	mgr := &jnipkg2.Linkify{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddLinks3_5(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks3_5Response{}, nil
 }
 
-func (s *LinkifyServer) AddLinks5_6(_ context.Context, req *pb.AddLinks5_6Request) (*pb.AddLinks5_6Response, error) {
+func (s *LinkifyServer) AddLinks5_6(ctx context.Context, req *pb.AddLinks5_6Request) (*pb.AddLinks5_6Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2798,12 +2800,12 @@ func (s *LinkifyServer) AddLinks5_6(_ context.Context, req *pb.AddLinks5_6Reques
 	mgr := &jnipkg2.Linkify{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddLinks5_6(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks5_6Response{}, nil
 }
 
-func (s *LinkifyServer) AddLinks6_7(_ context.Context, req *pb.AddLinks6_7Request) (*pb.AddLinks6_7Response, error) {
+func (s *LinkifyServer) AddLinks6_7(ctx context.Context, req *pb.AddLinks6_7Request) (*pb.AddLinks6_7Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2811,7 +2813,7 @@ func (s *LinkifyServer) AddLinks6_7(_ context.Context, req *pb.AddLinks6_7Reques
 	mgr := &jnipkg2.Linkify{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddLinks6_7(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()), s.Handles.Get(req.GetArg5())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLinks6_7Response{}, nil
 }
@@ -2823,22 +2825,22 @@ type Rfc822TokenServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Rfc822TokenServer) NewRfc822Token(_ context.Context, req *pb.NewRfc822TokenRequest) (*pb.NewRfc822TokenResponse, error) {
+func (s *Rfc822TokenServer) NewRfc822Token(ctx context.Context, req *pb.NewRfc822TokenRequest) (*pb.NewRfc822TokenResponse, error) {
 	obj, err := jnipkg2.NewRfc822Token(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRfc822TokenResponse{Result: handle}, nil
 }
 
-func (s *Rfc822TokenServer) Equals(_ context.Context, req *pb.Rfc822TokenEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *Rfc822TokenServer) Equals(ctx context.Context, req *pb.Rfc822TokenEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2847,12 +2849,12 @@ func (s *Rfc822TokenServer) Equals(_ context.Context, req *pb.Rfc822TokenEqualsR
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) GetAddress(_ context.Context, req *pb.GetAddressRequest) (*pb.GetAddressResponse, error) {
+func (s *Rfc822TokenServer) GetAddress(ctx context.Context, req *pb.GetAddressRequest) (*pb.GetAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2861,12 +2863,12 @@ func (s *Rfc822TokenServer) GetAddress(_ context.Context, req *pb.GetAddressRequ
 
 	result, err := mgr.GetAddress()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAddressResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) GetComment(_ context.Context, req *pb.GetCommentRequest) (*pb.GetCommentResponse, error) {
+func (s *Rfc822TokenServer) GetComment(ctx context.Context, req *pb.GetCommentRequest) (*pb.GetCommentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2875,12 +2877,12 @@ func (s *Rfc822TokenServer) GetComment(_ context.Context, req *pb.GetCommentRequ
 
 	result, err := mgr.GetComment()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCommentResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) GetName(_ context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
+func (s *Rfc822TokenServer) GetName(ctx context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2889,12 +2891,12 @@ func (s *Rfc822TokenServer) GetName(_ context.Context, req *pb.GetNameRequest) (
 
 	result, err := mgr.GetName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNameResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) HashCode(_ context.Context, req *pb.Rfc822TokenHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *Rfc822TokenServer) HashCode(ctx context.Context, req *pb.Rfc822TokenHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2903,12 +2905,12 @@ func (s *Rfc822TokenServer) HashCode(_ context.Context, req *pb.Rfc822TokenHashC
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) SetAddress(_ context.Context, req *pb.SetAddressRequest) (*pb.SetAddressResponse, error) {
+func (s *Rfc822TokenServer) SetAddress(ctx context.Context, req *pb.SetAddressRequest) (*pb.SetAddressResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2916,12 +2918,12 @@ func (s *Rfc822TokenServer) SetAddress(_ context.Context, req *pb.SetAddressRequ
 	mgr := &jnipkg2.Rfc822Token{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetAddress(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAddressResponse{}, nil
 }
 
-func (s *Rfc822TokenServer) SetComment(_ context.Context, req *pb.SetCommentRequest) (*pb.SetCommentResponse, error) {
+func (s *Rfc822TokenServer) SetComment(ctx context.Context, req *pb.SetCommentRequest) (*pb.SetCommentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2929,12 +2931,12 @@ func (s *Rfc822TokenServer) SetComment(_ context.Context, req *pb.SetCommentRequ
 	mgr := &jnipkg2.Rfc822Token{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetComment(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCommentResponse{}, nil
 }
 
-func (s *Rfc822TokenServer) SetName(_ context.Context, req *pb.SetNameRequest) (*pb.SetNameResponse, error) {
+func (s *Rfc822TokenServer) SetName(ctx context.Context, req *pb.SetNameRequest) (*pb.SetNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2942,12 +2944,12 @@ func (s *Rfc822TokenServer) SetName(_ context.Context, req *pb.SetNameRequest) (
 	mgr := &jnipkg2.Rfc822Token{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetName(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNameResponse{}, nil
 }
 
-func (s *Rfc822TokenServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *Rfc822TokenServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2956,12 +2958,12 @@ func (s *Rfc822TokenServer) ToString(_ context.Context, req *pb.ToStringRequest)
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) QuoteComment(_ context.Context, req *pb.QuoteCommentRequest) (*pb.QuoteCommentResponse, error) {
+func (s *Rfc822TokenServer) QuoteComment(ctx context.Context, req *pb.QuoteCommentRequest) (*pb.QuoteCommentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2970,12 +2972,12 @@ func (s *Rfc822TokenServer) QuoteComment(_ context.Context, req *pb.QuoteComment
 
 	result, err := mgr.QuoteComment(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.QuoteCommentResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) QuoteName(_ context.Context, req *pb.QuoteNameRequest) (*pb.QuoteNameResponse, error) {
+func (s *Rfc822TokenServer) QuoteName(ctx context.Context, req *pb.QuoteNameRequest) (*pb.QuoteNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2984,12 +2986,12 @@ func (s *Rfc822TokenServer) QuoteName(_ context.Context, req *pb.QuoteNameReques
 
 	result, err := mgr.QuoteName(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.QuoteNameResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenServer) QuoteNameIfNecessary(_ context.Context, req *pb.QuoteNameIfNecessaryRequest) (*pb.QuoteNameIfNecessaryResponse, error) {
+func (s *Rfc822TokenServer) QuoteNameIfNecessary(ctx context.Context, req *pb.QuoteNameIfNecessaryRequest) (*pb.QuoteNameIfNecessaryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -2998,7 +3000,7 @@ func (s *Rfc822TokenServer) QuoteNameIfNecessary(_ context.Context, req *pb.Quot
 
 	result, err := mgr.QuoteNameIfNecessary(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.QuoteNameIfNecessaryResponse{Result: result}, nil
 }
@@ -3010,22 +3012,22 @@ type Rfc822TokenizerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Rfc822TokenizerServer) NewRfc822Tokenizer(_ context.Context, req *pb.NewRfc822TokenizerRequest) (*pb.NewRfc822TokenizerResponse, error) {
+func (s *Rfc822TokenizerServer) NewRfc822Tokenizer(ctx context.Context, req *pb.NewRfc822TokenizerRequest) (*pb.NewRfc822TokenizerResponse, error) {
 	obj, err := jnipkg2.NewRfc822Tokenizer(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRfc822TokenizerResponse{Result: handle}, nil
 }
 
-func (s *Rfc822TokenizerServer) FindTokenEnd(_ context.Context, req *pb.FindTokenEndRequest) (*pb.FindTokenEndResponse, error) {
+func (s *Rfc822TokenizerServer) FindTokenEnd(ctx context.Context, req *pb.FindTokenEndRequest) (*pb.FindTokenEndResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3034,12 +3036,12 @@ func (s *Rfc822TokenizerServer) FindTokenEnd(_ context.Context, req *pb.FindToke
 
 	result, err := mgr.FindTokenEnd(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindTokenEndResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenizerServer) FindTokenStart(_ context.Context, req *pb.FindTokenStartRequest) (*pb.FindTokenStartResponse, error) {
+func (s *Rfc822TokenizerServer) FindTokenStart(ctx context.Context, req *pb.FindTokenStartRequest) (*pb.FindTokenStartResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3048,12 +3050,12 @@ func (s *Rfc822TokenizerServer) FindTokenStart(_ context.Context, req *pb.FindTo
 
 	result, err := mgr.FindTokenStart(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FindTokenStartResponse{Result: result}, nil
 }
 
-func (s *Rfc822TokenizerServer) TerminateToken(_ context.Context, req *pb.TerminateTokenRequest) (*pb.TerminateTokenResponse, error) {
+func (s *Rfc822TokenizerServer) TerminateToken(ctx context.Context, req *pb.TerminateTokenRequest) (*pb.TerminateTokenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3062,21 +3064,21 @@ func (s *Rfc822TokenizerServer) TerminateToken(_ context.Context, req *pb.Termin
 
 	result, err := mgr.TerminateToken(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.TerminateTokenResponse{Result: handle}, nil
 }
 
-func (s *Rfc822TokenizerServer) Tokenize(_ context.Context, req *pb.TokenizeRequest) (*pb.TokenizeResponse, error) {
+func (s *Rfc822TokenizerServer) Tokenize(ctx context.Context, req *pb.TokenizeRequest) (*pb.TokenizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3085,15 +3087,15 @@ func (s *Rfc822TokenizerServer) Tokenize(_ context.Context, req *pb.TokenizeRequ
 
 	result, err := mgr.Tokenize(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.TokenizeResponse{Result: handle}, nil
@@ -3106,22 +3108,22 @@ type SparseBooleanArrayServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SparseBooleanArrayServer) NewSparseBooleanArray(_ context.Context, req *pb.NewSparseBooleanArrayRequest) (*pb.NewSparseBooleanArrayResponse, error) {
+func (s *SparseBooleanArrayServer) NewSparseBooleanArray(ctx context.Context, req *pb.NewSparseBooleanArrayRequest) (*pb.NewSparseBooleanArrayResponse, error) {
 	obj, err := jnipkg3.NewSparseBooleanArray(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSparseBooleanArrayResponse{Result: handle}, nil
 }
 
-func (s *SparseBooleanArrayServer) Append(_ context.Context, req *pb.AppendRequest) (*pb.AppendResponse, error) {
+func (s *SparseBooleanArrayServer) Append(ctx context.Context, req *pb.AppendRequest) (*pb.AppendResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3129,12 +3131,12 @@ func (s *SparseBooleanArrayServer) Append(_ context.Context, req *pb.AppendReque
 	mgr := &jnipkg3.SparseBooleanArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Append(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendResponse{}, nil
 }
 
-func (s *SparseBooleanArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *SparseBooleanArrayServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3142,12 +3144,12 @@ func (s *SparseBooleanArrayServer) Clear(_ context.Context, req *pb.SparseBoolea
 	mgr := &jnipkg3.SparseBooleanArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *SparseBooleanArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
+func (s *SparseBooleanArrayServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3156,21 +3158,21 @@ func (s *SparseBooleanArrayServer) Clone0(_ context.Context, req *pb.Clone0Reque
 
 	result, err := mgr.Clone0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0Response{Result: handle}, nil
 }
 
-func (s *SparseBooleanArrayServer) Delete(_ context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
+func (s *SparseBooleanArrayServer) Delete(ctx context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3178,12 +3180,12 @@ func (s *SparseBooleanArrayServer) Delete(_ context.Context, req *pb.DeleteReque
 	mgr := &jnipkg3.SparseBooleanArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Delete(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{}, nil
 }
 
-func (s *SparseBooleanArrayServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SparseBooleanArrayServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3192,12 +3194,12 @@ func (s *SparseBooleanArrayServer) Equals(_ context.Context, req *pb.SparseBoole
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) Get1(_ context.Context, req *pb.Get1Request) (*pb.Get1Response, error) {
+func (s *SparseBooleanArrayServer) Get1(ctx context.Context, req *pb.Get1Request) (*pb.Get1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3206,12 +3208,12 @@ func (s *SparseBooleanArrayServer) Get1(_ context.Context, req *pb.Get1Request) 
 
 	result, err := mgr.Get1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Get1Response{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) Get2_1(_ context.Context, req *pb.Get2_1Request) (*pb.Get2_1Response, error) {
+func (s *SparseBooleanArrayServer) Get2_1(ctx context.Context, req *pb.Get2_1Request) (*pb.Get2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3220,12 +3222,12 @@ func (s *SparseBooleanArrayServer) Get2_1(_ context.Context, req *pb.Get2_1Reque
 
 	result, err := mgr.Get2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Get2_1Response{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *SparseBooleanArrayServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3234,12 +3236,12 @@ func (s *SparseBooleanArrayServer) HashCode(_ context.Context, req *pb.SparseBoo
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
+func (s *SparseBooleanArrayServer) IndexOfKey(ctx context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3248,12 +3250,12 @@ func (s *SparseBooleanArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOf
 
 	result, err := mgr.IndexOfKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfKeyResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) IndexOfValue(_ context.Context, req *pb.IndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
+func (s *SparseBooleanArrayServer) IndexOfValue(ctx context.Context, req *pb.IndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3262,12 +3264,12 @@ func (s *SparseBooleanArrayServer) IndexOfValue(_ context.Context, req *pb.Index
 
 	result, err := mgr.IndexOfValue(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfValueResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
+func (s *SparseBooleanArrayServer) KeyAt(ctx context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3276,12 +3278,12 @@ func (s *SparseBooleanArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest
 
 	result, err := mgr.KeyAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.KeyAtResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) Put(_ context.Context, req *pb.PutRequest) (*pb.PutResponse, error) {
+func (s *SparseBooleanArrayServer) Put(ctx context.Context, req *pb.PutRequest) (*pb.PutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3289,12 +3291,12 @@ func (s *SparseBooleanArrayServer) Put(_ context.Context, req *pb.PutRequest) (*
 	mgr := &jnipkg3.SparseBooleanArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Put(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutResponse{}, nil
 }
 
-func (s *SparseBooleanArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
+func (s *SparseBooleanArrayServer) RemoveAt(ctx context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3302,12 +3304,12 @@ func (s *SparseBooleanArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtR
 	mgr := &jnipkg3.SparseBooleanArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAt(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAtResponse{}, nil
 }
 
-func (s *SparseBooleanArrayServer) SetValueAt(_ context.Context, req *pb.SetValueAtRequest) (*pb.SetValueAtResponse, error) {
+func (s *SparseBooleanArrayServer) SetValueAt(ctx context.Context, req *pb.SetValueAtRequest) (*pb.SetValueAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3315,12 +3317,12 @@ func (s *SparseBooleanArrayServer) SetValueAt(_ context.Context, req *pb.SetValu
 	mgr := &jnipkg3.SparseBooleanArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetValueAt(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetValueAtResponse{}, nil
 }
 
-func (s *SparseBooleanArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *SparseBooleanArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3329,12 +3331,12 @@ func (s *SparseBooleanArrayServer) Size(_ context.Context, req *pb.SizeRequest) 
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseBooleanArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3343,12 +3345,12 @@ func (s *SparseBooleanArrayServer) ToString(_ context.Context, req *pb.ToStringR
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) ValueAt(_ context.Context, req *pb.ValueAtRequest) (*pb.ValueAtResponse, error) {
+func (s *SparseBooleanArrayServer) ValueAt(ctx context.Context, req *pb.ValueAtRequest) (*pb.ValueAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3357,12 +3359,12 @@ func (s *SparseBooleanArrayServer) ValueAt(_ context.Context, req *pb.ValueAtReq
 
 	result, err := mgr.ValueAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ValueAtResponse{Result: result}, nil
 }
 
-func (s *SparseBooleanArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
+func (s *SparseBooleanArrayServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3371,15 +3373,15 @@ func (s *SparseBooleanArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1R
 
 	result, err := mgr.Clone0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil
@@ -3392,22 +3394,22 @@ type AtomicFileServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AtomicFileServer) NewAtomicFile(_ context.Context, req *pb.NewAtomicFileRequest) (*pb.NewAtomicFileResponse, error) {
+func (s *AtomicFileServer) NewAtomicFile(ctx context.Context, req *pb.NewAtomicFileRequest) (*pb.NewAtomicFileResponse, error) {
 	obj, err := jnipkg3.NewAtomicFile(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAtomicFileResponse{Result: handle}, nil
 }
 
-func (s *AtomicFileServer) Delete(_ context.Context, req *pb.AtomicFileDeleteRequest) (*pb.DeleteResponse, error) {
+func (s *AtomicFileServer) Delete(ctx context.Context, req *pb.AtomicFileDeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3415,12 +3417,12 @@ func (s *AtomicFileServer) Delete(_ context.Context, req *pb.AtomicFileDeleteReq
 	mgr := &jnipkg3.AtomicFile{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Delete(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{}, nil
 }
 
-func (s *AtomicFileServer) FailWrite(_ context.Context, req *pb.FailWriteRequest) (*pb.FailWriteResponse, error) {
+func (s *AtomicFileServer) FailWrite(ctx context.Context, req *pb.FailWriteRequest) (*pb.FailWriteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3428,12 +3430,12 @@ func (s *AtomicFileServer) FailWrite(_ context.Context, req *pb.FailWriteRequest
 	mgr := &jnipkg3.AtomicFile{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FailWrite(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FailWriteResponse{}, nil
 }
 
-func (s *AtomicFileServer) FinishWrite(_ context.Context, req *pb.FinishWriteRequest) (*pb.FinishWriteResponse, error) {
+func (s *AtomicFileServer) FinishWrite(ctx context.Context, req *pb.FinishWriteRequest) (*pb.FinishWriteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3441,12 +3443,12 @@ func (s *AtomicFileServer) FinishWrite(_ context.Context, req *pb.FinishWriteReq
 	mgr := &jnipkg3.AtomicFile{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.FinishWrite(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishWriteResponse{}, nil
 }
 
-func (s *AtomicFileServer) GetBaseFile(_ context.Context, req *pb.GetBaseFileRequest) (*pb.GetBaseFileResponse, error) {
+func (s *AtomicFileServer) GetBaseFile(ctx context.Context, req *pb.GetBaseFileRequest) (*pb.GetBaseFileResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3455,21 +3457,21 @@ func (s *AtomicFileServer) GetBaseFile(_ context.Context, req *pb.GetBaseFileReq
 
 	result, err := mgr.GetBaseFile()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetBaseFileResponse{Result: handle}, nil
 }
 
-func (s *AtomicFileServer) GetLastModifiedTime(_ context.Context, req *pb.GetLastModifiedTimeRequest) (*pb.GetLastModifiedTimeResponse, error) {
+func (s *AtomicFileServer) GetLastModifiedTime(ctx context.Context, req *pb.GetLastModifiedTimeRequest) (*pb.GetLastModifiedTimeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3478,12 +3480,12 @@ func (s *AtomicFileServer) GetLastModifiedTime(_ context.Context, req *pb.GetLas
 
 	result, err := mgr.GetLastModifiedTime()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetLastModifiedTimeResponse{Result: result}, nil
 }
 
-func (s *AtomicFileServer) OpenRead(_ context.Context, req *pb.OpenReadRequest) (*pb.OpenReadResponse, error) {
+func (s *AtomicFileServer) OpenRead(ctx context.Context, req *pb.OpenReadRequest) (*pb.OpenReadResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3492,21 +3494,21 @@ func (s *AtomicFileServer) OpenRead(_ context.Context, req *pb.OpenReadRequest) 
 
 	result, err := mgr.OpenRead()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.OpenReadResponse{Result: handle}, nil
 }
 
-func (s *AtomicFileServer) ReadFully(_ context.Context, req *pb.ReadFullyRequest) (*pb.ReadFullyResponse, error) {
+func (s *AtomicFileServer) ReadFully(ctx context.Context, req *pb.ReadFullyRequest) (*pb.ReadFullyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3515,21 +3517,21 @@ func (s *AtomicFileServer) ReadFully(_ context.Context, req *pb.ReadFullyRequest
 
 	result, err := mgr.ReadFully()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ReadFullyResponse{Result: handle}, nil
 }
 
-func (s *AtomicFileServer) StartWrite(_ context.Context, req *pb.StartWriteRequest) (*pb.StartWriteResponse, error) {
+func (s *AtomicFileServer) StartWrite(ctx context.Context, req *pb.StartWriteRequest) (*pb.StartWriteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3538,21 +3540,21 @@ func (s *AtomicFileServer) StartWrite(_ context.Context, req *pb.StartWriteReque
 
 	result, err := mgr.StartWrite()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.StartWriteResponse{Result: handle}, nil
 }
 
-func (s *AtomicFileServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *AtomicFileServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3561,7 +3563,7 @@ func (s *AtomicFileServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -3573,22 +3575,22 @@ type TypedValueServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TypedValueServer) NewTypedValue(_ context.Context, req *pb.NewTypedValueRequest) (*pb.NewTypedValueResponse, error) {
+func (s *TypedValueServer) NewTypedValue(ctx context.Context, req *pb.NewTypedValueRequest) (*pb.NewTypedValueResponse, error) {
 	obj, err := jnipkg3.NewTypedValue(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTypedValueResponse{Result: handle}, nil
 }
 
-func (s *TypedValueServer) CoerceToString0(_ context.Context, req *pb.CoerceToString0Request) (*pb.CoerceToString0Response, error) {
+func (s *TypedValueServer) CoerceToString0(ctx context.Context, req *pb.CoerceToString0Request) (*pb.CoerceToString0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3597,21 +3599,21 @@ func (s *TypedValueServer) CoerceToString0(_ context.Context, req *pb.CoerceToSt
 
 	result, err := mgr.CoerceToString0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CoerceToString0Response{Result: handle}, nil
 }
 
-func (s *TypedValueServer) GetComplexUnit(_ context.Context, req *pb.GetComplexUnitRequest) (*pb.GetComplexUnitResponse, error) {
+func (s *TypedValueServer) GetComplexUnit(ctx context.Context, req *pb.GetComplexUnitRequest) (*pb.GetComplexUnitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3620,12 +3622,12 @@ func (s *TypedValueServer) GetComplexUnit(_ context.Context, req *pb.GetComplexU
 
 	result, err := mgr.GetComplexUnit()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetComplexUnitResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) GetDimension(_ context.Context, req *pb.GetDimensionRequest) (*pb.GetDimensionResponse, error) {
+func (s *TypedValueServer) GetDimension(ctx context.Context, req *pb.GetDimensionRequest) (*pb.GetDimensionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3634,12 +3636,12 @@ func (s *TypedValueServer) GetDimension(_ context.Context, req *pb.GetDimensionR
 
 	result, err := mgr.GetDimension(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDimensionResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) GetFloat(_ context.Context, req *pb.GetFloatRequest) (*pb.GetFloatResponse, error) {
+func (s *TypedValueServer) GetFloat(ctx context.Context, req *pb.GetFloatRequest) (*pb.GetFloatResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3648,12 +3650,12 @@ func (s *TypedValueServer) GetFloat(_ context.Context, req *pb.GetFloatRequest) 
 
 	result, err := mgr.GetFloat()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFloatResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) GetFraction(_ context.Context, req *pb.GetFractionRequest) (*pb.GetFractionResponse, error) {
+func (s *TypedValueServer) GetFraction(ctx context.Context, req *pb.GetFractionRequest) (*pb.GetFractionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3662,12 +3664,12 @@ func (s *TypedValueServer) GetFraction(_ context.Context, req *pb.GetFractionReq
 
 	result, err := mgr.GetFraction(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFractionResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) IsColorType(_ context.Context, req *pb.IsColorTypeRequest) (*pb.IsColorTypeResponse, error) {
+func (s *TypedValueServer) IsColorType(ctx context.Context, req *pb.IsColorTypeRequest) (*pb.IsColorTypeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3676,12 +3678,12 @@ func (s *TypedValueServer) IsColorType(_ context.Context, req *pb.IsColorTypeReq
 
 	result, err := mgr.IsColorType()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsColorTypeResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) SetTo(_ context.Context, req *pb.SetToRequest) (*pb.SetToResponse, error) {
+func (s *TypedValueServer) SetTo(ctx context.Context, req *pb.SetToRequest) (*pb.SetToResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3689,12 +3691,12 @@ func (s *TypedValueServer) SetTo(_ context.Context, req *pb.SetToRequest) (*pb.S
 	mgr := &jnipkg3.TypedValue{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetTo(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetToResponse{}, nil
 }
 
-func (s *TypedValueServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *TypedValueServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3703,12 +3705,12 @@ func (s *TypedValueServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ApplyDimension(_ context.Context, req *pb.ApplyDimensionRequest) (*pb.ApplyDimensionResponse, error) {
+func (s *TypedValueServer) ApplyDimension(ctx context.Context, req *pb.ApplyDimensionRequest) (*pb.ApplyDimensionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3717,12 +3719,12 @@ func (s *TypedValueServer) ApplyDimension(_ context.Context, req *pb.ApplyDimens
 
 	result, err := mgr.ApplyDimension(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ApplyDimensionResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) CoerceToString2_1(_ context.Context, req *pb.CoerceToString2_1Request) (*pb.CoerceToString2_1Response, error) {
+func (s *TypedValueServer) CoerceToString2_1(ctx context.Context, req *pb.CoerceToString2_1Request) (*pb.CoerceToString2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3731,12 +3733,12 @@ func (s *TypedValueServer) CoerceToString2_1(_ context.Context, req *pb.CoerceTo
 
 	result, err := mgr.CoerceToString2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CoerceToString2_1Response{Result: result}, nil
 }
 
-func (s *TypedValueServer) ComplexToDimension(_ context.Context, req *pb.ComplexToDimensionRequest) (*pb.ComplexToDimensionResponse, error) {
+func (s *TypedValueServer) ComplexToDimension(ctx context.Context, req *pb.ComplexToDimensionRequest) (*pb.ComplexToDimensionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3745,12 +3747,12 @@ func (s *TypedValueServer) ComplexToDimension(_ context.Context, req *pb.Complex
 
 	result, err := mgr.ComplexToDimension(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComplexToDimensionResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ComplexToDimensionPixelOffset(_ context.Context, req *pb.ComplexToDimensionPixelOffsetRequest) (*pb.ComplexToDimensionPixelOffsetResponse, error) {
+func (s *TypedValueServer) ComplexToDimensionPixelOffset(ctx context.Context, req *pb.ComplexToDimensionPixelOffsetRequest) (*pb.ComplexToDimensionPixelOffsetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3759,12 +3761,12 @@ func (s *TypedValueServer) ComplexToDimensionPixelOffset(_ context.Context, req 
 
 	result, err := mgr.ComplexToDimensionPixelOffset(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComplexToDimensionPixelOffsetResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ComplexToDimensionPixelSize(_ context.Context, req *pb.ComplexToDimensionPixelSizeRequest) (*pb.ComplexToDimensionPixelSizeResponse, error) {
+func (s *TypedValueServer) ComplexToDimensionPixelSize(ctx context.Context, req *pb.ComplexToDimensionPixelSizeRequest) (*pb.ComplexToDimensionPixelSizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3773,12 +3775,12 @@ func (s *TypedValueServer) ComplexToDimensionPixelSize(_ context.Context, req *p
 
 	result, err := mgr.ComplexToDimensionPixelSize(req.GetArg0(), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComplexToDimensionPixelSizeResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ComplexToFloat(_ context.Context, req *pb.ComplexToFloatRequest) (*pb.ComplexToFloatResponse, error) {
+func (s *TypedValueServer) ComplexToFloat(ctx context.Context, req *pb.ComplexToFloatRequest) (*pb.ComplexToFloatResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3787,12 +3789,12 @@ func (s *TypedValueServer) ComplexToFloat(_ context.Context, req *pb.ComplexToFl
 
 	result, err := mgr.ComplexToFloat(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComplexToFloatResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ComplexToFraction(_ context.Context, req *pb.ComplexToFractionRequest) (*pb.ComplexToFractionResponse, error) {
+func (s *TypedValueServer) ComplexToFraction(ctx context.Context, req *pb.ComplexToFractionRequest) (*pb.ComplexToFractionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3801,12 +3803,12 @@ func (s *TypedValueServer) ComplexToFraction(_ context.Context, req *pb.ComplexT
 
 	result, err := mgr.ComplexToFraction(req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComplexToFractionResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ConvertDimensionToPixels(_ context.Context, req *pb.ConvertDimensionToPixelsRequest) (*pb.ConvertDimensionToPixelsResponse, error) {
+func (s *TypedValueServer) ConvertDimensionToPixels(ctx context.Context, req *pb.ConvertDimensionToPixelsRequest) (*pb.ConvertDimensionToPixelsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3815,12 +3817,12 @@ func (s *TypedValueServer) ConvertDimensionToPixels(_ context.Context, req *pb.C
 
 	result, err := mgr.ConvertDimensionToPixels(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConvertDimensionToPixelsResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) ConvertPixelsToDimension(_ context.Context, req *pb.ConvertPixelsToDimensionRequest) (*pb.ConvertPixelsToDimensionResponse, error) {
+func (s *TypedValueServer) ConvertPixelsToDimension(ctx context.Context, req *pb.ConvertPixelsToDimensionRequest) (*pb.ConvertPixelsToDimensionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3829,12 +3831,12 @@ func (s *TypedValueServer) ConvertPixelsToDimension(_ context.Context, req *pb.C
 
 	result, err := mgr.ConvertPixelsToDimension(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConvertPixelsToDimensionResponse{Result: result}, nil
 }
 
-func (s *TypedValueServer) DeriveDimension(_ context.Context, req *pb.DeriveDimensionRequest) (*pb.DeriveDimensionResponse, error) {
+func (s *TypedValueServer) DeriveDimension(ctx context.Context, req *pb.DeriveDimensionRequest) (*pb.DeriveDimensionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3843,7 +3845,7 @@ func (s *TypedValueServer) DeriveDimension(_ context.Context, req *pb.DeriveDime
 
 	result, err := mgr.DeriveDimension(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeriveDimensionResponse{Result: result}, nil
 }
@@ -3855,22 +3857,22 @@ type CloseGuardServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *CloseGuardServer) NewCloseGuard(_ context.Context, req *pb.NewCloseGuardRequest) (*pb.NewCloseGuardResponse, error) {
+func (s *CloseGuardServer) NewCloseGuard(ctx context.Context, req *pb.NewCloseGuardRequest) (*pb.NewCloseGuardResponse, error) {
 	obj, err := jnipkg3.NewCloseGuard(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewCloseGuardResponse{Result: handle}, nil
 }
 
-func (s *CloseGuardServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *CloseGuardServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3878,12 +3880,12 @@ func (s *CloseGuardServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.C
 	mgr := &jnipkg3.CloseGuard{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *CloseGuardServer) Open(_ context.Context, req *pb.OpenRequest) (*pb.OpenResponse, error) {
+func (s *CloseGuardServer) Open(ctx context.Context, req *pb.OpenRequest) (*pb.OpenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3891,12 +3893,12 @@ func (s *CloseGuardServer) Open(_ context.Context, req *pb.OpenRequest) (*pb.Ope
 	mgr := &jnipkg3.CloseGuard{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Open(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenResponse{}, nil
 }
 
-func (s *CloseGuardServer) WarnIfOpen(_ context.Context, req *pb.WarnIfOpenRequest) (*pb.WarnIfOpenResponse, error) {
+func (s *CloseGuardServer) WarnIfOpen(ctx context.Context, req *pb.WarnIfOpenRequest) (*pb.WarnIfOpenResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3904,7 +3906,7 @@ func (s *CloseGuardServer) WarnIfOpen(_ context.Context, req *pb.WarnIfOpenReque
 	mgr := &jnipkg3.CloseGuard{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WarnIfOpen(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WarnIfOpenResponse{}, nil
 }
@@ -3916,22 +3918,22 @@ type RangeServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RangeServer) NewRange(_ context.Context, req *pb.NewRangeRequest) (*pb.NewRangeResponse, error) {
+func (s *RangeServer) NewRange(ctx context.Context, req *pb.NewRangeRequest) (*pb.NewRangeResponse, error) {
 	obj, err := jnipkg3.NewRange(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRangeResponse{Result: handle}, nil
 }
 
-func (s *RangeServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *RangeServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3940,12 +3942,12 @@ func (s *RangeServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEquals
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *RangeServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *RangeServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3954,12 +3956,12 @@ func (s *RangeServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHash
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *RangeServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *RangeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -3968,7 +3970,7 @@ func (s *RangeServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -3980,22 +3982,22 @@ type HalfServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *HalfServer) NewHalf(_ context.Context, req *pb.NewHalfRequest) (*pb.NewHalfResponse, error) {
+func (s *HalfServer) NewHalf(ctx context.Context, req *pb.NewHalfRequest) (*pb.NewHalfResponse, error) {
 	obj, err := jnipkg3.NewHalf(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewHalfResponse{Result: handle}, nil
 }
 
-func (s *HalfServer) ByteValue(_ context.Context, req *pb.ByteValueRequest) (*pb.ByteValueResponse, error) {
+func (s *HalfServer) ByteValue(ctx context.Context, req *pb.ByteValueRequest) (*pb.ByteValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4004,12 +4006,12 @@ func (s *HalfServer) ByteValue(_ context.Context, req *pb.ByteValueRequest) (*pb
 
 	result, err := mgr.ByteValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ByteValueResponse{Result: uint32(result)}, nil
 }
 
-func (s *HalfServer) CompareTo1(_ context.Context, req *pb.HalfCompareTo1Request) (*pb.CompareTo1Response, error) {
+func (s *HalfServer) CompareTo1(ctx context.Context, req *pb.HalfCompareTo1Request) (*pb.CompareTo1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4018,12 +4020,12 @@ func (s *HalfServer) CompareTo1(_ context.Context, req *pb.HalfCompareTo1Request
 
 	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1Response{Result: result}, nil
 }
 
-func (s *HalfServer) DoubleValue(_ context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
+func (s *HalfServer) DoubleValue(ctx context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4032,12 +4034,12 @@ func (s *HalfServer) DoubleValue(_ context.Context, req *pb.DoubleValueRequest) 
 
 	result, err := mgr.DoubleValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DoubleValueResponse{Result: result}, nil
 }
 
-func (s *HalfServer) Equals1(_ context.Context, req *pb.Equals1Request) (*pb.Equals1Response, error) {
+func (s *HalfServer) Equals1(ctx context.Context, req *pb.Equals1Request) (*pb.Equals1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4046,12 +4048,12 @@ func (s *HalfServer) Equals1(_ context.Context, req *pb.Equals1Request) (*pb.Equ
 
 	result, err := mgr.Equals1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Equals1Response{Result: result}, nil
 }
 
-func (s *HalfServer) FloatValue(_ context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
+func (s *HalfServer) FloatValue(ctx context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4060,12 +4062,12 @@ func (s *HalfServer) FloatValue(_ context.Context, req *pb.FloatValueRequest) (*
 
 	result, err := mgr.FloatValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FloatValueResponse{Result: result}, nil
 }
 
-func (s *HalfServer) HalfValue(_ context.Context, req *pb.HalfValueRequest) (*pb.HalfValueResponse, error) {
+func (s *HalfServer) HalfValue(ctx context.Context, req *pb.HalfValueRequest) (*pb.HalfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4074,12 +4076,12 @@ func (s *HalfServer) HalfValue(_ context.Context, req *pb.HalfValueRequest) (*pb
 
 	result, err := mgr.HalfValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HalfValueResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) HashCode0(_ context.Context, req *pb.HashCode0Request) (*pb.HashCode0Response, error) {
+func (s *HalfServer) HashCode0(ctx context.Context, req *pb.HashCode0Request) (*pb.HashCode0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4088,12 +4090,12 @@ func (s *HalfServer) HashCode0(_ context.Context, req *pb.HashCode0Request) (*pb
 
 	result, err := mgr.HashCode0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCode0Response{Result: result}, nil
 }
 
-func (s *HalfServer) IntValue(_ context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
+func (s *HalfServer) IntValue(ctx context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4102,12 +4104,12 @@ func (s *HalfServer) IntValue(_ context.Context, req *pb.IntValueRequest) (*pb.I
 
 	result, err := mgr.IntValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IntValueResponse{Result: result}, nil
 }
 
-func (s *HalfServer) IsNaN0(_ context.Context, req *pb.IsNaN0Request) (*pb.IsNaN0Response, error) {
+func (s *HalfServer) IsNaN0(ctx context.Context, req *pb.IsNaN0Request) (*pb.IsNaN0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4116,12 +4118,12 @@ func (s *HalfServer) IsNaN0(_ context.Context, req *pb.IsNaN0Request) (*pb.IsNaN
 
 	result, err := mgr.IsNaN0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNaN0Response{Result: result}, nil
 }
 
-func (s *HalfServer) LongValue(_ context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
+func (s *HalfServer) LongValue(ctx context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4130,12 +4132,12 @@ func (s *HalfServer) LongValue(_ context.Context, req *pb.LongValueRequest) (*pb
 
 	result, err := mgr.LongValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LongValueResponse{Result: result}, nil
 }
 
-func (s *HalfServer) ShortValue(_ context.Context, req *pb.ShortValueRequest) (*pb.ShortValueResponse, error) {
+func (s *HalfServer) ShortValue(ctx context.Context, req *pb.ShortValueRequest) (*pb.ShortValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4144,12 +4146,12 @@ func (s *HalfServer) ShortValue(_ context.Context, req *pb.ShortValueRequest) (*
 
 	result, err := mgr.ShortValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShortValueResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) ToString0(_ context.Context, req *pb.ToString0Request) (*pb.ToString0Response, error) {
+func (s *HalfServer) ToString0(ctx context.Context, req *pb.ToString0Request) (*pb.ToString0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4158,12 +4160,12 @@ func (s *HalfServer) ToString0(_ context.Context, req *pb.ToString0Request) (*pb
 
 	result, err := mgr.ToString0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToString0Response{Result: result}, nil
 }
 
-func (s *HalfServer) CompareTo1_1(_ context.Context, req *pb.HalfCompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
+func (s *HalfServer) CompareTo1_1(ctx context.Context, req *pb.HalfCompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4172,12 +4174,12 @@ func (s *HalfServer) CompareTo1_1(_ context.Context, req *pb.HalfCompareTo1_1Req
 
 	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_1Response{Result: result}, nil
 }
 
-func (s *HalfServer) Abs(_ context.Context, req *pb.AbsRequest) (*pb.AbsResponse, error) {
+func (s *HalfServer) Abs(ctx context.Context, req *pb.AbsRequest) (*pb.AbsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4186,12 +4188,12 @@ func (s *HalfServer) Abs(_ context.Context, req *pb.AbsRequest) (*pb.AbsResponse
 
 	result, err := mgr.Abs(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AbsResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) Ceil(_ context.Context, req *pb.CeilRequest) (*pb.CeilResponse, error) {
+func (s *HalfServer) Ceil(ctx context.Context, req *pb.CeilRequest) (*pb.CeilResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4200,12 +4202,12 @@ func (s *HalfServer) Ceil(_ context.Context, req *pb.CeilRequest) (*pb.CeilRespo
 
 	result, err := mgr.Ceil(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CeilResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) Compare(_ context.Context, req *pb.CompareRequest) (*pb.CompareResponse, error) {
+func (s *HalfServer) Compare(ctx context.Context, req *pb.CompareRequest) (*pb.CompareResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4214,12 +4216,12 @@ func (s *HalfServer) Compare(_ context.Context, req *pb.CompareRequest) (*pb.Com
 
 	result, err := mgr.Compare(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareResponse{Result: result}, nil
 }
 
-func (s *HalfServer) CopySign(_ context.Context, req *pb.CopySignRequest) (*pb.CopySignResponse, error) {
+func (s *HalfServer) CopySign(ctx context.Context, req *pb.CopySignRequest) (*pb.CopySignResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4228,12 +4230,12 @@ func (s *HalfServer) CopySign(_ context.Context, req *pb.CopySignRequest) (*pb.C
 
 	result, err := mgr.CopySign(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopySignResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) Equals2_1(_ context.Context, req *pb.Equals2_1Request) (*pb.Equals2_1Response, error) {
+func (s *HalfServer) Equals2_1(ctx context.Context, req *pb.Equals2_1Request) (*pb.Equals2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4242,12 +4244,12 @@ func (s *HalfServer) Equals2_1(_ context.Context, req *pb.Equals2_1Request) (*pb
 
 	result, err := mgr.Equals2_1(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Equals2_1Response{Result: result}, nil
 }
 
-func (s *HalfServer) Floor(_ context.Context, req *pb.FloorRequest) (*pb.FloorResponse, error) {
+func (s *HalfServer) Floor(ctx context.Context, req *pb.FloorRequest) (*pb.FloorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4256,12 +4258,12 @@ func (s *HalfServer) Floor(_ context.Context, req *pb.FloorRequest) (*pb.FloorRe
 
 	result, err := mgr.Floor(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FloorResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) GetExponent(_ context.Context, req *pb.GetExponentRequest) (*pb.GetExponentResponse, error) {
+func (s *HalfServer) GetExponent(ctx context.Context, req *pb.GetExponentRequest) (*pb.GetExponentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4270,12 +4272,12 @@ func (s *HalfServer) GetExponent(_ context.Context, req *pb.GetExponentRequest) 
 
 	result, err := mgr.GetExponent(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetExponentResponse{Result: result}, nil
 }
 
-func (s *HalfServer) GetSign(_ context.Context, req *pb.GetSignRequest) (*pb.GetSignResponse, error) {
+func (s *HalfServer) GetSign(ctx context.Context, req *pb.GetSignRequest) (*pb.GetSignResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4284,12 +4286,12 @@ func (s *HalfServer) GetSign(_ context.Context, req *pb.GetSignRequest) (*pb.Get
 
 	result, err := mgr.GetSign(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSignResponse{Result: result}, nil
 }
 
-func (s *HalfServer) GetSignificand(_ context.Context, req *pb.GetSignificandRequest) (*pb.GetSignificandResponse, error) {
+func (s *HalfServer) GetSignificand(ctx context.Context, req *pb.GetSignificandRequest) (*pb.GetSignificandResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4298,12 +4300,12 @@ func (s *HalfServer) GetSignificand(_ context.Context, req *pb.GetSignificandReq
 
 	result, err := mgr.GetSignificand(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSignificandResponse{Result: result}, nil
 }
 
-func (s *HalfServer) Greater(_ context.Context, req *pb.GreaterRequest) (*pb.GreaterResponse, error) {
+func (s *HalfServer) Greater(ctx context.Context, req *pb.GreaterRequest) (*pb.GreaterResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4312,12 +4314,12 @@ func (s *HalfServer) Greater(_ context.Context, req *pb.GreaterRequest) (*pb.Gre
 
 	result, err := mgr.Greater(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GreaterResponse{Result: result}, nil
 }
 
-func (s *HalfServer) GreaterEquals(_ context.Context, req *pb.GreaterEqualsRequest) (*pb.GreaterEqualsResponse, error) {
+func (s *HalfServer) GreaterEquals(ctx context.Context, req *pb.GreaterEqualsRequest) (*pb.GreaterEqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4326,12 +4328,12 @@ func (s *HalfServer) GreaterEquals(_ context.Context, req *pb.GreaterEqualsReque
 
 	result, err := mgr.GreaterEquals(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GreaterEqualsResponse{Result: result}, nil
 }
 
-func (s *HalfServer) HalfToIntBits(_ context.Context, req *pb.HalfToIntBitsRequest) (*pb.HalfToIntBitsResponse, error) {
+func (s *HalfServer) HalfToIntBits(ctx context.Context, req *pb.HalfToIntBitsRequest) (*pb.HalfToIntBitsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4340,12 +4342,12 @@ func (s *HalfServer) HalfToIntBits(_ context.Context, req *pb.HalfToIntBitsReque
 
 	result, err := mgr.HalfToIntBits(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HalfToIntBitsResponse{Result: result}, nil
 }
 
-func (s *HalfServer) HalfToRawIntBits(_ context.Context, req *pb.HalfToRawIntBitsRequest) (*pb.HalfToRawIntBitsResponse, error) {
+func (s *HalfServer) HalfToRawIntBits(ctx context.Context, req *pb.HalfToRawIntBitsRequest) (*pb.HalfToRawIntBitsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4354,12 +4356,12 @@ func (s *HalfServer) HalfToRawIntBits(_ context.Context, req *pb.HalfToRawIntBit
 
 	result, err := mgr.HalfToRawIntBits(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HalfToRawIntBitsResponse{Result: result}, nil
 }
 
-func (s *HalfServer) HalfToShortBits(_ context.Context, req *pb.HalfToShortBitsRequest) (*pb.HalfToShortBitsResponse, error) {
+func (s *HalfServer) HalfToShortBits(ctx context.Context, req *pb.HalfToShortBitsRequest) (*pb.HalfToShortBitsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4368,12 +4370,12 @@ func (s *HalfServer) HalfToShortBits(_ context.Context, req *pb.HalfToShortBitsR
 
 	result, err := mgr.HalfToShortBits(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HalfToShortBitsResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) HashCode1_1(_ context.Context, req *pb.HashCode1_1Request) (*pb.HashCode1_1Response, error) {
+func (s *HalfServer) HashCode1_1(ctx context.Context, req *pb.HashCode1_1Request) (*pb.HashCode1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4382,12 +4384,12 @@ func (s *HalfServer) HashCode1_1(_ context.Context, req *pb.HashCode1_1Request) 
 
 	result, err := mgr.HashCode1_1(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCode1_1Response{Result: result}, nil
 }
 
-func (s *HalfServer) IntBitsToHalf(_ context.Context, req *pb.IntBitsToHalfRequest) (*pb.IntBitsToHalfResponse, error) {
+func (s *HalfServer) IntBitsToHalf(ctx context.Context, req *pb.IntBitsToHalfRequest) (*pb.IntBitsToHalfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4396,12 +4398,12 @@ func (s *HalfServer) IntBitsToHalf(_ context.Context, req *pb.IntBitsToHalfReque
 
 	result, err := mgr.IntBitsToHalf(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IntBitsToHalfResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) IsInfinite(_ context.Context, req *pb.IsInfiniteRequest) (*pb.IsInfiniteResponse, error) {
+func (s *HalfServer) IsInfinite(ctx context.Context, req *pb.IsInfiniteRequest) (*pb.IsInfiniteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4410,12 +4412,12 @@ func (s *HalfServer) IsInfinite(_ context.Context, req *pb.IsInfiniteRequest) (*
 
 	result, err := mgr.IsInfinite(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInfiniteResponse{Result: result}, nil
 }
 
-func (s *HalfServer) IsNaN1_1(_ context.Context, req *pb.IsNaN1_1Request) (*pb.IsNaN1_1Response, error) {
+func (s *HalfServer) IsNaN1_1(ctx context.Context, req *pb.IsNaN1_1Request) (*pb.IsNaN1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4424,12 +4426,12 @@ func (s *HalfServer) IsNaN1_1(_ context.Context, req *pb.IsNaN1_1Request) (*pb.I
 
 	result, err := mgr.IsNaN1_1(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNaN1_1Response{Result: result}, nil
 }
 
-func (s *HalfServer) IsNormalized(_ context.Context, req *pb.IsNormalizedRequest) (*pb.IsNormalizedResponse, error) {
+func (s *HalfServer) IsNormalized(ctx context.Context, req *pb.IsNormalizedRequest) (*pb.IsNormalizedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4438,12 +4440,12 @@ func (s *HalfServer) IsNormalized(_ context.Context, req *pb.IsNormalizedRequest
 
 	result, err := mgr.IsNormalized(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNormalizedResponse{Result: result}, nil
 }
 
-func (s *HalfServer) Less(_ context.Context, req *pb.LessRequest) (*pb.LessResponse, error) {
+func (s *HalfServer) Less(ctx context.Context, req *pb.LessRequest) (*pb.LessResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4452,12 +4454,12 @@ func (s *HalfServer) Less(_ context.Context, req *pb.LessRequest) (*pb.LessRespo
 
 	result, err := mgr.Less(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LessResponse{Result: result}, nil
 }
 
-func (s *HalfServer) LessEquals(_ context.Context, req *pb.LessEqualsRequest) (*pb.LessEqualsResponse, error) {
+func (s *HalfServer) LessEquals(ctx context.Context, req *pb.LessEqualsRequest) (*pb.LessEqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4466,12 +4468,12 @@ func (s *HalfServer) LessEquals(_ context.Context, req *pb.LessEqualsRequest) (*
 
 	result, err := mgr.LessEquals(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LessEqualsResponse{Result: result}, nil
 }
 
-func (s *HalfServer) Max(_ context.Context, req *pb.MaxRequest) (*pb.MaxResponse, error) {
+func (s *HalfServer) Max(ctx context.Context, req *pb.MaxRequest) (*pb.MaxResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4480,12 +4482,12 @@ func (s *HalfServer) Max(_ context.Context, req *pb.MaxRequest) (*pb.MaxResponse
 
 	result, err := mgr.Max(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MaxResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) Min(_ context.Context, req *pb.MinRequest) (*pb.MinResponse, error) {
+func (s *HalfServer) Min(ctx context.Context, req *pb.MinRequest) (*pb.MinResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4494,12 +4496,12 @@ func (s *HalfServer) Min(_ context.Context, req *pb.MinRequest) (*pb.MinResponse
 
 	result, err := mgr.Min(int16(req.GetArg0()), int16(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MinResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) ParseHalf(_ context.Context, req *pb.ParseHalfRequest) (*pb.ParseHalfResponse, error) {
+func (s *HalfServer) ParseHalf(ctx context.Context, req *pb.ParseHalfRequest) (*pb.ParseHalfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4508,12 +4510,12 @@ func (s *HalfServer) ParseHalf(_ context.Context, req *pb.ParseHalfRequest) (*pb
 
 	result, err := mgr.ParseHalf(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ParseHalfResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) Round(_ context.Context, req *pb.RoundRequest) (*pb.RoundResponse, error) {
+func (s *HalfServer) Round(ctx context.Context, req *pb.RoundRequest) (*pb.RoundResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4522,12 +4524,12 @@ func (s *HalfServer) Round(_ context.Context, req *pb.RoundRequest) (*pb.RoundRe
 
 	result, err := mgr.Round(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RoundResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) ToFloat(_ context.Context, req *pb.ToFloatRequest) (*pb.ToFloatResponse, error) {
+func (s *HalfServer) ToFloat(ctx context.Context, req *pb.ToFloatRequest) (*pb.ToFloatResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4536,12 +4538,12 @@ func (s *HalfServer) ToFloat(_ context.Context, req *pb.ToFloatRequest) (*pb.ToF
 
 	result, err := mgr.ToFloat(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToFloatResponse{Result: result}, nil
 }
 
-func (s *HalfServer) ToHalf(_ context.Context, req *pb.ToHalfRequest) (*pb.ToHalfResponse, error) {
+func (s *HalfServer) ToHalf(ctx context.Context, req *pb.ToHalfRequest) (*pb.ToHalfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4550,12 +4552,12 @@ func (s *HalfServer) ToHalf(_ context.Context, req *pb.ToHalfRequest) (*pb.ToHal
 
 	result, err := mgr.ToHalf(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToHalfResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) ToHexString(_ context.Context, req *pb.ToHexStringRequest) (*pb.ToHexStringResponse, error) {
+func (s *HalfServer) ToHexString(ctx context.Context, req *pb.ToHexStringRequest) (*pb.ToHexStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4564,12 +4566,12 @@ func (s *HalfServer) ToHexString(_ context.Context, req *pb.ToHexStringRequest) 
 
 	result, err := mgr.ToHexString(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToHexStringResponse{Result: result}, nil
 }
 
-func (s *HalfServer) ToString1_1(_ context.Context, req *pb.ToString1_1Request) (*pb.ToString1_1Response, error) {
+func (s *HalfServer) ToString1_1(ctx context.Context, req *pb.ToString1_1Request) (*pb.ToString1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4578,12 +4580,12 @@ func (s *HalfServer) ToString1_1(_ context.Context, req *pb.ToString1_1Request) 
 
 	result, err := mgr.ToString1_1(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToString1_1Response{Result: result}, nil
 }
 
-func (s *HalfServer) Trunc(_ context.Context, req *pb.TruncRequest) (*pb.TruncResponse, error) {
+func (s *HalfServer) Trunc(ctx context.Context, req *pb.TruncRequest) (*pb.TruncResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4592,12 +4594,12 @@ func (s *HalfServer) Trunc(_ context.Context, req *pb.TruncRequest) (*pb.TruncRe
 
 	result, err := mgr.Trunc(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TruncResponse{Result: int32(result)}, nil
 }
 
-func (s *HalfServer) ValueOf1(_ context.Context, req *pb.ValueOf1Request) (*pb.ValueOf1Response, error) {
+func (s *HalfServer) ValueOf1(ctx context.Context, req *pb.ValueOf1Request) (*pb.ValueOf1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4606,21 +4608,21 @@ func (s *HalfServer) ValueOf1(_ context.Context, req *pb.ValueOf1Request) (*pb.V
 
 	result, err := mgr.ValueOf1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValueOf1Response{Result: handle}, nil
 }
 
-func (s *HalfServer) ValueOf1_1(_ context.Context, req *pb.ValueOf1_1Request) (*pb.ValueOf1_1Response, error) {
+func (s *HalfServer) ValueOf1_1(ctx context.Context, req *pb.ValueOf1_1Request) (*pb.ValueOf1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4629,21 +4631,21 @@ func (s *HalfServer) ValueOf1_1(_ context.Context, req *pb.ValueOf1_1Request) (*
 
 	result, err := mgr.ValueOf1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValueOf1_1Response{Result: handle}, nil
 }
 
-func (s *HalfServer) ValueOf1_2(_ context.Context, req *pb.ValueOf1_2Request) (*pb.ValueOf1_2Response, error) {
+func (s *HalfServer) ValueOf1_2(ctx context.Context, req *pb.ValueOf1_2Request) (*pb.ValueOf1_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4652,15 +4654,15 @@ func (s *HalfServer) ValueOf1_2(_ context.Context, req *pb.ValueOf1_2Request) (*
 
 	result, err := mgr.ValueOf1_2(int16(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValueOf1_2Response{Result: handle}, nil
@@ -4673,22 +4675,22 @@ type LogPrinterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *LogPrinterServer) NewLogPrinter(_ context.Context, req *pb.NewLogPrinterRequest) (*pb.NewLogPrinterResponse, error) {
+func (s *LogPrinterServer) NewLogPrinter(ctx context.Context, req *pb.NewLogPrinterRequest) (*pb.NewLogPrinterResponse, error) {
 	obj, err := jnipkg3.NewLogPrinter(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewLogPrinterResponse{Result: handle}, nil
 }
 
-func (s *LogPrinterServer) Println(_ context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
+func (s *LogPrinterServer) Println(ctx context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4696,7 +4698,7 @@ func (s *LogPrinterServer) Println(_ context.Context, req *pb.PrintlnRequest) (*
 	mgr := &jnipkg3.LogPrinter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Println(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
 }
@@ -4708,22 +4710,22 @@ type PrintWriterPrinterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PrintWriterPrinterServer) NewPrintWriterPrinter(_ context.Context, req *pb.NewPrintWriterPrinterRequest) (*pb.NewPrintWriterPrinterResponse, error) {
+func (s *PrintWriterPrinterServer) NewPrintWriterPrinter(ctx context.Context, req *pb.NewPrintWriterPrinterRequest) (*pb.NewPrintWriterPrinterResponse, error) {
 	obj, err := jnipkg3.NewPrintWriterPrinter(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPrintWriterPrinterResponse{Result: handle}, nil
 }
 
-func (s *PrintWriterPrinterServer) Println(_ context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
+func (s *PrintWriterPrinterServer) Println(ctx context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4731,7 +4733,7 @@ func (s *PrintWriterPrinterServer) Println(_ context.Context, req *pb.PrintlnReq
 	mgr := &jnipkg3.PrintWriterPrinter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Println(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
 }
@@ -4743,22 +4745,22 @@ type TimingLoggerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *TimingLoggerServer) NewTimingLogger(_ context.Context, req *pb.NewTimingLoggerRequest) (*pb.NewTimingLoggerResponse, error) {
+func (s *TimingLoggerServer) NewTimingLogger(ctx context.Context, req *pb.NewTimingLoggerRequest) (*pb.NewTimingLoggerResponse, error) {
 	obj, err := jnipkg3.NewTimingLogger(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewTimingLoggerResponse{Result: handle}, nil
 }
 
-func (s *TimingLoggerServer) AddSplit(_ context.Context, req *pb.AddSplitRequest) (*pb.AddSplitResponse, error) {
+func (s *TimingLoggerServer) AddSplit(ctx context.Context, req *pb.AddSplitRequest) (*pb.AddSplitResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4766,12 +4768,12 @@ func (s *TimingLoggerServer) AddSplit(_ context.Context, req *pb.AddSplitRequest
 	mgr := &jnipkg3.TimingLogger{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddSplit(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSplitResponse{}, nil
 }
 
-func (s *TimingLoggerServer) DumpToLog(_ context.Context, req *pb.DumpToLogRequest) (*pb.DumpToLogResponse, error) {
+func (s *TimingLoggerServer) DumpToLog(ctx context.Context, req *pb.DumpToLogRequest) (*pb.DumpToLogResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4779,12 +4781,12 @@ func (s *TimingLoggerServer) DumpToLog(_ context.Context, req *pb.DumpToLogReque
 	mgr := &jnipkg3.TimingLogger{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.DumpToLog(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpToLogResponse{}, nil
 }
 
-func (s *TimingLoggerServer) Reset0(_ context.Context, req *pb.Reset0Request) (*pb.Reset0Response, error) {
+func (s *TimingLoggerServer) Reset0(ctx context.Context, req *pb.Reset0Request) (*pb.Reset0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4792,12 +4794,12 @@ func (s *TimingLoggerServer) Reset0(_ context.Context, req *pb.Reset0Request) (*
 	mgr := &jnipkg3.TimingLogger{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset0(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Reset0Response{}, nil
 }
 
-func (s *TimingLoggerServer) Reset2_1(_ context.Context, req *pb.Reset2_1Request) (*pb.Reset2_1Response, error) {
+func (s *TimingLoggerServer) Reset2_1(ctx context.Context, req *pb.Reset2_1Request) (*pb.Reset2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4805,7 +4807,7 @@ func (s *TimingLoggerServer) Reset2_1(_ context.Context, req *pb.Reset2_1Request
 	mgr := &jnipkg3.TimingLogger{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset2_1(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Reset2_1Response{}, nil
 }
@@ -4817,22 +4819,22 @@ type JsonReaderServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *JsonReaderServer) NewJsonReader(_ context.Context, req *pb.NewJsonReaderRequest) (*pb.NewJsonReaderResponse, error) {
+func (s *JsonReaderServer) NewJsonReader(ctx context.Context, req *pb.NewJsonReaderRequest) (*pb.NewJsonReaderResponse, error) {
 	obj, err := jnipkg3.NewJsonReader(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewJsonReaderResponse{Result: handle}, nil
 }
 
-func (s *JsonReaderServer) BeginArray(_ context.Context, req *pb.BeginArrayRequest) (*pb.BeginArrayResponse, error) {
+func (s *JsonReaderServer) BeginArray(ctx context.Context, req *pb.BeginArrayRequest) (*pb.BeginArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4840,12 +4842,12 @@ func (s *JsonReaderServer) BeginArray(_ context.Context, req *pb.BeginArrayReque
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.BeginArray(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BeginArrayResponse{}, nil
 }
 
-func (s *JsonReaderServer) BeginObject(_ context.Context, req *pb.BeginObjectRequest) (*pb.BeginObjectResponse, error) {
+func (s *JsonReaderServer) BeginObject(ctx context.Context, req *pb.BeginObjectRequest) (*pb.BeginObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4853,12 +4855,12 @@ func (s *JsonReaderServer) BeginObject(_ context.Context, req *pb.BeginObjectReq
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.BeginObject(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BeginObjectResponse{}, nil
 }
 
-func (s *JsonReaderServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *JsonReaderServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4866,12 +4868,12 @@ func (s *JsonReaderServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.C
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *JsonReaderServer) EndArray(_ context.Context, req *pb.EndArrayRequest) (*pb.EndArrayResponse, error) {
+func (s *JsonReaderServer) EndArray(ctx context.Context, req *pb.EndArrayRequest) (*pb.EndArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4879,12 +4881,12 @@ func (s *JsonReaderServer) EndArray(_ context.Context, req *pb.EndArrayRequest) 
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EndArray(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EndArrayResponse{}, nil
 }
 
-func (s *JsonReaderServer) EndObject(_ context.Context, req *pb.EndObjectRequest) (*pb.EndObjectResponse, error) {
+func (s *JsonReaderServer) EndObject(ctx context.Context, req *pb.EndObjectRequest) (*pb.EndObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4892,12 +4894,12 @@ func (s *JsonReaderServer) EndObject(_ context.Context, req *pb.EndObjectRequest
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EndObject(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EndObjectResponse{}, nil
 }
 
-func (s *JsonReaderServer) HasNext(_ context.Context, req *pb.HasNextRequest) (*pb.HasNextResponse, error) {
+func (s *JsonReaderServer) HasNext(ctx context.Context, req *pb.HasNextRequest) (*pb.HasNextResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4906,12 +4908,12 @@ func (s *JsonReaderServer) HasNext(_ context.Context, req *pb.HasNextRequest) (*
 
 	result, err := mgr.HasNext()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasNextResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) IsLenient(_ context.Context, req *pb.JsonReaderIsLenientRequest) (*pb.IsLenientResponse, error) {
+func (s *JsonReaderServer) IsLenient(ctx context.Context, req *pb.JsonReaderIsLenientRequest) (*pb.IsLenientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4920,12 +4922,12 @@ func (s *JsonReaderServer) IsLenient(_ context.Context, req *pb.JsonReaderIsLeni
 
 	result, err := mgr.IsLenient()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLenientResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) NextBoolean(_ context.Context, req *pb.NextBooleanRequest) (*pb.NextBooleanResponse, error) {
+func (s *JsonReaderServer) NextBoolean(ctx context.Context, req *pb.NextBooleanRequest) (*pb.NextBooleanResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4934,12 +4936,12 @@ func (s *JsonReaderServer) NextBoolean(_ context.Context, req *pb.NextBooleanReq
 
 	result, err := mgr.NextBoolean()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextBooleanResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) NextDouble(_ context.Context, req *pb.NextDoubleRequest) (*pb.NextDoubleResponse, error) {
+func (s *JsonReaderServer) NextDouble(ctx context.Context, req *pb.NextDoubleRequest) (*pb.NextDoubleResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4948,12 +4950,12 @@ func (s *JsonReaderServer) NextDouble(_ context.Context, req *pb.NextDoubleReque
 
 	result, err := mgr.NextDouble()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextDoubleResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) NextInt(_ context.Context, req *pb.NextIntRequest) (*pb.NextIntResponse, error) {
+func (s *JsonReaderServer) NextInt(ctx context.Context, req *pb.NextIntRequest) (*pb.NextIntResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4962,12 +4964,12 @@ func (s *JsonReaderServer) NextInt(_ context.Context, req *pb.NextIntRequest) (*
 
 	result, err := mgr.NextInt()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextIntResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) NextLong(_ context.Context, req *pb.NextLongRequest) (*pb.NextLongResponse, error) {
+func (s *JsonReaderServer) NextLong(ctx context.Context, req *pb.NextLongRequest) (*pb.NextLongResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4976,12 +4978,12 @@ func (s *JsonReaderServer) NextLong(_ context.Context, req *pb.NextLongRequest) 
 
 	result, err := mgr.NextLong()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextLongResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) NextName(_ context.Context, req *pb.NextNameRequest) (*pb.NextNameResponse, error) {
+func (s *JsonReaderServer) NextName(ctx context.Context, req *pb.NextNameRequest) (*pb.NextNameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -4990,12 +4992,12 @@ func (s *JsonReaderServer) NextName(_ context.Context, req *pb.NextNameRequest) 
 
 	result, err := mgr.NextName()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextNameResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) NextNull(_ context.Context, req *pb.NextNullRequest) (*pb.NextNullResponse, error) {
+func (s *JsonReaderServer) NextNull(ctx context.Context, req *pb.NextNullRequest) (*pb.NextNullResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5003,12 +5005,12 @@ func (s *JsonReaderServer) NextNull(_ context.Context, req *pb.NextNullRequest) 
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NextNull(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextNullResponse{}, nil
 }
 
-func (s *JsonReaderServer) NextString(_ context.Context, req *pb.NextStringRequest) (*pb.NextStringResponse, error) {
+func (s *JsonReaderServer) NextString(ctx context.Context, req *pb.NextStringRequest) (*pb.NextStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5017,12 +5019,12 @@ func (s *JsonReaderServer) NextString(_ context.Context, req *pb.NextStringReque
 
 	result, err := mgr.NextString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextStringResponse{Result: result}, nil
 }
 
-func (s *JsonReaderServer) Peek(_ context.Context, req *pb.PeekRequest) (*pb.PeekResponse, error) {
+func (s *JsonReaderServer) Peek(ctx context.Context, req *pb.PeekRequest) (*pb.PeekResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5031,21 +5033,21 @@ func (s *JsonReaderServer) Peek(_ context.Context, req *pb.PeekRequest) (*pb.Pee
 
 	result, err := mgr.Peek()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.PeekResponse{Result: handle}, nil
 }
 
-func (s *JsonReaderServer) SetLenient(_ context.Context, req *pb.JsonReaderSetLenientRequest) (*pb.SetLenientResponse, error) {
+func (s *JsonReaderServer) SetLenient(ctx context.Context, req *pb.JsonReaderSetLenientRequest) (*pb.SetLenientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5053,12 +5055,12 @@ func (s *JsonReaderServer) SetLenient(_ context.Context, req *pb.JsonReaderSetLe
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLenient(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLenientResponse{}, nil
 }
 
-func (s *JsonReaderServer) SkipValue(_ context.Context, req *pb.SkipValueRequest) (*pb.SkipValueResponse, error) {
+func (s *JsonReaderServer) SkipValue(ctx context.Context, req *pb.SkipValueRequest) (*pb.SkipValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5066,12 +5068,12 @@ func (s *JsonReaderServer) SkipValue(_ context.Context, req *pb.SkipValueRequest
 	mgr := &jnipkg3.JsonReader{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SkipValue(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SkipValueResponse{}, nil
 }
 
-func (s *JsonReaderServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *JsonReaderServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5080,7 +5082,7 @@ func (s *JsonReaderServer) ToString(_ context.Context, req *pb.ToStringRequest) 
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -5092,22 +5094,22 @@ type SparseLongArrayServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SparseLongArrayServer) NewSparseLongArray(_ context.Context, req *pb.NewSparseLongArrayRequest) (*pb.NewSparseLongArrayResponse, error) {
+func (s *SparseLongArrayServer) NewSparseLongArray(ctx context.Context, req *pb.NewSparseLongArrayRequest) (*pb.NewSparseLongArrayResponse, error) {
 	obj, err := jnipkg3.NewSparseLongArray(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSparseLongArrayResponse{Result: handle}, nil
 }
 
-func (s *SparseLongArrayServer) Append(_ context.Context, req *pb.SparseLongArrayAppendRequest) (*pb.AppendResponse, error) {
+func (s *SparseLongArrayServer) Append(ctx context.Context, req *pb.SparseLongArrayAppendRequest) (*pb.AppendResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5115,12 +5117,12 @@ func (s *SparseLongArrayServer) Append(_ context.Context, req *pb.SparseLongArra
 	mgr := &jnipkg3.SparseLongArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Append(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendResponse{}, nil
 }
 
-func (s *SparseLongArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *SparseLongArrayServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5128,12 +5130,12 @@ func (s *SparseLongArrayServer) Clear(_ context.Context, req *pb.SparseBooleanAr
 	mgr := &jnipkg3.SparseLongArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *SparseLongArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
+func (s *SparseLongArrayServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5142,21 +5144,21 @@ func (s *SparseLongArrayServer) Clone0(_ context.Context, req *pb.Clone0Request)
 
 	result, err := mgr.Clone0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0Response{Result: handle}, nil
 }
 
-func (s *SparseLongArrayServer) Delete(_ context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
+func (s *SparseLongArrayServer) Delete(ctx context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5164,12 +5166,12 @@ func (s *SparseLongArrayServer) Delete(_ context.Context, req *pb.DeleteRequest)
 	mgr := &jnipkg3.SparseLongArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Delete(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{}, nil
 }
 
-func (s *SparseLongArrayServer) Get1(_ context.Context, req *pb.Get1Request) (*pb.SparseLongArrayGet1Response, error) {
+func (s *SparseLongArrayServer) Get1(ctx context.Context, req *pb.Get1Request) (*pb.SparseLongArrayGet1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5178,12 +5180,12 @@ func (s *SparseLongArrayServer) Get1(_ context.Context, req *pb.Get1Request) (*p
 
 	result, err := mgr.Get1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseLongArrayGet1Response{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) Get2_1(_ context.Context, req *pb.SparseLongArrayGet2_1Request) (*pb.SparseLongArrayGet2_1Response, error) {
+func (s *SparseLongArrayServer) Get2_1(ctx context.Context, req *pb.SparseLongArrayGet2_1Request) (*pb.SparseLongArrayGet2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5192,12 +5194,12 @@ func (s *SparseLongArrayServer) Get2_1(_ context.Context, req *pb.SparseLongArra
 
 	result, err := mgr.Get2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseLongArrayGet2_1Response{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
+func (s *SparseLongArrayServer) IndexOfKey(ctx context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5206,12 +5208,12 @@ func (s *SparseLongArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKey
 
 	result, err := mgr.IndexOfKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfKeyResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) IndexOfValue(_ context.Context, req *pb.SparseLongArrayIndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
+func (s *SparseLongArrayServer) IndexOfValue(ctx context.Context, req *pb.SparseLongArrayIndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5220,12 +5222,12 @@ func (s *SparseLongArrayServer) IndexOfValue(_ context.Context, req *pb.SparseLo
 
 	result, err := mgr.IndexOfValue(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfValueResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
+func (s *SparseLongArrayServer) KeyAt(ctx context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5234,12 +5236,12 @@ func (s *SparseLongArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (
 
 	result, err := mgr.KeyAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.KeyAtResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) Put(_ context.Context, req *pb.SparseLongArrayPutRequest) (*pb.PutResponse, error) {
+func (s *SparseLongArrayServer) Put(ctx context.Context, req *pb.SparseLongArrayPutRequest) (*pb.PutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5247,12 +5249,12 @@ func (s *SparseLongArrayServer) Put(_ context.Context, req *pb.SparseLongArrayPu
 	mgr := &jnipkg3.SparseLongArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Put(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutResponse{}, nil
 }
 
-func (s *SparseLongArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
+func (s *SparseLongArrayServer) RemoveAt(ctx context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5260,12 +5262,12 @@ func (s *SparseLongArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequ
 	mgr := &jnipkg3.SparseLongArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAt(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAtResponse{}, nil
 }
 
-func (s *SparseLongArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *SparseLongArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5274,12 +5276,12 @@ func (s *SparseLongArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*p
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseLongArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5288,12 +5290,12 @@ func (s *SparseLongArrayServer) ToString(_ context.Context, req *pb.ToStringRequ
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) ValueAt(_ context.Context, req *pb.ValueAtRequest) (*pb.SparseLongArrayValueAtResponse, error) {
+func (s *SparseLongArrayServer) ValueAt(ctx context.Context, req *pb.ValueAtRequest) (*pb.SparseLongArrayValueAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5302,12 +5304,12 @@ func (s *SparseLongArrayServer) ValueAt(_ context.Context, req *pb.ValueAtReques
 
 	result, err := mgr.ValueAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseLongArrayValueAtResponse{Result: result}, nil
 }
 
-func (s *SparseLongArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
+func (s *SparseLongArrayServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5316,15 +5318,15 @@ func (s *SparseLongArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Requ
 
 	result, err := mgr.Clone0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil
@@ -5337,22 +5339,22 @@ type EventLogTagsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *EventLogTagsServer) NewEventLogTags(_ context.Context, req *pb.NewEventLogTagsRequest) (*pb.NewEventLogTagsResponse, error) {
+func (s *EventLogTagsServer) NewEventLogTags(ctx context.Context, req *pb.NewEventLogTagsRequest) (*pb.NewEventLogTagsResponse, error) {
 	obj, err := jnipkg3.NewEventLogTags(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewEventLogTagsResponse{Result: handle}, nil
 }
 
-func (s *EventLogTagsServer) Get1(_ context.Context, req *pb.Get1Request) (*pb.EventLogTagsGet1Response, error) {
+func (s *EventLogTagsServer) Get1(ctx context.Context, req *pb.Get1Request) (*pb.EventLogTagsGet1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5361,21 +5363,21 @@ func (s *EventLogTagsServer) Get1(_ context.Context, req *pb.Get1Request) (*pb.E
 
 	result, err := mgr.Get1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.EventLogTagsGet1Response{Result: handle}, nil
 }
 
-func (s *EventLogTagsServer) Get1_1(_ context.Context, req *pb.Get1_1Request) (*pb.Get1_1Response, error) {
+func (s *EventLogTagsServer) Get1_1(ctx context.Context, req *pb.Get1_1Request) (*pb.Get1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5384,15 +5386,15 @@ func (s *EventLogTagsServer) Get1_1(_ context.Context, req *pb.Get1_1Request) (*
 
 	result, err := mgr.Get1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Get1_1Response{Result: handle}, nil
@@ -5405,22 +5407,22 @@ type SizeFServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SizeFServer) NewSizeF(_ context.Context, req *pb.NewSizeFRequest) (*pb.NewSizeFResponse, error) {
+func (s *SizeFServer) NewSizeF(ctx context.Context, req *pb.NewSizeFRequest) (*pb.NewSizeFResponse, error) {
 	obj, err := jnipkg3.NewSizeF(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSizeFResponse{Result: handle}, nil
 }
 
-func (s *SizeFServer) DescribeContents(_ context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *SizeFServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5429,12 +5431,12 @@ func (s *SizeFServer) DescribeContents(_ context.Context, req *pb.DescribeConten
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SizeFServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5443,12 +5445,12 @@ func (s *SizeFServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEquals
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) GetHeight(_ context.Context, req *pb.SizeFGetHeightRequest) (*pb.SizeFGetHeightResponse, error) {
+func (s *SizeFServer) GetHeight(ctx context.Context, req *pb.SizeFGetHeightRequest) (*pb.SizeFGetHeightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5457,12 +5459,12 @@ func (s *SizeFServer) GetHeight(_ context.Context, req *pb.SizeFGetHeightRequest
 
 	result, err := mgr.GetHeight()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeFGetHeightResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) GetWidth(_ context.Context, req *pb.SizeFGetWidthRequest) (*pb.SizeFGetWidthResponse, error) {
+func (s *SizeFServer) GetWidth(ctx context.Context, req *pb.SizeFGetWidthRequest) (*pb.SizeFGetWidthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5471,12 +5473,12 @@ func (s *SizeFServer) GetWidth(_ context.Context, req *pb.SizeFGetWidthRequest) 
 
 	result, err := mgr.GetWidth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeFGetWidthResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *SizeFServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5485,12 +5487,12 @@ func (s *SizeFServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHash
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SizeFServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5499,12 +5501,12 @@ func (s *SizeFServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SizeFServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *SizeFServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5512,12 +5514,12 @@ func (s *SizeFServer) WriteToParcel(_ context.Context, req *pb.WriteToParcelRequ
 	mgr := &jnipkg3.SizeF{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
-func (s *SizeFServer) ParseSizeF(_ context.Context, req *pb.ParseSizeFRequest) (*pb.ParseSizeFResponse, error) {
+func (s *SizeFServer) ParseSizeF(ctx context.Context, req *pb.ParseSizeFRequest) (*pb.ParseSizeFResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5526,15 +5528,15 @@ func (s *SizeFServer) ParseSizeF(_ context.Context, req *pb.ParseSizeFRequest) (
 
 	result, err := mgr.ParseSizeF(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ParseSizeFResponse{Result: handle}, nil
@@ -5547,22 +5549,22 @@ type SparseArrayServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SparseArrayServer) NewSparseArray(_ context.Context, req *pb.NewSparseArrayRequest) (*pb.NewSparseArrayResponse, error) {
+func (s *SparseArrayServer) NewSparseArray(ctx context.Context, req *pb.NewSparseArrayRequest) (*pb.NewSparseArrayResponse, error) {
 	obj, err := jnipkg3.NewSparseArray(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSparseArrayResponse{Result: handle}, nil
 }
 
-func (s *SparseArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *SparseArrayServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5570,12 +5572,12 @@ func (s *SparseArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArrayC
 	mgr := &jnipkg3.SparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *SparseArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
+func (s *SparseArrayServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5584,21 +5586,21 @@ func (s *SparseArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) (*p
 
 	result, err := mgr.Clone0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0Response{Result: handle}, nil
 }
 
-func (s *SparseArrayServer) Contains(_ context.Context, req *pb.ContainsRequest) (*pb.ContainsResponse, error) {
+func (s *SparseArrayServer) Contains(ctx context.Context, req *pb.ContainsRequest) (*pb.ContainsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5607,12 +5609,12 @@ func (s *SparseArrayServer) Contains(_ context.Context, req *pb.ContainsRequest)
 
 	result, err := mgr.Contains(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContainsResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) ContentHashCode(_ context.Context, req *pb.ContentHashCodeRequest) (*pb.ContentHashCodeResponse, error) {
+func (s *SparseArrayServer) ContentHashCode(ctx context.Context, req *pb.ContentHashCodeRequest) (*pb.ContentHashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5621,12 +5623,12 @@ func (s *SparseArrayServer) ContentHashCode(_ context.Context, req *pb.ContentHa
 
 	result, err := mgr.ContentHashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContentHashCodeResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) Delete(_ context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
+func (s *SparseArrayServer) Delete(ctx context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5634,12 +5636,12 @@ func (s *SparseArrayServer) Delete(_ context.Context, req *pb.DeleteRequest) (*p
 	mgr := &jnipkg3.SparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Delete(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{}, nil
 }
 
-func (s *SparseArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
+func (s *SparseArrayServer) IndexOfKey(ctx context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5648,12 +5650,12 @@ func (s *SparseArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKeyRequ
 
 	result, err := mgr.IndexOfKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfKeyResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
+func (s *SparseArrayServer) KeyAt(ctx context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5662,12 +5664,12 @@ func (s *SparseArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*pb.
 
 	result, err := mgr.KeyAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.KeyAtResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) Remove(_ context.Context, req *pb.RemoveRequest) (*pb.RemoveResponse, error) {
+func (s *SparseArrayServer) Remove(ctx context.Context, req *pb.RemoveRequest) (*pb.RemoveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5675,12 +5677,12 @@ func (s *SparseArrayServer) Remove(_ context.Context, req *pb.RemoveRequest) (*p
 	mgr := &jnipkg3.SparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Remove(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveResponse{}, nil
 }
 
-func (s *SparseArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
+func (s *SparseArrayServer) RemoveAt(ctx context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5688,12 +5690,12 @@ func (s *SparseArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequest)
 	mgr := &jnipkg3.SparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAt(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAtResponse{}, nil
 }
 
-func (s *SparseArrayServer) RemoveAtRange(_ context.Context, req *pb.RemoveAtRangeRequest) (*pb.RemoveAtRangeResponse, error) {
+func (s *SparseArrayServer) RemoveAtRange(ctx context.Context, req *pb.RemoveAtRangeRequest) (*pb.RemoveAtRangeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5701,12 +5703,12 @@ func (s *SparseArrayServer) RemoveAtRange(_ context.Context, req *pb.RemoveAtRan
 	mgr := &jnipkg3.SparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAtRange(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAtRangeResponse{}, nil
 }
 
-func (s *SparseArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *SparseArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5715,12 +5717,12 @@ func (s *SparseArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.Si
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5729,12 +5731,12 @@ func (s *SparseArrayServer) ToString(_ context.Context, req *pb.ToStringRequest)
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SparseArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
+func (s *SparseArrayServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5743,15 +5745,15 @@ func (s *SparseArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request)
 
 	result, err := mgr.Clone0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil
@@ -5764,22 +5766,22 @@ type ArraySetServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ArraySetServer) NewArraySet(_ context.Context, req *pb.NewArraySetRequest) (*pb.NewArraySetResponse, error) {
+func (s *ArraySetServer) NewArraySet(ctx context.Context, req *pb.NewArraySetRequest) (*pb.NewArraySetResponse, error) {
 	obj, err := jnipkg3.NewArraySet(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewArraySetResponse{Result: handle}, nil
 }
 
-func (s *ArraySetServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *ArraySetServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5787,12 +5789,12 @@ func (s *ArraySetServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClea
 	mgr := &jnipkg3.ArraySet{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *ArraySetServer) Contains(_ context.Context, req *pb.ArraySetContainsRequest) (*pb.ContainsResponse, error) {
+func (s *ArraySetServer) Contains(ctx context.Context, req *pb.ArraySetContainsRequest) (*pb.ContainsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5801,12 +5803,12 @@ func (s *ArraySetServer) Contains(_ context.Context, req *pb.ArraySetContainsReq
 
 	result, err := mgr.Contains(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContainsResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) EnsureCapacity(_ context.Context, req *pb.EnsureCapacityRequest) (*pb.EnsureCapacityResponse, error) {
+func (s *ArraySetServer) EnsureCapacity(ctx context.Context, req *pb.EnsureCapacityRequest) (*pb.EnsureCapacityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5814,12 +5816,12 @@ func (s *ArraySetServer) EnsureCapacity(_ context.Context, req *pb.EnsureCapacit
 	mgr := &jnipkg3.ArraySet{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EnsureCapacity(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnsureCapacityResponse{}, nil
 }
 
-func (s *ArraySetServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *ArraySetServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5828,12 +5830,12 @@ func (s *ArraySetServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqu
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *ArraySetServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5842,12 +5844,12 @@ func (s *ArraySetServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayH
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) IndexOf(_ context.Context, req *pb.IndexOfRequest) (*pb.IndexOfResponse, error) {
+func (s *ArraySetServer) IndexOf(ctx context.Context, req *pb.IndexOfRequest) (*pb.IndexOfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5856,12 +5858,12 @@ func (s *ArraySetServer) IndexOf(_ context.Context, req *pb.IndexOfRequest) (*pb
 
 	result, err := mgr.IndexOf(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) IsEmpty(_ context.Context, req *pb.IsEmptyRequest) (*pb.IsEmptyResponse, error) {
+func (s *ArraySetServer) IsEmpty(ctx context.Context, req *pb.IsEmptyRequest) (*pb.IsEmptyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5870,12 +5872,12 @@ func (s *ArraySetServer) IsEmpty(_ context.Context, req *pb.IsEmptyRequest) (*pb
 
 	result, err := mgr.IsEmpty()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEmptyResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) Iterator(_ context.Context, req *pb.IteratorRequest) (*pb.IteratorResponse, error) {
+func (s *ArraySetServer) Iterator(ctx context.Context, req *pb.IteratorRequest) (*pb.IteratorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5884,21 +5886,21 @@ func (s *ArraySetServer) Iterator(_ context.Context, req *pb.IteratorRequest) (*
 
 	result, err := mgr.Iterator()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.IteratorResponse{Result: handle}, nil
 }
 
-func (s *ArraySetServer) Remove(_ context.Context, req *pb.ArraySetRemoveRequest) (*pb.ArraySetRemoveResponse, error) {
+func (s *ArraySetServer) Remove(ctx context.Context, req *pb.ArraySetRemoveRequest) (*pb.ArraySetRemoveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5907,12 +5909,12 @@ func (s *ArraySetServer) Remove(_ context.Context, req *pb.ArraySetRemoveRequest
 
 	result, err := mgr.Remove(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ArraySetRemoveResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *ArraySetServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5921,12 +5923,12 @@ func (s *ArraySetServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeR
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *ArraySetServer) ToArray(_ context.Context, req *pb.ToArrayRequest) (*pb.ToArrayResponse, error) {
+func (s *ArraySetServer) ToArray(ctx context.Context, req *pb.ToArrayRequest) (*pb.ToArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5935,21 +5937,21 @@ func (s *ArraySetServer) ToArray(_ context.Context, req *pb.ToArrayRequest) (*pb
 
 	result, err := mgr.ToArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ToArrayResponse{Result: handle}, nil
 }
 
-func (s *ArraySetServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ArraySetServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5958,7 +5960,7 @@ func (s *ArraySetServer) ToString(_ context.Context, req *pb.ToStringRequest) (*
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
@@ -5970,22 +5972,22 @@ type SparseIntArrayServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SparseIntArrayServer) NewSparseIntArray(_ context.Context, req *pb.NewSparseIntArrayRequest) (*pb.NewSparseIntArrayResponse, error) {
+func (s *SparseIntArrayServer) NewSparseIntArray(ctx context.Context, req *pb.NewSparseIntArrayRequest) (*pb.NewSparseIntArrayResponse, error) {
 	obj, err := jnipkg3.NewSparseIntArray(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSparseIntArrayResponse{Result: handle}, nil
 }
 
-func (s *SparseIntArrayServer) Append(_ context.Context, req *pb.SparseIntArrayAppendRequest) (*pb.AppendResponse, error) {
+func (s *SparseIntArrayServer) Append(ctx context.Context, req *pb.SparseIntArrayAppendRequest) (*pb.AppendResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -5993,12 +5995,12 @@ func (s *SparseIntArrayServer) Append(_ context.Context, req *pb.SparseIntArrayA
 	mgr := &jnipkg3.SparseIntArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Append(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendResponse{}, nil
 }
 
-func (s *SparseIntArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *SparseIntArrayServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6006,12 +6008,12 @@ func (s *SparseIntArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArr
 	mgr := &jnipkg3.SparseIntArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *SparseIntArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
+func (s *SparseIntArrayServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6020,21 +6022,21 @@ func (s *SparseIntArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) 
 
 	result, err := mgr.Clone0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0Response{Result: handle}, nil
 }
 
-func (s *SparseIntArrayServer) Delete(_ context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
+func (s *SparseIntArrayServer) Delete(ctx context.Context, req *pb.DeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6042,12 +6044,12 @@ func (s *SparseIntArrayServer) Delete(_ context.Context, req *pb.DeleteRequest) 
 	mgr := &jnipkg3.SparseIntArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Delete(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{}, nil
 }
 
-func (s *SparseIntArrayServer) Get1(_ context.Context, req *pb.Get1Request) (*pb.SparseIntArrayGet1Response, error) {
+func (s *SparseIntArrayServer) Get1(ctx context.Context, req *pb.Get1Request) (*pb.SparseIntArrayGet1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6056,12 +6058,12 @@ func (s *SparseIntArrayServer) Get1(_ context.Context, req *pb.Get1Request) (*pb
 
 	result, err := mgr.Get1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseIntArrayGet1Response{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) Get2_1(_ context.Context, req *pb.SparseIntArrayGet2_1Request) (*pb.SparseIntArrayGet2_1Response, error) {
+func (s *SparseIntArrayServer) Get2_1(ctx context.Context, req *pb.SparseIntArrayGet2_1Request) (*pb.SparseIntArrayGet2_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6070,12 +6072,12 @@ func (s *SparseIntArrayServer) Get2_1(_ context.Context, req *pb.SparseIntArrayG
 
 	result, err := mgr.Get2_1(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseIntArrayGet2_1Response{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
+func (s *SparseIntArrayServer) IndexOfKey(ctx context.Context, req *pb.IndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6084,12 +6086,12 @@ func (s *SparseIntArrayServer) IndexOfKey(_ context.Context, req *pb.IndexOfKeyR
 
 	result, err := mgr.IndexOfKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfKeyResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) IndexOfValue(_ context.Context, req *pb.SparseIntArrayIndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
+func (s *SparseIntArrayServer) IndexOfValue(ctx context.Context, req *pb.SparseIntArrayIndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6098,12 +6100,12 @@ func (s *SparseIntArrayServer) IndexOfValue(_ context.Context, req *pb.SparseInt
 
 	result, err := mgr.IndexOfValue(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfValueResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
+func (s *SparseIntArrayServer) KeyAt(ctx context.Context, req *pb.KeyAtRequest) (*pb.KeyAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6112,12 +6114,12 @@ func (s *SparseIntArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*
 
 	result, err := mgr.KeyAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.KeyAtResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) Put(_ context.Context, req *pb.SparseIntArrayPutRequest) (*pb.PutResponse, error) {
+func (s *SparseIntArrayServer) Put(ctx context.Context, req *pb.SparseIntArrayPutRequest) (*pb.PutResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6125,12 +6127,12 @@ func (s *SparseIntArrayServer) Put(_ context.Context, req *pb.SparseIntArrayPutR
 	mgr := &jnipkg3.SparseIntArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Put(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutResponse{}, nil
 }
 
-func (s *SparseIntArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
+func (s *SparseIntArrayServer) RemoveAt(ctx context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6138,12 +6140,12 @@ func (s *SparseIntArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtReque
 	mgr := &jnipkg3.SparseIntArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAt(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAtResponse{}, nil
 }
 
-func (s *SparseIntArrayServer) SetValueAt(_ context.Context, req *pb.SparseIntArraySetValueAtRequest) (*pb.SetValueAtResponse, error) {
+func (s *SparseIntArrayServer) SetValueAt(ctx context.Context, req *pb.SparseIntArraySetValueAtRequest) (*pb.SetValueAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6151,12 +6153,12 @@ func (s *SparseIntArrayServer) SetValueAt(_ context.Context, req *pb.SparseIntAr
 	mgr := &jnipkg3.SparseIntArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetValueAt(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetValueAtResponse{}, nil
 }
 
-func (s *SparseIntArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *SparseIntArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6165,12 +6167,12 @@ func (s *SparseIntArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SparseIntArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6179,12 +6181,12 @@ func (s *SparseIntArrayServer) ToString(_ context.Context, req *pb.ToStringReque
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) ValueAt(_ context.Context, req *pb.ValueAtRequest) (*pb.SparseIntArrayValueAtResponse, error) {
+func (s *SparseIntArrayServer) ValueAt(ctx context.Context, req *pb.ValueAtRequest) (*pb.SparseIntArrayValueAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6193,12 +6195,12 @@ func (s *SparseIntArrayServer) ValueAt(_ context.Context, req *pb.ValueAtRequest
 
 	result, err := mgr.ValueAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseIntArrayValueAtResponse{Result: result}, nil
 }
 
-func (s *SparseIntArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
+func (s *SparseIntArrayServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6207,15 +6209,15 @@ func (s *SparseIntArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Reque
 
 	result, err := mgr.Clone0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil
@@ -6228,22 +6230,22 @@ type PrintStreamPrinterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PrintStreamPrinterServer) NewPrintStreamPrinter(_ context.Context, req *pb.NewPrintStreamPrinterRequest) (*pb.NewPrintStreamPrinterResponse, error) {
+func (s *PrintStreamPrinterServer) NewPrintStreamPrinter(ctx context.Context, req *pb.NewPrintStreamPrinterRequest) (*pb.NewPrintStreamPrinterResponse, error) {
 	obj, err := jnipkg3.NewPrintStreamPrinter(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPrintStreamPrinterResponse{Result: handle}, nil
 }
 
-func (s *PrintStreamPrinterServer) Println(_ context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
+func (s *PrintStreamPrinterServer) Println(ctx context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6251,7 +6253,7 @@ func (s *PrintStreamPrinterServer) Println(_ context.Context, req *pb.PrintlnReq
 	mgr := &jnipkg3.PrintStreamPrinter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Println(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
 }
@@ -6263,22 +6265,22 @@ type MonthDisplayHelperServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *MonthDisplayHelperServer) NewMonthDisplayHelper(_ context.Context, req *pb.NewMonthDisplayHelperRequest) (*pb.NewMonthDisplayHelperResponse, error) {
+func (s *MonthDisplayHelperServer) NewMonthDisplayHelper(ctx context.Context, req *pb.NewMonthDisplayHelperRequest) (*pb.NewMonthDisplayHelperResponse, error) {
 	obj, err := jnipkg3.NewMonthDisplayHelper(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewMonthDisplayHelperResponse{Result: handle}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetColumnOf(_ context.Context, req *pb.GetColumnOfRequest) (*pb.GetColumnOfResponse, error) {
+func (s *MonthDisplayHelperServer) GetColumnOf(ctx context.Context, req *pb.GetColumnOfRequest) (*pb.GetColumnOfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6287,12 +6289,12 @@ func (s *MonthDisplayHelperServer) GetColumnOf(_ context.Context, req *pb.GetCol
 
 	result, err := mgr.GetColumnOf(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetColumnOfResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetDayAt(_ context.Context, req *pb.GetDayAtRequest) (*pb.GetDayAtResponse, error) {
+func (s *MonthDisplayHelperServer) GetDayAt(ctx context.Context, req *pb.GetDayAtRequest) (*pb.GetDayAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6301,12 +6303,12 @@ func (s *MonthDisplayHelperServer) GetDayAt(_ context.Context, req *pb.GetDayAtR
 
 	result, err := mgr.GetDayAt(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDayAtResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetDigitsForRow(_ context.Context, req *pb.GetDigitsForRowRequest) (*pb.GetDigitsForRowResponse, error) {
+func (s *MonthDisplayHelperServer) GetDigitsForRow(ctx context.Context, req *pb.GetDigitsForRowRequest) (*pb.GetDigitsForRowResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6315,21 +6317,21 @@ func (s *MonthDisplayHelperServer) GetDigitsForRow(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetDigitsForRow(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetDigitsForRowResponse{Result: handle}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetFirstDayOfMonth(_ context.Context, req *pb.GetFirstDayOfMonthRequest) (*pb.GetFirstDayOfMonthResponse, error) {
+func (s *MonthDisplayHelperServer) GetFirstDayOfMonth(ctx context.Context, req *pb.GetFirstDayOfMonthRequest) (*pb.GetFirstDayOfMonthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6338,12 +6340,12 @@ func (s *MonthDisplayHelperServer) GetFirstDayOfMonth(_ context.Context, req *pb
 
 	result, err := mgr.GetFirstDayOfMonth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetFirstDayOfMonthResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetMonth(_ context.Context, req *pb.GetMonthRequest) (*pb.GetMonthResponse, error) {
+func (s *MonthDisplayHelperServer) GetMonth(ctx context.Context, req *pb.GetMonthRequest) (*pb.GetMonthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6352,12 +6354,12 @@ func (s *MonthDisplayHelperServer) GetMonth(_ context.Context, req *pb.GetMonthR
 
 	result, err := mgr.GetMonth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMonthResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetNumberOfDaysInMonth(_ context.Context, req *pb.GetNumberOfDaysInMonthRequest) (*pb.GetNumberOfDaysInMonthResponse, error) {
+func (s *MonthDisplayHelperServer) GetNumberOfDaysInMonth(ctx context.Context, req *pb.GetNumberOfDaysInMonthRequest) (*pb.GetNumberOfDaysInMonthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6366,12 +6368,12 @@ func (s *MonthDisplayHelperServer) GetNumberOfDaysInMonth(_ context.Context, req
 
 	result, err := mgr.GetNumberOfDaysInMonth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNumberOfDaysInMonthResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetOffset(_ context.Context, req *pb.GetOffsetRequest) (*pb.GetOffsetResponse, error) {
+func (s *MonthDisplayHelperServer) GetOffset(ctx context.Context, req *pb.GetOffsetRequest) (*pb.GetOffsetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6380,12 +6382,12 @@ func (s *MonthDisplayHelperServer) GetOffset(_ context.Context, req *pb.GetOffse
 
 	result, err := mgr.GetOffset()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOffsetResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetRowOf(_ context.Context, req *pb.GetRowOfRequest) (*pb.GetRowOfResponse, error) {
+func (s *MonthDisplayHelperServer) GetRowOf(ctx context.Context, req *pb.GetRowOfRequest) (*pb.GetRowOfResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6394,12 +6396,12 @@ func (s *MonthDisplayHelperServer) GetRowOf(_ context.Context, req *pb.GetRowOfR
 
 	result, err := mgr.GetRowOf(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRowOfResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetWeekStartDay(_ context.Context, req *pb.GetWeekStartDayRequest) (*pb.GetWeekStartDayResponse, error) {
+func (s *MonthDisplayHelperServer) GetWeekStartDay(ctx context.Context, req *pb.GetWeekStartDayRequest) (*pb.GetWeekStartDayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6408,12 +6410,12 @@ func (s *MonthDisplayHelperServer) GetWeekStartDay(_ context.Context, req *pb.Ge
 
 	result, err := mgr.GetWeekStartDay()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetWeekStartDayResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) GetYear(_ context.Context, req *pb.GetYearRequest) (*pb.GetYearResponse, error) {
+func (s *MonthDisplayHelperServer) GetYear(ctx context.Context, req *pb.GetYearRequest) (*pb.GetYearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6422,12 +6424,12 @@ func (s *MonthDisplayHelperServer) GetYear(_ context.Context, req *pb.GetYearReq
 
 	result, err := mgr.GetYear()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetYearResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) IsWithinCurrentMonth(_ context.Context, req *pb.IsWithinCurrentMonthRequest) (*pb.IsWithinCurrentMonthResponse, error) {
+func (s *MonthDisplayHelperServer) IsWithinCurrentMonth(ctx context.Context, req *pb.IsWithinCurrentMonthRequest) (*pb.IsWithinCurrentMonthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6436,12 +6438,12 @@ func (s *MonthDisplayHelperServer) IsWithinCurrentMonth(_ context.Context, req *
 
 	result, err := mgr.IsWithinCurrentMonth(req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsWithinCurrentMonthResponse{Result: result}, nil
 }
 
-func (s *MonthDisplayHelperServer) NextMonth(_ context.Context, req *pb.NextMonthRequest) (*pb.NextMonthResponse, error) {
+func (s *MonthDisplayHelperServer) NextMonth(ctx context.Context, req *pb.NextMonthRequest) (*pb.NextMonthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6449,12 +6451,12 @@ func (s *MonthDisplayHelperServer) NextMonth(_ context.Context, req *pb.NextMont
 	mgr := &jnipkg3.MonthDisplayHelper{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.NextMonth(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NextMonthResponse{}, nil
 }
 
-func (s *MonthDisplayHelperServer) PreviousMonth(_ context.Context, req *pb.PreviousMonthRequest) (*pb.PreviousMonthResponse, error) {
+func (s *MonthDisplayHelperServer) PreviousMonth(ctx context.Context, req *pb.PreviousMonthRequest) (*pb.PreviousMonthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6462,7 +6464,7 @@ func (s *MonthDisplayHelperServer) PreviousMonth(_ context.Context, req *pb.Prev
 	mgr := &jnipkg3.MonthDisplayHelper{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.PreviousMonth(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PreviousMonthResponse{}, nil
 }
@@ -6474,22 +6476,22 @@ type RationalServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RationalServer) NewRational(_ context.Context, req *pb.NewRationalRequest) (*pb.NewRationalResponse, error) {
+func (s *RationalServer) NewRational(ctx context.Context, req *pb.NewRationalRequest) (*pb.NewRationalResponse, error) {
 	obj, err := jnipkg3.NewRational(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRationalResponse{Result: handle}, nil
 }
 
-func (s *RationalServer) CompareTo1(_ context.Context, req *pb.HalfCompareTo1Request) (*pb.CompareTo1Response, error) {
+func (s *RationalServer) CompareTo1(ctx context.Context, req *pb.HalfCompareTo1Request) (*pb.CompareTo1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6498,12 +6500,12 @@ func (s *RationalServer) CompareTo1(_ context.Context, req *pb.HalfCompareTo1Req
 
 	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1Response{Result: result}, nil
 }
 
-func (s *RationalServer) DoubleValue(_ context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
+func (s *RationalServer) DoubleValue(ctx context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6512,12 +6514,12 @@ func (s *RationalServer) DoubleValue(_ context.Context, req *pb.DoubleValueReque
 
 	result, err := mgr.DoubleValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DoubleValueResponse{Result: result}, nil
 }
 
-func (s *RationalServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *RationalServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6526,12 +6528,12 @@ func (s *RationalServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqu
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *RationalServer) FloatValue(_ context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
+func (s *RationalServer) FloatValue(ctx context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6540,12 +6542,12 @@ func (s *RationalServer) FloatValue(_ context.Context, req *pb.FloatValueRequest
 
 	result, err := mgr.FloatValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FloatValueResponse{Result: result}, nil
 }
 
-func (s *RationalServer) GetDenominator(_ context.Context, req *pb.GetDenominatorRequest) (*pb.GetDenominatorResponse, error) {
+func (s *RationalServer) GetDenominator(ctx context.Context, req *pb.GetDenominatorRequest) (*pb.GetDenominatorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6554,12 +6556,12 @@ func (s *RationalServer) GetDenominator(_ context.Context, req *pb.GetDenominato
 
 	result, err := mgr.GetDenominator()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetDenominatorResponse{Result: result}, nil
 }
 
-func (s *RationalServer) GetNumerator(_ context.Context, req *pb.GetNumeratorRequest) (*pb.GetNumeratorResponse, error) {
+func (s *RationalServer) GetNumerator(ctx context.Context, req *pb.GetNumeratorRequest) (*pb.GetNumeratorResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6568,12 +6570,12 @@ func (s *RationalServer) GetNumerator(_ context.Context, req *pb.GetNumeratorReq
 
 	result, err := mgr.GetNumerator()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetNumeratorResponse{Result: result}, nil
 }
 
-func (s *RationalServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *RationalServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6582,12 +6584,12 @@ func (s *RationalServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayH
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *RationalServer) IntValue(_ context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
+func (s *RationalServer) IntValue(ctx context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6596,12 +6598,12 @@ func (s *RationalServer) IntValue(_ context.Context, req *pb.IntValueRequest) (*
 
 	result, err := mgr.IntValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IntValueResponse{Result: result}, nil
 }
 
-func (s *RationalServer) IsFinite(_ context.Context, req *pb.IsFiniteRequest) (*pb.IsFiniteResponse, error) {
+func (s *RationalServer) IsFinite(ctx context.Context, req *pb.IsFiniteRequest) (*pb.IsFiniteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6610,12 +6612,12 @@ func (s *RationalServer) IsFinite(_ context.Context, req *pb.IsFiniteRequest) (*
 
 	result, err := mgr.IsFinite()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsFiniteResponse{Result: result}, nil
 }
 
-func (s *RationalServer) IsInfinite(_ context.Context, req *pb.RationalIsInfiniteRequest) (*pb.IsInfiniteResponse, error) {
+func (s *RationalServer) IsInfinite(ctx context.Context, req *pb.RationalIsInfiniteRequest) (*pb.IsInfiniteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6624,12 +6626,12 @@ func (s *RationalServer) IsInfinite(_ context.Context, req *pb.RationalIsInfinit
 
 	result, err := mgr.IsInfinite()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsInfiniteResponse{Result: result}, nil
 }
 
-func (s *RationalServer) IsNaN(_ context.Context, req *pb.IsNaNRequest) (*pb.IsNaNResponse, error) {
+func (s *RationalServer) IsNaN(ctx context.Context, req *pb.IsNaNRequest) (*pb.IsNaNResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6638,12 +6640,12 @@ func (s *RationalServer) IsNaN(_ context.Context, req *pb.IsNaNRequest) (*pb.IsN
 
 	result, err := mgr.IsNaN()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsNaNResponse{Result: result}, nil
 }
 
-func (s *RationalServer) IsZero(_ context.Context, req *pb.IsZeroRequest) (*pb.IsZeroResponse, error) {
+func (s *RationalServer) IsZero(ctx context.Context, req *pb.IsZeroRequest) (*pb.IsZeroResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6652,12 +6654,12 @@ func (s *RationalServer) IsZero(_ context.Context, req *pb.IsZeroRequest) (*pb.I
 
 	result, err := mgr.IsZero()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsZeroResponse{Result: result}, nil
 }
 
-func (s *RationalServer) LongValue(_ context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
+func (s *RationalServer) LongValue(ctx context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6666,12 +6668,12 @@ func (s *RationalServer) LongValue(_ context.Context, req *pb.LongValueRequest) 
 
 	result, err := mgr.LongValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LongValueResponse{Result: result}, nil
 }
 
-func (s *RationalServer) ShortValue(_ context.Context, req *pb.ShortValueRequest) (*pb.ShortValueResponse, error) {
+func (s *RationalServer) ShortValue(ctx context.Context, req *pb.ShortValueRequest) (*pb.ShortValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6680,12 +6682,12 @@ func (s *RationalServer) ShortValue(_ context.Context, req *pb.ShortValueRequest
 
 	result, err := mgr.ShortValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShortValueResponse{Result: int32(result)}, nil
 }
 
-func (s *RationalServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *RationalServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6694,12 +6696,12 @@ func (s *RationalServer) ToString(_ context.Context, req *pb.ToStringRequest) (*
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *RationalServer) CompareTo1_1(_ context.Context, req *pb.HalfCompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
+func (s *RationalServer) CompareTo1_1(ctx context.Context, req *pb.HalfCompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6708,12 +6710,12 @@ func (s *RationalServer) CompareTo1_1(_ context.Context, req *pb.HalfCompareTo1_
 
 	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CompareTo1_1Response{Result: result}, nil
 }
 
-func (s *RationalServer) ParseRational(_ context.Context, req *pb.ParseRationalRequest) (*pb.ParseRationalResponse, error) {
+func (s *RationalServer) ParseRational(ctx context.Context, req *pb.ParseRationalRequest) (*pb.ParseRationalResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6722,15 +6724,15 @@ func (s *RationalServer) ParseRational(_ context.Context, req *pb.ParseRationalR
 
 	result, err := mgr.ParseRational(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ParseRationalResponse{Result: handle}, nil
@@ -6743,22 +6745,22 @@ type JsonWriterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *JsonWriterServer) NewJsonWriter(_ context.Context, req *pb.NewJsonWriterRequest) (*pb.NewJsonWriterResponse, error) {
+func (s *JsonWriterServer) NewJsonWriter(ctx context.Context, req *pb.NewJsonWriterRequest) (*pb.NewJsonWriterResponse, error) {
 	obj, err := jnipkg3.NewJsonWriter(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewJsonWriterResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) BeginArray(_ context.Context, req *pb.BeginArrayRequest) (*pb.JsonWriterBeginArrayResponse, error) {
+func (s *JsonWriterServer) BeginArray(ctx context.Context, req *pb.BeginArrayRequest) (*pb.JsonWriterBeginArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6767,21 +6769,21 @@ func (s *JsonWriterServer) BeginArray(_ context.Context, req *pb.BeginArrayReque
 
 	result, err := mgr.BeginArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.JsonWriterBeginArrayResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) BeginObject(_ context.Context, req *pb.BeginObjectRequest) (*pb.JsonWriterBeginObjectResponse, error) {
+func (s *JsonWriterServer) BeginObject(ctx context.Context, req *pb.BeginObjectRequest) (*pb.JsonWriterBeginObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6790,21 +6792,21 @@ func (s *JsonWriterServer) BeginObject(_ context.Context, req *pb.BeginObjectReq
 
 	result, err := mgr.BeginObject()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.JsonWriterBeginObjectResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *JsonWriterServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6812,12 +6814,12 @@ func (s *JsonWriterServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.C
 	mgr := &jnipkg3.JsonWriter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *JsonWriterServer) EndArray(_ context.Context, req *pb.EndArrayRequest) (*pb.JsonWriterEndArrayResponse, error) {
+func (s *JsonWriterServer) EndArray(ctx context.Context, req *pb.EndArrayRequest) (*pb.JsonWriterEndArrayResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6826,21 +6828,21 @@ func (s *JsonWriterServer) EndArray(_ context.Context, req *pb.EndArrayRequest) 
 
 	result, err := mgr.EndArray()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.JsonWriterEndArrayResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) EndObject(_ context.Context, req *pb.EndObjectRequest) (*pb.JsonWriterEndObjectResponse, error) {
+func (s *JsonWriterServer) EndObject(ctx context.Context, req *pb.EndObjectRequest) (*pb.JsonWriterEndObjectResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6849,21 +6851,21 @@ func (s *JsonWriterServer) EndObject(_ context.Context, req *pb.EndObjectRequest
 
 	result, err := mgr.EndObject()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.JsonWriterEndObjectResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) Flush(_ context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
+func (s *JsonWriterServer) Flush(ctx context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6871,12 +6873,12 @@ func (s *JsonWriterServer) Flush(_ context.Context, req *pb.FlushRequest) (*pb.F
 	mgr := &jnipkg3.JsonWriter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Flush(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FlushResponse{}, nil
 }
 
-func (s *JsonWriterServer) IsLenient(_ context.Context, req *pb.JsonReaderIsLenientRequest) (*pb.IsLenientResponse, error) {
+func (s *JsonWriterServer) IsLenient(ctx context.Context, req *pb.JsonReaderIsLenientRequest) (*pb.IsLenientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6885,12 +6887,12 @@ func (s *JsonWriterServer) IsLenient(_ context.Context, req *pb.JsonReaderIsLeni
 
 	result, err := mgr.IsLenient()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsLenientResponse{Result: result}, nil
 }
 
-func (s *JsonWriterServer) Name(_ context.Context, req *pb.NameRequest) (*pb.NameResponse, error) {
+func (s *JsonWriterServer) Name(ctx context.Context, req *pb.NameRequest) (*pb.NameResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6899,21 +6901,21 @@ func (s *JsonWriterServer) Name(_ context.Context, req *pb.NameRequest) (*pb.Nam
 
 	result, err := mgr.Name(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NameResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) NullValue(_ context.Context, req *pb.NullValueRequest) (*pb.NullValueResponse, error) {
+func (s *JsonWriterServer) NullValue(ctx context.Context, req *pb.NullValueRequest) (*pb.NullValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6922,21 +6924,21 @@ func (s *JsonWriterServer) NullValue(_ context.Context, req *pb.NullValueRequest
 
 	result, err := mgr.NullValue()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.NullValueResponse{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) SetIndent(_ context.Context, req *pb.SetIndentRequest) (*pb.SetIndentResponse, error) {
+func (s *JsonWriterServer) SetIndent(ctx context.Context, req *pb.SetIndentRequest) (*pb.SetIndentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6944,12 +6946,12 @@ func (s *JsonWriterServer) SetIndent(_ context.Context, req *pb.SetIndentRequest
 	mgr := &jnipkg3.JsonWriter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetIndent(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIndentResponse{}, nil
 }
 
-func (s *JsonWriterServer) SetLenient(_ context.Context, req *pb.JsonReaderSetLenientRequest) (*pb.SetLenientResponse, error) {
+func (s *JsonWriterServer) SetLenient(ctx context.Context, req *pb.JsonReaderSetLenientRequest) (*pb.SetLenientResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6957,12 +6959,12 @@ func (s *JsonWriterServer) SetLenient(_ context.Context, req *pb.JsonReaderSetLe
 	mgr := &jnipkg3.JsonWriter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SetLenient(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLenientResponse{}, nil
 }
 
-func (s *JsonWriterServer) Value1(_ context.Context, req *pb.Value1Request) (*pb.Value1Response, error) {
+func (s *JsonWriterServer) Value1(ctx context.Context, req *pb.Value1Request) (*pb.Value1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6971,21 +6973,21 @@ func (s *JsonWriterServer) Value1(_ context.Context, req *pb.Value1Request) (*pb
 
 	result, err := mgr.Value1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Value1Response{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) Value1_1(_ context.Context, req *pb.Value1_1Request) (*pb.Value1_1Response, error) {
+func (s *JsonWriterServer) Value1_1(ctx context.Context, req *pb.Value1_1Request) (*pb.Value1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -6994,21 +6996,21 @@ func (s *JsonWriterServer) Value1_1(_ context.Context, req *pb.Value1_1Request) 
 
 	result, err := mgr.Value1_1(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Value1_1Response{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) Value1_2(_ context.Context, req *pb.Value1_2Request) (*pb.Value1_2Response, error) {
+func (s *JsonWriterServer) Value1_2(ctx context.Context, req *pb.Value1_2Request) (*pb.Value1_2Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7017,21 +7019,21 @@ func (s *JsonWriterServer) Value1_2(_ context.Context, req *pb.Value1_2Request) 
 
 	result, err := mgr.Value1_2(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Value1_2Response{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) Value1_3(_ context.Context, req *pb.Value1_3Request) (*pb.Value1_3Response, error) {
+func (s *JsonWriterServer) Value1_3(ctx context.Context, req *pb.Value1_3Request) (*pb.Value1_3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7040,21 +7042,21 @@ func (s *JsonWriterServer) Value1_3(_ context.Context, req *pb.Value1_3Request) 
 
 	result, err := mgr.Value1_3(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Value1_3Response{Result: handle}, nil
 }
 
-func (s *JsonWriterServer) Value1_4(_ context.Context, req *pb.Value1_4Request) (*pb.Value1_4Response, error) {
+func (s *JsonWriterServer) Value1_4(ctx context.Context, req *pb.Value1_4Request) (*pb.Value1_4Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7063,15 +7065,15 @@ func (s *JsonWriterServer) Value1_4(_ context.Context, req *pb.Value1_4Request) 
 
 	result, err := mgr.Value1_4(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Value1_4Response{Result: handle}, nil
@@ -7084,22 +7086,22 @@ type Base64OutputStreamServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Base64OutputStreamServer) NewBase64OutputStream(_ context.Context, req *pb.NewBase64OutputStreamRequest) (*pb.NewBase64OutputStreamResponse, error) {
+func (s *Base64OutputStreamServer) NewBase64OutputStream(ctx context.Context, req *pb.NewBase64OutputStreamRequest) (*pb.NewBase64OutputStreamResponse, error) {
 	obj, err := jnipkg3.NewBase64OutputStream(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBase64OutputStreamResponse{Result: handle}, nil
 }
 
-func (s *Base64OutputStreamServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *Base64OutputStreamServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7107,12 +7109,12 @@ func (s *Base64OutputStreamServer) Close(_ context.Context, req *pb.CloseRequest
 	mgr := &jnipkg3.Base64OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *Base64OutputStreamServer) Write3(_ context.Context, req *pb.Write3Request) (*pb.Write3Response, error) {
+func (s *Base64OutputStreamServer) Write3(ctx context.Context, req *pb.Write3Request) (*pb.Write3Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7120,12 +7122,12 @@ func (s *Base64OutputStreamServer) Write3(_ context.Context, req *pb.Write3Reque
 	mgr := &jnipkg3.Base64OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write3(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write3Response{}, nil
 }
 
-func (s *Base64OutputStreamServer) Write1_1(_ context.Context, req *pb.Write1_1Request) (*pb.Write1_1Response, error) {
+func (s *Base64OutputStreamServer) Write1_1(ctx context.Context, req *pb.Write1_1Request) (*pb.Write1_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7133,7 +7135,7 @@ func (s *Base64OutputStreamServer) Write1_1(_ context.Context, req *pb.Write1_1R
 	mgr := &jnipkg3.Base64OutputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Write1_1(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Write1_1Response{}, nil
 }
@@ -7145,22 +7147,22 @@ type SizeServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SizeServer) NewSize(_ context.Context, req *pb.NewSizeRequest) (*pb.NewSizeResponse, error) {
+func (s *SizeServer) NewSize(ctx context.Context, req *pb.NewSizeRequest) (*pb.NewSizeResponse, error) {
 	obj, err := jnipkg3.NewSize(s.Ctx.VM, req.GetArg0(), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSizeResponse{Result: handle}, nil
 }
 
-func (s *SizeServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *SizeServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7169,12 +7171,12 @@ func (s *SizeServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsR
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *SizeServer) GetHeight(_ context.Context, req *pb.SizeFGetHeightRequest) (*pb.SizeGetHeightResponse, error) {
+func (s *SizeServer) GetHeight(ctx context.Context, req *pb.SizeFGetHeightRequest) (*pb.SizeGetHeightResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7183,12 +7185,12 @@ func (s *SizeServer) GetHeight(_ context.Context, req *pb.SizeFGetHeightRequest)
 
 	result, err := mgr.GetHeight()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeGetHeightResponse{Result: result}, nil
 }
 
-func (s *SizeServer) GetWidth(_ context.Context, req *pb.SizeFGetWidthRequest) (*pb.SizeGetWidthResponse, error) {
+func (s *SizeServer) GetWidth(ctx context.Context, req *pb.SizeFGetWidthRequest) (*pb.SizeGetWidthResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7197,12 +7199,12 @@ func (s *SizeServer) GetWidth(_ context.Context, req *pb.SizeFGetWidthRequest) (
 
 	result, err := mgr.GetWidth()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeGetWidthResponse{Result: result}, nil
 }
 
-func (s *SizeServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *SizeServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7211,12 +7213,12 @@ func (s *SizeServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashC
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *SizeServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *SizeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7225,12 +7227,12 @@ func (s *SizeServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.T
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *SizeServer) ParseSize(_ context.Context, req *pb.ParseSizeRequest) (*pb.ParseSizeResponse, error) {
+func (s *SizeServer) ParseSize(ctx context.Context, req *pb.ParseSizeRequest) (*pb.ParseSizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7239,15 +7241,15 @@ func (s *SizeServer) ParseSize(_ context.Context, req *pb.ParseSizeRequest) (*pb
 
 	result, err := mgr.ParseSize(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ParseSizeResponse{Result: handle}, nil
@@ -7260,22 +7262,22 @@ type ArrayMapServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ArrayMapServer) NewArrayMap(_ context.Context, req *pb.NewArrayMapRequest) (*pb.NewArrayMapResponse, error) {
+func (s *ArrayMapServer) NewArrayMap(ctx context.Context, req *pb.NewArrayMapRequest) (*pb.NewArrayMapResponse, error) {
 	obj, err := jnipkg3.NewArrayMap(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewArrayMapResponse{Result: handle}, nil
 }
 
-func (s *ArrayMapServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *ArrayMapServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7283,12 +7285,12 @@ func (s *ArrayMapServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClea
 	mgr := &jnipkg3.ArrayMap{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *ArrayMapServer) ContainsKey(_ context.Context, req *pb.ContainsKeyRequest) (*pb.ContainsKeyResponse, error) {
+func (s *ArrayMapServer) ContainsKey(ctx context.Context, req *pb.ContainsKeyRequest) (*pb.ContainsKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7297,12 +7299,12 @@ func (s *ArrayMapServer) ContainsKey(_ context.Context, req *pb.ContainsKeyReque
 
 	result, err := mgr.ContainsKey(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContainsKeyResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) ContainsValue(_ context.Context, req *pb.ContainsValueRequest) (*pb.ContainsValueResponse, error) {
+func (s *ArrayMapServer) ContainsValue(ctx context.Context, req *pb.ContainsValueRequest) (*pb.ContainsValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7311,12 +7313,12 @@ func (s *ArrayMapServer) ContainsValue(_ context.Context, req *pb.ContainsValueR
 
 	result, err := mgr.ContainsValue(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ContainsValueResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) EnsureCapacity(_ context.Context, req *pb.EnsureCapacityRequest) (*pb.EnsureCapacityResponse, error) {
+func (s *ArrayMapServer) EnsureCapacity(ctx context.Context, req *pb.EnsureCapacityRequest) (*pb.EnsureCapacityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7324,12 +7326,12 @@ func (s *ArrayMapServer) EnsureCapacity(_ context.Context, req *pb.EnsureCapacit
 	mgr := &jnipkg3.ArrayMap{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EnsureCapacity(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnsureCapacityResponse{}, nil
 }
 
-func (s *ArrayMapServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *ArrayMapServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7338,12 +7340,12 @@ func (s *ArrayMapServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqu
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *ArrayMapServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7352,12 +7354,12 @@ func (s *ArrayMapServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayH
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) IndexOfKey(_ context.Context, req *pb.ArrayMapIndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
+func (s *ArrayMapServer) IndexOfKey(ctx context.Context, req *pb.ArrayMapIndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7366,12 +7368,12 @@ func (s *ArrayMapServer) IndexOfKey(_ context.Context, req *pb.ArrayMapIndexOfKe
 
 	result, err := mgr.IndexOfKey(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfKeyResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) IndexOfValue(_ context.Context, req *pb.ArrayMapIndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
+func (s *ArrayMapServer) IndexOfValue(ctx context.Context, req *pb.ArrayMapIndexOfValueRequest) (*pb.IndexOfValueResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7380,12 +7382,12 @@ func (s *ArrayMapServer) IndexOfValue(_ context.Context, req *pb.ArrayMapIndexOf
 
 	result, err := mgr.IndexOfValue(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfValueResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) IsEmpty(_ context.Context, req *pb.IsEmptyRequest) (*pb.IsEmptyResponse, error) {
+func (s *ArrayMapServer) IsEmpty(ctx context.Context, req *pb.IsEmptyRequest) (*pb.IsEmptyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7394,12 +7396,12 @@ func (s *ArrayMapServer) IsEmpty(_ context.Context, req *pb.IsEmptyRequest) (*pb
 
 	result, err := mgr.IsEmpty()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsEmptyResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) KeySet(_ context.Context, req *pb.KeySetRequest) (*pb.KeySetResponse, error) {
+func (s *ArrayMapServer) KeySet(ctx context.Context, req *pb.KeySetRequest) (*pb.KeySetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7408,21 +7410,21 @@ func (s *ArrayMapServer) KeySet(_ context.Context, req *pb.KeySetRequest) (*pb.K
 
 	result, err := mgr.KeySet()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.KeySetResponse{Result: handle}, nil
 }
 
-func (s *ArrayMapServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *ArrayMapServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7431,12 +7433,12 @@ func (s *ArrayMapServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeR
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ArrayMapServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7445,12 +7447,12 @@ func (s *ArrayMapServer) ToString(_ context.Context, req *pb.ToStringRequest) (*
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ArrayMapServer) Values(_ context.Context, req *pb.ArrayMapValuesRequest) (*pb.ValuesResponse, error) {
+func (s *ArrayMapServer) Values(ctx context.Context, req *pb.ArrayMapValuesRequest) (*pb.ValuesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7459,15 +7461,15 @@ func (s *ArrayMapServer) Values(_ context.Context, req *pb.ArrayMapValuesRequest
 
 	result, err := mgr.Values()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ValuesResponse{Result: handle}, nil
@@ -7480,22 +7482,22 @@ type LongSparseArrayServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *LongSparseArrayServer) NewLongSparseArray(_ context.Context, req *pb.NewLongSparseArrayRequest) (*pb.NewLongSparseArrayResponse, error) {
+func (s *LongSparseArrayServer) NewLongSparseArray(ctx context.Context, req *pb.NewLongSparseArrayRequest) (*pb.NewLongSparseArrayResponse, error) {
 	obj, err := jnipkg3.NewLongSparseArray(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewLongSparseArrayResponse{Result: handle}, nil
 }
 
-func (s *LongSparseArrayServer) Clear(_ context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
+func (s *LongSparseArrayServer) Clear(ctx context.Context, req *pb.SparseBooleanArrayClearRequest) (*pb.SparseBooleanArrayClearResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7503,12 +7505,12 @@ func (s *LongSparseArrayServer) Clear(_ context.Context, req *pb.SparseBooleanAr
 	mgr := &jnipkg3.LongSparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Clear(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SparseBooleanArrayClearResponse{}, nil
 }
 
-func (s *LongSparseArrayServer) Clone0(_ context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
+func (s *LongSparseArrayServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7517,21 +7519,21 @@ func (s *LongSparseArrayServer) Clone0(_ context.Context, req *pb.Clone0Request)
 
 	result, err := mgr.Clone0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0Response{Result: handle}, nil
 }
 
-func (s *LongSparseArrayServer) Delete(_ context.Context, req *pb.LongSparseArrayDeleteRequest) (*pb.DeleteResponse, error) {
+func (s *LongSparseArrayServer) Delete(ctx context.Context, req *pb.LongSparseArrayDeleteRequest) (*pb.DeleteResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7539,12 +7541,12 @@ func (s *LongSparseArrayServer) Delete(_ context.Context, req *pb.LongSparseArra
 	mgr := &jnipkg3.LongSparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Delete(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteResponse{}, nil
 }
 
-func (s *LongSparseArrayServer) IndexOfKey(_ context.Context, req *pb.LongSparseArrayIndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
+func (s *LongSparseArrayServer) IndexOfKey(ctx context.Context, req *pb.LongSparseArrayIndexOfKeyRequest) (*pb.IndexOfKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7553,12 +7555,12 @@ func (s *LongSparseArrayServer) IndexOfKey(_ context.Context, req *pb.LongSparse
 
 	result, err := mgr.IndexOfKey(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IndexOfKeyResponse{Result: result}, nil
 }
 
-func (s *LongSparseArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (*pb.LongSparseArrayKeyAtResponse, error) {
+func (s *LongSparseArrayServer) KeyAt(ctx context.Context, req *pb.KeyAtRequest) (*pb.LongSparseArrayKeyAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7567,12 +7569,12 @@ func (s *LongSparseArrayServer) KeyAt(_ context.Context, req *pb.KeyAtRequest) (
 
 	result, err := mgr.KeyAt(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LongSparseArrayKeyAtResponse{Result: result}, nil
 }
 
-func (s *LongSparseArrayServer) Remove(_ context.Context, req *pb.LongSparseArrayRemoveRequest) (*pb.RemoveResponse, error) {
+func (s *LongSparseArrayServer) Remove(ctx context.Context, req *pb.LongSparseArrayRemoveRequest) (*pb.RemoveResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7580,12 +7582,12 @@ func (s *LongSparseArrayServer) Remove(_ context.Context, req *pb.LongSparseArra
 	mgr := &jnipkg3.LongSparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Remove(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveResponse{}, nil
 }
 
-func (s *LongSparseArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
+func (s *LongSparseArrayServer) RemoveAt(ctx context.Context, req *pb.RemoveAtRequest) (*pb.RemoveAtResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7593,12 +7595,12 @@ func (s *LongSparseArrayServer) RemoveAt(_ context.Context, req *pb.RemoveAtRequ
 	mgr := &jnipkg3.LongSparseArray{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.RemoveAt(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveAtResponse{}, nil
 }
 
-func (s *LongSparseArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
+func (s *LongSparseArrayServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7607,12 +7609,12 @@ func (s *LongSparseArrayServer) Size(_ context.Context, req *pb.SizeRequest) (*p
 
 	result, err := mgr.Size()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SizeResponse{Result: result}, nil
 }
 
-func (s *LongSparseArrayServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *LongSparseArrayServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7621,12 +7623,12 @@ func (s *LongSparseArrayServer) ToString(_ context.Context, req *pb.ToStringRequ
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *LongSparseArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
+func (s *LongSparseArrayServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7635,15 +7637,15 @@ func (s *LongSparseArrayServer) Clone0_1(_ context.Context, req *pb.Clone0_1Requ
 
 	result, err := mgr.Clone0_1()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.Clone0_1Response{Result: handle}, nil
@@ -7656,22 +7658,22 @@ type Base64InputStreamServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *Base64InputStreamServer) NewBase64InputStream(_ context.Context, req *pb.NewBase64InputStreamRequest) (*pb.NewBase64InputStreamResponse, error) {
+func (s *Base64InputStreamServer) NewBase64InputStream(ctx context.Context, req *pb.NewBase64InputStreamRequest) (*pb.NewBase64InputStreamResponse, error) {
 	obj, err := jnipkg3.NewBase64InputStream(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBase64InputStreamResponse{Result: handle}, nil
 }
 
-func (s *Base64InputStreamServer) Available(_ context.Context, req *pb.AvailableRequest) (*pb.AvailableResponse, error) {
+func (s *Base64InputStreamServer) Available(ctx context.Context, req *pb.AvailableRequest) (*pb.AvailableResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7680,12 +7682,12 @@ func (s *Base64InputStreamServer) Available(_ context.Context, req *pb.Available
 
 	result, err := mgr.Available()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AvailableResponse{Result: result}, nil
 }
 
-func (s *Base64InputStreamServer) Close(_ context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
+func (s *Base64InputStreamServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7693,12 +7695,12 @@ func (s *Base64InputStreamServer) Close(_ context.Context, req *pb.CloseRequest)
 	mgr := &jnipkg3.Base64InputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Close(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CloseResponse{}, nil
 }
 
-func (s *Base64InputStreamServer) Mark(_ context.Context, req *pb.MarkRequest) (*pb.MarkResponse, error) {
+func (s *Base64InputStreamServer) Mark(ctx context.Context, req *pb.MarkRequest) (*pb.MarkResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7706,12 +7708,12 @@ func (s *Base64InputStreamServer) Mark(_ context.Context, req *pb.MarkRequest) (
 	mgr := &jnipkg3.Base64InputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Mark(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MarkResponse{}, nil
 }
 
-func (s *Base64InputStreamServer) MarkSupported(_ context.Context, req *pb.MarkSupportedRequest) (*pb.MarkSupportedResponse, error) {
+func (s *Base64InputStreamServer) MarkSupported(ctx context.Context, req *pb.MarkSupportedRequest) (*pb.MarkSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7720,12 +7722,12 @@ func (s *Base64InputStreamServer) MarkSupported(_ context.Context, req *pb.MarkS
 
 	result, err := mgr.MarkSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MarkSupportedResponse{Result: result}, nil
 }
 
-func (s *Base64InputStreamServer) Read0(_ context.Context, req *pb.Read0Request) (*pb.Read0Response, error) {
+func (s *Base64InputStreamServer) Read0(ctx context.Context, req *pb.Read0Request) (*pb.Read0Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7734,12 +7736,12 @@ func (s *Base64InputStreamServer) Read0(_ context.Context, req *pb.Read0Request)
 
 	result, err := mgr.Read0()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Read0Response{Result: result}, nil
 }
 
-func (s *Base64InputStreamServer) Read3_1(_ context.Context, req *pb.Read3_1Request) (*pb.Read3_1Response, error) {
+func (s *Base64InputStreamServer) Read3_1(ctx context.Context, req *pb.Read3_1Request) (*pb.Read3_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7748,12 +7750,12 @@ func (s *Base64InputStreamServer) Read3_1(_ context.Context, req *pb.Read3_1Requ
 
 	result, err := mgr.Read3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Read3_1Response{Result: result}, nil
 }
 
-func (s *Base64InputStreamServer) Reset(_ context.Context, req *pb.Base64InputStreamResetRequest) (*pb.ResetResponse, error) {
+func (s *Base64InputStreamServer) Reset(ctx context.Context, req *pb.Base64InputStreamResetRequest) (*pb.ResetResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7761,12 +7763,12 @@ func (s *Base64InputStreamServer) Reset(_ context.Context, req *pb.Base64InputSt
 	mgr := &jnipkg3.Base64InputStream{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Reset(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResetResponse{}, nil
 }
 
-func (s *Base64InputStreamServer) Skip(_ context.Context, req *pb.SkipRequest) (*pb.SkipResponse, error) {
+func (s *Base64InputStreamServer) Skip(ctx context.Context, req *pb.SkipRequest) (*pb.SkipResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7775,7 +7777,7 @@ func (s *Base64InputStreamServer) Skip(_ context.Context, req *pb.SkipRequest) (
 
 	result, err := mgr.Skip(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SkipResponse{Result: result}, nil
 }
@@ -7787,22 +7789,22 @@ type StringBuilderPrinterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *StringBuilderPrinterServer) NewStringBuilderPrinter(_ context.Context, req *pb.NewStringBuilderPrinterRequest) (*pb.NewStringBuilderPrinterResponse, error) {
+func (s *StringBuilderPrinterServer) NewStringBuilderPrinter(ctx context.Context, req *pb.NewStringBuilderPrinterRequest) (*pb.NewStringBuilderPrinterResponse, error) {
 	obj, err := jnipkg3.NewStringBuilderPrinter(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewStringBuilderPrinterResponse{Result: handle}, nil
 }
 
-func (s *StringBuilderPrinterServer) Println(_ context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
+func (s *StringBuilderPrinterServer) Println(ctx context.Context, req *pb.PrintlnRequest) (*pb.PrintlnResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7810,7 +7812,7 @@ func (s *StringBuilderPrinterServer) Println(_ context.Context, req *pb.PrintlnR
 	mgr := &jnipkg3.StringBuilderPrinter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Println(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrintlnResponse{}, nil
 }
@@ -7822,22 +7824,22 @@ type LruCacheServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *LruCacheServer) NewLruCache(_ context.Context, req *pb.NewLruCacheRequest) (*pb.NewLruCacheResponse, error) {
+func (s *LruCacheServer) NewLruCache(ctx context.Context, req *pb.NewLruCacheRequest) (*pb.NewLruCacheResponse, error) {
 	obj, err := jnipkg3.NewLruCache(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewLruCacheResponse{Result: handle}, nil
 }
 
-func (s *LruCacheServer) EvictAll(_ context.Context, req *pb.EvictAllRequest) (*pb.EvictAllResponse, error) {
+func (s *LruCacheServer) EvictAll(ctx context.Context, req *pb.EvictAllRequest) (*pb.EvictAllResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7845,12 +7847,12 @@ func (s *LruCacheServer) EvictAll(_ context.Context, req *pb.EvictAllRequest) (*
 	mgr := &jnipkg3.LruCache{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.EvictAll(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EvictAllResponse{}, nil
 }
 
-func (s *LruCacheServer) Resize(_ context.Context, req *pb.ResizeRequest) (*pb.ResizeResponse, error) {
+func (s *LruCacheServer) Resize(ctx context.Context, req *pb.ResizeRequest) (*pb.ResizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7858,12 +7860,12 @@ func (s *LruCacheServer) Resize(_ context.Context, req *pb.ResizeRequest) (*pb.R
 	mgr := &jnipkg3.LruCache{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.Resize(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResizeResponse{}, nil
 }
 
-func (s *LruCacheServer) TrimToSize(_ context.Context, req *pb.TrimToSizeRequest) (*pb.TrimToSizeResponse, error) {
+func (s *LruCacheServer) TrimToSize(ctx context.Context, req *pb.TrimToSizeRequest) (*pb.TrimToSizeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7871,7 +7873,7 @@ func (s *LruCacheServer) TrimToSize(_ context.Context, req *pb.TrimToSizeRequest
 	mgr := &jnipkg3.LruCache{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.TrimToSize(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TrimToSizeResponse{}, nil
 }
@@ -7883,22 +7885,22 @@ type PairServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *PairServer) NewPair(_ context.Context, req *pb.NewPairRequest) (*pb.NewPairResponse, error) {
+func (s *PairServer) NewPair(ctx context.Context, req *pb.NewPairRequest) (*pb.NewPairResponse, error) {
 	obj, err := jnipkg3.NewPair(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewPairResponse{Result: handle}, nil
 }
 
-func (s *PairServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
+func (s *PairServer) Equals(ctx context.Context, req *pb.SparseBooleanArrayEqualsRequest) (*pb.EqualsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7907,12 +7909,12 @@ func (s *PairServer) Equals(_ context.Context, req *pb.SparseBooleanArrayEqualsR
 
 	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EqualsResponse{Result: result}, nil
 }
 
-func (s *PairServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
+func (s *PairServer) HashCode(ctx context.Context, req *pb.SparseBooleanArrayHashCodeRequest) (*pb.HashCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7921,12 +7923,12 @@ func (s *PairServer) HashCode(_ context.Context, req *pb.SparseBooleanArrayHashC
 
 	result, err := mgr.HashCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HashCodeResponse{Result: result}, nil
 }
 
-func (s *PairServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
+func (s *PairServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -7935,7 +7937,7 @@ func (s *PairServer) ToString(_ context.Context, req *pb.ToStringRequest) (*pb.T
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

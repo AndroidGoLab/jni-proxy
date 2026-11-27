@@ -4,10 +4,12 @@ package sax
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/sax"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/sax"
@@ -22,22 +24,22 @@ type RootElementServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *RootElementServer) NewRootElement(_ context.Context, req *pb.NewRootElementRequest) (*pb.NewRootElementResponse, error) {
+func (s *RootElementServer) NewRootElement(ctx context.Context, req *pb.NewRootElementRequest) (*pb.NewRootElementResponse, error) {
 	obj, err := jnipkg.NewRootElement(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewRootElementResponse{Result: handle}, nil
 }
 
-func (s *RootElementServer) GetContentHandler(_ context.Context, req *pb.GetContentHandlerRequest) (*pb.GetContentHandlerResponse, error) {
+func (s *RootElementServer) GetContentHandler(ctx context.Context, req *pb.GetContentHandlerRequest) (*pb.GetContentHandlerResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,15 +48,15 @@ func (s *RootElementServer) GetContentHandler(_ context.Context, req *pb.GetCont
 
 	result, err := mgr.GetContentHandler()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetContentHandlerResponse{Result: handle}, nil

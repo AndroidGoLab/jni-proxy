@@ -4,15 +4,15 @@ package wifi_rtt
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/wifi_rtt"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/net/wifi/rtt"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // WifiRttManagerServer implements pb.WifiRttManagerServiceServer.
@@ -22,52 +22,52 @@ type WifiRttManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *WifiRttManagerServer) GetRttCharacteristics(_ context.Context, req *pb.GetRttCharacteristicsRequest) (*pb.GetRttCharacteristicsResponse, error) {
+func (s *WifiRttManagerServer) GetRttCharacteristics(ctx context.Context, req *pb.GetRttCharacteristicsRequest) (*pb.GetRttCharacteristicsResponse, error) {
 	mgr, err := jnipkg.NewWifiRttManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetRttCharacteristics()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetRttCharacteristicsResponse{Result: handle}, nil
 }
 
-func (s *WifiRttManagerServer) IsAvailable(_ context.Context, req *pb.IsAvailableRequest) (*pb.IsAvailableResponse, error) {
+func (s *WifiRttManagerServer) IsAvailable(ctx context.Context, req *pb.IsAvailableRequest) (*pb.IsAvailableResponse, error) {
 	mgr, err := jnipkg.NewWifiRttManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAvailable()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAvailableResponse{Result: result}, nil
 }
 
-func (s *WifiRttManagerServer) StartRanging(_ context.Context, req *pb.StartRangingRequest) (*pb.StartRangingResponse, error) {
+func (s *WifiRttManagerServer) StartRanging(ctx context.Context, req *pb.StartRangingRequest) (*pb.StartRangingResponse, error) {
 	mgr, err := jnipkg.NewWifiRttManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.StartRanging(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartRangingResponse{}, nil
 }

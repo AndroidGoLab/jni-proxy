@@ -4,10 +4,12 @@ package altitude
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/altitude"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/location/altitude"
@@ -22,22 +24,22 @@ type ConverterServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ConverterServer) NewConverter(_ context.Context, req *pb.NewConverterRequest) (*pb.NewConverterResponse, error) {
+func (s *ConverterServer) NewConverter(ctx context.Context, req *pb.NewConverterRequest) (*pb.NewConverterResponse, error) {
 	obj, err := jnipkg.NewConverter(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewConverterResponse{Result: handle}, nil
 }
 
-func (s *ConverterServer) AddMslAltitudeToLocation(_ context.Context, req *pb.AddMslAltitudeToLocationRequest) (*pb.AddMslAltitudeToLocationResponse, error) {
+func (s *ConverterServer) AddMslAltitudeToLocation(ctx context.Context, req *pb.AddMslAltitudeToLocationRequest) (*pb.AddMslAltitudeToLocationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *ConverterServer) AddMslAltitudeToLocation(_ context.Context, req *pb.Ad
 	mgr := &jnipkg.Converter{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.AddMslAltitudeToLocation(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddMslAltitudeToLocationResponse{}, nil
 }
 
-func (s *ConverterServer) TryAddMslAltitudeToLocation(_ context.Context, req *pb.TryAddMslAltitudeToLocationRequest) (*pb.TryAddMslAltitudeToLocationResponse, error) {
+func (s *ConverterServer) TryAddMslAltitudeToLocation(ctx context.Context, req *pb.TryAddMslAltitudeToLocationRequest) (*pb.TryAddMslAltitudeToLocationResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -59,7 +61,7 @@ func (s *ConverterServer) TryAddMslAltitudeToLocation(_ context.Context, req *pb
 
 	result, err := mgr.TryAddMslAltitudeToLocation(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TryAddMslAltitudeToLocationResponse{Result: result}, nil
 }

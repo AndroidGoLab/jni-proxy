@@ -4,15 +4,15 @@ package vibrator
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/vibrator"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/vibrator"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // VibratorServer implements pb.VibratorServiceServer.
@@ -22,333 +22,333 @@ type VibratorServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *VibratorServer) AreAllEffectsSupported(_ context.Context, req *pb.AreAllEffectsSupportedRequest) (*pb.AreAllEffectsSupportedResponse, error) {
+func (s *VibratorServer) AreAllEffectsSupported(ctx context.Context, req *pb.AreAllEffectsSupportedRequest) (*pb.AreAllEffectsSupportedResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreAllEffectsSupported(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreAllEffectsSupportedResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) AreAllPrimitivesSupported(_ context.Context, req *pb.AreAllPrimitivesSupportedRequest) (*pb.AreAllPrimitivesSupportedResponse, error) {
+func (s *VibratorServer) AreAllPrimitivesSupported(ctx context.Context, req *pb.AreAllPrimitivesSupportedRequest) (*pb.AreAllPrimitivesSupportedResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreAllPrimitivesSupported(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreAllPrimitivesSupportedResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) AreEffectsSupported(_ context.Context, req *pb.AreEffectsSupportedRequest) (*pb.AreEffectsSupportedResponse, error) {
+func (s *VibratorServer) AreEffectsSupported(ctx context.Context, req *pb.AreEffectsSupportedRequest) (*pb.AreEffectsSupportedResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreEffectsSupported(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.AreEffectsSupportedResponse{Result: handle}, nil
 }
 
-func (s *VibratorServer) AreEnvelopeEffectsSupported(_ context.Context, req *pb.AreEnvelopeEffectsSupportedRequest) (*pb.AreEnvelopeEffectsSupportedResponse, error) {
+func (s *VibratorServer) AreEnvelopeEffectsSupported(ctx context.Context, req *pb.AreEnvelopeEffectsSupportedRequest) (*pb.AreEnvelopeEffectsSupportedResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.AreEnvelopeEffectsSupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AreEnvelopeEffectsSupportedResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) ArePrimitivesSupported(_ context.Context, req *pb.ArePrimitivesSupportedRequest) (*pb.ArePrimitivesSupportedResponse, error) {
+func (s *VibratorServer) ArePrimitivesSupported(ctx context.Context, req *pb.ArePrimitivesSupportedRequest) (*pb.ArePrimitivesSupportedResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.ArePrimitivesSupported(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.ArePrimitivesSupportedResponse{Result: handle}, nil
 }
 
-func (s *VibratorServer) Cancel(_ context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
+func (s *VibratorServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Cancel(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelResponse{}, nil
 }
 
-func (s *VibratorServer) GetEnvelopeEffectInfo(_ context.Context, req *pb.GetEnvelopeEffectInfoRequest) (*pb.GetEnvelopeEffectInfoResponse, error) {
+func (s *VibratorServer) GetEnvelopeEffectInfo(ctx context.Context, req *pb.GetEnvelopeEffectInfoRequest) (*pb.GetEnvelopeEffectInfoResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetEnvelopeEffectInfo()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetEnvelopeEffectInfoResponse{Result: handle}, nil
 }
 
-func (s *VibratorServer) GetFrequencyProfile(_ context.Context, req *pb.GetFrequencyProfileRequest) (*pb.GetFrequencyProfileResponse, error) {
+func (s *VibratorServer) GetFrequencyProfile(ctx context.Context, req *pb.GetFrequencyProfileRequest) (*pb.GetFrequencyProfileResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetFrequencyProfile()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFrequencyProfileResponse{Result: handle}, nil
 }
 
-func (s *VibratorServer) GetId(_ context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
+func (s *VibratorServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) GetPrimitiveDurations(_ context.Context, req *pb.GetPrimitiveDurationsRequest) (*pb.GetPrimitiveDurationsResponse, error) {
+func (s *VibratorServer) GetPrimitiveDurations(ctx context.Context, req *pb.GetPrimitiveDurationsRequest) (*pb.GetPrimitiveDurationsResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetPrimitiveDurations(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPrimitiveDurationsResponse{Result: handle}, nil
 }
 
-func (s *VibratorServer) GetQFactor(_ context.Context, req *pb.GetQFactorRequest) (*pb.GetQFactorResponse, error) {
+func (s *VibratorServer) GetQFactor(ctx context.Context, req *pb.GetQFactorRequest) (*pb.GetQFactorResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetQFactor()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetQFactorResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) GetResonantFrequency(_ context.Context, req *pb.GetResonantFrequencyRequest) (*pb.GetResonantFrequencyResponse, error) {
+func (s *VibratorServer) GetResonantFrequency(ctx context.Context, req *pb.GetResonantFrequencyRequest) (*pb.GetResonantFrequencyResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.GetResonantFrequency()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetResonantFrequencyResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) HasAmplitudeControl(_ context.Context, req *pb.HasAmplitudeControlRequest) (*pb.HasAmplitudeControlResponse, error) {
+func (s *VibratorServer) HasAmplitudeControl(ctx context.Context, req *pb.HasAmplitudeControlRequest) (*pb.HasAmplitudeControlResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasAmplitudeControl()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasAmplitudeControlResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) HasVibrator(_ context.Context, req *pb.HasVibratorRequest) (*pb.HasVibratorResponse, error) {
+func (s *VibratorServer) HasVibrator(ctx context.Context, req *pb.HasVibratorRequest) (*pb.HasVibratorResponse, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.HasVibrator()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HasVibratorResponse{Result: result}, nil
 }
 
-func (s *VibratorServer) Vibrate1(_ context.Context, req *pb.Vibrate1Request) (*pb.Vibrate1Response, error) {
+func (s *VibratorServer) Vibrate1(ctx context.Context, req *pb.Vibrate1Request) (*pb.Vibrate1Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate1(s.Handles.Get(req.GetArg0())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate1Response{}, nil
 }
 
-func (s *VibratorServer) Vibrate2_1(_ context.Context, req *pb.Vibrate2_1Request) (*pb.Vibrate2_1Response, error) {
+func (s *VibratorServer) Vibrate2_1(ctx context.Context, req *pb.Vibrate2_1Request) (*pb.Vibrate2_1Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_1Response{}, nil
 }
 
-func (s *VibratorServer) Vibrate2_2(_ context.Context, req *pb.Vibrate2_2Request) (*pb.Vibrate2_2Response, error) {
+func (s *VibratorServer) Vibrate2_2(ctx context.Context, req *pb.Vibrate2_2Request) (*pb.Vibrate2_2Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_2Response{}, nil
 }
 
-func (s *VibratorServer) Vibrate1_3(_ context.Context, req *pb.Vibrate1_3Request) (*pb.Vibrate1_3Response, error) {
+func (s *VibratorServer) Vibrate1_3(ctx context.Context, req *pb.Vibrate1_3Request) (*pb.Vibrate1_3Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate1_3(req.GetArg0()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate1_3Response{}, nil
 }
 
-func (s *VibratorServer) Vibrate2_4(_ context.Context, req *pb.Vibrate2_4Request) (*pb.Vibrate2_4Response, error) {
+func (s *VibratorServer) Vibrate2_4(ctx context.Context, req *pb.Vibrate2_4Request) (*pb.Vibrate2_4Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate2_4(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_4Response{}, nil
 }
 
-func (s *VibratorServer) Vibrate2_5(_ context.Context, req *pb.Vibrate2_5Request) (*pb.Vibrate2_5Response, error) {
+func (s *VibratorServer) Vibrate2_5(ctx context.Context, req *pb.Vibrate2_5Request) (*pb.Vibrate2_5Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate2_5(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_5Response{}, nil
 }
 
-func (s *VibratorServer) Vibrate3_6(_ context.Context, req *pb.Vibrate3_6Request) (*pb.Vibrate3_6Response, error) {
+func (s *VibratorServer) Vibrate3_6(ctx context.Context, req *pb.Vibrate3_6Request) (*pb.Vibrate3_6Response, error) {
 	mgr, err := jnipkg.NewVibrator(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.Vibrate3_6(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate3_6Response{}, nil
 }

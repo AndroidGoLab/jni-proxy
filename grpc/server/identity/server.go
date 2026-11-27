@@ -4,10 +4,12 @@ package identity
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/identity"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/security/identity"
@@ -22,22 +24,22 @@ type AccessControlProfileIdServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AccessControlProfileIdServer) NewAccessControlProfileId(_ context.Context, req *pb.NewAccessControlProfileIdRequest) (*pb.NewAccessControlProfileIdResponse, error) {
+func (s *AccessControlProfileIdServer) NewAccessControlProfileId(ctx context.Context, req *pb.NewAccessControlProfileIdRequest) (*pb.NewAccessControlProfileIdResponse, error) {
 	obj, err := jnipkg.NewAccessControlProfileId(s.Ctx.VM, req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAccessControlProfileIdResponse{Result: handle}, nil
 }
 
-func (s *AccessControlProfileIdServer) GetId(_ context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
+func (s *AccessControlProfileIdServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,7 +48,7 @@ func (s *AccessControlProfileIdServer) GetId(_ context.Context, req *pb.GetIdReq
 
 	result, err := mgr.GetId()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetIdResponse{Result: result}, nil
 }

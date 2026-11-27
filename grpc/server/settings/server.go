@@ -4,10 +4,12 @@ package settings
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/settings"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/provider/settings"
@@ -22,22 +24,22 @@ type SettingsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SettingsServer) NewSettings(_ context.Context, req *pb.NewSettingsRequest) (*pb.NewSettingsResponse, error) {
+func (s *SettingsServer) NewSettings(ctx context.Context, req *pb.NewSettingsRequest) (*pb.NewSettingsResponse, error) {
 	obj, err := jnipkg.NewSettings(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSettingsResponse{Result: handle}, nil
 }
 
-func (s *SettingsServer) CanDrawOverlays(_ context.Context, req *pb.CanDrawOverlaysRequest) (*pb.CanDrawOverlaysResponse, error) {
+func (s *SettingsServer) CanDrawOverlays(ctx context.Context, req *pb.CanDrawOverlaysRequest) (*pb.CanDrawOverlaysResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,7 +48,7 @@ func (s *SettingsServer) CanDrawOverlays(_ context.Context, req *pb.CanDrawOverl
 
 	result, err := mgr.CanDrawOverlays(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CanDrawOverlaysResponse{Result: result}, nil
 }

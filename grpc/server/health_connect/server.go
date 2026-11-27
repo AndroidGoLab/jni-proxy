@@ -4,13 +4,13 @@ package health_connect
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/health_connect"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/health/connect"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 // HealthConnectManagerServer implements pb.HealthConnectManagerServiceServer.
@@ -20,197 +20,197 @@ type HealthConnectManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *HealthConnectManagerServer) CreateMedicalDataSource(_ context.Context, req *pb.CreateMedicalDataSourceRequest) (*pb.CreateMedicalDataSourceResponse, error) {
+func (s *HealthConnectManagerServer) CreateMedicalDataSource(ctx context.Context, req *pb.CreateMedicalDataSourceRequest) (*pb.CreateMedicalDataSourceResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.CreateMedicalDataSource(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateMedicalDataSourceResponse{}, nil
 }
 
-func (s *HealthConnectManagerServer) DeleteMedicalDataSourceWithData(_ context.Context, req *pb.DeleteMedicalDataSourceWithDataRequest) (*pb.DeleteMedicalDataSourceWithDataResponse, error) {
+func (s *HealthConnectManagerServer) DeleteMedicalDataSourceWithData(ctx context.Context, req *pb.DeleteMedicalDataSourceWithDataRequest) (*pb.DeleteMedicalDataSourceWithDataResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteMedicalDataSourceWithData(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteMedicalDataSourceWithDataResponse{}, nil
 }
 
-func (s *HealthConnectManagerServer) DeleteMedicalResources3(_ context.Context, req *pb.DeleteMedicalResources3Request) (*pb.DeleteMedicalResources3Response, error) {
+func (s *HealthConnectManagerServer) DeleteMedicalResources3(ctx context.Context, req *pb.DeleteMedicalResources3Request) (*pb.DeleteMedicalResources3Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteMedicalResources3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteMedicalResources3Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) DeleteMedicalResources3_1(_ context.Context, req *pb.DeleteMedicalResources3_1Request) (*pb.DeleteMedicalResources3_1Response, error) {
+func (s *HealthConnectManagerServer) DeleteMedicalResources3_1(ctx context.Context, req *pb.DeleteMedicalResources3_1Request) (*pb.DeleteMedicalResources3_1Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteMedicalResources3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteMedicalResources3_1Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) DeleteRecords4(_ context.Context, req *pb.DeleteRecords4Request) (*pb.DeleteRecords4Response, error) {
+func (s *HealthConnectManagerServer) DeleteRecords4(ctx context.Context, req *pb.DeleteRecords4Request) (*pb.DeleteRecords4Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteRecords4(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteRecords4Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) DeleteRecords3_1(_ context.Context, req *pb.DeleteRecords3_1Request) (*pb.DeleteRecords3_1Response, error) {
+func (s *HealthConnectManagerServer) DeleteRecords3_1(ctx context.Context, req *pb.DeleteRecords3_1Request) (*pb.DeleteRecords3_1Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.DeleteRecords3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteRecords3_1Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) GetChangeLogToken(_ context.Context, req *pb.GetChangeLogTokenRequest) (*pb.GetChangeLogTokenResponse, error) {
+func (s *HealthConnectManagerServer) GetChangeLogToken(ctx context.Context, req *pb.GetChangeLogTokenRequest) (*pb.GetChangeLogTokenResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetChangeLogToken(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetChangeLogTokenResponse{}, nil
 }
 
-func (s *HealthConnectManagerServer) GetChangeLogs(_ context.Context, req *pb.GetChangeLogsRequest) (*pb.GetChangeLogsResponse, error) {
+func (s *HealthConnectManagerServer) GetChangeLogs(ctx context.Context, req *pb.GetChangeLogsRequest) (*pb.GetChangeLogsResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetChangeLogs(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetChangeLogsResponse{}, nil
 }
 
-func (s *HealthConnectManagerServer) GetMedicalDataSources3(_ context.Context, req *pb.GetMedicalDataSources3Request) (*pb.GetMedicalDataSources3Response, error) {
+func (s *HealthConnectManagerServer) GetMedicalDataSources3(ctx context.Context, req *pb.GetMedicalDataSources3Request) (*pb.GetMedicalDataSources3Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetMedicalDataSources3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMedicalDataSources3Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) GetMedicalDataSources3_1(_ context.Context, req *pb.GetMedicalDataSources3_1Request) (*pb.GetMedicalDataSources3_1Response, error) {
+func (s *HealthConnectManagerServer) GetMedicalDataSources3_1(ctx context.Context, req *pb.GetMedicalDataSources3_1Request) (*pb.GetMedicalDataSources3_1Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.GetMedicalDataSources3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMedicalDataSources3_1Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) InsertRecords(_ context.Context, req *pb.InsertRecordsRequest) (*pb.InsertRecordsResponse, error) {
+func (s *HealthConnectManagerServer) InsertRecords(ctx context.Context, req *pb.InsertRecordsRequest) (*pb.InsertRecordsResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.InsertRecords(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InsertRecordsResponse{}, nil
 }
 
-func (s *HealthConnectManagerServer) ReadMedicalResources3(_ context.Context, req *pb.ReadMedicalResources3Request) (*pb.ReadMedicalResources3Response, error) {
+func (s *HealthConnectManagerServer) ReadMedicalResources3(ctx context.Context, req *pb.ReadMedicalResources3Request) (*pb.ReadMedicalResources3Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ReadMedicalResources3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadMedicalResources3Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) ReadMedicalResources3_1(_ context.Context, req *pb.ReadMedicalResources3_1Request) (*pb.ReadMedicalResources3_1Response, error) {
+func (s *HealthConnectManagerServer) ReadMedicalResources3_1(ctx context.Context, req *pb.ReadMedicalResources3_1Request) (*pb.ReadMedicalResources3_1Response, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.ReadMedicalResources3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadMedicalResources3_1Response{}, nil
 }
 
-func (s *HealthConnectManagerServer) UpdateRecords(_ context.Context, req *pb.UpdateRecordsRequest) (*pb.UpdateRecordsResponse, error) {
+func (s *HealthConnectManagerServer) UpdateRecords(ctx context.Context, req *pb.UpdateRecordsRequest) (*pb.UpdateRecordsResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpdateRecords(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateRecordsResponse{}, nil
 }
 
-func (s *HealthConnectManagerServer) UpsertMedicalResources(_ context.Context, req *pb.UpsertMedicalResourcesRequest) (*pb.UpsertMedicalResourcesResponse, error) {
+func (s *HealthConnectManagerServer) UpsertMedicalResources(ctx context.Context, req *pb.UpsertMedicalResourcesRequest) (*pb.UpsertMedicalResourcesResponse, error) {
 	mgr, err := jnipkg.NewHealthConnectManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	if err := mgr.UpsertMedicalResources(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpsertMedicalResourcesResponse{}, nil
 }

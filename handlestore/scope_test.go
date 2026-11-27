@@ -44,6 +44,13 @@ func (directRunner) Do(fn func(env *jni.Env) error) error {
 	return fn(nil)
 }
 
+// failingRunner fails without running fn.
+type failingRunner struct{ err error }
+
+func (r failingRunner) Do(func(env *jni.Env) error) error {
+	return r.err
+}
+
 func newTestStore() (*HandleStore, *countingRefs) {
 	refs := &countingRefs{}
 	return newWithRefs(refs), refs
@@ -51,9 +58,9 @@ func newTestStore() (*HandleStore, *countingRefs) {
 
 func TestCommitScopeMovesHandlesToParent(t *testing.T) {
 	store, refs := newTestStore()
-	conn := NewScope(nil)
-	call := NewScope(conn)
-	h := store.PutScoped(nil, &jni.Object{}, call)
+	conn := store.NewScope(nil)
+	call := store.NewScope(conn)
+	h := store.Put(nil, &jni.Object{}, call)
 
 	store.CommitScope(nil, call)
 
@@ -67,10 +74,10 @@ func TestCommitScopeMovesHandlesToParent(t *testing.T) {
 
 func TestReleaseScopeDeletesOnlyItsHandles(t *testing.T) {
 	store, refs := newTestStore()
-	conn := NewScope(nil)
-	call := NewScope(conn)
-	kept := store.PutScoped(nil, &jni.Object{}, conn)
-	dropped := store.PutScoped(nil, &jni.Object{}, call)
+	conn := store.NewScope(nil)
+	call := store.NewScope(conn)
+	kept := store.Put(nil, &jni.Object{}, conn)
+	dropped := store.Put(nil, &jni.Object{}, call)
 
 	store.ReleaseScope(nil, call)
 
@@ -79,11 +86,44 @@ func TestReleaseScopeDeletesOnlyItsHandles(t *testing.T) {
 	assert.Len(t, refs.live, 1)
 }
 
+func TestReleaseScopeDefersWhileChildOpen(t *testing.T) {
+	store, refs := newTestStore()
+	conn := store.NewScope(nil)
+	connHandle := store.Put(nil, &jni.Object{}, conn)
+	call := store.NewScope(conn)
+	callHandle := store.Put(nil, &jni.Object{}, call)
+
+	store.ReleaseScope(nil, conn)
+
+	// The running call may still use the connection's handles.
+	assert.NotNil(t, store.Get(connHandle))
+	assert.Zero(t, store.Put(nil, &jni.Object{}, conn))
+	assert.Len(t, refs.live, 2)
+
+	store.CommitScope(nil, call)
+
+	assert.Nil(t, store.Get(connHandle))
+	assert.Nil(t, store.Get(callHandle))
+	assert.Empty(t, refs.live)
+	assert.Zero(t, store.Len())
+}
+
+func TestReleaseScopeTwiceDeletesOnce(t *testing.T) {
+	store, refs := newTestStore()
+	conn := store.NewScope(nil)
+	store.Put(nil, &jni.Object{}, conn)
+
+	store.ReleaseScope(nil, conn)
+	store.ReleaseScope(nil, conn)
+
+	assert.Equal(t, 1, refs.deleted)
+}
+
 func TestCommitScopeIntoClosedParentReleases(t *testing.T) {
 	store, refs := newTestStore()
-	conn := NewScope(nil)
-	call := NewScope(conn)
-	h := store.PutScoped(nil, &jni.Object{}, call)
+	conn := store.NewScope(nil)
+	call := store.NewScope(conn)
+	h := store.Put(nil, &jni.Object{}, call)
 	store.ReleaseScope(nil, conn)
 
 	store.CommitScope(nil, call)
@@ -94,10 +134,10 @@ func TestCommitScopeIntoClosedParentReleases(t *testing.T) {
 
 func TestPutIntoClosedScopeDeletesReference(t *testing.T) {
 	store, refs := newTestStore()
-	scope := NewScope(nil)
+	scope := store.NewScope(nil)
 	store.ReleaseScope(nil, scope)
 
-	h := store.PutScoped(nil, &jni.Object{}, scope)
+	h := store.Put(nil, &jni.Object{}, scope)
 
 	assert.Zero(t, h)
 	assert.Empty(t, refs.live)
@@ -106,8 +146,8 @@ func TestPutIntoClosedScopeDeletesReference(t *testing.T) {
 
 func TestReleaseRemovesHandleFromScope(t *testing.T) {
 	store, refs := newTestStore()
-	scope := NewScope(nil)
-	h := store.PutScoped(nil, &jni.Object{}, scope)
+	scope := store.NewScope(nil)
+	h := store.Put(nil, &jni.Object{}, scope)
 
 	store.Release(nil, h)
 	store.ReleaseScope(nil, scope)
@@ -119,14 +159,22 @@ func TestReleaseRemovesHandleFromScope(t *testing.T) {
 func TestPutNilObjectReturnsZero(t *testing.T) {
 	store, refs := newTestStore()
 
-	assert.Zero(t, store.PutScoped(nil, nil, NewScope(nil)))
+	assert.Zero(t, store.Put(nil, nil, store.NewScope(nil)))
 	assert.Empty(t, refs.live)
 }
 
 func TestPutWithoutScopePanics(t *testing.T) {
 	store, _ := newTestStore()
 
-	assert.Panics(t, func() { store.PutScoped(nil, &jni.Object{}, nil) })
+	assert.Panics(t, func() { store.Put(nil, &jni.Object{}, nil) })
+}
+
+func TestStoresDoNotShareServiceScope(t *testing.T) {
+	a, _ := newTestStore()
+	b, _ := newTestStore()
+
+	assert.NotSame(t, a.ServiceScope(), b.ServiceScope())
+	assert.NotZero(t, a.Put(nil, &jni.Object{}, a.ServiceScope()))
 }
 
 func TestScopeFromWithoutScopePanics(t *testing.T) {
@@ -135,7 +183,7 @@ func TestScopeFromWithoutScopePanics(t *testing.T) {
 
 func TestUnaryScopeInterceptorRefusesDoneContext(t *testing.T) {
 	store, _ := newTestStore()
-	ctx, cancel := context.WithCancel(WithScope(context.Background(), NewScope(nil)))
+	ctx, cancel := context.WithCancel(WithScope(context.Background(), store.NewScope(nil)))
 	cancel()
 	called := false
 
@@ -151,18 +199,19 @@ func TestUnaryScopeInterceptorRefusesDoneContext(t *testing.T) {
 
 func TestUnaryScopeInterceptorCommitsSuccessfulCall(t *testing.T) {
 	store, refs := newTestStore()
-	conn := NewScope(nil)
+	conn := store.NewScope(nil)
 	var h int64
 
-	_, err := UnaryScopeInterceptor(directRunner{}, store)(WithScope(context.Background(), conn), nil,
+	resp, err := UnaryScopeInterceptor(directRunner{}, store)(WithScope(context.Background(), conn), nil,
 		&grpc.UnaryServerInfo{},
 		func(ctx context.Context, _ any) (any, error) {
 			require.NotSame(t, conn, ScopeFrom(ctx))
-			h = store.PutScoped(nil, &jni.Object{}, ScopeFrom(ctx))
-			return nil, nil
+			h = store.Put(nil, &jni.Object{}, ScopeFrom(ctx))
+			return "ok", nil
 		})
 
 	require.NoError(t, err)
+	assert.Equal(t, "ok", resp)
 	assert.NotNil(t, store.Get(h))
 	store.ReleaseScope(nil, conn)
 	assert.Empty(t, refs.live)
@@ -173,9 +222,9 @@ func TestUnaryScopeInterceptorReleasesFailedCall(t *testing.T) {
 	handlerErr := errors.New("boom")
 
 	_, err := UnaryScopeInterceptor(directRunner{}, store)(
-		WithScope(context.Background(), NewScope(nil)), nil, &grpc.UnaryServerInfo{},
+		WithScope(context.Background(), store.NewScope(nil)), nil, &grpc.UnaryServerInfo{},
 		func(ctx context.Context, _ any) (any, error) {
-			store.PutScoped(nil, &jni.Object{}, ScopeFrom(ctx))
+			store.Put(nil, &jni.Object{}, ScopeFrom(ctx))
 			return nil, handlerErr
 		})
 
@@ -183,20 +232,34 @@ func TestUnaryScopeInterceptorReleasesFailedCall(t *testing.T) {
 	assert.Empty(t, refs.live)
 }
 
-func TestUnaryScopeInterceptorReleasesCallCancelledMidway(t *testing.T) {
+func TestUnaryScopeInterceptorCancelledMidwayReleasesAndReportsCancel(t *testing.T) {
 	store, refs := newTestStore()
-	ctx, cancel := context.WithCancel(WithScope(context.Background(), NewScope(nil)))
+	ctx, cancel := context.WithCancel(WithScope(context.Background(), store.NewScope(nil)))
 	defer cancel()
 
-	_, err := UnaryScopeInterceptor(directRunner{}, store)(ctx, nil, &grpc.UnaryServerInfo{},
+	resp, err := UnaryScopeInterceptor(directRunner{}, store)(ctx, nil, &grpc.UnaryServerInfo{},
 		func(ctx context.Context, _ any) (any, error) {
-			store.PutScoped(nil, &jni.Object{}, ScopeFrom(ctx))
+			store.Put(nil, &jni.Object{}, ScopeFrom(ctx))
 			cancel()
-			return nil, nil
+			return "released handles", nil
 		})
 
-	require.NoError(t, err)
+	assert.Nil(t, resp)
+	assert.Equal(t, codes.Canceled, status.Code(err))
 	assert.Empty(t, refs.live)
+}
+
+func TestUnaryScopeInterceptorKeepsHandlerErrorWhenSettleFails(t *testing.T) {
+	store, _ := newTestStore()
+	handlerErr := status.Error(codes.PermissionDenied, "java.lang.SecurityException")
+
+	_, err := UnaryScopeInterceptor(failingRunner{err: errors.New("attach")}, store)(
+		WithScope(context.Background(), store.NewScope(nil)), nil, &grpc.UnaryServerInfo{},
+		func(context.Context, any) (any, error) {
+			return nil, handlerErr
+		})
+
+	assert.Equal(t, handlerErr, err)
 }
 
 type fakeServerStream struct {
@@ -208,15 +271,15 @@ func (s *fakeServerStream) Context() context.Context { return s.ctx }
 
 func TestStreamScopeInterceptorReleasesOnReturn(t *testing.T) {
 	store, refs := newTestStore()
-	conn := NewScope(nil)
-	connHandle := store.PutScoped(nil, &jni.Object{}, conn)
+	conn := store.NewScope(nil)
+	connHandle := store.Put(nil, &jni.Object{}, conn)
 
 	err := StreamScopeInterceptor(directRunner{}, store)(nil,
 		&fakeServerStream{ctx: WithScope(context.Background(), conn)},
 		&grpc.StreamServerInfo{},
 		func(_ any, ss grpc.ServerStream) error {
 			require.NotSame(t, conn, ScopeFrom(ss.Context()))
-			store.PutScoped(nil, &jni.Object{}, ScopeFrom(ss.Context()))
+			store.Put(nil, &jni.Object{}, ScopeFrom(ss.Context()))
 			return nil
 		})
 
@@ -229,12 +292,32 @@ func TestConnScopeHandlerReleasesConnectionOnEnd(t *testing.T) {
 	store, refs := newTestStore()
 	h := &ConnScopeHandler{VM: directRunner{}, Handles: store}
 	ctx := h.TagConn(context.Background(), &stats.ConnTagInfo{})
-	store.PutScoped(nil, &jni.Object{}, ScopeFrom(ctx))
+	store.Put(nil, &jni.Object{}, ScopeFrom(ctx))
 
 	h.HandleConn(ctx, &stats.ConnBegin{})
 	assert.Len(t, refs.live, 1)
 	h.HandleConn(ctx, &stats.ConnEnd{})
 
 	assert.Empty(t, refs.live)
-	assert.Zero(t, store.PutScoped(nil, &jni.Object{}, ScopeFrom(ctx)))
+	assert.Zero(t, store.Put(nil, &jni.Object{}, ScopeFrom(ctx)))
+}
+
+func TestConnEndDuringCallKeepsHandlesUntilCallSettles(t *testing.T) {
+	store, refs := newTestStore()
+	h := &ConnScopeHandler{VM: directRunner{}, Handles: store}
+	connCtx := h.TagConn(context.Background(), &stats.ConnTagInfo{})
+	connHandle := store.Put(nil, &jni.Object{}, ScopeFrom(connCtx))
+
+	_, err := UnaryScopeInterceptor(directRunner{}, store)(connCtx, nil, &grpc.UnaryServerInfo{},
+		func(ctx context.Context, _ any) (any, error) {
+			h.HandleConn(connCtx, &stats.ConnEnd{})
+			// Still usable: the call scope defers the connection release.
+			require.NotNil(t, store.Get(connHandle))
+			store.Put(nil, &jni.Object{}, ScopeFrom(ctx))
+			return nil, nil
+		})
+
+	require.NoError(t, err)
+	assert.Empty(t, refs.live)
+	assert.Zero(t, store.Len())
 }

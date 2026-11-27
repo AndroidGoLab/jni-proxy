@@ -9,6 +9,7 @@ import (
 
 	"github.com/AndroidGoLab/jni"
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -22,7 +23,10 @@ import (
 // The proxy handle and callback argument handles belong to the stream's
 // handle scope. Cleanups registered with RegisterCleanupRequest run when
 // the stream ends for any reason, last registered first, before the proxy
-// is torn down.
+// is torn down; the stream scope then releases their pinned references.
+//
+// Example: jnictl opens a Proxy for SensorEventListener, registers
+// unregisterListener(proxy) as a cleanup, then registers the listener.
 func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 	// 1. Read the first message -- must be CreateProxyRequest.
 	firstMsg, err := stream.Recv()
@@ -83,7 +87,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 		isInterface = ret != 0
 		return nil
 	}); err != nil {
-		return jniStatus(fmt.Errorf("checking isInterface: %w", err))
+		return jnistatus.FromError(fmt.Errorf("checking isInterface: %w", err))
 	}
 
 	switch {
@@ -105,7 +109,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			proxyHandle = streamHandles.Put(env, proxyObj)
 			return nil
 		}); err != nil {
-			return jniStatus(fmt.Errorf("creating interface proxy: %w", err))
+			return jnistatus.FromError(fmt.Errorf("creating interface proxy: %w", err))
 		}
 
 	default:
@@ -114,7 +118,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 		if err := s.VM.Do(func(env *jni.Env) error {
 			return jni.EnsureProxyInit(env)
 		}); err != nil {
-			return jniStatus(fmt.Errorf("proxy init: %w", err))
+			return jnistatus.FromError(fmt.Errorf("proxy init: %w", err))
 		}
 
 		// Register a basic ProxyHandler, find the generated adapter class,
@@ -185,7 +189,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			return nil
 		}); err != nil {
 			jni.UnregisterProxyHandler(handlerID)
-			return jniStatus(fmt.Errorf("creating abstract class proxy: %w", err))
+			return jnistatus.FromError(fmt.Errorf("creating abstract class proxy: %w", err))
 		}
 
 		proxyCleanup = func() {
@@ -196,11 +200,11 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 	// Registered stream-end cleanups run before proxyCleanup and after the
 	// pending callbacks below are closed.
 	var cleanups []*pinnedCleanup
+	// runCleanups runs the registered cleanups when the stream ends.
+	//
+	// Example: unregisters the client's listener after a disconnect.
 	defer func() {
-		runStreamCleanups(s.VM, cleanups, func(env *jni.Env, c *pinnedCleanup) error {
-			_, err := s.callMethod(stream.Context(), env, c.obj, c.methodID, c.returnType, c.args)
-			return err
-		})
+		runStreamCleanups(stream.Context(), s.VM, s, cleanups)
 	}()
 	defer func() {
 		// Release the voidDetector's cached JNI global ref (Void.TYPE).
@@ -248,14 +252,19 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			forwarder.receiveResponse(m.CallbackResponse)
 		case *pb.ProxyClientMessage_RegisterCleanup:
 			ack := &pb.CleanupRegistered{}
-			if err := s.VM.Do(func(env *jni.Env) error {
-				c, err := pinCleanup(env, streamHandles, m.RegisterCleanup)
-				if err != nil {
-					return err
-				}
-				cleanups = append(cleanups, c)
-				return nil
-			}); err != nil {
+			if err := s.VM.Do(
+				// pinCleanup pins and records one cleanup.
+				//
+				// Example: register_cleanup(unregisterListener, proxy).
+				func(env *jni.Env) error {
+					c, err := cleanupPinner{env: env, handles: streamHandles}.cleanup(m.RegisterCleanup)
+					if err != nil {
+						return err
+					}
+					cleanups = append(cleanups, c)
+					return nil
+				},
+			); err != nil {
 				ack.Error = err.Error()
 			}
 			if err := forwarder.send(&pb.ProxyServerMessage{

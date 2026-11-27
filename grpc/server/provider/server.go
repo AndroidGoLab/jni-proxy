@@ -4,10 +4,12 @@ package provider
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/provider"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/provider"
@@ -22,22 +24,22 @@ type SearchRecentSuggestionsServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *SearchRecentSuggestionsServer) NewSearchRecentSuggestions(_ context.Context, req *pb.NewSearchRecentSuggestionsRequest) (*pb.NewSearchRecentSuggestionsResponse, error) {
+func (s *SearchRecentSuggestionsServer) NewSearchRecentSuggestions(ctx context.Context, req *pb.NewSearchRecentSuggestionsRequest) (*pb.NewSearchRecentSuggestionsResponse, error) {
 	obj, err := jnipkg.NewSearchRecentSuggestions(s.Ctx.VM, s.Ctx.Obj, req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewSearchRecentSuggestionsResponse{Result: handle}, nil
 }
 
-func (s *SearchRecentSuggestionsServer) ClearHistory(_ context.Context, req *pb.ClearHistoryRequest) (*pb.ClearHistoryResponse, error) {
+func (s *SearchRecentSuggestionsServer) ClearHistory(ctx context.Context, req *pb.ClearHistoryRequest) (*pb.ClearHistoryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -45,12 +47,12 @@ func (s *SearchRecentSuggestionsServer) ClearHistory(_ context.Context, req *pb.
 	mgr := &jnipkg.SearchRecentSuggestions{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ClearHistory(); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearHistoryResponse{}, nil
 }
 
-func (s *SearchRecentSuggestionsServer) SaveRecentQuery(_ context.Context, req *pb.SaveRecentQueryRequest) (*pb.SaveRecentQueryResponse, error) {
+func (s *SearchRecentSuggestionsServer) SaveRecentQuery(ctx context.Context, req *pb.SaveRecentQueryRequest) (*pb.SaveRecentQueryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -58,7 +60,7 @@ func (s *SearchRecentSuggestionsServer) SaveRecentQuery(_ context.Context, req *
 	mgr := &jnipkg.SearchRecentSuggestions{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SaveRecentQuery(req.GetArg0(), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SaveRecentQueryResponse{}, nil
 }
@@ -70,22 +72,22 @@ type BrowserServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BrowserServer) NewBrowser(_ context.Context, req *pb.NewBrowserRequest) (*pb.NewBrowserResponse, error) {
+func (s *BrowserServer) NewBrowser(ctx context.Context, req *pb.NewBrowserRequest) (*pb.NewBrowserResponse, error) {
 	obj, err := jnipkg.NewBrowser(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBrowserResponse{Result: handle}, nil
 }
 
-func (s *BrowserServer) SendString(_ context.Context, req *pb.SendStringRequest) (*pb.SendStringResponse, error) {
+func (s *BrowserServer) SendString(ctx context.Context, req *pb.SendStringRequest) (*pb.SendStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -93,7 +95,7 @@ func (s *BrowserServer) SendString(_ context.Context, req *pb.SendStringRequest)
 	mgr := &jnipkg.Browser{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.SendString(s.Ctx.Obj, req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendStringResponse{}, nil
 }
@@ -105,22 +107,22 @@ type FontRequestServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FontRequestServer) NewFontRequest(_ context.Context, req *pb.NewFontRequestRequest) (*pb.NewFontRequestResponse, error) {
+func (s *FontRequestServer) NewFontRequest(ctx context.Context, req *pb.NewFontRequestRequest) (*pb.NewFontRequestResponse, error) {
 	obj, err := jnipkg.NewFontRequest(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewFontRequestResponse{Result: handle}, nil
 }
 
-func (s *FontRequestServer) GetCertificates(_ context.Context, req *pb.GetCertificatesRequest) (*pb.GetCertificatesResponse, error) {
+func (s *FontRequestServer) GetCertificates(ctx context.Context, req *pb.GetCertificatesRequest) (*pb.GetCertificatesResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -129,21 +131,21 @@ func (s *FontRequestServer) GetCertificates(_ context.Context, req *pb.GetCertif
 
 	result, err := mgr.GetCertificates()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCertificatesResponse{Result: handle}, nil
 }
 
-func (s *FontRequestServer) GetProviderAuthority(_ context.Context, req *pb.GetProviderAuthorityRequest) (*pb.GetProviderAuthorityResponse, error) {
+func (s *FontRequestServer) GetProviderAuthority(ctx context.Context, req *pb.GetProviderAuthorityRequest) (*pb.GetProviderAuthorityResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -152,12 +154,12 @@ func (s *FontRequestServer) GetProviderAuthority(_ context.Context, req *pb.GetP
 
 	result, err := mgr.GetProviderAuthority()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetProviderAuthorityResponse{Result: result}, nil
 }
 
-func (s *FontRequestServer) GetProviderPackage(_ context.Context, req *pb.GetProviderPackageRequest) (*pb.GetProviderPackageResponse, error) {
+func (s *FontRequestServer) GetProviderPackage(ctx context.Context, req *pb.GetProviderPackageRequest) (*pb.GetProviderPackageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -166,12 +168,12 @@ func (s *FontRequestServer) GetProviderPackage(_ context.Context, req *pb.GetPro
 
 	result, err := mgr.GetProviderPackage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetProviderPackageResponse{Result: result}, nil
 }
 
-func (s *FontRequestServer) GetQuery(_ context.Context, req *pb.GetQueryRequest) (*pb.GetQueryResponse, error) {
+func (s *FontRequestServer) GetQuery(ctx context.Context, req *pb.GetQueryRequest) (*pb.GetQueryResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -180,12 +182,12 @@ func (s *FontRequestServer) GetQuery(_ context.Context, req *pb.GetQueryRequest)
 
 	result, err := mgr.GetQuery()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetQueryResponse{Result: result}, nil
 }
 
-func (s *FontRequestServer) ToString(_ context.Context, req *pb.FontRequestToStringRequest) (*pb.ToStringResponse, error) {
+func (s *FontRequestServer) ToString(ctx context.Context, req *pb.FontRequestToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -194,7 +196,7 @@ func (s *FontRequestServer) ToString(_ context.Context, req *pb.FontRequestToStr
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }

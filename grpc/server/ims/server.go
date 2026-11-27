@@ -4,10 +4,12 @@ package ims
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/ims"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/telephony/ims"
@@ -22,22 +24,22 @@ type ReasonInfoServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *ReasonInfoServer) NewReasonInfo(_ context.Context, req *pb.NewReasonInfoRequest) (*pb.NewReasonInfoResponse, error) {
+func (s *ReasonInfoServer) NewReasonInfo(ctx context.Context, req *pb.NewReasonInfoRequest) (*pb.NewReasonInfoResponse, error) {
 	obj, err := jnipkg.NewReasonInfo(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewReasonInfoResponse{Result: handle}, nil
 }
 
-func (s *ReasonInfoServer) DescribeContents(_ context.Context, req *pb.ReasonInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
+func (s *ReasonInfoServer) DescribeContents(ctx context.Context, req *pb.ReasonInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,12 +48,12 @@ func (s *ReasonInfoServer) DescribeContents(_ context.Context, req *pb.ReasonInf
 
 	result, err := mgr.DescribeContents()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DescribeContentsResponse{Result: result}, nil
 }
 
-func (s *ReasonInfoServer) GetCode(_ context.Context, req *pb.ReasonInfoGetCodeRequest) (*pb.GetCodeResponse, error) {
+func (s *ReasonInfoServer) GetCode(ctx context.Context, req *pb.ReasonInfoGetCodeRequest) (*pb.GetCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -60,12 +62,12 @@ func (s *ReasonInfoServer) GetCode(_ context.Context, req *pb.ReasonInfoGetCodeR
 
 	result, err := mgr.GetCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetCodeResponse{Result: result}, nil
 }
 
-func (s *ReasonInfoServer) GetExtraCode(_ context.Context, req *pb.GetExtraCodeRequest) (*pb.GetExtraCodeResponse, error) {
+func (s *ReasonInfoServer) GetExtraCode(ctx context.Context, req *pb.GetExtraCodeRequest) (*pb.GetExtraCodeResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -74,12 +76,12 @@ func (s *ReasonInfoServer) GetExtraCode(_ context.Context, req *pb.GetExtraCodeR
 
 	result, err := mgr.GetExtraCode()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetExtraCodeResponse{Result: result}, nil
 }
 
-func (s *ReasonInfoServer) GetExtraMessage(_ context.Context, req *pb.GetExtraMessageRequest) (*pb.GetExtraMessageResponse, error) {
+func (s *ReasonInfoServer) GetExtraMessage(ctx context.Context, req *pb.GetExtraMessageRequest) (*pb.GetExtraMessageResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -88,12 +90,12 @@ func (s *ReasonInfoServer) GetExtraMessage(_ context.Context, req *pb.GetExtraMe
 
 	result, err := mgr.GetExtraMessage()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetExtraMessageResponse{Result: result}, nil
 }
 
-func (s *ReasonInfoServer) ToString(_ context.Context, req *pb.ReasonInfoToStringRequest) (*pb.ToStringResponse, error) {
+func (s *ReasonInfoServer) ToString(ctx context.Context, req *pb.ReasonInfoToStringRequest) (*pb.ToStringResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -102,12 +104,12 @@ func (s *ReasonInfoServer) ToString(_ context.Context, req *pb.ReasonInfoToStrin
 
 	result, err := mgr.ToString()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToStringResponse{Result: result}, nil
 }
 
-func (s *ReasonInfoServer) WriteToParcel(_ context.Context, req *pb.ReasonInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
+func (s *ReasonInfoServer) WriteToParcel(ctx context.Context, req *pb.ReasonInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -115,7 +117,7 @@ func (s *ReasonInfoServer) WriteToParcel(_ context.Context, req *pb.ReasonInfoWr
 	mgr := &jnipkg.ReasonInfo{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }

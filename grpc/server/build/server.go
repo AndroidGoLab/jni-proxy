@@ -4,10 +4,12 @@ package build
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/build"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/os/build"
@@ -22,22 +24,22 @@ type BuildServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *BuildServer) NewBuild(_ context.Context, req *pb.NewBuildRequest) (*pb.NewBuildResponse, error) {
+func (s *BuildServer) NewBuild(ctx context.Context, req *pb.NewBuildRequest) (*pb.NewBuildResponse, error) {
 	obj, err := jnipkg.NewBuild(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewBuildResponse{Result: handle}, nil
 }
 
-func (s *BuildServer) GetFingerprintedPartitions(_ context.Context, req *pb.GetFingerprintedPartitionsRequest) (*pb.GetFingerprintedPartitionsResponse, error) {
+func (s *BuildServer) GetFingerprintedPartitions(ctx context.Context, req *pb.GetFingerprintedPartitionsRequest) (*pb.GetFingerprintedPartitionsResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -46,21 +48,21 @@ func (s *BuildServer) GetFingerprintedPartitions(_ context.Context, req *pb.GetF
 
 	result, err := mgr.GetFingerprintedPartitions()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetFingerprintedPartitionsResponse{Result: handle}, nil
 }
 
-func (s *BuildServer) GetMajorSdkVersion(_ context.Context, req *pb.GetMajorSdkVersionRequest) (*pb.GetMajorSdkVersionResponse, error) {
+func (s *BuildServer) GetMajorSdkVersion(ctx context.Context, req *pb.GetMajorSdkVersionRequest) (*pb.GetMajorSdkVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -69,12 +71,12 @@ func (s *BuildServer) GetMajorSdkVersion(_ context.Context, req *pb.GetMajorSdkV
 
 	result, err := mgr.GetMajorSdkVersion(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMajorSdkVersionResponse{Result: result}, nil
 }
 
-func (s *BuildServer) GetMinorSdkVersion(_ context.Context, req *pb.GetMinorSdkVersionRequest) (*pb.GetMinorSdkVersionResponse, error) {
+func (s *BuildServer) GetMinorSdkVersion(ctx context.Context, req *pb.GetMinorSdkVersionRequest) (*pb.GetMinorSdkVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -83,12 +85,12 @@ func (s *BuildServer) GetMinorSdkVersion(_ context.Context, req *pb.GetMinorSdkV
 
 	result, err := mgr.GetMinorSdkVersion(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMinorSdkVersionResponse{Result: result}, nil
 }
 
-func (s *BuildServer) GetRadioVersion(_ context.Context, req *pb.GetRadioVersionRequest) (*pb.GetRadioVersionResponse, error) {
+func (s *BuildServer) GetRadioVersion(ctx context.Context, req *pb.GetRadioVersionRequest) (*pb.GetRadioVersionResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -97,12 +99,12 @@ func (s *BuildServer) GetRadioVersion(_ context.Context, req *pb.GetRadioVersion
 
 	result, err := mgr.GetRadioVersion()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRadioVersionResponse{Result: result}, nil
 }
 
-func (s *BuildServer) GetSerial(_ context.Context, req *pb.GetSerialRequest) (*pb.GetSerialResponse, error) {
+func (s *BuildServer) GetSerial(ctx context.Context, req *pb.GetSerialRequest) (*pb.GetSerialResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -111,7 +113,7 @@ func (s *BuildServer) GetSerial(_ context.Context, req *pb.GetSerialRequest) (*p
 
 	result, err := mgr.GetSerial()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetSerialResponse{Result: result}, nil
 }

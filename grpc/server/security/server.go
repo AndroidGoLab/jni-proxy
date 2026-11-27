@@ -4,10 +4,12 @@ package security
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/security"
 	"github.com/AndroidGoLab/jni/app"
 	jnipkg "github.com/AndroidGoLab/jni/security"
@@ -22,30 +24,30 @@ type FileIntegrityManagerServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *FileIntegrityManagerServer) IsApkVeritySupported(_ context.Context, req *pb.IsApkVeritySupportedRequest) (*pb.IsApkVeritySupportedResponse, error) {
+func (s *FileIntegrityManagerServer) IsApkVeritySupported(ctx context.Context, req *pb.IsApkVeritySupportedRequest) (*pb.IsApkVeritySupportedResponse, error) {
 	mgr, err := jnipkg.NewFileIntegrityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsApkVeritySupported()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsApkVeritySupportedResponse{Result: result}, nil
 }
 
-func (s *FileIntegrityManagerServer) IsAppSourceCertificateTrusted(_ context.Context, req *pb.IsAppSourceCertificateTrustedRequest) (*pb.IsAppSourceCertificateTrustedResponse, error) {
+func (s *FileIntegrityManagerServer) IsAppSourceCertificateTrusted(ctx context.Context, req *pb.IsAppSourceCertificateTrustedRequest) (*pb.IsAppSourceCertificateTrustedResponse, error) {
 	mgr, err := jnipkg.NewFileIntegrityManager(s.Ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create manager: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create manager: %w", err))
 	}
 	defer mgr.Close()
 
 	result, err := mgr.IsAppSourceCertificateTrusted(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsAppSourceCertificateTrustedResponse{Result: result}, nil
 }
@@ -57,22 +59,22 @@ type KeyChainServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *KeyChainServer) NewKeyChain(_ context.Context, req *pb.NewKeyChainRequest) (*pb.NewKeyChainResponse, error) {
+func (s *KeyChainServer) NewKeyChain(ctx context.Context, req *pb.NewKeyChainRequest) (*pb.NewKeyChainResponse, error) {
 	obj, err := jnipkg.NewKeyChain(s.Ctx.VM)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewKeyChainResponse{Result: handle}, nil
 }
 
-func (s *KeyChainServer) ChoosePrivateKeyAlias6(_ context.Context, req *pb.ChoosePrivateKeyAlias6Request) (*pb.ChoosePrivateKeyAlias6Response, error) {
+func (s *KeyChainServer) ChoosePrivateKeyAlias6(ctx context.Context, req *pb.ChoosePrivateKeyAlias6Request) (*pb.ChoosePrivateKeyAlias6Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -80,12 +82,12 @@ func (s *KeyChainServer) ChoosePrivateKeyAlias6(_ context.Context, req *pb.Choos
 	mgr := &jnipkg.KeyChain{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ChoosePrivateKeyAlias6(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()), req.GetArg5()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ChoosePrivateKeyAlias6Response{}, nil
 }
 
-func (s *KeyChainServer) ChoosePrivateKeyAlias7_1(_ context.Context, req *pb.ChoosePrivateKeyAlias7_1Request) (*pb.ChoosePrivateKeyAlias7_1Response, error) {
+func (s *KeyChainServer) ChoosePrivateKeyAlias7_1(ctx context.Context, req *pb.ChoosePrivateKeyAlias7_1Request) (*pb.ChoosePrivateKeyAlias7_1Response, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -93,12 +95,12 @@ func (s *KeyChainServer) ChoosePrivateKeyAlias7_1(_ context.Context, req *pb.Cho
 	mgr := &jnipkg.KeyChain{VM: s.Ctx.VM, Obj: rawObj}
 
 	if err := mgr.ChoosePrivateKeyAlias7_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ChoosePrivateKeyAlias7_1Response{}, nil
 }
 
-func (s *KeyChainServer) CreateInstallIntent(_ context.Context, req *pb.CreateInstallIntentRequest) (*pb.CreateInstallIntentResponse, error) {
+func (s *KeyChainServer) CreateInstallIntent(ctx context.Context, req *pb.CreateInstallIntentRequest) (*pb.CreateInstallIntentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -107,21 +109,21 @@ func (s *KeyChainServer) CreateInstallIntent(_ context.Context, req *pb.CreateIn
 
 	result, err := mgr.CreateInstallIntent()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateInstallIntentResponse{Result: handle}, nil
 }
 
-func (s *KeyChainServer) CreateManageCredentialsIntent(_ context.Context, req *pb.CreateManageCredentialsIntentRequest) (*pb.CreateManageCredentialsIntentResponse, error) {
+func (s *KeyChainServer) CreateManageCredentialsIntent(ctx context.Context, req *pb.CreateManageCredentialsIntentRequest) (*pb.CreateManageCredentialsIntentResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -130,21 +132,21 @@ func (s *KeyChainServer) CreateManageCredentialsIntent(_ context.Context, req *p
 
 	result, err := mgr.CreateManageCredentialsIntent(s.Handles.Get(req.GetArg0()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.CreateManageCredentialsIntentResponse{Result: handle}, nil
 }
 
-func (s *KeyChainServer) GetCertificateChain(_ context.Context, req *pb.GetCertificateChainRequest) (*pb.GetCertificateChainResponse, error) {
+func (s *KeyChainServer) GetCertificateChain(ctx context.Context, req *pb.GetCertificateChainRequest) (*pb.GetCertificateChainResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -153,21 +155,21 @@ func (s *KeyChainServer) GetCertificateChain(_ context.Context, req *pb.GetCerti
 
 	result, err := mgr.GetCertificateChain(s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCertificateChainResponse{Result: handle}, nil
 }
 
-func (s *KeyChainServer) GetCredentialManagementAppPolicy(_ context.Context, req *pb.GetCredentialManagementAppPolicyRequest) (*pb.GetCredentialManagementAppPolicyResponse, error) {
+func (s *KeyChainServer) GetCredentialManagementAppPolicy(ctx context.Context, req *pb.GetCredentialManagementAppPolicyRequest) (*pb.GetCredentialManagementAppPolicyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -176,21 +178,21 @@ func (s *KeyChainServer) GetCredentialManagementAppPolicy(_ context.Context, req
 
 	result, err := mgr.GetCredentialManagementAppPolicy(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetCredentialManagementAppPolicyResponse{Result: handle}, nil
 }
 
-func (s *KeyChainServer) GetPrivateKey(_ context.Context, req *pb.GetPrivateKeyRequest) (*pb.GetPrivateKeyResponse, error) {
+func (s *KeyChainServer) GetPrivateKey(ctx context.Context, req *pb.GetPrivateKeyRequest) (*pb.GetPrivateKeyResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -199,21 +201,21 @@ func (s *KeyChainServer) GetPrivateKey(_ context.Context, req *pb.GetPrivateKeyR
 
 	result, err := mgr.GetPrivateKey(s.Ctx.Obj, req.GetArg1())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetPrivateKeyResponse{Result: handle}, nil
 }
 
-func (s *KeyChainServer) IsBoundKeyAlgorithm(_ context.Context, req *pb.IsBoundKeyAlgorithmRequest) (*pb.IsBoundKeyAlgorithmResponse, error) {
+func (s *KeyChainServer) IsBoundKeyAlgorithm(ctx context.Context, req *pb.IsBoundKeyAlgorithmRequest) (*pb.IsBoundKeyAlgorithmResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -222,12 +224,12 @@ func (s *KeyChainServer) IsBoundKeyAlgorithm(_ context.Context, req *pb.IsBoundK
 
 	result, err := mgr.IsBoundKeyAlgorithm(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsBoundKeyAlgorithmResponse{Result: result}, nil
 }
 
-func (s *KeyChainServer) IsCredentialManagementApp(_ context.Context, req *pb.IsCredentialManagementAppRequest) (*pb.IsCredentialManagementAppResponse, error) {
+func (s *KeyChainServer) IsCredentialManagementApp(ctx context.Context, req *pb.IsCredentialManagementAppRequest) (*pb.IsCredentialManagementAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -236,12 +238,12 @@ func (s *KeyChainServer) IsCredentialManagementApp(_ context.Context, req *pb.Is
 
 	result, err := mgr.IsCredentialManagementApp(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsCredentialManagementAppResponse{Result: result}, nil
 }
 
-func (s *KeyChainServer) IsKeyAlgorithmSupported(_ context.Context, req *pb.IsKeyAlgorithmSupportedRequest) (*pb.IsKeyAlgorithmSupportedResponse, error) {
+func (s *KeyChainServer) IsKeyAlgorithmSupported(ctx context.Context, req *pb.IsKeyAlgorithmSupportedRequest) (*pb.IsKeyAlgorithmSupportedResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -250,12 +252,12 @@ func (s *KeyChainServer) IsKeyAlgorithmSupported(_ context.Context, req *pb.IsKe
 
 	result, err := mgr.IsKeyAlgorithmSupported(req.GetArg0())
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.IsKeyAlgorithmSupportedResponse{Result: result}, nil
 }
 
-func (s *KeyChainServer) RemoveCredentialManagementApp(_ context.Context, req *pb.RemoveCredentialManagementAppRequest) (*pb.RemoveCredentialManagementAppResponse, error) {
+func (s *KeyChainServer) RemoveCredentialManagementApp(ctx context.Context, req *pb.RemoveCredentialManagementAppRequest) (*pb.RemoveCredentialManagementAppResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -264,7 +266,7 @@ func (s *KeyChainServer) RemoveCredentialManagementApp(_ context.Context, req *p
 
 	result, err := mgr.RemoveCredentialManagementApp(s.Ctx.Obj)
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveCredentialManagementAppResponse{Result: result}, nil
 }
@@ -276,22 +278,22 @@ type AttestedKeyPairServer struct {
 	Handles *handlestore.HandleStore
 }
 
-func (s *AttestedKeyPairServer) NewAttestedKeyPair(_ context.Context, req *pb.NewAttestedKeyPairRequest) (*pb.NewAttestedKeyPairResponse, error) {
+func (s *AttestedKeyPairServer) NewAttestedKeyPair(ctx context.Context, req *pb.NewAttestedKeyPairRequest) (*pb.NewAttestedKeyPairResponse, error) {
 	obj, err := jnipkg.NewAttestedKeyPair(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "create object: %v", err)
+		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj)
+		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
-		return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 	}
 	return &pb.NewAttestedKeyPairResponse{Result: handle}, nil
 }
 
-func (s *AttestedKeyPairServer) GetAttestationRecord(_ context.Context, req *pb.GetAttestationRecordRequest) (*pb.GetAttestationRecordResponse, error) {
+func (s *AttestedKeyPairServer) GetAttestationRecord(ctx context.Context, req *pb.GetAttestationRecordRequest) (*pb.GetAttestationRecordResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -300,21 +302,21 @@ func (s *AttestedKeyPairServer) GetAttestationRecord(_ context.Context, req *pb.
 
 	result, err := mgr.GetAttestationRecord()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetAttestationRecordResponse{Result: handle}, nil
 }
 
-func (s *AttestedKeyPairServer) GetKeyPair(_ context.Context, req *pb.GetKeyPairRequest) (*pb.GetKeyPairResponse, error) {
+func (s *AttestedKeyPairServer) GetKeyPair(ctx context.Context, req *pb.GetKeyPairRequest) (*pb.GetKeyPairResponse, error) {
 	rawObj := s.Handles.Get(req.GetHandle())
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
@@ -323,15 +325,15 @@ func (s *AttestedKeyPairServer) GetKeyPair(_ context.Context, req *pb.GetKeyPair
 
 	result, err := mgr.GetKeyPair()
 	if err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jnistatus.FromError(err)
 	}
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result)
+			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
-			return nil, status.Errorf(codes.Internal, "store handle: %v", doErr)
+			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
 		}
 	}
 	return &pb.GetKeyPairResponse{Result: handle}, nil
