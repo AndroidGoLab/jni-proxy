@@ -30,6 +30,17 @@ func (s scopedHandleStore) Put(
 	return s.HandleStore.Put(env, obj, s.scope)
 }
 
+// PutLocal stores local, a local reference the caller owns, in the fixed
+// scope and deletes local (handlestore.PutLocal).
+//
+// Example: proxyHandle := streamHandles.PutLocal(env, proxyObj).
+func (s scopedHandleStore) PutLocal(
+	env *jni.Env,
+	local *jni.Object,
+) int64 {
+	return s.HandleStore.PutLocal(env, local, s.scope)
+}
+
 // Borrow looks up handle on behalf of the fixed scope, borrowing it until
 // that scope is released.
 //

@@ -66,7 +66,6 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 	// 5. Determine whether the first class is an interface or an abstract class,
 	// then create the proxy object using the appropriate mechanism.
 	var (
-		proxyObj     *jni.Object
 		proxyCleanup func()
 		proxyHandle  int64
 	)
@@ -95,8 +94,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 	case isInterface:
 		// Interface path: use the existing NewProxyFull mechanism.
 		if err := s.VM.Do(func(env *jni.Env) error {
-			var createErr error
-			proxyObj, proxyCleanup, createErr = env.NewProxyFull(ifaces,
+			proxyObj, cleanup, createErr := env.NewProxyFull(ifaces,
 				func(env *jni.Env, method *jni.Object, methodName string, args []*jni.Object) (*jni.Object, error) {
 					expectsResponse := !detector.isVoid(env, method)
 					return forwarder.sendCallback(env, methodName, args, expectsResponse)
@@ -105,9 +103,10 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			if createErr != nil {
 				return createErr
 			}
-			// Store in HandleStore within the same VM.Do — local refs are
-			// thread-local and invalid across VM.Do boundaries.
-			proxyHandle = streamHandles.Put(env, proxyObj)
+			proxyCleanup = cleanup
+			// Store in HandleStore within the same VM.Do: newProxyInstance
+			// returns a local reference, valid only inside this callback.
+			proxyHandle = streamHandles.PutLocal(env, proxyObj)
 			return nil
 		}); err != nil {
 			return jnistatus.FromError(fmt.Errorf("creating interface proxy: %w", err))
@@ -183,10 +182,9 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 				return fmt.Errorf("instantiating %s: %w", adapterJavaName, newErr)
 			}
 
-			proxyObj = adapterObj
-			// Store in HandleStore within the same VM.Do — local refs are
-			// thread-local and invalid across VM.Do boundaries.
-			proxyHandle = streamHandles.Put(env, adapterObj)
+			// Store in HandleStore within the same VM.Do: NewObject returns
+			// a local reference, valid only inside this callback.
+			proxyHandle = streamHandles.PutLocal(env, adapterObj)
 			return nil
 		}); err != nil {
 			jni.UnregisterProxyHandler(handlerID)
