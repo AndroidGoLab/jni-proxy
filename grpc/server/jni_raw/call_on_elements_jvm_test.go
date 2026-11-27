@@ -1,4 +1,4 @@
-//go:build jvmtest
+//go:build cgo && jvmtest
 
 package jni_raw
 
@@ -19,8 +19,8 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// jvmElementCount exceeds the 512 local references JNI guarantees a
-// native frame, so a per-element leak would outgrow it.
+// jvmElementCount is large enough that a leak of even one local per
+// element would stand out in the counting wrapper (live and peak).
 const jvmElementCount = 1500
 
 // newJavaString makes a java.lang.String from UTF-16, so it can hold
@@ -132,8 +132,9 @@ func TestCallMethodsOnElementsOnHostJVM(t *testing.T) {
 		// every local it does not delete stays live until the frame ends.
 		// HotSpot does not enforce the local capacity, so the counting
 		// wrapper is the leak check: every local the seam hands out must
-		// come back through deleteLocal. -Xcheck:jni aborts on any use of
-		// a deleted reference.
+		// come back through deleteLocal. That envElementJNI.deleteLocal
+		// really calls DeleteLocalRef is checked by reading it, not here.
+		// -Xcheck:jni aborts on any use of a deleted reference.
 		counted := &liveElements{elementJNI: envElementJNI{env: env}}
 		resp, err := runCallsOnElements(context.Background(), counted, &arr.Object, req, args)
 		require.NoError(t, err)

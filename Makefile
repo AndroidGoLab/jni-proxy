@@ -68,6 +68,7 @@ test-tools:
 # at it.
 JAVA_HOME ?= $(shell dirname $$(dirname $$(readlink -f $$(command -v javac))))
 test-jni:
+	$(if $(wildcard $(JAVA_HOME)/include/jni.h),,$(error JAVA_HOME=$(JAVA_HOME) has no include/jni.h; set JAVA_HOME to a JDK))
 	CGO_ENABLED=1 \
 	CGO_CFLAGS="-I$(JAVA_HOME)/include -I$(JAVA_HOME)/include/linux" \
 	CGO_LDFLAGS="-L$(JAVA_HOME)/lib/server -ljvm -Wl,-rpath,$(JAVA_HOME)/lib/server" \

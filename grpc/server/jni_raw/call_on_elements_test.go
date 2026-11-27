@@ -229,6 +229,7 @@ func TestCallMethodsOnElementsRejectsBadArrays(t *testing.T) {
 	notArray.notArray = true
 	_, err := runFake(context.Background(), notArray, &pb.CallMethodsOnElementsRequest{Length: 1, Calls: uidAndNameCalls()})
 	assert.Equal(t, codes.InvalidArgument, status.Code(err))
+	assert.Empty(t, notArray.live, "the array class is deleted on rejection too")
 
 	short := newFakeElementJNI(&fakeElement{}, &fakeElement{})
 	_, err = runFake(context.Background(), short, &pb.CallMethodsOnElementsRequest{Start: 1, Length: 2, Calls: uidAndNameCalls()})
