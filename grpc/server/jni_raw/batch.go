@@ -263,9 +263,11 @@ func (s *Server) Batch(
 // target is waived for now by the user. Measured on a Pixel 8 Pro over
 // loopback (acceptance accept/6.0): 15.8–17.5 s per run in total, of which
 // getBatteryUsageStats is a fixed 13.7 s; the per-UID getters stage costs
-// about 61 µs per Batch op. Profile split of that per-op cost: Go
-// allocation and scheduling 34%, kernel 19%, reflection 16%, protobuf 15%,
-// ART/JNI 5%, SQLite (ACL) 2.5%, locks under 1%. Selected fixes, not yet
+// about 61 µs per Batch op (aggregate; 2,390-op CallMethod batches
+// 106–139 µs/op, 9,560-op batches 40–42 µs/op). Profile split of that
+// per-op cost: Go allocation and scheduling 34%, kernel 19%, reflection
+// 16%, protobuf 15%, ART/JNI 5%, SQLite (ACL) 2.5%, locks under 1%.
+// Selected fixes, not yet
 // implemented: a process-wide ACL grant cache invalidated by watching
 // acl.db; Batch handing each op's request to its handler directly instead
 // of the protoreflect copy in batchCall.decode; and cutting the per-op
