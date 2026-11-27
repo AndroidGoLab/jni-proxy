@@ -39,7 +39,9 @@ type Server struct {
 	// can't find APK classes).
 	AppClassLoader int64
 	// Authorizer checks each Batch operation against its own method's
-	// grant; Batch fails with FailedPrecondition when it is nil.
+	// grant, and CallMethodsOnElements' inner calls against the grants
+	// of GetObjectArrayElement, CallMethod and GetStringUTFChars. Both
+	// RPCs fail with FailedPrecondition when it is nil.
 	Authorizer Authorizer
 	// HandleStoreService runs Batch release_handle operations.
 	HandleStoreService handlepb.HandleStoreServiceServer
@@ -712,8 +714,39 @@ func (s *Server) CallNonvirtualMethod(
 	return &pb.CallNonvirtualMethodResponse{Result: result}, nil
 }
 
+// callMethod calls the instance method mid on obj and converts its result:
+// an object result becomes a handle in ctx's call scope, any other type
+// goes through callPrimitiveMethod.
+//
+// Example: result, err := s.callMethod(ctx, env, obj, mid, pb.JType_INT, nil).
 func (s *Server) callMethod(
 	ctx context.Context,
+	env *jni.Env,
+	obj *jni.Object,
+	mid jni.MethodID,
+	retType pb.JType,
+	args []jni.Value,
+) (*pb.JValue, error) {
+	if retType != pb.JType_OBJECT {
+		return callPrimitiveMethod(env, obj, mid, retType, args)
+	}
+	v, err := env.CallObjectMethod(obj, mid, args...)
+	if err != nil {
+		return nil, err
+	}
+	var h int64
+	if v != nil && v.Ref() != 0 {
+		h = s.putLocal(ctx, env, v)
+	}
+	return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
+}
+
+// callPrimitiveMethod calls the instance method mid on obj for a VOID or
+// primitive retType and returns the result as a JValue (nil for VOID).
+// OBJECT and unknown types are errors: their results need a handle or text.
+//
+// Example: v, err := callPrimitiveMethod(env, obj, mid, pb.JType_DOUBLE, nil).
+func callPrimitiveMethod(
 	env *jni.Env,
 	obj *jni.Object,
 	mid jni.MethodID,
@@ -747,16 +780,6 @@ func (s *Server) callMethod(
 	case pb.JType_DOUBLE:
 		v, err := env.CallDoubleMethod(obj, mid, args...)
 		return &pb.JValue{Value: &pb.JValue_D{D: v}}, err
-	case pb.JType_OBJECT:
-		v, err := env.CallObjectMethod(obj, mid, args...)
-		if err != nil {
-			return nil, err
-		}
-		var h int64
-		if v != nil && v.Ref() != 0 {
-			h = s.putLocal(ctx, env, v)
-		}
-		return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
 	default:
 		return nil, fmt.Errorf("unknown return type: %v", retType)
 	}

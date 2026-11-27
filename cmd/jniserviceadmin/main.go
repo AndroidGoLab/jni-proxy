@@ -119,7 +119,10 @@ var grantsApproveCmd = &cobra.Command{
 		"A /jni_raw.JNIService/Batch grant allows only the Batch call itself: each\n" +
 		"operation inside a batch is checked against its own method's grant\n" +
 		"(e.g. /jni_raw.JNIService/CallMethod, /handlestore.HandleStoreService/ReleaseHandle),\n" +
-		"so a client needs both.",
+		"so a client needs both.\n\n" +
+		"/jni_raw.JNIService/CallMethodsOnElements needs its own grant plus\n" +
+		"/jni_raw.JNIService/GetObjectArrayElement, /jni_raw.JNIService/CallMethod and,\n" +
+		"for String text calls, /jni_raw.JNIService/GetStringUTFChars.",
 	Args: cobra.ExactArgs(2),
 	RunE: func(_ *cobra.Command, args []string) error {
 		clientID := args[0]
