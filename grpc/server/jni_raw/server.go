@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"unicode/utf16"
 	"unsafe"
 
 	"github.com/AndroidGoLab/jni"
@@ -926,13 +927,34 @@ func (s *Server) GetStringUTFChars(
 	}
 	var value string
 	if err := s.withEnv(func(env *jni.Env) error {
-		str := (*jni.String)(unsafe.Pointer(obj))
-		value = env.GoString(str)
-		return nil
+		var textErr error
+		value, textErr = javaStringText(env, (*jni.String)(unsafe.Pointer(obj)))
+		return textErr
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetStringUTFCharsResponse{Value: value}, nil
+}
+
+// javaStringText returns str's text as UTF-8. It reads the UTF-16 chars
+// rather than JNI's modified UTF-8, which encodes a supplementary
+// character (e.g. an emoji) as two 3-byte surrogates: invalid UTF-8 that
+// fails proto3 marshalling of a string field.
+//
+// Example: text, err := javaStringText(env, str) gives "a😀" for that Java String.
+func javaStringText(
+	env *jni.Env,
+	str *jni.String,
+) (string, error) {
+	n := env.GetStringLength(str)
+	if n == 0 {
+		return "", nil
+	}
+	chars := make([]uint16, n)
+	if err := env.GetStringRegion(str, 0, n, chars); err != nil {
+		return "", err
+	}
+	return string(utf16.Decode(chars)), nil
 }
 
 // GetStringLength serves JNIService.GetStringLength: the JNIEnv operation of the same

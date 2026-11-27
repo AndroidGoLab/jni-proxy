@@ -217,9 +217,11 @@ func mapBatchFields(
 // unary call after the interceptors: authorized under that method's own
 // name, then run by the same generated handler in its own call scope
 // (handlestore.RunCallScope), so a failed or denied operation leaves no
-// handles behind. Each distinct method is authorized once per batch and
-// the decision applies to all its operations, so a grant change made
-// mid-batch takes effect from the next call. Every operation gets a
+// handles behind. Each distinct operation method is authorized once per
+// batch and the decision applies to all its operations, so a grant change
+// made mid-batch takes effect from the next call. Grants an operation
+// checks itself, such as CallMethodsOnElements' inner grants, are checked
+// on every such operation, not memoized. Every operation gets a
 // result, and a failure does not stop later ones. Once ctx is done, Batch
 // stops and returns ctx's status.
 //

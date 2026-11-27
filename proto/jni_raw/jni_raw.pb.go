@@ -5580,7 +5580,7 @@ func (x *ElementCall) GetStringText() bool {
 type CallMethodsOnElementsResponse struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Columns []*ElementColumn       `protobuf:"bytes,1,rep,name=columns,proto3" json:"columns,omitempty"`
-	// Offsets from start of null elements; their cells have no result set.
+	// Offsets (from start) of the null elements; their cells have no result set.
 	NullElements  []int32 `protobuf:"varint,2,rep,packed,name=null_elements,json=nullElements,proto3" json:"null_elements,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -118,7 +118,8 @@ func (j envElementJNI) callPrimitive(
 }
 
 // callString calls CallObjectMethod, reads the String's text as
-// GetStringUTFChars does, then deletes the String's local reference.
+// GetStringUTFChars does (javaStringText), then deletes the String's local
+// reference.
 //
 // Example: see elementJNI.callString.
 func (j envElementJNI) callString(
@@ -134,7 +135,8 @@ func (j envElementJNI) callString(
 		return "", true, nil
 	}
 	defer j.env.DeleteLocalRef(v)
-	return j.env.GoString((*jni.String)(unsafe.Pointer(v))), false, nil
+	text, err := javaStringText(j.env, (*jni.String)(unsafe.Pointer(v)))
+	return text, false, err
 }
 
 // deleteLocal calls DeleteLocalRef.
@@ -204,6 +206,9 @@ func checkCallsOnElementsRequest(req *pb.CallMethodsOnElementsRequest) error {
 		return status.Error(codes.InvalidArgument, "length must be non-negative")
 	}
 	for i, call := range req.GetCalls() {
+		if _, known := pb.JType_name[int32(call.GetReturnType())]; !known {
+			return status.Errorf(codes.InvalidArgument, "call %d: unknown return_type %d", i, call.GetReturnType())
+		}
 		isObject := call.GetReturnType() == pb.JType_OBJECT
 		switch {
 		case isObject && !call.GetStringText():
@@ -269,9 +274,8 @@ func runCallsOnElements(
 		elem, err := j.element(arr, req.GetStart()+offset)
 		switch {
 		case err != nil:
-			failed := elementCellError(err)
 			for c := range calls {
-				resp.Columns[c].Cells[offset] = failed
+				resp.Columns[c].Cells[offset] = elementCellError(err)
 			}
 		case elem == nil:
 			resp.NullElements = append(resp.NullElements, offset)

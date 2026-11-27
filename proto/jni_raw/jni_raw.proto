@@ -479,7 +479,7 @@ message ElementCall {
 // Example: columns[0].cells[5].value.i is element 5's getUid().
 message CallMethodsOnElementsResponse {
   repeated ElementColumn columns = 1;
-  // Offsets from start of null elements; their cells have no result set.
+  // Offsets (from start) of the null elements; their cells have no result set.
   repeated int32 null_elements = 2;
 }
 

@@ -96,6 +96,9 @@ func (f *fakeElementJNI) callString(
 ) (string, bool, error) {
 	f.calls++
 	e := f.objects[obj]
+	if !f.live[obj] {
+		panic("call on a deleted element")
+	}
 	if e.throw != nil {
 		return "", false, e.throw
 	}
@@ -196,6 +199,7 @@ func TestCallMethodsOnElementsElementFailureFillsItsRow(t *testing.T) {
 		assert.Equal(t, int32(codes.Internal), resp.GetColumns()[c].GetCells()[0].GetError().GetCode())
 	}
 	assert.Equal(t, int32(2), resp.GetColumns()[0].GetCells()[1].GetValue().GetI())
+	assert.NotSame(t, resp.GetColumns()[0].GetCells()[0], resp.GetColumns()[1].GetCells()[0], "each column owns its cell")
 }
 
 func TestCallMethodsOnElementsRejectsBadArrays(t *testing.T) {
@@ -235,6 +239,7 @@ func TestCallMethodsOnElementsRejectsInvalidRequestsBeforeAuthorizing(t *testing
 		"negative length": {Length: -1, Calls: uidAndNameCalls()},
 		"object no text":  {Length: 1, Calls: []*pb.ElementCall{{ReturnType: pb.JType_OBJECT}}},
 		"text not object": {Length: 1, Calls: []*pb.ElementCall{{ReturnType: pb.JType_INT, StringText: true}}},
+		"unknown type":    {Length: 1, Calls: []*pb.ElementCall{{ReturnType: pb.JType(99)}}},
 	}
 	for name, req := range cases {
 		t.Run(name, func(t *testing.T) {
