@@ -82,6 +82,12 @@ const (
 //
 // ---------------------------------------------------------------------------
 // JNI Service — raw access to the JNI Env surface.
+//
+// Object handles returned by an RPC belong to the client's transport
+// connection: a failed or cancelled call releases its new handles before
+// the reply, and the rest live until ReleaseHandle or until the connection
+// closes, including a transparent gRPC reconnect. Handles created by a
+// Proxy stream live until that stream ends.
 // ---------------------------------------------------------------------------
 type JNIServiceClient interface {
 	// Version
@@ -725,6 +731,12 @@ type JNIService_ProxyClient = grpc.BidiStreamingClient[ProxyClientMessage, Proxy
 //
 // ---------------------------------------------------------------------------
 // JNI Service — raw access to the JNI Env surface.
+//
+// Object handles returned by an RPC belong to the client's transport
+// connection: a failed or cancelled call releases its new handles before
+// the reply, and the rest live until ReleaseHandle or until the connection
+// closes, including a transparent gRPC reconnect. Handles created by a
+// Proxy stream live until that stream ends.
 // ---------------------------------------------------------------------------
 type JNIServiceServer interface {
 	// Version

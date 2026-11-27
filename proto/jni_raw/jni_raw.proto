@@ -27,12 +27,21 @@ message JValue {
     int64  j = 6;  // long
     float  f = 7;  // float
     double d = 8;  // double
-    int64  l = 9;  // object handle
+    // Object handle. A handle returned by a failed or cancelled call is
+    // released before the reply; others live until ReleaseHandle or until
+    // the transport connection closes (including a transparent reconnect).
+    int64  l = 9;
   }
 }
 
 // ---------------------------------------------------------------------------
 // JNI Service — raw access to the JNI Env surface.
+//
+// Object handles returned by an RPC belong to the client's transport
+// connection: a failed or cancelled call releases its new handles before
+// the reply, and the rest live until ReleaseHandle or until the connection
+// closes, including a transparent gRPC reconnect. Handles created by a
+// Proxy stream live until that stream ends.
 // ---------------------------------------------------------------------------
 service JNIService {
   // Version
@@ -373,12 +382,15 @@ message CreateProxyRequest {
 }
 
 message CreateProxyResponse {
+  // Lives until this Proxy stream ends, after its registered cleanups ran
+  // (last registered first).
   int64 proxy_handle = 1;
 }
 
 message CallbackEvent {
   int64 callback_id = 1;
   string method_name = 2;
+  // Live until this Proxy stream ends, like the proxy handle.
   repeated int64 arg_handles = 3;
   bool expects_response = 4;
 }

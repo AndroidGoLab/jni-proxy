@@ -266,7 +266,10 @@ type JValue_D struct {
 }
 
 type JValue_L struct {
-	L int64 `protobuf:"varint,9,opt,name=l,proto3,oneof"` // object handle
+	// Object handle. A handle returned by a failed or cancelled call is
+	// released before the reply; others live until ReleaseHandle or until
+	// the transport connection closes (including a transparent reconnect).
+	L int64 `protobuf:"varint,9,opt,name=l,proto3,oneof"`
 }
 
 func (*JValue_Z) isJValue_Value() {}
@@ -5513,8 +5516,10 @@ func (x *CreateProxyRequest) GetInterfaceClassHandles() []int64 {
 }
 
 type CreateProxyResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProxyHandle   int64                  `protobuf:"varint,1,opt,name=proxy_handle,json=proxyHandle,proto3" json:"proxy_handle,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Lives until this Proxy stream ends, after its registered cleanups ran
+	// (last registered first).
+	ProxyHandle   int64 `protobuf:"varint,1,opt,name=proxy_handle,json=proxyHandle,proto3" json:"proxy_handle,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5557,11 +5562,12 @@ func (x *CreateProxyResponse) GetProxyHandle() int64 {
 }
 
 type CallbackEvent struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	CallbackId      int64                  `protobuf:"varint,1,opt,name=callback_id,json=callbackId,proto3" json:"callback_id,omitempty"`
-	MethodName      string                 `protobuf:"bytes,2,opt,name=method_name,json=methodName,proto3" json:"method_name,omitempty"`
-	ArgHandles      []int64                `protobuf:"varint,3,rep,packed,name=arg_handles,json=argHandles,proto3" json:"arg_handles,omitempty"`
-	ExpectsResponse bool                   `protobuf:"varint,4,opt,name=expects_response,json=expectsResponse,proto3" json:"expects_response,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CallbackId int64                  `protobuf:"varint,1,opt,name=callback_id,json=callbackId,proto3" json:"callback_id,omitempty"`
+	MethodName string                 `protobuf:"bytes,2,opt,name=method_name,json=methodName,proto3" json:"method_name,omitempty"`
+	// Live until this Proxy stream ends, like the proxy handle.
+	ArgHandles      []int64 `protobuf:"varint,3,rep,packed,name=arg_handles,json=argHandles,proto3" json:"arg_handles,omitempty"`
+	ExpectsResponse bool    `protobuf:"varint,4,opt,name=expects_response,json=expectsResponse,proto3" json:"expects_response,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }

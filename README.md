@@ -70,6 +70,8 @@ flowchart LR
 
 **Available services** include camera, location, bluetooth, WiFi, telephony, battery, power, alarm, vibrator, audio, NFC, notifications, and more (34 registered services, 4000+ RPCs across 64 proto packages). Callback-based APIs (like Camera2) work through a bidirectional streaming proxy with build-time generated adapter classes.
 
+**Handle lifetime.** Java objects cross the wire as int64 handles owned by the server. A call that fails or is cancelled has its new handles released before the reply. Other handles live until the client calls `ReleaseHandle` or its transport connection closes, which also happens on a transparent gRPC reconnect. Handles created by a `Proxy` stream (the proxy itself, callback arguments and the references pinned by `register_cleanup`) live until that stream ends; at stream end the registered cleanups run last registered first.
+
 ## Running jniservice on Android
 
 jniservice is a gRPC server that exposes the JNI surface and Android APIs over the network.
