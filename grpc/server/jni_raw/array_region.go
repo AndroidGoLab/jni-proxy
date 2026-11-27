@@ -6,11 +6,17 @@ import (
 	"unsafe"
 
 	"github.com/AndroidGoLab/jni"
+	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
 
+// primitiveArrayRegionValues holds the Go-side buffer of one primitive Java
+// array region; exactly the slice matching the region's element type is set.
+//
+// Example: primitiveArrayRegionValues{floats: make([]float32, 3)} buffers a
+// float[] region of three elements.
 type primitiveArrayRegionValues struct {
 	booleans []uint8
 	bytes    []int8
@@ -22,6 +28,10 @@ type primitiveArrayRegionValues struct {
 	doubles  []float64
 }
 
+// len returns the number of buffered elements of elementType, or 0 for a
+// non-primitive type.
+//
+// Example: values.len(pb.JType_FLOAT) is len(values.floats).
 func (v primitiveArrayRegionValues) len(elementType pb.JType) int {
 	switch elementType {
 	case pb.JType_BOOLEAN:
@@ -45,6 +55,11 @@ func (v primitiveArrayRegionValues) len(elementType pb.JType) int {
 	}
 }
 
+// newPrimitiveArrayRegionValues converts wire JValues into a buffer for a
+// SetArrayRegion write, rejecting values of another type or out of range.
+//
+// Example: newPrimitiveArrayRegionValues(pb.JType_BYTE, []*pb.JValue{{Value: &pb.JValue_B{B: -1}}})
+// yields bytes == []int8{-1}.
 func newPrimitiveArrayRegionValues(
 	elementType pb.JType,
 	elements []*pb.JValue,
@@ -142,11 +157,23 @@ func newPrimitiveArrayRegionValues(
 	return values, nil
 }
 
-func arrayRegionValueError(idx int, elementType pb.JType) error {
+// arrayRegionValueError reports that wire element idx is not of elementType.
+//
+// Example: arrayRegionValueError(0, pb.JType_BYTE) for an int JValue in a byte[] write.
+func arrayRegionValueError(
+	idx int,
+	elementType pb.JType,
+) error {
 	return fmt.Errorf("element %d does not match array element type %s", idx, elementType)
 }
 
-func (s *Server) SetArrayRegion(_ context.Context, req *pb.SetArrayRegionRequest) (*pb.SetArrayRegionResponse, error) {
+// SetArrayRegion writes primitive elements into an array starting at start.
+//
+// Example: SetArrayRegion(ctx, &pb.SetArrayRegionRequest{ArrayHandle: h, ElementType: pb.JType_INT, Elements: vs}).
+func (s *Server) SetArrayRegion(
+	_ context.Context,
+	req *pb.SetArrayRegionRequest,
+) (*pb.SetArrayRegionResponse, error) {
 	obj, err := s.requireObject(req.GetArrayHandle())
 	if err != nil {
 		return nil, err
@@ -162,15 +189,22 @@ func (s *Server) SetArrayRegion(_ context.Context, req *pb.SetArrayRegionRequest
 		return &pb.SetArrayRegionResponse{}, nil
 	}
 
+	// The closure runs on the JNI thread and copies values into the array.
+	//
+	// Example: writes ints [1, 2] at start 0 of an int[].
 	if err := s.withEnv(func(env *jni.Env) error {
 		setPrimitiveArrayRegion(env, obj, req.GetStart(), req.GetElementType(), values)
 		return nil
 	}); err != nil {
-		return nil, jniStatus(err)
+		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetArrayRegionResponse{}, nil
 }
 
+// setPrimitiveArrayRegion copies a non-empty values buffer into the Java
+// array obj at start with the Set<T>ArrayRegion matching elementType.
+//
+// Example: setPrimitiveArrayRegion(env, obj, 0, pb.JType_INT, values) writes values.ints.
 func setPrimitiveArrayRegion(
 	env *jni.Env,
 	obj *jni.Object,
@@ -198,7 +232,41 @@ func setPrimitiveArrayRegion(
 	}
 }
 
-func newPrimitiveArrayRegionBuffer(elementType pb.JType, length int32) (primitiveArrayRegionValues, error) {
+// primitiveArrayDescriptor returns the JNI class descriptor of a primitive
+// array of elementType, used to check an array handle's type before a read.
+//
+// Example: primitiveArrayDescriptor(pb.JType_FLOAT) returns "[F".
+func primitiveArrayDescriptor(elementType pb.JType) (string, error) {
+	switch elementType {
+	case pb.JType_BOOLEAN:
+		return "[Z", nil
+	case pb.JType_BYTE:
+		return "[B", nil
+	case pb.JType_CHAR:
+		return "[C", nil
+	case pb.JType_SHORT:
+		return "[S", nil
+	case pb.JType_INT:
+		return "[I", nil
+	case pb.JType_LONG:
+		return "[J", nil
+	case pb.JType_FLOAT:
+		return "[F", nil
+	case pb.JType_DOUBLE:
+		return "[D", nil
+	default:
+		return "", fmt.Errorf("unsupported array element type %s", elementType)
+	}
+}
+
+// newPrimitiveArrayRegionBuffer allocates a zeroed buffer of length elements
+// of elementType for a GetArrayRegion read.
+//
+// Example: newPrimitiveArrayRegionBuffer(pb.JType_FLOAT, 3) sets floats to three zeros.
+func newPrimitiveArrayRegionBuffer(
+	elementType pb.JType,
+	length int32,
+) (primitiveArrayRegionValues, error) {
 	var values primitiveArrayRegionValues
 	switch elementType {
 	case pb.JType_BOOLEAN:
@@ -223,6 +291,10 @@ func newPrimitiveArrayRegionBuffer(elementType pb.JType, length int32) (primitiv
 	return values, nil
 }
 
+// jValues converts the buffered elements of elementType into wire JValues.
+//
+// Example: primitiveArrayRegionValues{floats: []float32{9.81}}.jValues(pb.JType_FLOAT)
+// returns one JValue_F{F: 9.81}.
 func (v primitiveArrayRegionValues) jValues(elementType pb.JType) []*pb.JValue {
 	out := make([]*pb.JValue, 0, v.len(elementType))
 	switch elementType {
@@ -265,14 +337,29 @@ func (v primitiveArrayRegionValues) jValues(elementType pb.JType) []*pb.JValue {
 // checkArrayRegionBounds reports whether [start, start+length) lies within
 // an array of arrayLength elements, so JNI never raises
 // ArrayIndexOutOfBoundsException for a region read.
-func checkArrayRegionBounds(start, length, arrayLength int32) error {
+//
+// Example: checkArrayRegionBounds(0, 3, 3) is nil; checkArrayRegionBounds(1, 3, 3) is an error.
+func checkArrayRegionBounds(
+	start int32,
+	length int32,
+	arrayLength int32,
+) error {
 	if int64(start)+int64(length) > int64(arrayLength) {
 		return fmt.Errorf("region [%d, %d) exceeds array length %d", start, int64(start)+int64(length), arrayLength)
 	}
 	return nil
 }
 
-func (s *Server) GetArrayRegion(_ context.Context, req *pb.GetArrayRegionRequest) (*pb.GetArrayRegionResponse, error) {
+// GetArrayRegion reads length primitive elements of an array from start.
+// It checks that the handle is an array of the requested element type and
+// that the region is in bounds before allocating the result buffer.
+//
+// Example: GetArrayRegion(ctx, &pb.GetArrayRegionRequest{ArrayHandle: h, ElementType: pb.JType_FLOAT, Length: 3})
+// reads SensorEvent.values.
+func (s *Server) GetArrayRegion(
+	_ context.Context,
+	req *pb.GetArrayRegionRequest,
+) (*pb.GetArrayRegionResponse, error) {
 	obj, err := s.requireObject(req.GetArrayHandle())
 	if err != nil {
 		return nil, err
@@ -283,30 +370,61 @@ func (s *Server) GetArrayRegion(_ context.Context, req *pb.GetArrayRegionRequest
 	if req.GetLength() < 0 {
 		return nil, status.Errorf(codes.InvalidArgument, "length must be non-negative")
 	}
-	values, err := newPrimitiveArrayRegionBuffer(req.GetElementType(), req.GetLength())
+	elementType := req.GetElementType()
+	descriptor, err := primitiveArrayDescriptor(elementType)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
 
-	var boundsErr error
+	var (
+		values    primitiveArrayRegionValues
+		rejectErr error
+	)
+	// The closure runs on the JNI thread: it checks the array type, then the
+	// bounds, and only then allocates and reads. A request it rejects sets
+	// rejectErr; a JNI failure returns an error.
+	//
+	// Example: a float[] handle with ElementType INT sets rejectErr to InvalidArgument.
 	if err := s.withEnv(func(env *jni.Env) error {
-		arrayLength := env.GetArrayLength((*jni.Array)(unsafe.Pointer(obj)))
-		if boundsErr = checkArrayRegionBounds(req.GetStart(), req.GetLength(), arrayLength); boundsErr != nil {
+		arrayClass, err := env.FindClass(descriptor)
+		if err != nil {
+			return fmt.Errorf("FindClass(%s): %w", descriptor, err)
+		}
+		isArray := env.IsInstanceOf(obj, arrayClass)
+		env.DeleteLocalRef(&arrayClass.Object)
+		if !isArray {
+			rejectErr = status.Errorf(codes.InvalidArgument, "array handle is not a %s[]", elementType)
 			return nil
 		}
+
+		arrayLength := env.GetArrayLength((*jni.Array)(unsafe.Pointer(obj)))
+		if boundsErr := checkArrayRegionBounds(req.GetStart(), req.GetLength(), arrayLength); boundsErr != nil {
+			rejectErr = status.Errorf(codes.OutOfRange, "%v", boundsErr)
+			return nil
+		}
+
+		values, err = newPrimitiveArrayRegionBuffer(elementType, req.GetLength())
+		if err != nil {
+			return err
+		}
 		if req.GetLength() > 0 {
-			getPrimitiveArrayRegion(env, obj, req.GetStart(), req.GetElementType(), values)
+			getPrimitiveArrayRegion(env, obj, req.GetStart(), elementType, values)
 		}
 		return nil
 	}); err != nil {
-		return nil, jniStatus(err)
+		return nil, jnistatus.FromError(err)
 	}
-	if boundsErr != nil {
-		return nil, status.Errorf(codes.OutOfRange, "%v", boundsErr)
+	if rejectErr != nil {
+		return nil, rejectErr
 	}
-	return &pb.GetArrayRegionResponse{Elements: values.jValues(req.GetElementType())}, nil
+	return &pb.GetArrayRegionResponse{Elements: values.jValues(elementType)}, nil
 }
 
+// getPrimitiveArrayRegion copies [start, start+len(buffer)) of the Java array
+// obj into a non-empty values buffer with the Get<T>ArrayRegion matching
+// elementType.
+//
+// Example: getPrimitiveArrayRegion(env, obj, 0, pb.JType_FLOAT, values) fills values.floats.
 func getPrimitiveArrayRegion(
 	env *jni.Env,
 	obj *jni.Object,
