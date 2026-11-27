@@ -404,9 +404,10 @@ func (s *Server) registerWifiTools() {
 			return nil, out, fmt.Errorf("start scan: %w", err)
 		}
 
-		// TODO: GetScanResults is no longer available on the generated WifiManager client.
-		// Use RegisterScanResultsCallback once callback streaming is supported.
-		out.ScanResultsHandle = 0
+		out.ScanResultsHandle, err = client.GetScanResults(ctx)
+		if err != nil {
+			return nil, out, fmt.Errorf("get scan results: %w", err)
+		}
 
 		return nil, out, nil
 	})
@@ -1246,8 +1247,10 @@ func (s *Server) registerCameraTools() {
 			return nil, out, fmt.Errorf("get camera id list: %w", err)
 		}
 
-		// TODO: GetConcurrentCameraIds is no longer available on the generated CameraManager client.
-		out.ConcurrentCameraIDsHandle = 0
+		out.ConcurrentCameraIDsHandle, err = client.GetConcurrentCameraIds(ctx)
+		if err != nil {
+			return nil, out, fmt.Errorf("get concurrent camera ids: %w", err)
+		}
 
 		return nil, out, nil
 	})
@@ -1428,12 +1431,13 @@ func (s *Server) registerSchedulingTools() {
 
 		switch in.Action {
 		case "list":
-			// TODO: GetAllPendingJobs is no longer available on the generated JobScheduler client.
-			// Use GetPendingJob(jobId) for individual job queries instead.
+			handle, err := client.GetAllPendingJobs(ctx)
+			if err != nil {
+				return nil, nil, fmt.Errorf("get all pending jobs: %w", err)
+			}
 			result := map[string]any{
 				"action":              "list",
-				"pending_jobs_handle": int64(0),
-				"note":                "GetAllPendingJobs is not available; use GetPendingJob(jobId) for individual queries",
+				"pending_jobs_handle": handle,
 			}
 			r, err := jsonResult(result)
 			return r, nil, err
@@ -1522,8 +1526,10 @@ func (s *Server) registerTelecomTools() {
 			return nil, out, fmt.Errorf("get system dialer package: %w", err)
 		}
 
-		// TODO: GetCallCapablePhoneAccounts is no longer available on the generated TelecomManager client.
-		out.CallCapableAccountsHandle = 0
+		out.CallCapableAccountsHandle, err = client.GetCallCapablePhoneAccounts(ctx)
+		if err != nil {
+			return nil, out, fmt.Errorf("get call capable phone accounts: %w", err)
+		}
 
 		out.HasManageOngoingCallsPerm, err = client.HasManageOngoingCallsPermission(ctx)
 		if err != nil {
@@ -1666,10 +1672,15 @@ func (s *Server) registerInputTools() {
 			return nil, out, fmt.Errorf("get current input method info: %w", err)
 		}
 
-		// TODO: GetEnabledInputMethodList and GetInputMethodList are no longer available
-		// on the generated InputMethodManager client.
-		out.EnabledListHandle = 0
-		out.AllListHandle = 0
+		out.EnabledListHandle, err = client.GetEnabledInputMethodList(ctx)
+		if err != nil {
+			return nil, out, fmt.Errorf("get enabled input method list: %w", err)
+		}
+
+		out.AllListHandle, err = client.GetInputMethodList(ctx)
+		if err != nil {
+			return nil, out, fmt.Errorf("get input method list: %w", err)
+		}
 
 		return nil, out, nil
 	})
@@ -1882,9 +1893,10 @@ func (s *Server) registerStorageTools() {
 			return nil, out, fmt.Errorf("get primary storage volume: %w", err)
 		}
 
-		// TODO: GetStorageVolumes is no longer available on the generated StorageManager client.
-		// Use GetStorageVolume1(fileHandle) for individual volume queries instead.
-		out.AllVolumesHandle = 0
+		out.AllVolumesHandle, err = client.GetStorageVolumes(ctx)
+		if err != nil {
+			return nil, out, fmt.Errorf("get storage volumes: %w", err)
+		}
 
 		out.CheckpointSupported, err = client.IsCheckpointSupported(ctx)
 		if err != nil {
@@ -2107,12 +2119,17 @@ func (s *Server) registerCompanionTools() {
 
 		switch in.Action {
 		case "list":
-			// TODO: GetAssociations and GetMyAssociations are no longer available
-			// on the generated CompanionDeviceManager client.
+			associations, err := client.GetAssociations(ctx)
+			if err != nil {
+				return nil, nil, fmt.Errorf("get associations: %w", err)
+			}
+			mine, err := client.GetMyAssociations(ctx)
+			if err != nil {
+				return nil, nil, fmt.Errorf("get my associations: %w", err)
+			}
 			result := map[string]any{
-				"associations_handle":    int64(0),
-				"my_associations_handle": int64(0),
-				"note":                   "GetAssociations/GetMyAssociations are not available on the current client",
+				"associations_handle":    associations,
+				"my_associations_handle": mine,
 			}
 			r, err := jsonResult(result)
 			return r, nil, err
@@ -2324,11 +2341,11 @@ func (s *Server) registerPrintTools() {
 			Title:           "Get Print Services",
 		},
 	}, func(ctx context.Context, req *gomcp.CallToolRequest, _ printInput) (*gomcp.CallToolResult, printOutput, error) {
-		// TODO: GetPrintJobs is no longer available on the generated PrintManager client.
-		// The current client only has IsPrintServiceEnabled and Print methods.
-		_ = printclient.NewManagerClient(s.conn)
-
-		return nil, printOutput{PrintJobsHandle: 0}, nil
+		handle, err := printclient.NewManagerClient(s.conn).GetPrintJobs(ctx)
+		if err != nil {
+			return nil, printOutput{}, fmt.Errorf("get print jobs: %w", err)
+		}
+		return nil, printOutput{PrintJobsHandle: handle}, nil
 	})
 }
 
