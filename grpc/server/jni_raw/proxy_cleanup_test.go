@@ -1,12 +1,19 @@
 package jni_raw
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/AndroidGoLab/jni"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
+	"github.com/facebookincubator/go-belt"
+	"github.com/facebookincubator/go-belt/tool/logger"
+	beltlogrus "github.com/facebookincubator/go-belt/tool/logger/implementation/logrus"
+	"github.com/facebookincubator/go-belt/tool/logger/types"
+	"github.com/sirupsen/logrus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -84,12 +91,30 @@ func TestCleanupPinnerRejectsUnknownArgHandle(t *testing.T) {
 }
 
 func TestRunStreamCleanupsRunsLastFirstAndContinuesAfterFailure(t *testing.T) {
+	t.Parallel()
+
+	var output bytes.Buffer
+	sink := logrus.New()
+	sink.SetOutput(&output)
+	ctx := belt.CtxWithBelt(t.Context(), logger.BeltWithLogger(belt.New(), beltlogrus.New(sink, types.OptionGetCallerFunc(nil))))
+	ctx = belt.WithField(ctx, "fixture", "cleanup")
+
 	first := &pinnedCleanup{}
 	second := &pinnedCleanup{}
 	third := &pinnedCleanup{}
 	caller := &recordingCleanupCaller{fail: third}
 
-	runStreamCleanups(context.Background(), directEnvRunner{}, caller, []*pinnedCleanup{first, second, third})
+	runStreamCleanups(ctx, directEnvRunner{}, caller, []*pinnedCleanup{first, second, third})
 
-	assert.Equal(t, []*pinnedCleanup{third, second, first}, caller.order)
+	require.Len(t, caller.order, 3)
+	assert.Same(t, third, caller.order[0])
+	assert.Same(t, second, caller.order[1])
+	assert.Same(t, first, caller.order[2])
+	lines := strings.Split(strings.TrimSpace(output.String()), "\n")
+	require.Len(t, lines, 1, output.String())
+	assert.Contains(t, lines[0], `msg="jni_raw: proxy stream cleanup failed"`)
+	assert.Contains(t, lines[0], "level=warning")
+	assert.Contains(t, lines[0], `error="unregister failed"`)
+	assert.Contains(t, lines[0], "index=2")
+	assert.Contains(t, lines[0], "fixture=cleanup")
 }

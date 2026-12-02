@@ -2,11 +2,10 @@ package handlestore
 
 import (
 	"context"
-	// TODO(go-belt): log through go-belt's context logger once jni-proxy
-	// moves off log/slog repo-wide.
-	"log/slog"
 
 	"github.com/AndroidGoLab/jni"
+	"github.com/facebookincubator/go-belt"
+	"github.com/facebookincubator/go-belt/tool/logger"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/stats"
@@ -77,7 +76,7 @@ func (h *ConnScopeHandler) HandleConn(
 			return nil
 		},
 	); err != nil {
-		slog.WarnContext(ctx, "handlestore: release connection scope", "error", err)
+		logger.Warn(belt.WithField(ctx, "error", err), "handlestore: release connection scope")
 	}
 }
 
@@ -165,7 +164,7 @@ func RunCallScope(
 		},
 	); doErr != nil {
 		if err != nil {
-			slog.WarnContext(ctx, "handlestore: release call scope", "error", doErr)
+			logger.Warn(belt.WithField(ctx, "error", doErr), "handlestore: release call scope")
 			return nil, err
 		}
 		return nil, status.Errorf(codes.Internal, "settle call handles: %v", doErr)
@@ -214,7 +213,7 @@ func StreamScopeInterceptor(
 			},
 		); doErr != nil {
 			if err != nil {
-				slog.WarnContext(ctx, "handlestore: release stream scope", "error", doErr)
+				logger.Warn(belt.WithField(ctx, "error", doErr), "handlestore: release stream scope")
 				return err
 			}
 			return status.Errorf(codes.Internal, "release stream handles: %v", doErr)

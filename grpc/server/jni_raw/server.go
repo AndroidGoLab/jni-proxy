@@ -12,6 +12,7 @@ import (
 	"unsafe"
 
 	"github.com/AndroidGoLab/jni"
+	"github.com/AndroidGoLab/jni-proxy/grpc/serverauth"
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
 	handlepb "github.com/AndroidGoLab/jni-proxy/proto/handlestore"
@@ -43,7 +44,7 @@ type Server struct {
 	// grant, and CallMethodsOnElements' inner calls against the grants
 	// of GetObjectArrayElement, CallMethod and GetStringUTFChars. Both
 	// RPCs fail with FailedPrecondition when it is nil.
-	Authorizer Authorizer
+	Authorizer serverauth.Authorizer
 	// HandleStoreService runs Batch release_handle operations.
 	HandleStoreService handlepb.HandleStoreServiceServer
 }

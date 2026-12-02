@@ -3,11 +3,12 @@ package jni_raw
 import (
 	"context"
 	"fmt"
-	"log/slog"
 
 	"github.com/AndroidGoLab/jni"
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
+	"github.com/facebookincubator/go-belt"
+	"github.com/facebookincubator/go-belt/tool/logger"
 )
 
 // scopedHandleStore stores new handles in one fixed scope, so they are
@@ -172,8 +173,8 @@ func runStreamCleanups(
 				return caller.callCleanup(ctx, env, c)
 			},
 		); err != nil {
-			// TODO(go-belt): use go-belt's context logger with the repo-wide move.
-			slog.WarnContext(ctx, "jni_raw: proxy stream cleanup failed", "index", i, "error", err)
+			logCtx := belt.WithField(ctx, "index", i)
+			logger.Warn(belt.WithField(logCtx, "error", err), "jni_raw: proxy stream cleanup failed")
 		}
 	}
 }

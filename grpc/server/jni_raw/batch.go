@@ -14,22 +14,6 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
-// Authorizer checks whether the caller may invoke fullMethod; Batch asks it
-// about every operation. grpc/server.ACLAuth implements it; it is declared
-// here so jni_raw does not depend on every generated server.
-//
-// Example: server.ACLAuth{Store: aclStore}.
-type Authorizer interface {
-	// Authorize returns nil when the caller of ctx may call fullMethod,
-	// else the status to return (PermissionDenied for a missing grant).
-	//
-	// Example: auth.Authorize(ctx, pb.JNIService_CallMethod_FullMethodName).
-	Authorize(
-		ctx context.Context,
-		fullMethod string,
-	) error
-}
-
 // batchService names the gRPC service whose handler runs an operation.
 //
 // Example: release_handle routes to batchServiceHandleStore.
@@ -53,7 +37,7 @@ const (
 // "/jni_raw.JNIService/CallMethod" and handler
 // _JNIService_CallMethod_Handler.
 type batchRoute struct {
-	// fullMethod is the standalone call's name, checked by Authorizer.
+	// fullMethod is the standalone call's name used for authorization.
 	fullMethod string
 	// service selects the server the handler is called on.
 	service batchService
@@ -213,17 +197,17 @@ func mapBatchFields(
 	return routes, nil
 }
 
-// Batch runs req's operations in order, each exactly as its standalone
-// unary call after the interceptors: authorized under that method's own
-// name, then run by the same generated handler in its own call scope
-// (handlestore.RunCallScope), so a failed or denied operation leaves no
-// handles behind. Each distinct operation method is authorized once per
-// batch and the decision applies to all its operations, so a grant change
-// made mid-batch takes effect from the next call. Grants an operation
-// checks itself, such as CallMethodsOnElements' inner grants, are checked
-// on every such operation, not memoized. Every operation gets a
-// result, and a failure does not stop later ones. Once ctx is done, Batch
-// stops and returns ctx's status.
+// Batch runs req's operations in order. The Batch RPC has its own admission
+// check. Each operation is authorized under its standalone method name and
+// runs the same generated handler under a child operation scope
+// (handlestore.RunCallScope), without re-entering the transport interceptors.
+// A failed or denied operation leaves no handles behind. Each distinct
+// operation method is authorized once per Batch and that decision applies to
+// all its operations, so a change to an already checked grant takes effect
+// from the next call. An operation's own checks, such as the inner grants of
+// CallMethodsOnElements, are not memoized.
+// Every operation gets a result, and a failure does not stop later ones.
+// Once ctx is done, Batch stops and returns ctx's status.
 //
 // Example: Batch([get_string_utf_chars{string_handle: h}, release_handle{handle: h}]).
 func (s *Server) Batch(

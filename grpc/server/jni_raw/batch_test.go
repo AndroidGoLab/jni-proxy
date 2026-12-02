@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/AndroidGoLab/jni"
+	"github.com/AndroidGoLab/jni-proxy/grpc/serverauth"
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/javaexception"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
@@ -73,7 +74,7 @@ func (f *recordingHandleStoreService) ReleaseHandle(
 // newBatchServer returns a Server with fakes and a context carrying a
 // connection scope, as the interceptors provide.
 func newBatchServer(
-	auth Authorizer,
+	auth serverauth.Authorizer,
 	release *recordingHandleStoreService,
 ) (*Server, context.Context) {
 	handles := handlestore.New()
@@ -211,7 +212,7 @@ func TestBatchRejectsEmptyBatchAndUnsetOperation(t *testing.T) {
 func dialBatchServer(
 	t *testing.T,
 	s *Server,
-	auth Authorizer,
+	auth serverauth.Authorizer,
 ) pb.JNIServiceClient {
 	t.Helper()
 	lis := bufconn.Listen(1 << 20)

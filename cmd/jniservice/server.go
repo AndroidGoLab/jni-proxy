@@ -344,7 +344,7 @@ func runServer(cvm *C.JavaVM) {
 		grpc.Creds(credentials.NewTLS(tlsConfig)),
 		grpc.ChainUnaryInterceptor(unaryInterceptors...),
 		grpc.ChainStreamInterceptor(streamInterceptors...),
-		grpc.StatsHandler(&handlestore.ConnScopeHandler{VM: vm, Handles: handles}),
+		grpc.StatsHandler(newCleanupLoggingStats(os.Stderr, &handlestore.ConnScopeHandler{VM: vm, Handles: handles})),
 		grpc.MaxRecvMsgSize(maxGRPCMsgSize),
 		grpc.MaxSendMsgSize(maxGRPCMsgSize),
 	}

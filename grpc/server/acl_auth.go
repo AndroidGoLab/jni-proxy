@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/AndroidGoLab/jni-proxy/grpc/server/acl"
+	"github.com/AndroidGoLab/jni-proxy/grpc/serverauth"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials"
@@ -58,8 +59,18 @@ func (a ACLAuth) Authorize(ctx context.Context, fullMethod string) error {
 
 // UnaryAuthInterceptor returns a gRPC unary interceptor that checks
 // authorization before handling each request.
-func UnaryAuthInterceptor(auth Authorizer) grpc.UnaryServerInterceptor {
-	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (any, error) {
+//
+// Example: install it after the unary scope interceptor.
+func UnaryAuthInterceptor(auth serverauth.Authorizer) grpc.UnaryServerInterceptor {
+	// authorizeUnary calls the handler only after its method is allowed.
+	//
+	// Example: gRPC invokes it once for a unary request.
+	return func(
+		ctx context.Context,
+		req any,
+		info *grpc.UnaryServerInfo,
+		handler grpc.UnaryHandler,
+	) (any, error) {
 		if err := auth.Authorize(ctx, info.FullMethod); err != nil {
 			return nil, err
 		}
@@ -69,8 +80,18 @@ func UnaryAuthInterceptor(auth Authorizer) grpc.UnaryServerInterceptor {
 
 // StreamAuthInterceptor returns a gRPC stream interceptor that checks
 // authorization before handling each stream.
-func StreamAuthInterceptor(auth Authorizer) grpc.StreamServerInterceptor {
-	return func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+//
+// Example: install it after the stream scope interceptor.
+func StreamAuthInterceptor(auth serverauth.Authorizer) grpc.StreamServerInterceptor {
+	// authorizeStream calls the handler only after its method is allowed.
+	//
+	// Example: gRPC invokes it once when opening a server stream.
+	return func(
+		srv any,
+		ss grpc.ServerStream,
+		info *grpc.StreamServerInfo,
+		handler grpc.StreamHandler,
+	) error {
 		if err := auth.Authorize(ss.Context(), info.FullMethod); err != nil {
 			return err
 		}

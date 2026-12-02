@@ -7,7 +7,9 @@ require (
 	// (now local branch backport/v0.0.8-javaexception, wired by the
 	// gitignored go.work) so a build without go.work finds jni.JavaException.
 	github.com/AndroidGoLab/jni v0.0.8
+	github.com/facebookincubator/go-belt v0.0.0-20250308011339-62fb7027b11f
 	github.com/modelcontextprotocol/go-sdk v1.4.1
+	github.com/sirupsen/logrus v1.9.3
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.11.1
 	golang.org/x/tools v0.41.0
@@ -21,6 +23,10 @@ require (
 require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
+	github.com/go-ng/slices v0.0.0-20230703171042-6195d35636a2 // indirect
+	github.com/go-ng/sort v0.0.0-20220617173827-2cc7cd04f7c7 // indirect
+	github.com/go-ng/xatomic v0.0.0-20230519181013-85c0ec87e55f // indirect
+	github.com/go-ng/xsort v0.0.0-20220617174223-1d146907bccc // indirect
 	github.com/google/jsonschema-go v0.4.2 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
